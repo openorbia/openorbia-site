@@ -538,3 +538,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .fr-steps .fr-copy{margin:6px 0 0 30px;display:block}
 .fr-steps li.fr-done .fr-tick span{color:var(--muted)}
 .fr-progress{margin:0 0 12px;font:600 14px var(--mono);color:#62e3a8}
+
+/* /stats/ (lib/stats.js) */
+.stat-grid .stat-n{display:block;font:800 clamp(26px,5vw,34px)/1.1 var(--display);color:var(--ink)}
+.stat-grid .stat-note{display:block;margin-top:4px;color:var(--muted);font-size:14px}
