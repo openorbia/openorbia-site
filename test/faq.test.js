@@ -14,7 +14,7 @@ test('/faq/ answers every question in its own open-and-close item, and is in the
   assert.ok(FAQ.length >= 10);
   assert.equal(html.split('<details class="faq-q"').length - 1, FAQ.length);
   for (const [q] of FAQ) assert.ok(html.includes(`<summary>${q.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')}</summary>`), q);
-  assert.ok(html.includes('<title>FAQ | OpenOrbia</title>') && html.includes('<link rel="canonical" href="https://openorbia.com/faq/">'));
+  assert.ok(html.includes('<title>FAQ: free AI tools, Launch Week and voting | OpenOrbia</title>') && html.includes('<link rel="canonical" href="https://openorbia.com/faq/">'));
   assert.ok(STATIC_PATHS.includes('/faq/'));
   assert.ok(existsSync(new URL('../functions/faq/index.js', import.meta.url)));
   const res = faqResponse();

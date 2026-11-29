@@ -18,7 +18,7 @@ test('/privacy/ is a normal page: 200 HTML, its own title and canonical, a route
   const res = privacyResponse();
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);
-  assert.ok(html.includes('<title>Privacy | OpenOrbia</title>') && html.includes('<link rel="canonical" href="https://openorbia.com/privacy/">'));
+  assert.ok(html.includes('<title>Privacy: what OpenOrbia stores and why | OpenOrbia</title>') && html.includes('<link rel="canonical" href="https://openorbia.com/privacy/">'));
   for (const f of ['functions/privacy/index.js', 'functions/privacy/_middleware.js']) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
   assert.ok(STATIC_PATHS.includes('/privacy/'));
   assert.ok(footerHtml(2026).includes('<a href="/privacy/">Privacy</a>'));
@@ -73,7 +73,7 @@ test('"Find my free setup" is the name visitors see everywhere; the URL and the 
   }
   assert.ok(pages.header.includes('<b>Find my free setup</b>'));
   assert.ok(pages.footer.includes('<a href="/request/">Find my free setup</a>'));
-  assert.ok(pages.request.includes('<title>Find my free setup | OpenOrbia</title>') && pages.request.includes('Find my <em>free setup</em>.'));
+  assert.ok(pages.request.includes('<title>Find my free setup: ask for a free AI tool | OpenOrbia</title>') && pages.request.includes('Find my <em>free setup</em>.'));
   assert.ok(pages.request.includes('action="/api/request"') && pages.request.includes('<link rel="canonical" href="https://openorbia.com/request/">'));
   assert.ok(pages.forms.includes("'Thanks, we got your request. We look for a free setup that fits, and write back if you left an email.'"));
 });

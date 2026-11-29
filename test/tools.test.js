@@ -57,7 +57,8 @@ test('titles and descriptions are unique per page, in the "Is X free?" form, and
     const html = renderTool(t);
     const title = get(html, /<title>([^<]+)<\/title>/).replace(/&#39;/g, "'");
     const desc = get(html, /<meta name="description" content="([^"]+)"/).replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
-    assert.equal(title, `Is ${t.name} free? What's free, the catch and setup | OpenOrbia`);
+    assert.equal(title, `Is ${t.name} free? The catch and setup | OpenOrbia`);
+    assert.ok(title.length <= 62, `${t.slug}: ${title.length} characters`);
     assert.equal(title, toolTitle(t));
     assert.ok(desc.length >= 60 && desc.length <= 160, `${t.name}: description length ${desc.length}`);
     assert.ok(desc.startsWith(t.name), `${t.name}: description starts with the name`);
@@ -65,7 +66,7 @@ test('titles and descriptions are unique per page, in the "Is X free?" form, and
     titles.add(title); descs.add(desc);
     assert.ok(!/noindex/.test(html));
   }
-  assert.equal(toolTitle(toolBySlug('meetily')), "Is Meetily free? What's free, the catch and setup | OpenOrbia");
+  assert.equal(toolTitle(toolBySlug('meetily')), 'Is Meetily free? The catch and setup | OpenOrbia');
 });
 
 test('the description uses the tool\'s own facts', () => {
@@ -165,3 +166,15 @@ test('/how-we-check/ is linked from every footer, the Launch List and /makers/',
 });
 
 // The badge SVGs and the badge section of /makers/ are tested in brand.test.js
+
+test('launch page titles fit search results (about 60 characters, cut at a word) and descriptions say what and where', async () => {
+  const { launchTitle, launchDescription, TITLE_MAX } = await import('../lib/pages.js');
+  const l = { name: 'Agentic Security', tagline: 'Scan AI apps for jailbreaks and prompt injection', category: 'sec', launch_week: 1, license: 'Apache-2.0' };
+  const t = launchTitle(l);
+  assert.ok(t.length <= TITLE_MAX, t);
+  assert.ok(t.startsWith('Agentic Security: Scan AI apps for') && t.endsWith('…') && !/\s…$/.test(t), t);
+  assert.equal(launchTitle({ name: 'Jan', tagline: 'Offline AI chat' }), 'Jan: Offline AI chat | OpenOrbia', 'short ones keep the brand');
+  const d = launchDescription(l);
+  assert.ok(d.length >= 50 && d.length <= 160, d);
+  assert.ok(d.includes('Scan AI apps for jailbreaks and prompt injection.') && d.includes('Launch Week 1') && d.includes('(Apache-2.0)'), d);
+});
