@@ -180,6 +180,114 @@
       "notes": "\"$0\" to list, \"Zero fees. Ever.\"; every submission reviewed (about 24h); asks the submitter's name, bio and email",
       "source": "https://launchfree.io/submit.html",
       "checked": "2026-11-29"
+    },
+    {
+      "name": "Startup Buffer",
+      "url": "https://startupbuffer.com/",
+      "submit": "https://startupbuffer.com/site/submit",
+      "category": "startup",
+      "free": "yes",
+      "account": "email",
+      "paid": "\"Promotion packages\" with no published price; advertising \"rates vary\"",
+      "notes": "Business email (gets a private edit link), pitch, 3-4 sentence description, screenshot; English only; free review may be slower; no backlink needed",
+      "source": "https://startupbuffer.com/",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "Twelve Tools",
+      "url": "https://twelve.tools/",
+      "submit": "https://twelve.tools/submit",
+      "category": "ai",
+      "free": "yes",
+      "account": "none",
+      "paid": "Pro $36 one-time (no backlink, listed within 24h)",
+      "notes": "Free needs a backlink to Twelve Tools on the maker's homepage or footer; reviewed within 72h; terms: \"Anyone may submit\" if they have the right to",
+      "source": "https://twelve.tools/pricing",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "LaunchIgniter",
+      "url": "https://launchigniter.com/",
+      "submit": "https://launchigniter.com/submit",
+      "category": "launch",
+      "free": "wait",
+      "account": "account",
+      "paid": "Basic $12.00 one-time (guaranteed date, no badge, no queue); Pro $15.00; Growth $99.00",
+      "notes": "Free needs the LaunchIgniter badge on the maker's homepage; date not guaranteed; dofollow only for the weekly top 3",
+      "source": "https://launchigniter.com/pricing",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "Firsto",
+      "url": "https://firsto.co/",
+      "submit": "https://firsto.co/projects/submit",
+      "category": "launch",
+      "free": "wait",
+      "account": "account",
+      "paid": "Premium Launch $19.9 one-time (launches tomorrow); Pro $59.9; SEO Growth $179.9",
+      "notes": "Free queue is about 180 days (5 slots a day); dofollow only for the top 3 with the badge shown",
+      "source": "https://firsto.co/pricing.md",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "Launch Llama",
+      "url": "https://tools.launchllama.co/",
+      "submit": "https://tools.launchllama.co/submit",
+      "category": "ai",
+      "free": "wait",
+      "account": "account",
+      "paid": "Instant Launch $39 one-time; backlink add-on +$39",
+      "notes": "Free account allows 1 tool; free listings reviewed in about 4 weeks; no badge needed, no backlink on free",
+      "source": "https://tools.launchllama.co/pricing",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "PeerPush",
+      "url": "https://peerpush.com/",
+      "submit": "https://peerpush.com/submit",
+      "category": "launch",
+      "free": "wait",
+      "account": "account",
+      "paid": "Standard Launch $45 one-time; Launch + 7d Promotion $99; Launch + 30d $229",
+      "notes": "Free \"waits in the launch queue, which can be long\", behind paid launches",
+      "source": "https://peerpush.com/pricing",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "OpenHunts",
+      "url": "https://openhunts.com/",
+      "submit": "https://openhunts.com/projects/submit",
+      "category": "launch",
+      "free": "wait",
+      "account": "account",
+      "paid": "Premium Launch $9.9 (next Monday); Highlight $20/week",
+      "notes": "Free: 20 slots a week, queue about 60 weeks unless the OpenHunts badge is added; dofollow only for the top 3",
+      "source": "https://openhunts.com/pricing",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "Better Launch",
+      "url": "https://www.betterlaunch.co/",
+      "submit": "https://www.betterlaunch.co/submit",
+      "category": "launch",
+      "free": "wait",
+      "account": "account",
+      "paid": "$9 add-on skips the queue; Starter $29, Pro $59, Ultra $139 one-time",
+      "notes": "Free launch on a Monday from the free queue, 7 days in the feed; nofollow link, or dofollow with their badge",
+      "source": "https://www.betterlaunch.co/pricing",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "awesome-mcp-servers",
+      "url": "https://github.com/punkpeye/awesome-mcp-servers/",
+      "submit": "https://github.com/punkpeye/awesome-mcp-servers/blob/main/CONTRIBUTING.md",
+      "category": "ai",
+      "free": "yes",
+      "account": "account",
+      "paid": null,
+      "notes": "MCP servers with a public GitHub repo only, by pull request; entry must link the server's Glama listing; rules allow agents",
+      "source": "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/CONTRIBUTING.md",
+      "checked": "2026-11-29"
     }
   ]
 }
