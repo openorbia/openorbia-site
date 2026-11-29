@@ -542,3 +542,11 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 /* /stats/ (lib/stats.js) */
 .stat-grid .stat-n{display:block;font:800 clamp(26px,5vw,34px)/1.1 var(--display);color:var(--ink)}
 .stat-grid .stat-note{display:block;margin-top:4px;color:var(--muted);font-size:14px}
+
+/* /will-it-run/ (lib/will-it-run.js) */
+.wir-choices{display:flex;flex-wrap:wrap;gap:8px 16px;border:0;margin:0 0 8px;padding:0}
+.wir-choices .check{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.wir-status{margin:0;color:var(--muted);font-size:14.5px}
+.wir-verdict{display:block;margin:6px 0;font-weight:700}
+.wir-verdict.wir-ok{color:#62e3a8}.wir-verdict.wir-slow{color:#ffd166}.wir-verdict.wir-no{color:#ff8fa3}
+.wir-for{font-weight:400;color:var(--muted);font-size:14px}
