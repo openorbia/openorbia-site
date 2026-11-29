@@ -81,7 +81,7 @@ test('awesome lists: GitHub repositories, sourced, free, kept apart from the dir
   }
   const html = renderDirectories();
   for (const d of AWESOME_LISTS) assert.ok(html.includes(`href="${d.url}"`), d.name);
-  for (const p of PLANS) assert.equal(planOnSale(p), DIRECTORIES.length >= p.size && isPaymentLink(planLink(p)), `${p.id}: awesome lists don't count toward the size`);
+  for (const p of PLANS) assert.equal(planOnSale(p), DIRECTORIES.length >= p.size && isPaymentLink(PAYMENT_LINKS[p.id]), `${p.id}: awesome lists don't count toward the size`);
 });
 
 test('Max is the clear best value: more placements, growing, the guarantee, and the price gap shown under Launch', () => {
