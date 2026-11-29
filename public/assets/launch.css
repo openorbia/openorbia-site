@@ -525,3 +525,6 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .utm-result{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:rgba(5,7,15,.6);border:1px solid var(--line);color:var(--muted);font:500 14px/1.5 var(--mono);overflow-wrap:anywhere;min-height:3em}
 .utm-result.utm-ready{color:var(--ink)}
 .utm-actions{margin:0}
+
+/* /developers/ (lib/developers.js) */
+.api-sample{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(5,7,15,.6);overflow-x:auto;max-width:100%;font:500 13px/1.5 var(--mono);color:var(--ink)}
