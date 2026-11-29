@@ -1,0 +1,76 @@
+// Winner badges and the Hall of Fame (lib/winners.js)
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { launchClosesAt } from '../lib/time.js';
+import { podiums, placeOf, winnerBadgeSvg, winnerBadgeResponse, hallOfFameResponse } from '../lib/winners.js';
+import { kitResponse } from '../lib/launch-kit.js';
+import { sitemapXml } from '../lib/seo.js';
+import { canonicalRedirect } from '../lib/security-headers.js';
+import { createDb, addLaunch } from './helpers/d1.js';
+
+let db, env;
+beforeEach(() => { db = createDb(); env = { DB: db }; });
+const addVotes = (slug, n) => { for (let i = 0; i < n; i++) db.sql(`INSERT INTO votes (launch_slug, voter_hash, created_at) VALUES ('${slug}', 'v${slug}${i}', 'x')`); };
+const DATE = '2026-11-23';
+const OPEN = launchClosesAt(DATE) - 3600e3, CLOSED = launchClosesAt(DATE) + 60e3;
+
+function seedWeek() {
+  // job: a 10, b 7, c 7, d 2 -> 1, =2, =2, 4 ; sec: e 3 alone
+  for (const [slug, cat, votes] of [['a', 'job', 10], ['b', 'job', 7], ['c', 'job', 7], ['d', 'job', 2], ['e', 'sec', 3]]) {
+    addLaunch(db, { slug, name: slug.toUpperCase(), category: cat, launch_week: 1, launch_date: DATE });
+    addVotes(slug, votes);
+  }
+}
+
+test('podiums keep places 1 to 3 per category, with ties sharing a place, and nothing below 3rd', () => {
+  const L = [{ slug: 'a', name: 'A', category: 'job', votes: 10 }, { slug: 'b', name: 'B', category: 'job', votes: 7 }, { slug: 'c', name: 'C', category: 'job', votes: 7 }, { slug: 'd', name: 'D', category: 'job', votes: 2 }];
+  const [job] = podiums(L);
+  assert.deepEqual(job.entries.map(e => [e.launch.slug, e.rank, e.tied]), [['a', 1, false], ['b', 2, true], ['c', 2, true]]);
+  assert.equal(placeOf(L, 'd'), null);
+  assert.deepEqual(placeOf(L, 'b'), { rank: 2, tied: true, category: 'job' });
+});
+
+test('the badge SVG names the place, the category and the week, and escapes everything', () => {
+  const svg = winnerBadgeSvg({ rank: 2, tied: true, category: 'job', week: 1 });
+  assert.ok(svg.startsWith('<svg') && svg.includes('=2 Job seekers') && svg.includes('Launch Week 1 · OpenOrbia'));
+  assert.ok(!/<script|on\w+=/i.test(svg));
+  assert.ok(winnerBadgeSvg({ rank: 1, tied: false, category: 'sec', week: 3 }).includes('#1 Security teams'));
+});
+
+test('a winner badge exists only after voting closes, and only for a top 3 place', async () => {
+  seedWeek();
+  assert.equal((await winnerBadgeResponse({ env, params: { file: 'a.svg' }, now: OPEN })).status, 404, 'not before the week closes');
+  const res = await winnerBadgeResponse({ env, params: { file: 'a.svg' }, now: CLOSED });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /^image\/svg\+xml/);
+  assert.ok((await res.text()).includes('#1 Job seekers'));
+  assert.ok((await (await winnerBadgeResponse({ env, params: { file: 'c.svg' }, now: CLOSED })).text()).includes('=2 Job seekers'));
+  assert.equal((await winnerBadgeResponse({ env, params: { file: 'd.svg' }, now: CLOSED })).status, 404, '4th place gets no badge');
+  assert.equal((await winnerBadgeResponse({ env, params: { file: 'nope.svg' }, now: CLOSED })).status, 404);
+  assert.equal((await winnerBadgeResponse({ env, params: { file: '../x.svg' }, now: CLOSED })).status, 404);
+  assert.equal((await winnerBadgeResponse({ env: {}, params: { file: 'a.svg' }, now: CLOSED })).status, 503);
+});
+
+test('the maker kit offers the winner badge to top 3 launches once the week has closed, and to nobody else', async () => {
+  seedWeek();
+  const kit = async (slug, now) => (await kitResponse({ env, params: { slug }, now })).text();
+  assert.ok(!(await kit('a', OPEN)).includes('Winner badge'));
+  const won = await kit('a', CLOSED);
+  assert.ok(won.includes('Winner badge') && won.includes('/winner-badge/a.svg') && won.includes('href="/hall-of-fame/"'));
+  assert.ok(!(await kit('d', CLOSED)).includes('Winner badge'));
+});
+
+test('the Hall of Fame lists each closed week’s top 3 per category, links the results, and waits politely before the first close', async () => {
+  seedWeek();
+  const before = await (await hallOfFameResponse({ env, now: OPEN })).text();
+  assert.ok(before.includes('The first winners appear when Launch Week voting closes'));
+  const res = await hallOfFameResponse({ env, now: CLOSED });
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  for (const s of ['a', 'b', 'c', 'e']) assert.ok(html.includes(`href="/launch/${s}/"`), s);
+  assert.ok(!html.includes('href="/launch/d/"'), '4th place is not in the Hall of Fame');
+  assert.ok(html.includes('href="/launches/week-1/results/"'));
+  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/hall-of-fame/">'));
+  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/hall-of-fame/</loc>'));
+  assert.equal(canonicalRedirect(new Request('https://openorbia.com/hall-of-fame')).headers.get('location'), '/hall-of-fame/');
+});
