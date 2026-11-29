@@ -1,0 +1,407 @@
+{
+ "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
+ "toolsHash": "333284d2",
+ "entries": [
+  {
+   "date": "2026-10-30",
+   "added": [
+    {
+     "slug": "anythingllm",
+     "name": "AnythingLLM"
+    },
+    {
+     "slug": "ollama",
+     "name": "Ollama"
+    },
+    {
+     "slug": "twenty",
+     "name": "Twenty"
+    },
+    {
+     "slug": "n8n",
+     "name": "n8n"
+    },
+    {
+     "slug": "activepieces",
+     "name": "Activepieces"
+    },
+    {
+     "slug": "open-webui",
+     "name": "Open WebUI"
+    },
+    {
+     "slug": "dify",
+     "name": "Dify"
+    },
+    {
+     "slug": "meetily",
+     "name": "Meetily"
+    },
+    {
+     "slug": "postiz",
+     "name": "Postiz"
+    },
+    {
+     "slug": "inbox-zero",
+     "name": "Inbox Zero"
+    },
+    {
+     "slug": "paperless-gpt",
+     "name": "paperless-gpt"
+    },
+    {
+     "slug": "vane",
+     "name": "Vane"
+    },
+    {
+     "slug": "librechat",
+     "name": "LibreChat"
+    },
+    {
+     "slug": "ragflow",
+     "name": "RAGFlow"
+    },
+    {
+     "slug": "jan",
+     "name": "Jan"
+    },
+    {
+     "slug": "career-ops",
+     "name": "career-ops"
+    },
+    {
+     "slug": "resume-matcher",
+     "name": "Resume Matcher"
+    },
+    {
+     "slug": "reactive-resume",
+     "name": "Reactive Resume"
+    },
+    {
+     "slug": "jobsync",
+     "name": "JobSync"
+    },
+    {
+     "slug": "jobops",
+     "name": "JobOps"
+    },
+    {
+     "slug": "deepinterview",
+     "name": "DeepInterview"
+    },
+    {
+     "slug": "resullme",
+     "name": "ResuLLMe"
+    },
+    {
+     "slug": "myresumo",
+     "name": "MyResumo"
+    },
+    {
+     "slug": "grillkit",
+     "name": "GrillKit"
+    },
+    {
+     "slug": "interview-coach",
+     "name": "Interview Coach"
+    },
+    {
+     "slug": "elevateli",
+     "name": "ElevateLI"
+    },
+    {
+     "slug": "jobsync-service",
+     "name": "JobSync-Service"
+    },
+    {
+     "slug": "abhyas",
+     "name": "Abhyas"
+    },
+    {
+     "slug": "ai-job-search",
+     "name": "ai-job-search"
+    },
+    {
+     "slug": "ai-job-hunter",
+     "name": "AI Job Hunter"
+    },
+    {
+     "slug": "garak",
+     "name": "garak"
+    },
+    {
+     "slug": "promptfoo",
+     "name": "promptfoo"
+    },
+    {
+     "slug": "pyrit",
+     "name": "PyRIT"
+    },
+    {
+     "slug": "tracecat",
+     "name": "Tracecat"
+    },
+    {
+     "slug": "strix",
+     "name": "Strix"
+    },
+    {
+     "slug": "pentestgpt",
+     "name": "PentestGPT"
+    },
+    {
+     "slug": "pentagi",
+     "name": "PentAGI"
+    },
+    {
+     "slug": "nemo-guardrails",
+     "name": "NeMo Guardrails"
+    },
+    {
+     "slug": "vigil",
+     "name": "Vigil"
+    },
+    {
+     "slug": "shannon",
+     "name": "Shannon"
+    },
+    {
+     "slug": "purplellama",
+     "name": "PurpleLlama"
+    },
+    {
+     "slug": "aisoc",
+     "name": "AiSOC"
+    },
+    {
+     "slug": "hexstrike-ai",
+     "name": "HexStrike AI"
+    },
+    {
+     "slug": "soc-range",
+     "name": "SOC Range"
+    },
+    {
+     "slug": "nebula",
+     "name": "Nebula"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 45,
+    "audiences": {
+     "biz": 15,
+     "job": 15,
+     "sec": 15
+    },
+    "card": {
+     "no": 43,
+     "yes": 1,
+     "notConfirmed": 1
+    },
+    "paidService": {
+     "none": 10,
+     "optional": 33,
+     "required": 2,
+     "notStated": 0
+    },
+    "localAI": 34,
+    "openSource": 40,
+    "checkedWithin3Months": 45
+   }
+  },
+  {
+   "date": "2026-11-09",
+   "added": [],
+   "removed": [],
+   "changed": [],
+   "rechecked": 3,
+   "counts": {
+    "tools": 45,
+    "audiences": {
+     "biz": 15,
+     "job": 15,
+     "sec": 15
+    },
+    "card": {
+     "no": 43,
+     "yes": 1,
+     "notConfirmed": 1
+    },
+    "paidService": {
+     "none": 10,
+     "optional": 33,
+     "required": 2,
+     "notStated": 0
+    },
+    "localAI": 34,
+    "openSource": 40,
+    "checkedWithin3Months": 45
+   }
+  },
+  {
+   "date": "2026-11-14",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "meetily",
+     "name": "Meetily",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "No Linux installer (build from source); Ollama is the recommended local option for summaries",
+       "to": "Speaker identification, integrations and advanced exports are in paid PRO; Ollama is the recommended local option for summaries"
+      }
+     ]
+    },
+    {
+     "slug": "inbox-zero",
+     "name": "Inbox Zero",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Needs Google or Microsoft OAuth setup; AI can run on Ollama (free) or your own key",
+       "to": "Self-hosting needs your own Google OAuth app (Microsoft is optional); AI can run on Ollama (free) or your own key"
+      }
+     ]
+    },
+    {
+     "slug": "career-ops",
+     "name": "career-ops",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Free AI tiers (Gemini, OpenRouter) are rate limited; the docs recommend 32B+ local models for good results",
+       "to": "Free AI tiers (Gemini, OpenRouter) are rate limited; local Ollama needs suitable hardware and larger models for reliable results"
+      }
+     ]
+    },
+    {
+     "slug": "reactive-resume",
+     "name": "Reactive Resume",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "All features free at rxresu.me; MIT self-host too",
+       "to": "All resume features free at rxresu.me; MIT self-host too"
+      }
+     ]
+    }
+   ],
+   "rechecked": 45,
+   "counts": {
+    "tools": 45,
+    "audiences": {
+     "biz": 15,
+     "job": 15,
+     "sec": 15
+    },
+    "card": {
+     "no": 43,
+     "yes": 1,
+     "notConfirmed": 1
+    },
+    "paidService": {
+     "none": 10,
+     "optional": 33,
+     "required": 2,
+     "notStated": 0
+    },
+    "localAI": 34,
+    "openSource": 40,
+    "checkedWithin3Months": 45
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "added": [
+    {
+     "slug": "open-notebook",
+     "name": "Open Notebook"
+    },
+    {
+     "slug": "langflow",
+     "name": "Langflow"
+    },
+    {
+     "slug": "agentic-security",
+     "name": "Agentic Security"
+    }
+   ],
+   "removed": [
+    {
+     "slug": "twenty",
+     "name": "Twenty"
+    }
+   ],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 47,
+    "audiences": {
+     "biz": 16,
+     "job": 15,
+     "sec": 16
+    },
+    "card": {
+     "no": 45,
+     "yes": 1,
+     "notConfirmed": 1
+    },
+    "paidService": {
+     "none": 9,
+     "optional": 36,
+     "required": 2,
+     "notStated": 0
+    },
+    "localAI": 37,
+    "openSource": 42,
+    "checkedWithin3Months": 47
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "abhyas",
+     "name": "Abhyas",
+     "fields": [
+      {
+       "field": "setup",
+       "from": "Install & self-host",
+       "to": "Browser, ready to use"
+      }
+     ]
+    }
+   ],
+   "rechecked": 1,
+   "counts": {
+    "tools": 47,
+    "audiences": {
+     "biz": 16,
+     "job": 15,
+     "sec": 16
+    },
+    "card": {
+     "no": 45,
+     "yes": 1,
+     "notConfirmed": 1
+    },
+    "paidService": {
+     "none": 9,
+     "optional": 36,
+     "required": 2,
+     "notStated": 0
+    },
+    "localAI": 37,
+    "openSource": 42,
+    "checkedWithin3Months": 47
+   }
+  }
+ ]
+}
