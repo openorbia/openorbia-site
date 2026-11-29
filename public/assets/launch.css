@@ -514,3 +514,13 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 }
 @keyframes prise{from{transform:scaleY(0)}}
 @keyframes pfade{from{opacity:0;transform:translateY(10px)}}
+
+/* /tools/utm-builder/ (lib/utm-builder.js) */
+.utm{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);margin:8px 0 32px}
+@media (min-width:900px){.utm{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.utm-out{position:sticky;top:90px}}
+.utm-form .ff label code{font-size:12.5px;color:var(--muted);font-weight:400}
+.utm-out{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px;min-width:0}
+.utm-out h2{margin:0 0 10px;font-size:20px}
+.utm-result{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:rgba(5,7,15,.6);border:1px solid var(--line);color:var(--muted);font:500 14px/1.5 var(--mono);overflow-wrap:anywhere;min-height:3em}
+.utm-result.utm-ready{color:var(--ink)}
+.utm-actions{margin:0}
