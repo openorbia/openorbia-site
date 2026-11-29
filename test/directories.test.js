@@ -93,3 +93,11 @@ test('Max is the clear best value: more placements, growing, the guarantee, and 
   // nothing on OpenOrbia itself is part of any plan (no paid placement)
   assert.ok(!/featured on OpenOrbia|newsletter|priority review|faster review|homepage/i.test(PLANS.flatMap(p => p.includes).join(' ')));
 });
+
+test('the promise cards and the catalog stats are true: no "manual" claim, no Domain Rating or dofollow numbers we do not have', () => {
+  const html = renderDirectories(BEFORE);
+  assert.ok(html.includes('No subscription. No recurring fees.') && html.includes('with a person watching. Never a bulk bot.'));
+  assert.ok(!/100% manual|by hand|Domain Rating|dofollow links/i.test(html.slice(html.indexOf('dir-promises'), html.indexOf('</dl>'))));
+  assert.ok(html.includes(`<dt>Directories</dt><dd>${DIRECTORIES.length}</dd>`) && html.includes(`<dt>GitHub awesome lists</dt><dd>${AWESOME_LISTS.length}</dd>`));
+  assert.ok(DIRECTORIES.every(d => ['yes', 'wait'].includes(d.free)), 'so "100% free to submit" holds');
+});
