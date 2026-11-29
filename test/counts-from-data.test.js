@@ -59,7 +59,7 @@ test('adding a tool to the data changes the hero count and the stars with no oth
 
 test('no hand-typed tool, star or maker count is left in the homepage source outside the generated blocks', () => {
   const outside = home
-    .replace(/<!-- (featured|first-results|categories|stars|list-jsonld|cards):start -->[\s\S]*?<!-- \1:end -->/g, '')
+    .replace(/<!-- (featured|first-results|categories|audiences|stars|list-jsonld|cards):start -->[\s\S]*?<!-- \1:end -->/g, '')
     .replace(/<p class="proof">[\s\S]*?<\/p>/g, '');
   const hits = outside.split('\n').filter(l => /\b\d[\d,.]*\s*[KkMm]?\+?\s+(?:tools?|makers?|subscribers?|stars?|readers?)\b/.test(l));
   assert.deepEqual(hits, []);
