@@ -315,6 +315,82 @@ Build AI agents and automated workflows visually, then run them as an API or MCP
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/langflow-ai/langflow#readme, https://docs.langflow.org/bundles-ollama, https://www.langflow.org/desktop
 
+### ComfyUI
+
+Make AI images and video on your own computer with a node-based editor.
+
+- Page: https://openorbia.com/tool/comfyui/
+- Source code: https://github.com/Comfy-Org/ComfyUI
+- License: GPL-3.0
+- Free tier: Free desktop app and local install (GPL-3.0); paid Comfy Cloud optional
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: You download models yourself and the node graph takes learning; partner API nodes for closed models are paid
+- Helps you: Make images and video from text prompts with models on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Nov 29, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Comfy-Org/ComfyUI#readme, https://docs.comfy.org/installation/desktop/windows
+
+### InvokeAI
+
+Create and edit AI images on a canvas, in a local web app on your own computer.
+
+- Page: https://openorbia.com/tool/invokeai/
+- Source code: https://github.com/invoke-ai/InvokeAI
+- License: Apache-2.0
+- Free tier: Free to use (Apache-2.0); installed with the free Invoke Launcher
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: Needs an Nvidia GPU (4 GB VRAM for SD1.5, 8 GB for SDXL) or an Apple Silicon Mac with 16 GB; AMD on Linux only
+- Helps you: Generate and edit images on a canvas with models on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Nov 29, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/invoke-ai/InvokeAI#readme, https://invoke.ai/start-here/system-requirements
+
+### Krita AI Diffusion
+
+Generate, inpaint and extend images with AI inside the free Krita painting app.
+
+- Page: https://openorbia.com/tool/krita-ai-diffusion/
+- Source code: https://github.com/Acly/krita-ai-diffusion
+- License: GPL-3.0
+- Free tier: Free plugin (GPL-3.0) with a local server it installs; paid cloud optional
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: Needs Krita 5.2+ and an RTX 2060 or better, Apple Silicon or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk
+- Helps you: Generate, inpaint and extend parts of your paintings with AI inside Krita
+- Local AI: Works with local AI
+- Facts checked against the docs: Nov 29, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Acly/krita-ai-diffusion#readme, https://docs.interstice.cloud/installation, https://www.interstice.cloud/service
+
+### Buzz
+
+Transcribe and translate audio offline on your computer, powered by Whisper.
+
+- Page: https://openorbia.com/tool/buzz/
+- Source code: https://github.com/chidiwilliams/buzz
+- License: MIT
+- Free tier: Free desktop app (MIT); transcribes offline on your computer
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: The Windows installer is unsigned, so Windows shows a warning; Intel Macs need version 1.4.5 or earlier
+- Helps you: Turn recordings into transcripts and subtitles on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Nov 29, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/chidiwilliams/buzz#readme, https://github.com/chidiwilliams/buzz/blob/main/docs/docs/index.md
+
 ## Job seekers
 
 ### career-ops
