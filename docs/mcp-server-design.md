@@ -1,7 +1,7 @@
-# OpenOrbia MCP server: design proposal (not built)
+# OpenOrbia MCP server: design
 
-Status: proposal for the founder to review. Nothing here is built or deployed. It builds on the read-only Launch List API
-(`/api/tools.json`, documented at `/developers/`).
+Status: built as option A (`lib/mcp.js`, `functions/mcp/`, tests in `test/mcp.test.js`), live at `https://openorbia.com/mcp` once
+deployed. It builds on the read-only Launch List API (`/api/tools.json`, documented at `/developers/`).
 
 ## Goal
 
@@ -51,8 +51,23 @@ Recommendation: start with A, read-only, rate-limited, behind a feature flag so 
 3. Should `this_weeks_launches` be in v1, or tools only?
 4. List it in public MCP directories once it is live?
 
-## If approved, the build would be
+## Founder's decisions (2026-11-29)
 
-One PR: `functions/mcp/` (endpoint and middleware), `lib/mcp.js` (tool definitions over `TOOLS` and the launch queries),
-tests for every tool's output and for the rules above, a `/developers/` section, and `SECURITY.md` notes. Commands for any MCP
-library would be copied from its official docs, with the section cited, as CLAUDE.md requires.
+1. Remote endpoint (A) first.
+2. Name in MCP client lists: "OpenOrbia free AI tools".
+3. `this_weeks_launches` is in v1, with tools.
+4. Yes, list it in public MCP directories once it is live. The founder submits the listings from their own accounts.
+
+## How it was built
+
+- No MCP library: the server is a small hand-written JSON-RPC handler, so nothing new is added to Functions. It follows the MCP
+  spec (modelcontextprotocol.io/specification) for Streamable HTTP and is dual-era. Modern 2026-07-28 requests carry the version
+  in `params._meta` and mirrored headers, with `server/discover` and no sessions. Legacy 2025-03-26 to 2025-11-25 requests use the
+  `initialize` handshake, answered statelessly. Every answer is one JSON object, and GET or DELETE gets 405.
+- `Origin` is checked: browser pages may call it only from openorbia.com, its preview hosts, or localhost (for the MCP Inspector).
+  Requests with no Origin, from assistants' servers and desktop apps, are allowed.
+- Rate limit: 60 requests per minute per visitor, in the same `rate_limits` table and keyed the same way as clicks.
+- Off switch: set `MCP_ENABLED=off` in the Pages project's environment variables. Like any variable change, it takes effect on
+  the next deploy.
+- `free_alternatives` uses the `/alternatives/` pages that now exist. `this_weeks_launches` sorts by name and never includes vote
+  counts.
