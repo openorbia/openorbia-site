@@ -52,3 +52,13 @@ test('the Launch List tabs, the header and the footer offer exactly the live vie
     for (const key of Object.keys(AUDIENCES)) if (!Object.hasOwn(LIVE_AUDIENCES, key)) assert.ok(!html.includes(`?for=${key}"`), `${key} is hidden`);
   }
 });
+
+test('the homepage "Or browse by who you are" cards are every live view, each with a blurb and its run-free count', async () => {
+  const { homeAudiencesHtml, AUDIENCE_BLURBS } = await import('../lib/categories.js');
+  const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.ok(home.includes(`<!-- audiences:start -->\n    ${homeAudiencesHtml()}\n    <!-- audiences:end -->`), 'run npm run build:home');
+  for (const key of Object.keys(FOR_OPTIONS)) {
+    assert.ok(AUDIENCE_BLURBS[key], `${key}: a blurb`);
+    assert.ok(homeAudiencesHtml().includes(`<a class="cat" href="/launch-list/?for=${key}"><span class="k">${shown(key).length} tools</span>`), key);
+  }
+});
