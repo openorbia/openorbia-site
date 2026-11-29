@@ -101,3 +101,10 @@ test('the promise cards and the catalog stats are true: no "manual" claim, no Do
   assert.ok(html.includes(`<dt>Directories</dt><dd>${DIRECTORIES.length}</dd>`) && html.includes(`<dt>GitHub awesome lists</dt><dd>${AWESOME_LISTS.length}</dd>`));
   assert.ok(DIRECTORIES.every(d => ['yes', 'wait'].includes(d.free)), 'so "100% free to submit" holds');
 });
+
+test('delivery times and the refund rule are on the page, matching what Stripe shows (7-14 days)', () => {
+  const html = renderDirectories(BEFORE);
+  assert.ok(html.includes('Launch is done within 7 days, Max within 14'));
+  assert.ok(html.includes('a full refund if you ask before we start'));
+  assert.ok(html.includes('A report with every site and its status, within 7 days') && html.includes('A report within 14 days'));
+});
