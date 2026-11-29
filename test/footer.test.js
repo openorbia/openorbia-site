@@ -72,13 +72,14 @@ test('the footer styles are the same block everywhere: muted links, brighter on 
 
 // the <nav class="sf-map"> part of the footer, and the column headings in it
 const mapOf = html => html.slice(html.indexOf('<nav class="sf-map"'), html.indexOf('</nav>', html.indexOf('<nav class="sf-map"')));
-const headingsOf = html => html.split('<p class="sf-h">').slice(1).map(s => s.slice(0, s.indexOf('</p>')));
+const headingsOf = html => html.split('<p class="sf-h">').slice(1).map(s => s.slice(0, s.indexOf('</p>')).replace(/<[^>]+>/g, ''));
 
 test("the footer site map: kinds of work, setup and OpenOrbia's pages, and no tool names", async () => {
   const { CATEGORY_LINKS } = await import('../lib/footer.js');
   const { TOOLS } = await import('../public/assets/tools.js');
   const html = footerHtml(2026);
-  assert.deepEqual(headingsOf(html), ['Productivity', 'Automation &amp; AI', 'Careers', 'Security', 'Browse', 'OpenOrbia']);
+  // changed 2026-11-29: the second row follows the header's menus (Tools, Launches, Makers), then Help
+  assert.deepEqual(headingsOf(html), ['Productivity', 'Automation &amp; AI', 'Careers', 'Security', 'Tools', 'Launches', 'Makers', 'Help']);
   assert.ok(!html.includes('href="/tool/'), 'no links to single tools');
   const map = mapOf(html);
   for (const t of TOOLS) assert.ok(!map.includes(`>${t.name.replace(/&/g, '&amp;')}<`), `${t.name} is not named`);
@@ -103,7 +104,9 @@ test('every other link in the footer site map goes to a real page, and the conta
   const { CONTACT_EMAIL } = await import('../lib/footer.js');
   const pages = { '/launch-list/': 'public/launch-list/index.html', '/launches/': 'functions/launches/index.js', '/makers/': 'functions/makers/index.js', '/faq/': 'functions/faq/index.js',
     '/submit/': 'functions/submit/index.js', '/request/': 'functions/request/index.js', '/how-we-check/': 'functions/how-we-check/index.js', '/how-voting-works/': 'functions/how-voting-works/index.js', '/contact/': 'functions/contact/index.js',
-    '/collection/self-hosted/': 'functions/collection/[slug].js', '/free-ai-apis/': 'functions/free-ai-apis/index.js', '/feeds/': 'functions/feeds/index.js', '/tools/utm-builder/': 'functions/tools/utm-builder/index.js', '/developers/': 'functions/developers/index.js', '/will-it-run/': 'functions/will-it-run/index.js', '/wanted/': 'functions/wanted/index.js', '/embed/': 'functions/embed/index.js', '/stats/': 'functions/stats/index.js', '/verified-free/': 'functions/verified-free/index.js', '/free-ai-index/': 'functions/free-ai-index/index.js' };
+    '/collection/self-hosted/': 'functions/collection/[slug].js', '/free-ai-apis/': 'functions/free-ai-apis/index.js', '/feeds/': 'functions/feeds/index.js', '/tools/utm-builder/': 'functions/tools/utm-builder/index.js', '/developers/': 'functions/developers/index.js', '/will-it-run/': 'functions/will-it-run/index.js', '/wanted/': 'functions/wanted/index.js', '/embed/': 'functions/embed/index.js', '/stats/': 'functions/stats/index.js', '/verified-free/': 'functions/verified-free/index.js', '/free-ai-index/': 'functions/free-ai-index/index.js',
+    '/hall-of-fame/': 'functions/hall-of-fame/index.js', '/category/productivity/': 'functions/category/[slug].js', '/category/automation-and-ai/': 'functions/category/[slug].js',
+    '/category/careers/': 'functions/category/[slug].js', '/category/security/': 'functions/category/[slug].js' };
   const html = footerHtml(2026);
   const map = mapOf(html);
   for (const [, href] of map.matchAll(/href="([^"]+)"/g)) {

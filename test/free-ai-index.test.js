@@ -8,6 +8,7 @@ import { indexCounts, diffVersions, toolsSourceHash, TRACKED } from '../lib/free
 import { ENTRIES, VERSION, reportMonths, renderIndex, renderChanges, monthReport, indexPageResponse, indexApiResponse, indexResponse } from '../lib/free-ai-index.js';
 import { SLASH_PAGES } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
+import { footerHtml } from '../lib/footer.js';
 
 const HISTORY = JSON.parse(readFileSync(new URL('../data/free-ai-index.json', import.meta.url), 'utf8'));
 const NOV_29 = Date.parse('2026-11-29T18:00:00Z');
@@ -90,5 +91,5 @@ test('routes: trailing-slash redirects, the sitemap and the footer', () => {
   for (const p of ['/free-ai-index', '/free-ai-index/changes', '/free-ai-index/2026-11']) assert.ok(SLASH_PAGES.test(p), p);
   const xml = sitemapXml();
   for (const p of ['/free-ai-index/', '/free-ai-index/changes/', '/free-ai-index/2026-10/']) assert.ok(xml.includes(`<loc>https://openorbia.com${p}</loc>`), p);
-  assert.ok(readFileSync(new URL('../lib/footer.js', import.meta.url), 'utf8').includes("['/free-ai-index/', 'Free AI Index']"));
+  assert.ok(footerHtml(2026).includes('<a href="/free-ai-index/">Free AI Index</a>'));
 });

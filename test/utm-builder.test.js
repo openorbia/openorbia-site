@@ -8,6 +8,7 @@ import { renderUtmBuilder, utmBuilderResponse, FIELDS, GA_DOC, PATH } from '../l
 import { SLASH_PAGES, canonicalRedirect } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
 import { asset } from '../lib/asset-versions.js';
+import { footerHtml } from '../lib/footer.js';
 
 const file = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const script = file('public/assets/utm-builder.js');
@@ -77,7 +78,7 @@ test('routing: trailing-slash redirect, in the sitemap, linked from the makers p
   assert.ok(sitemapXml().includes(`<loc>https://openorbia.com${PATH}</loc>`));
   const { renderMakers } = await import('../lib/makers.js');
   assert.ok(renderMakers().includes(`<a href="${PATH}">UTM link builder</a>`));
-  assert.ok(file('lib/footer.js').includes(`['${PATH}', 'UTM link builder']`));
+  assert.ok(footerHtml(2026).includes(`<a href="${PATH}">UTM link builder</a>`));
   const css = file('public/assets/launch.css');
   assert.ok(css.includes('.utm{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);') && css.includes('overflow-wrap:anywhere'), 'one column on phones; a long link wraps');
 });

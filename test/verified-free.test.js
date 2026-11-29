@@ -8,6 +8,7 @@ import { renderTool } from '../lib/tool-pages.js';
 import { TOOLS, toolBySlug } from '../public/assets/tools.js';
 import { SLASH_PAGES } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
+import { footerHtml } from '../lib/footer.js';
 
 const NOW = Date.parse('2026-11-29T18:00:00Z');
 const good = { cardRequired: 'no', paidDeps: { level: 'optional' }, catch: 'Needs a GPU for speed', sources: ['https://example.org/docs'], lastChecked: '2026-11-14' };
@@ -60,5 +61,5 @@ test('/verified-free/: the rules, the count from data, every qualifying tool lin
   assert.equal(verifiedResponse({ now: NOW }).status, 200);
   assert.ok(SLASH_PAGES.test('/verified-free'));
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/verified-free/</loc>'));
-  assert.ok(readFileSync(new URL('../lib/footer.js', import.meta.url), 'utf8').includes("['/verified-free/', 'Verified Free standard']"));
+  assert.ok(footerHtml(2026).includes('<a href="/verified-free/">Verified Free standard</a>'));
 });

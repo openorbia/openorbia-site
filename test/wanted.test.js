@@ -7,6 +7,7 @@ import { WANTED, wantedProblems, renderWanted, wantedResponse, requestHref, SOUR
 import { ALTERNATIVES } from '../lib/alternatives.js';
 import { SLASH_PAGES, canonicalRedirect } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
+import { footerHtml } from '../lib/footer.js';
 
 const file = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const ok = { id: 'x-y', title: 'A free alternative to X', task: 'Do the thing', audience: 'job', source: 'visitor-request', added: '2026-11-28' };
@@ -65,5 +66,5 @@ test('routing: trailing-slash redirect, sitemap, footer', () => {
   assert.ok(SLASH_PAGES.test('/wanted'));
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/wanted')).headers.get('location'), '/wanted/');
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/wanted/</loc>'));
-  assert.ok(file('lib/footer.js').includes("['/wanted/', 'Free alternative wanted']"));
+  assert.ok(footerHtml(2026).includes('<a href="/wanted/">Free alternative wanted</a>'));
 });
