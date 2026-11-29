@@ -69,8 +69,8 @@ test('the section on a tool page: in order, numbered steps, label and date, sour
     'Facts checked against docs</span> · First result checked Nov 4, 2026', 'Sources: <a href="https://docs.jan.ai/desktop/quickstart"'];
   for (let i = 0; i < order.length; i++) assert.ok(at(order[i]) > (i ? at(order[i - 1]) : -1), `${order[i]} in order`);
   assert.ok(at('<h2 id="fr-h">') < at('class="ffacts'), 'before the Free facts');
-  assert.equal((html.match(/<ol class="fr-steps">/g) || []).length, 1);
-  assert.equal((html.match(/<ol class="fr-steps">([\s\S]*?)<\/ol>/)[1].match(/<li>/g) || []).length, toolBySlug('jan').facts.firstResult.steps.length);
+  assert.equal((html.match(/<ol class="fr-steps"[^>]*>/g) || []).length, 1);
+  assert.equal((html.match(/<ol class="fr-steps"[^>]*>([\s\S]*?)<\/ol>/)[1].match(/<li>/g) || []).length, toolBySlug('jan').facts.firstResult.steps.length);
   assert.ok(!html.includes('Hands-on tested</span>'), 'never labelled tested');
 });
 
@@ -103,7 +103,8 @@ test('commands in steps: only `backtick` spans become <code>, and HTML inside th
   // a whole section: the commands in the data render as code, with nothing unescaped
   const base = toolBySlug('garak').facts.firstResult;
   const html = renderFirstResult({ ...base, steps: ['Run `<img src=x onerror=alert(1)>`', ...base.steps.slice(1)] });
-  assert.ok(html.includes('<li>Run <code>&lt;img src=x onerror=alert(1)&gt;</code></li>'));
+  assert.ok(html.includes('<span>Run <code>&lt;img src=x onerror=alert(1)&gt;</code></span>'));
+  assert.ok(html.includes('data-copy="&lt;img src=x onerror=alert(1)&gt;"'), 'the copy text is escaped too');
   assert.ok(!html.includes('<img'));
 });
 
@@ -115,7 +116,7 @@ test('the commands in the data are marked, render in <code> on the tool pages, a
   for (const [slug, cmds] of Object.entries(marked)) {
     const html = renderTool(toolBySlug(slug));
     for (const c of cmds) assert.ok(html.includes(`<code>${c}</code>`), `${slug}: ${c}`);
-    assert.ok(!/`/.test(html.match(/<ol class="fr-steps">[\s\S]*?<\/ol>/)[0]), `${slug}: no backticks left on the page`);
+    assert.ok(!/`/.test(html.match(/<ol class="fr-steps"[^>]*>[\s\S]*?<\/ol>/)[0]), `${slug}: no backticks left on the page`);
   }
   const base = withResult[0].facts.firstResult;
   assert.ok(firstResultProblems({ ...base, steps: ['Run `oops', 'two', 'three'] }).some(p => p.includes('backtick')));
