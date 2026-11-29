@@ -1,0 +1,21 @@
+// "Your time" for the weekly launch window (homepage #week-local). Launches open every Monday at 12:00 AM and voting closes on Sunday
+// at 11:59 PM on the launch clock (the zone in <meta name="openorbia-launch-zone">, from lib/voting-window.js). Makers and visitors
+// are worldwide, so this line shows the next opening and closing in the visitor's own time zone. It stays hidden when the visitor is
+// already on the launch clock, or when the browser can't tell its zone. A file of its own: the Content Security Policy forbids inline scripts.
+const el=document.getElementById('week-local');
+const zone=(document.querySelector('meta[name="openorbia-launch-zone"]')||{}).content;
+try{
+  const mine=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if(el&&zone&&mine&&mine!==zone){
+    const clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:'h23'});
+    const at=ms=>{const p=Object.fromEntries(clock.formatToParts(ms).map(x=>[x.type,x.value]));return p.weekday+' '+Number(p.hour)+':'+p.minute;};
+    // coarse search first (whole hours), then the exact minute, to keep it quick
+    const nextHour=(day,h,m)=>{const start=Math.ceil(Date.now()/36e5)*36e5-36e5;for(let t=start;t<start+8*864e5;t+=36e5){const p=at(t).split(' ');if(p[0]===day&&Number(p[1].split(':')[0])===h&&t+m*6e4>Date.now())return t+m*6e4;}return null;};
+    const opens=nextHour('Mon',0,0),closes=nextHour('Sun',23,59);
+    const mineFmt=new Intl.DateTimeFormat(undefined,{weekday:'long',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+    if(opens&&closes){
+      el.textContent='In your time zone: the next launches open '+mineFmt.format(opens)+', and voting closes '+mineFmt.format(closes)+'.';
+      el.hidden=false;
+    }
+  }
+}catch(e){/* no Intl time zone support: the launch-clock times above still apply */}
