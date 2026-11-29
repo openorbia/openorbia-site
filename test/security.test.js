@@ -27,7 +27,7 @@ test('/security/ is a normal page: 200 HTML, title and canonical, its own route 
   const res = securityResponse();
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);
-  assert.ok(html.includes('<title>Security | OpenOrbia</title>') && html.includes('<link rel="canonical" href="https://openorbia.com/security/">'));
+  assert.ok(html.includes('<title>Security policy and how to report a problem | OpenOrbia</title>') && html.includes('<link rel="canonical" href="https://openorbia.com/security/">'));
   for (const f of ['functions/security/index.js', 'functions/security/_middleware.js']) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
   assert.ok(file('functions/security/_middleware.js').includes("export { onRequest } from '../../lib/security-headers.js';"));
   assert.ok(STATIC_PATHS.includes('/security/'));
