@@ -66,12 +66,13 @@ test('never names a time that has passed: just after Monday 12:00 AM Central it 
 
 test('Ask AI: four assistants, each a new tab with the same question about openorbia.com filled in', () => {
   const section = home.slice(home.indexOf('<section class="askai"'), home.indexOf('</section>', home.indexOf('<section class="askai"')));
-  const links = [...section.matchAll(/<a class="btn ghost" href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a>/g)];
+  const links = [...section.matchAll(/<a class="btn ghost" data-ai="[A-Za-z]+" href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a>/g)];
   assert.deepEqual(links.map(m => m[2]), ['Ask ChatGPT ↗', 'Ask Claude ↗', 'Ask Perplexity ↗', 'Ask Grok ↗']);
   const urls = links.map(m => new URL(m[1].replace(/&amp;/g, '&')));
   assert.deepEqual(urls.map(u => u.origin + u.pathname), ['https://chatgpt.com/', 'https://claude.ai/new', 'https://www.perplexity.ai/search', 'https://grok.com/']);
   const questions = new Set(urls.map(u => u.searchParams.get('q')));
   assert.equal(questions.size, 1);
-  assert.match([...questions][0], /^What is OpenOrbia \(https:\/\/openorbia\.com\)\?/);
+  // changed 2026-11-29: without JavaScript the buttons ask the assistant to read OpenOrbia's own pages first (public/assets/ask-ai.js)
+  assert.match([...questions][0], /^Read https:\/\/openorbia\.com\/llms\.txt and https:\/\/openorbia\.com\/how-we-check\/ first/);
   assert.ok(home.includes('.askai-links{display:flex;flex-wrap:wrap;gap:10px}'), 'the buttons wrap at 320px');
 });
