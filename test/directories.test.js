@@ -21,7 +21,7 @@ test('every directory is sourced on its own https page, free to submit, and list
 });
 
 test('two plans: launch prices until the end of Dec 31 (Central), regular prices after, switched by the date', () => {
-  assert.deepEqual(PLANS.map(p => [p.id, p.sale, p.regular, p.size]), [['launch', 19, 29, 20], ['max', 49, 79, 20]]);
+  assert.deepEqual(PLANS.map(p => [p.id, p.sale, p.regular, p.size]), [['launch', 24, 34, 20], ['max', 49, 79, 20]]);
   assert.equal(SALE_ENDS, Date.parse('2027-01-01T06:00:00Z'), 'midnight Central');
   assert.ok(onLaunchPrice(BEFORE) && !onLaunchPrice(AFTER) && !onLaunchPrice(SALE_ENDS));
   const before = renderDirectories(BEFORE), after = renderDirectories(AFTER);
@@ -77,4 +77,19 @@ test('awesome lists: GitHub repositories, sourced, free, kept apart from the dir
   const html = renderDirectories();
   for (const d of AWESOME_LISTS) assert.ok(html.includes(`href="${d.url}"`), d.name);
   for (const p of PLANS) assert.equal(planOnSale(p), DIRECTORIES.length >= p.size && isPaymentLink(planLink(p)), `${p.id}: awesome lists don't count toward the size`);
+});
+
+test('Max is the clear best value: more placements, growing, the guarantee, and the price gap shown under Launch', () => {
+  const [launch, max] = PLANS;
+  assert.ok(max.best && !launch.best);
+  assert.equal(launch.placements(), 25);
+  assert.equal(max.placements(), DIRECTORIES.length + AWESOME_LISTS.length);
+  assert.ok(max.placements() > launch.placements());
+  const before = renderDirectories(BEFORE), after = renderDirectories(AFTER);
+  assert.ok(before.includes('Want everything? Max is $25 more.') && after.includes('Want everything? Max is $45 more.'));
+  assert.ok(before.includes(`Up to ${max.placements()} placements, and growing`) && before.includes('Up to 25 placements<'));
+  assert.ok(before.includes('Every directory we add in the next 3 months, submitted for you free'));
+  assert.ok(before.includes('at least 10 live listings within 60 days'));
+  // nothing on OpenOrbia itself is part of any plan (no paid placement)
+  assert.ok(!/featured on OpenOrbia|newsletter|priority review|faster review|homepage/i.test(PLANS.flatMap(p => p.includes).join(' ')));
 });

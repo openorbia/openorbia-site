@@ -566,3 +566,4 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .dir-then{margin:0;font-size:13px;color:var(--muted)}
 .dir-inc{margin:4px 0 6px;padding-left:18px;display:grid;gap:4px;font-size:14px;color:#c9d2ee}
 .dir-best{border-color:rgba(143,166,255,.55);box-shadow:0 0 28px rgba(91,124,255,.18)}
+.dir-reach{margin:0;font-weight:700;color:var(--ink);font-size:14.5px}
