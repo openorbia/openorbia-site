@@ -1,0 +1,41 @@
+{
+  "_readme": "Directories where OpenOrbia's paid submission service can launch a product (lib/directories.js, /directories/). Only directories with a free way to submit, checked on the directory's own submit page. Fields: name, url, submit (the submit page), category (launch | ai | startup | software | opensource | dev), free (yes | wait: free with a waiting line), account (none | email | account: what the submitter needs), paid (what skipping or upgrading costs, or null if the page does not say), notes, source (the page the facts come from), checked (YYYY-MM-DD). Add a directory only with its source page read; never copy another site's list.",
+  "directories": [
+    {
+      "name": "Launching Next",
+      "url": "https://www.launchingnext.com/",
+      "submit": "https://www.launchingnext.com/submit/",
+      "category": "launch",
+      "free": "yes",
+      "account": "email",
+      "paid": "$99 upgrade to be considered within one business day",
+      "notes": "Needs a 5 to 8 word headline, a description and 5 to 10 tags.",
+      "source": "https://www.launchingnext.com/submit/",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "Uneed",
+      "url": "https://www.uneed.best/",
+      "submit": "https://www.uneed.best/submit-a-tool",
+      "category": "launch",
+      "free": "wait",
+      "account": "account",
+      "paid": null,
+      "notes": "Free launches join a waiting line; paid options skip it.",
+      "source": "https://www.uneed.best/submit-a-tool",
+      "checked": "2026-11-29"
+    },
+    {
+      "name": "SaaSHub",
+      "url": "https://www.saashub.com/",
+      "submit": "https://www.saashub.com/submit",
+      "category": "software",
+      "free": "yes",
+      "account": "account",
+      "paid": null,
+      "notes": "The product is listed and verified on SaaSHub first.",
+      "source": "https://www.saashub.com/submit",
+      "checked": "2026-11-29"
+    }
+  ]
+}
