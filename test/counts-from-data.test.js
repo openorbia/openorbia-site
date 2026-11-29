@@ -26,7 +26,7 @@ test('the category cards add up to more than the tools only because some tools a
 test('the homepage hero says exactly the counts in the data, with the stars date on the page', () => {
   const st = starStats(TOOLS, stars), c = categoryStats();
   const line = home.match(/<span class="proof-main">([\s\S]*?)<\/span><\/p>/)[1];
-  assert.equal(line, `${TOOLS.length} tools across ${c.categories} categories (${c.shared} in more than one) · ${st.label} GitHub stars between them, as of ${st.checked} · every one <a href="/how-we-check/">checked</a>`);
+  assert.equal(line, `${TOOLS.length} tools, ${st.free} run free, across ${c.categories} categories (${c.shared} in more than one) · ${st.label} GitHub stars between them, as of ${st.checked} · every one <a href="/how-we-check/">checked</a>`);
   assert.ok(!home.includes('title="Stars counted on GitHub'), 'the date is no longer only in a tooltip');
 });
 
@@ -51,7 +51,9 @@ test('adding a tool to the data changes the hero count and the stars with no oth
   assert.equal(after.tools, before.tools + 1);
   assert.equal(after.total, before.total + 250000);
   const c = categoryStats();
-  assert.ok(homeStarsHtml(after, c).startsWith(`<p class="proof"><span class="proof-main">${TOOLS.length + 1} tools across`));
+  assert.ok(homeStarsHtml(after, c).startsWith(`<p class="proof"><span class="proof-main">${TOOLS.length + 1} tools, ${after.free} run free, across`));
+  const listFree = Number(file('public/launch-list/index.html').match(/<h1>(\d+) AI tools that run free,/)[1]);
+  assert.equal(before.free, listFree, 'the homepage "run free" count is the Launch List headline number');
   assert.notEqual(homeStarsHtml(after, c), homeStarsHtml(before, c));
 });
 
