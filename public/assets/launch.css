@@ -551,3 +551,6 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .wir-verdict{display:block;margin:6px 0;font-weight:700}
 .wir-verdict.wir-ok{color:#62e3a8}.wir-verdict.wir-slow{color:#ffd166}.wir-verdict.wir-no{color:#ff8fa3}
 .wir-for{font-weight:400;color:var(--muted);font-size:14px}
+.verified-line{margin:14px 0 0;font-size:14.5px;color:#c9d2ee;max-width:72ch}
+.verified-line a{color:#7ee2b8;font-weight:700;text-decoration:none}
+.verified-line a:hover{text-decoration:underline}
