@@ -22,10 +22,10 @@ function seeded() {
 
 test('counted from the data: only weeks that have opened, their launches and upvotes, and all visits sent', async () => {
   const db = seeded();
-  assert.deepEqual(await collectStats(db, launchOpensAt('2026-11-23') - 1), { weeks: 0, launches: 0, upvotes: 0, clicks: 15, clicksSince: '2026-11-10' });
-  assert.deepEqual(await collectStats(db, launchOpensAt('2026-11-23')), { weeks: 1, launches: 2, upvotes: 4, clicks: 15, clicksSince: '2026-11-10' });
-  assert.deepEqual(await collectStats(db, launchOpensAt('2026-11-30')), { weeks: 2, launches: 3, upvotes: 6, clicks: 15, clicksSince: '2026-11-10' });
-  assert.deepEqual(await collectStats(createDb(), Date.now()), { weeks: 0, launches: 0, upvotes: 0, clicks: 0, clicksSince: null });
+  assert.deepEqual(await collectStats(db, launchOpensAt('2026-11-23') - 1), { weeks: 0, launches: 0, upvotes: 0, clicks: 15, clicksSince: '2026-11-10', mcpCalls: 0, mcpSince: null });
+  assert.deepEqual(await collectStats(db, launchOpensAt('2026-11-23')), { weeks: 1, launches: 2, upvotes: 4, clicks: 15, clicksSince: '2026-11-10', mcpCalls: 0, mcpSince: null });
+  assert.deepEqual(await collectStats(db, launchOpensAt('2026-11-30')), { weeks: 2, launches: 3, upvotes: 6, clicks: 15, clicksSince: '2026-11-10', mcpCalls: 0, mcpSince: null });
+  assert.deepEqual(await collectStats(createDb(), Date.now()), { weeks: 0, launches: 0, upvotes: 0, clicks: 0, clicksSince: null, mcpCalls: 0, mcpSince: null });
 });
 
 test('the page shows those numbers, the tool count from the Launch List, $0 from makers, and says what it does not count', async () => {
@@ -59,4 +59,18 @@ test('routing: trailing-slash redirect, in the sitemap and the footer, and no nu
   assert.ok(footerHtml(2026).includes('<a href="/stats/">Open stats</a>'));
   const src = readFileSync(new URL('../lib/stats.js', import.meta.url), 'utf8');
   assert.ok(!/stat-n">\d/.test(src), 'every shown number comes from a variable');
+});
+
+test('MCP lookups: counted from mcp_calls once the table exists, "Not counted" before', async () => {
+  const db = createDb();
+  db.sql("INSERT INTO mcp_calls (tool, day, count) VALUES ('get_tool', '2026-11-29', 3), ('search_free_tools', '2026-11-30', 4)");
+  const s = await collectStats(db, Date.now());
+  assert.equal(s.mcpCalls, 7);
+  assert.equal(s.mcpSince, '2026-11-29');
+  assert.ok(renderStats(s, Date.now()).includes('<dt>Lookups by AI assistants</dt><dd><b class="stat-n">7</b>'));
+  const before = { weeks: 0, launches: 0, upvotes: 0, clicks: 0, clicksSince: null, mcpCalls: null, mcpSince: null };
+  assert.ok(renderStats(before, Date.now()).includes('<dt>Lookups by AI assistants</dt><dd><b class="stat-n">Not counted</b>'));
+  const old = createDb();
+  old.sql('DROP TABLE mcp_calls');
+  assert.equal((await collectStats(old, Date.now())).mcpCalls, null, 'a database not migrated yet still loads the page');
 });

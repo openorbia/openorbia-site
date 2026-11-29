@@ -21,6 +21,8 @@ Include what you found, where (URL or file), and how to reproduce it. We aim to 
 - Forms check that they come from our own pages, are rate limited, and use Cloudflare Turnstile.
 - A Content Security Policy forbids inline and third-party scripts, except Cloudflare’s.
 - Secrets live in Cloudflare, never in our repository; CI scans every change for leaked secrets.
+- The MCP server at /mcp is read-only: it can't vote, submit, email or change data. It is rate limited, refuses browser
+  requests from other sites (it checks the Origin header), and keeps nothing but the rate-limit hash.
 
 ## Contact details for tools
 Our contact details are also in machine-readable form at https://openorbia.com/.well-known/security.txt.
