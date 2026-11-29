@@ -393,6 +393,16 @@ html .countdown b{font-variant-numeric:tabular-nums}
 .vote:disabled{cursor:not-allowed;opacity:.65}
 .vote[data-state="voted"]:disabled{opacity:1}
 html .vote,html .cf{font-variant-numeric:tabular-nums}
+.mk{border:1px solid var(--line);border-radius:20px;padding:28px;margin:8px 0 32px;background:linear-gradient(135deg,rgba(255,140,60,.10),rgba(91,124,255,.08) 60%,rgba(127,231,255,.04))}
+.mk h2{font:800 clamp(26px,3.6vw,38px)/1.08 var(--display);margin:14px 0 10px;text-wrap:balance}
+.mk-lede{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.mk-form{display:flex;gap:8px;max-width:640px;padding:6px;border:1px solid var(--line);border-radius:14px;background:rgba(5,7,15,.6)}
+.mk-form input{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;padding:10px 12px}
+.mk-form input:focus{outline:none}.mk-form:focus-within{border-color:rgba(143,166,255,.6)}
+.mk-ticks{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px}
+.mk-ticks li::before{content:"✓";margin-right:8px;color:#ff9a4a;font-weight:700}
+.mk-where{margin:12px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:560px){.mk{padding:22px}.mk-form{flex-direction:column}.mk-form .btn{justify-content:center}}
 </style>
 </head>
 <body>
@@ -456,6 +466,23 @@ html .vote,html .cf{font-variant-numeric:tabular-nums}
       <p class="msg err nojs-msg" id="wl-error" role="alert">Something went wrong. Please try again, or email launch@openorbia.com.</p>
       <p class="fine">No spam. One email a week at most, and you can leave any time.</p>
     </form>
+  </section>
+
+  <section class="mk" id="makers" aria-labelledby="mk-h">
+    <span class="badge"><i></i>For makers</span>
+    <h2 id="mk-h">Put your free AI tool in front of <em>search and AI assistants</em>.</h2>
+    <p class="mk-lede">Launch on OpenOrbia for free. Your tool gets a permanent page with its free facts checked against your docs, and a direct link to your site or repo.</p>
+    <form class="mk-form" action="/submit/" method="get">
+      <label class="sr" for="mk-url">Your tool's website or repo</label>
+      <input id="mk-url" name="url" type="url" inputmode="url" required maxlength="300" placeholder="https://yourtool.com" autocomplete="url">
+      <button class="btn pri" type="submit">Launch your tool for free →</button>
+    </form>
+    <ul class="mk-ticks">
+      <li>Free to launch, and <a href="/how-voting-works/">nobody can buy a spot</a></li>
+      <li>A direct, followed link to your site</li>
+      <li>Readable by AI: <a href="/llms.txt">llms.txt</a>, a <a href="/developers/">public API</a> and an <a href="/developers/#mcp">MCP server</a></li>
+    </ul>
+    <p class="mk-where">Your page is published to the <a href="/sitemap.xml">sitemap</a> for Google and Bing, to AI assistants that use our MCP server, and to the <a href="/feeds/">RSS and JSON feeds</a>.</p>
   </section>
 
   <section class="week" id="week" aria-labelledby="week-h">

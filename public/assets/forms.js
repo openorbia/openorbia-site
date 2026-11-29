@@ -26,6 +26,9 @@
     const task = form.elements.task, aud = form.elements.audience;
     if (task && !task.value && q.get('task')) task.value = q.get('task').slice(0, Number(task.maxLength) > 0 ? Number(task.maxLength) : 300);
     if (aud && !aud.value && q.get('audience') && [...aud.options].some(o => o.value && o.value === q.get('audience'))) aud.value = q.get('audience');
+    // /submit/?url=...: the homepage "For makers" box carries the maker's link over. Only an http(s) link, only into an empty field.
+    const url = form.elements.url, given = (q.get('url') || '').trim();
+    if (form.dataset.kind === 'submit' && url && !url.value && /^https?:\/\/[^\s<>"]+$/i.test(given)) url.value = given.slice(0, Number(url.maxLength) > 0 ? Number(url.maxLength) : 300);
   } catch { /* no URLSearchParams: the form simply starts empty */ }
   const resetCheck = () => { try { if (window.turnstile) window.turnstile.reset(); } catch { /* the widget is not there yet */ } };
   // The check starts when someone first uses the form (public/assets/turnstile.js). If the form is sent before its token exists, start it
