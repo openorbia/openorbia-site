@@ -56,3 +56,20 @@ Settings → Actions → General:
 - [ ] Open the preview link on the pull request and check: the homepage loads with its fonts, the waitlist Turnstile check appears when needed, the Launch List filters work, a launch page loads, and the browser console shows no "Content Security Policy" errors.
 - [ ] Optional: check the headers at https://securityheaders.com/?q=openorbia.com
 - [ ] Only after a few weeks with no problems, consider HSTS preload (hard to undo, so it is not on by default).
+
+## 8. Rate limit the MCP server at Cloudflare's edge
+The server limits each IP address to 60 requests a minute itself (`lib/mcp.js`), but that check runs inside a Pages Function and
+writes to the database. A Cloudflare rate limiting rule stops a flood before it reaches the site. The Free plan allows one such
+rule, counted per IP over 10 seconds, matching on the path
+([Cloudflare docs: Rate limiting rules](https://developers.cloudflare.com/waf/rate-limiting-rules/), availability table;
+[Create a rate limiting rule in the dashboard](https://developers.cloudflare.com/waf/rate-limiting-rules/create-zone-dashboard/)).
+- [ ] In the Cloudflare dashboard, open the openorbia.com zone and go to the **Security rules** page.
+- [ ] Select **Create rule** > **Rate limiting rules**.
+- [ ] Rule name: `MCP flood guard`.
+- [ ] Field **URI Path**, operator **equals**, value `/mcp`.
+- [ ] With the same characteristics: **IP** (the only choice on Free).
+- [ ] When rate exceeds: **30** requests per **10 seconds**. That is far above what one assistant sends, and the server's own
+      limit (60 a minute) still applies below it.
+- [ ] Then take action: **Block**, duration **10 seconds** (the Free plan's value).
+- [ ] Select **Deploy**.
+- [ ] Check: after it is deployed, a normal lookup from Claude still works.
