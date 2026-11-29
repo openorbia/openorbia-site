@@ -9,6 +9,7 @@ import { factRows, isTested } from '../public/assets/facts.js';
 import { SLASH_PAGES, canonicalRedirect } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
 import { llmsTxt } from '../lib/llms.js';
+import { footerHtml } from '../lib/footer.js';
 
 const file = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -57,7 +58,7 @@ test('/developers/: 200, canonical, the endpoint linked, a real sample, in the s
   assert.ok(SLASH_PAGES.test('/developers'));
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/developers')).headers.get('location'), '/developers/');
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/developers/</loc>'));
-  assert.ok(file('lib/footer.js').includes("['/developers/', 'Free JSON API']"));
+  assert.ok(footerHtml(2026).includes('<a href="/developers/">Free JSON API</a>'));
   assert.ok(llmsTxt().includes('https://openorbia.com/api/tools.json'));
 });
 

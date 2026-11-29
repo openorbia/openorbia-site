@@ -9,6 +9,7 @@ import { TOOLS, toolBySlug } from '../public/assets/tools.js';
 import { formatChecked } from '../public/assets/facts.js';
 import { SLASH_PAGES, canonicalRedirect } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
+import { footerHtml } from '../lib/footer.js';
 
 const file = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 
@@ -79,5 +80,5 @@ test('routing: trailing-slash redirect, sitemap, footer', () => {
   assert.ok(SLASH_PAGES.test('/will-it-run'));
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/will-it-run')).headers.get('location'), '/will-it-run/');
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/will-it-run/</loc>'));
-  assert.ok(file('lib/footer.js').includes("['/will-it-run/', 'Will it run on my PC?']"));
+  assert.ok(footerHtml(2026).includes('<a href="/will-it-run/">Will it run on my PC?</a>'));
 });

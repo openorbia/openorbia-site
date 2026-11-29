@@ -8,6 +8,7 @@ import { SLASH_PAGES, canonicalRedirect } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
 import { readFileSync } from 'node:fs';
 import { createDb, addLaunch } from './helpers/d1.js';
+import { footerHtml } from '../lib/footer.js';
 
 function seeded() {
   const db = createDb();
@@ -55,7 +56,7 @@ test('routing: trailing-slash redirect, in the sitemap and the footer, and no nu
   assert.ok(SLASH_PAGES.test('/stats'));
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/stats')).headers.get('location'), '/stats/');
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/stats/</loc>'));
-  assert.ok(readFileSync(new URL('../lib/footer.js', import.meta.url), 'utf8').includes("['/stats/', 'Open stats']"));
+  assert.ok(footerHtml(2026).includes('<a href="/stats/">Open stats</a>'));
   const src = readFileSync(new URL('../lib/stats.js', import.meta.url), 'utf8');
   assert.ok(!/stat-n">\d/.test(src), 'every shown number comes from a variable');
 });

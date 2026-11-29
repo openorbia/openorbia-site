@@ -8,6 +8,7 @@ import { SECURITY_HEADERS, CSP, SLASH_PAGES, canonicalRedirect } from '../lib/se
 import { TOOLS, canFeature } from '../public/assets/tools.js';
 import { factRows } from '../public/assets/facts.js';
 import { sitemapXml } from '../lib/seo.js';
+import { footerHtml } from '../lib/footer.js';
 
 const stars = JSON.parse(readFileSync(new URL('../data/stars.json', import.meta.url), 'utf8')).stars;
 const run = async (path, status = 200) => embedHeaders({ request: new Request(`https://openorbia.com${path}`), next: async () => new Response('x', { status }) });
@@ -79,5 +80,5 @@ test('/embed/: the snippet for each audience with a plain link next to the ifram
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/embed/job')).headers.get('location'), '/embed/job/');
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/embed/</loc>'));
   assert.ok(!sitemapXml().includes('/embed/job/'), 'the widget pages are noindex and stay out');
-  assert.ok(readFileSync(new URL('../lib/footer.js', import.meta.url), 'utf8').includes("['/embed/', 'Embed on your blog']"));
+  assert.ok(footerHtml(2026).includes('<a href="/embed/">Embed on your blog</a>'));
 });
