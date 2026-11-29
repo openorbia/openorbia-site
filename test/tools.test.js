@@ -176,5 +176,6 @@ test('launch page titles fit search results (about 60 characters, cut at a word)
   assert.equal(launchTitle({ name: 'Jan', tagline: 'Offline AI chat' }), 'Jan: Offline AI chat | OpenOrbia', 'short ones keep the brand');
   const d = launchDescription(l);
   assert.ok(d.length >= 50 && d.length <= 160, d);
-  assert.ok(d.includes('Scan AI apps for jailbreaks and prompt injection.') && d.includes('Launch Week 1') && d.includes('(Apache-2.0)'), d);
+  assert.ok(!d.includes('launching'), 'true before and after the week: no tense');
+  assert.ok(d.includes('Scan AI apps for jailbreaks and prompt injection.') && d.includes('from OpenOrbia Launch Week 1') && d.includes('(Apache-2.0)'), d);
 });
