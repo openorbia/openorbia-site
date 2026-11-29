@@ -2,9 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { DIRECTORIES, PLANS, PAYMENT_LINKS, isPaymentLink, planOnSale, anyOnSale, DIRECTORY_PATHS, directoriesResponse, renderDirectories } from '../lib/directories.js';
+import { DIRECTORIES, PLANS, PAYMENT_LINKS, SALE_ENDS, isPaymentLink, onLaunchPrice, planLink, planOnSale, anyOnSale, DIRECTORY_PATHS, directoriesResponse, renderDirectories } from '../lib/directories.js';
 import { sitemapXml } from '../lib/seo.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
+
+const BEFORE = Date.parse('2026-12-15T12:00:00Z'), AFTER = Date.parse('2027-01-02T12:00:00Z');
 
 test('every directory is sourced on its own https page, free to submit, and listed once', () => {
   const names = new Set();
@@ -18,13 +20,26 @@ test('every directory is sourced on its own https page, free to submit, and list
   }
 });
 
-test('a plan is on sale only with enough checked directories and a real Stripe Payment Link', () => {
-  assert.deepEqual(PLANS.map(p => [p.id, p.price, p.size]), [['starter', 29, 50], ['pro', 59, 100], ['max', 99, 200]]);
+test('Option B: launch prices until the end of Dec 31 (Central), regular prices after, switched by the date', () => {
+  assert.deepEqual(PLANS.map(p => [p.id, p.sale, p.regular, p.size]), [['launch', 19, 29, 20], ['growth', 39, 59, 40], ['max', 69, 99, 40]]);
+  assert.equal(SALE_ENDS, Date.parse('2027-01-01T06:00:00Z'), 'midnight Central');
+  assert.ok(onLaunchPrice(BEFORE) && !onLaunchPrice(AFTER) && !onLaunchPrice(SALE_ENDS));
+  const before = renderDirectories(BEFORE), after = renderDirectories(AFTER);
   for (const p of PLANS) {
-    const link = PAYMENT_LINKS[p.id];
-    assert.ok(link === '' || isPaymentLink(link), `${p.id}: an empty link or a buy.stripe.com link`);
-    assert.equal(planOnSale(p), DIRECTORIES.length >= p.size && isPaymentLink(link), p.id);
+    assert.ok(before.includes(`$${p.sale}<span> launch price</span>`) && before.includes(`$${p.regular} from Jan 1, 2027`), `${p.id}: both prices shown before`);
+    assert.ok(after.includes(`$${p.regular}<span> one time</span>`) && !after.includes('launch price'), `${p.id}: regular after`);
   }
+  assert.ok(!/was \$|<s>|<del>|line-through/.test(before), 'no crossed-out "was" price');
+});
+
+test('a plan is on sale only with enough checked directories and a real Stripe link for the current price', () => {
+  for (const kind of ['sale', 'regular']) for (const p of PLANS) {
+    const link = PAYMENT_LINKS[kind][p.id];
+    assert.ok(link === '' || isPaymentLink(link), `${kind} ${p.id}: an empty link or a buy.stripe.com link`);
+  }
+  for (const now of [BEFORE, AFTER]) for (const p of PLANS) assert.equal(planOnSale(p, now), DIRECTORIES.length >= p.size && isPaymentLink(planLink(p, now)), p.id);
+  assert.equal(planLink(PLANS[0], BEFORE), PAYMENT_LINKS.sale.launch);
+  assert.equal(planLink(PLANS[0], AFTER), PAYMENT_LINKS.regular.launch);
   assert.ok(!isPaymentLink('https://evil.example/buy.stripe.com/x') && !isPaymentLink('http://buy.stripe.com/x'));
 });
 
@@ -36,15 +51,14 @@ test('the page: the rules, the public list, "Opening soon" until a plan is on sa
   assert.ok(html.includes('Paying never changes anything on OpenOrbia.'));
   assert.ok(html.includes('Launching on OpenOrbia is free'));
   assert.ok(html.includes("we can't promise any site will list you"));
+  assert.ok(html.includes('we never post as you'));
   for (const d of DIRECTORIES) assert.ok(html.includes(`href="${d.url}"`), d.name);
-  for (const p of PLANS) assert.ok(html.includes(`$${p.price}`), p.id);
   if (!anyOnSale()) {
     assert.ok(html.includes('Opening soon') && !html.includes('buy.stripe.com'));
     assert.ok(html.includes('<meta name="robots" content="noindex">'));
     assert.deepEqual(DIRECTORY_PATHS, []);
     assert.ok(!sitemapXml().includes('/directories/'));
   }
-  assert.ok(renderDirectories() === html);
 });
 
 test('routing: function and middleware, slash redirect', () => {
