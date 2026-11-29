@@ -1,0 +1,21 @@
+{
+  "_note": "The 'Free alternative wanted' board (/wanted/, lib/wanted.js). Edit by pull request. source: 'openorbia-gap' (a job the Launch List has no checked free tool for) or 'visitor-request' (from /request/, ONLY when the visitor chose 'Yes' to publishing: copy the task text only, never a name, email or link). Remove an item, or set listedAs to a Launch List slug, once a checked free tool covers it.",
+  "items": [
+    {
+      "id": "grammarly",
+      "title": "A free alternative to Grammarly",
+      "task": "Check my writing for grammar, spelling and tone, as I type",
+      "audience": "biz",
+      "source": "openorbia-gap",
+      "added": "2026-11-28"
+    },
+    {
+      "id": "notion-ai",
+      "title": "A free alternative to Notion AI",
+      "task": "Write, summarize and organize notes with AI inside my notes app",
+      "audience": "biz",
+      "source": "openorbia-gap",
+      "added": "2026-11-28"
+    }
+  ]
+}
