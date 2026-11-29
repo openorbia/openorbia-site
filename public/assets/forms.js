@@ -19,6 +19,14 @@
     if (first && first.focus) first.focus();
     say('Please fix the highlighted field.', false);
   };
+  // /request/?task=...&audience=...: a link from the "Free alternative wanted" board (/wanted/) fills in the task and audience. Only
+  // empty fields, only as plain values (never markup), cut to each field's own maxlength; an audience that isn't an option is ignored.
+  try {
+    const q = new URLSearchParams(location.search);
+    const task = form.elements.task, aud = form.elements.audience;
+    if (task && !task.value && q.get('task')) task.value = q.get('task').slice(0, Number(task.maxLength) > 0 ? Number(task.maxLength) : 300);
+    if (aud && !aud.value && q.get('audience') && [...aud.options].some(o => o.value && o.value === q.get('audience'))) aud.value = q.get('audience');
+  } catch { /* no URLSearchParams: the form simply starts empty */ }
   const resetCheck = () => { try { if (window.turnstile) window.turnstile.reset(); } catch { /* the widget is not there yet */ } };
   // The check starts when someone first uses the form (public/assets/turnstile.js). If the form is sent before its token exists, start it
   // if needed and wait for the token (up to about 15 seconds, polled every 200 ms) instead of asking the visitor to send again.
