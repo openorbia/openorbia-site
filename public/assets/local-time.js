@@ -10,7 +10,7 @@ try{
     const clock=new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'short',hour:'numeric',minute:'2-digit',hourCycle:'h23'});
     const at=ms=>{const p=Object.fromEntries(clock.formatToParts(ms).map(x=>[x.type,x.value]));return p.weekday+' '+Number(p.hour)+':'+p.minute;};
     // coarse search first (whole hours), then the exact minute, to keep it quick
-    const nextHour=(day,h,m)=>{const start=Math.ceil(Date.now()/36e5)*36e5-36e5;for(let t=start;t<start+8*864e5;t+=36e5){const p=at(t).split(' ');if(p[0]===day&&Number(p[1].split(':')[0])===h)return t+m*6e4;}return null;};
+    const nextHour=(day,h,m)=>{const start=Math.ceil(Date.now()/36e5)*36e5-36e5;for(let t=start;t<start+8*864e5;t+=36e5){const p=at(t).split(' ');if(p[0]===day&&Number(p[1].split(':')[0])===h&&t+m*6e4>Date.now())return t+m*6e4;}return null;};
     const opens=nextHour('Mon',0,0),closes=nextHour('Sun',23,59);
     const mineFmt=new Intl.DateTimeFormat(undefined,{weekday:'long',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
     if(opens&&closes){
