@@ -23,10 +23,11 @@ test('the category cards add up to more than the tools only because some tools a
   assert.equal(s.listings, TOOLS.length + s.shared, 'with each tool on at most two pages, the cards add up to the tools plus the shared ones');
 });
 
-test('the homepage hero says exactly the counts in the data, with the stars date on the page', () => {
-  const st = starStats(TOOLS, stars), c = categoryStats();
+test('the homepage hero shows the stars from the data, with the date they were counted on the page, and no tool counts', () => {
+  const st = starStats(TOOLS, stars);
   const line = home.match(/<span class="proof-main">([\s\S]*?)<\/span><\/p>/)[1];
-  assert.equal(line, `${TOOLS.length} tools, ${st.free} run free, across ${c.categories} categories (${c.shared} in more than one) · ${st.label} GitHub stars between them, as of ${st.checked} · every one <a href="/how-we-check/">checked</a>`);
+  // changed 2026-11-29: the founder asked for the stars only, as one pill; the tool counts are on the Launch List and /about/
+  assert.equal(line, `<span class="proof-star" aria-hidden="true">★</span><span><b>${st.label} GitHub stars</b> across the free AI tools we list · every one <a href="/how-we-check/">checked</a></span><small>counted on GitHub, ${st.checked}</small>`);
   assert.ok(!home.includes('title="Stars counted on GitHub'), 'the date is no longer only in a tooltip');
 });
 
@@ -50,11 +51,10 @@ test('adding a tool to the data changes the hero count and the stars with no oth
   const before = starStats(TOOLS, stars), after = starStats([...TOOLS, extra], { ...stars, stars: { ...stars.stars, 'new/tool': 250000 } });
   assert.equal(after.tools, before.tools + 1);
   assert.equal(after.total, before.total + 250000);
-  const c = categoryStats();
-  assert.ok(homeStarsHtml(after, c).startsWith(`<p class="proof"><span class="proof-main">${TOOLS.length + 1} tools, ${after.free} run free, across`));
+  assert.ok(homeStarsHtml(after).includes(`<b>${after.label} GitHub stars</b>`));
   const listFree = Number(file('public/launch-list/index.html').match(/<h1>(\d+) AI tools that run free,/)[1]);
-  assert.equal(before.free, listFree, 'the homepage "run free" count is the Launch List headline number');
-  assert.notEqual(homeStarsHtml(after, c), homeStarsHtml(before, c));
+  assert.equal(before.free, listFree, 'the "run free" count is the Launch List headline number');
+  assert.notEqual(homeStarsHtml(after), homeStarsHtml(before));
 });
 
 test('no hand-typed tool, star or maker count is left in the homepage source outside the generated blocks', () => {
