@@ -26,7 +26,8 @@ test(`an audience is live only with at least ${MIN_AUDIENCE} tools showing in th
     if (live) assert.ok(shown(key).length >= MIN_AUDIENCE, `${key}: ${shown(key).length} tools show`);
     else assert.deepEqual(parseFilters(`?for=${key}`).for, 'all', `${key}: not live, so the link is ignored`);
   }
-  assert.ok(!Object.hasOwn(LIVE_AUDIENCES, 'creators'), 'Creators & marketers waits for more tools');
+  // live since 2026-11-29, with ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added to the list
+  assert.ok(Object.hasOwn(LIVE_AUDIENCES, 'creators'), 'Creators & marketers is live');
 });
 
 test('an audience view shows its tools from any category, and round-trips through the address bar', () => {

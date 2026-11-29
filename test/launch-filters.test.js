@@ -113,7 +113,7 @@ test('paidSummary reads the level and what it is', () => {
 });
 
 test('the data file has the docs facts for every listed tool, with sources', () => {
-  assert.equal(data.length, 47);   // 3 tools added 2026-11-19
+  assert.equal(data.length, 51);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29
   for (const e of data) {
     assert.ok(PAID_LEVELS.includes(e.paidDeps.level) && e.paidDeps.what, e.name);
     assert.equal(e.level, 'basic', e.name);

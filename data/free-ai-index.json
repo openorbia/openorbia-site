@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "e6957b84",
+ "toolsHash": "ab27409c",
  "entries": [
   {
    "date": "2026-10-30",
@@ -401,6 +401,52 @@
     "localAI": 37,
     "openSource": 42,
     "checkedWithin3Months": 47
+   }
+  },
+  {
+   "date": "2026-11-29",
+   "added": [
+    {
+     "slug": "comfyui",
+     "name": "ComfyUI"
+    },
+    {
+     "slug": "invokeai",
+     "name": "InvokeAI"
+    },
+    {
+     "slug": "krita-ai-diffusion",
+     "name": "Krita AI Diffusion"
+    },
+    {
+     "slug": "buzz",
+     "name": "Buzz"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 51,
+    "audiences": {
+     "biz": 20,
+     "job": 15,
+     "sec": 16
+    },
+    "card": {
+     "no": 49,
+     "yes": 1,
+     "notConfirmed": 1
+    },
+    "paidService": {
+     "none": 13,
+     "optional": 36,
+     "required": 2,
+     "notStated": 0
+    },
+    "localAI": 41,
+    "openSource": 46,
+    "checkedWithin3Months": 51
    }
   }
  ]
