@@ -72,7 +72,9 @@ test('the footer styles are the same block everywhere: muted links, brighter on 
 
 // the <nav class="sf-map"> part of the footer, and the column headings in it
 const mapOf = html => html.slice(html.indexOf('<nav class="sf-map"'), html.indexOf('</nav>', html.indexOf('<nav class="sf-map"')));
-const headingsOf = html => html.split('<p class="sf-h">').slice(1).map(s => s.slice(0, s.indexOf('</p>')).replace(/<[^>]+>/g, ''));
+const headingsOf = html => html.split('<p class="sf-h">').slice(1).map(s => s.slice(0, s.indexOf('</p>')))
+  // a category heading is one link to its page: keep its text
+  .map(h => { const m = /^<a href="[^"]+">([^<]*)<\/a>$/.exec(h); return m ? m[1] : h; });
 
 test("the footer site map: kinds of work, setup and OpenOrbia's pages, and no tool names", async () => {
   const { CATEGORY_LINKS } = await import('../lib/footer.js');
