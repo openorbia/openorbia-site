@@ -79,6 +79,27 @@ export function toTool(row) {
 
 export const TOOLS = ROWS.map(toTool);
 
+// More audiences, for browsing only: Launch Week still votes in the three CATEGORIES above, and each tool keeps its one category.
+// A tool can be in several of these, picked from what its own description and docs say it is for. An audience shows in the menus,
+// the footer and the Launch List tabs only once it has MIN_AUDIENCE tools on the list, so no audience view is near-empty.
+export const AUDIENCES = { dev: 'Developers', research: 'Researchers & writers', creators: 'Creators & marketers' };
+export const ALSO_FOR = {
+  // tools for building, running or testing AI apps
+  dev: ['Ollama', 'Dify', 'Langflow', 'n8n', 'promptfoo', 'garak', 'NeMo Guardrails', 'Agentic Security'],
+  // tools for reading, searching and working across sources, documents and interviews
+  research: ['Open Notebook', 'RAGFlow', 'Vane', 'AnythingLLM', 'Meetily'],
+  // tools for making and publishing content
+  creators: ['Postiz'],
+};
+export const MIN_AUDIENCE = 5;
+const listed = name => ROWS.some(r => r[0] === name);
+export const LIVE_AUDIENCES = Object.fromEntries(Object.entries(AUDIENCES).filter(([k]) => ALSO_FOR[k].filter(listed).length >= MIN_AUDIENCE));
+// everything ?for= accepts on the Launch List: the three categories, then the live audiences
+export const FOR_OPTIONS = { ...CATEGORIES, ...LIVE_AUDIENCES };
+// is the tool named `name` in the view `key` (a category key needs the row's category; an audience key needs the ALSO_FOR list)
+export const inAudience = (key, name, category) => (Object.hasOwn(CATEGORIES, key) ? category === key
+  : Object.hasOwn(LIVE_AUDIENCES, key) && ALSO_FOR[key].includes(name));
+
 export const toolBySlug = slug => TOOLS.find(t => t.slug === slug) || null;
 
 // Where a tool's own link leads: its website once we record one, otherwise its GitHub repo. The pages link straight to it, so makers
