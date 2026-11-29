@@ -20,8 +20,8 @@ test('every directory is sourced on its own https page, free to submit, and list
   }
 });
 
-test('Option B: launch prices until the end of Dec 31 (Central), regular prices after, switched by the date', () => {
-  assert.deepEqual(PLANS.map(p => [p.id, p.sale, p.regular, p.size]), [['launch', 19, 29, 20], ['growth', 39, 59, 40], ['max', 69, 99, 40]]);
+test('two plans: launch prices until the end of Dec 31 (Central), regular prices after, switched by the date', () => {
+  assert.deepEqual(PLANS.map(p => [p.id, p.sale, p.regular, p.size]), [['launch', 19, 29, 20], ['max', 49, 79, 20]]);
   assert.equal(SALE_ENDS, Date.parse('2027-01-01T06:00:00Z'), 'midnight Central');
   assert.ok(onLaunchPrice(BEFORE) && !onLaunchPrice(AFTER) && !onLaunchPrice(SALE_ENDS));
   const before = renderDirectories(BEFORE), after = renderDirectories(AFTER);
