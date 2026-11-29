@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { DIRECTORIES, PLANS, PAYMENT_LINKS, SALE_ENDS, isPaymentLink, onLaunchPrice, planLink, planOnSale, anyOnSale, DIRECTORY_PATHS, directoriesResponse, renderDirectories } from '../lib/directories.js';
+import { DIRECTORIES, AWESOME_LISTS, PLANS, PAYMENT_LINKS, SALE_ENDS, isPaymentLink, onLaunchPrice, planLink, planOnSale, anyOnSale, DIRECTORY_PATHS, directoriesResponse, renderDirectories } from '../lib/directories.js';
 import { sitemapXml } from '../lib/seo.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
 
@@ -64,4 +64,17 @@ test('the page: the rules, the public list, "Opening soon" until a plan is on sa
 test('routing: function and middleware, slash redirect', () => {
   assert.ok(existsSync(new URL('../functions/directories/index.js', import.meta.url)) && existsSync(new URL('../functions/directories/_middleware.js', import.meta.url)));
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/directories')).headers.get('location'), '/directories/');
+});
+
+test('awesome lists: GitHub repositories, sourced, free, kept apart from the directory count, and shown on the page', () => {
+  const names = new Set(DIRECTORIES.map(d => d.name.toLowerCase()));
+  for (const d of AWESOME_LISTS) {
+    assert.match(d.url, /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/, d.name);
+    for (const k of ['submit', 'source']) assert.match(d[k], /^https:\/\//, `${d.name}: ${k}`);
+    assert.equal(d.free, 'yes', d.name);
+    assert.ok(!names.has(d.name.toLowerCase()), `${d.name}: not also a directory`); names.add(d.name.toLowerCase());
+  }
+  const html = renderDirectories();
+  for (const d of AWESOME_LISTS) assert.ok(html.includes(`href="${d.url}"`), d.name);
+  for (const p of PLANS) assert.equal(planOnSale(p), DIRECTORIES.length >= p.size && isPaymentLink(planLink(p)), `${p.id}: awesome lists don't count toward the size`);
 });
