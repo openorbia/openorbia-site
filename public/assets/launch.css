@@ -127,6 +127,7 @@ html:not(.nav-js) .mm:focus-within>.mm-panel{display:block}
 .tg.os{color:#62e3a8;border-color:rgba(98,227,168,.35)}
 .tg.fsh{color:var(--yellow);border-color:rgba(255,216,77,.35)}
 .tg.cat{color:var(--blue-l)}
+.tg.free{color:#62e3a8;border-color:rgba(98,227,168,.5);background:rgba(98,227,168,.08);font-weight:700}
 .logo{flex:none;width:var(--s,56px);height:var(--s,56px);border-radius:calc(var(--s,56px)*.26);object-fit:cover;background:var(--surface);border:1px solid var(--line)}
 .logo-initial{display:grid;place-items:center;font:800 calc(var(--s,56px)*.42) var(--display);color:#fff;border:0}
 img.logo{background:#fff}

@@ -84,6 +84,10 @@ export const FACT_LEVEL_LABELS = { basic: 'Basic' };
 export const NEEDS_PAID_LABEL = 'Needs paid service';
 
 // A tool whose core function does not work without paying for a service gets the "Needs paid service" label
+// The green "Free" tag on cards: every tool that does not need a paid service to work (the rest carry NEEDS_PAID_LABEL). Paid
+// upgrades are fine and go in the catch; tools whose free part runs out are on /free-to-try/ instead (lib/free-to-try.js).
+export const FREE_LABEL = 'Free';
+export const freeTag = facts => (needsPaidService(facts) ? '' : `<span class="tg free">${FREE_LABEL}</span>`);
 export const needsPaidService = facts => !!facts && typeof facts === 'object' && !!facts.paidDeps && facts.paidDeps.level === 'required';
 
 // -> '' (nothing known) or "None", "Optional: Ollama (free) or your own OpenAI key", "Required: Paid Claude plan or API credits"
