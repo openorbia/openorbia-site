@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { DIRECTORIES, AWESOME_LISTS, PLANS, PAYMENT_LINKS, LAUNCH_PROMO, SALE_ENDS, isPaymentLink, onLaunchPrice, planLink, planOnSale, anyOnSale, DIRECTORY_PATHS, directoriesResponse, renderDirectories } from '../lib/directories.js';
+import { DIRECTORIES, AWESOME_LISTS, PLANS, PAYMENT_LINKS, LAUNCH_PROMO, LAUNCH_DISCOUNT, money, SALE_ENDS, isPaymentLink, onLaunchPrice, planLink, planOnSale, anyOnSale, DIRECTORY_PATHS, directoriesResponse, renderDirectories } from '../lib/directories.js';
 import { sitemapXml } from '../lib/seo.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
 
@@ -21,13 +21,14 @@ test('every directory is sourced on its own https page, free to submit, and list
 });
 
 test('two plans: launch prices until the end of Dec 31 (Central), regular prices after, switched by the date', () => {
-  assert.deepEqual(PLANS.map(p => [p.id, p.sale, p.regular, p.size]), [['launch', 19, 29, 20], ['max', 39, 49, 20]]);
+  // changed 2026-11-29: the founder's Stripe coupon "Launch Sale" is 50% off (OPENORBIA50), so $29 -> $14.50 and $49 -> $24.50
+  assert.deepEqual(PLANS.map(p => [p.id, p.sale, p.regular, p.size]), [['launch', 14.5, 29, 20], ['max', 24.5, 49, 20]]);
   assert.equal(SALE_ENDS, Date.parse('2027-01-01T06:00:00Z'), 'midnight Central');
   assert.ok(onLaunchPrice(BEFORE) && !onLaunchPrice(AFTER) && !onLaunchPrice(SALE_ENDS));
   const before = renderDirectories(BEFORE), after = renderDirectories(AFTER);
   for (const p of PLANS) {
-    assert.ok(before.includes(`$${p.sale}<span> launch price</span>`) && before.includes(`$${p.regular} from Jan 1, 2027`), `${p.id}: both prices shown before`);
-    assert.ok(after.includes(`$${p.regular}<span> one time</span>`) && !after.includes('launch price'), `${p.id}: regular after`);
+    assert.ok(before.includes(`${money(p.sale)}<span> launch price</span>`) && before.includes(`${money(p.regular)} from Jan 1, 2027 · 50% off until then`), `${p.id}: both prices shown before`);
+    assert.ok(after.includes(`${money(p.regular)}<span> one time</span>`) && !after.includes('launch price') && !after.includes('50% off'), `${p.id}: regular after`);
   }
   assert.ok(!/was \$|<s>|<del>|line-through/.test(before), 'no crossed-out "was" price');
 });
@@ -42,8 +43,11 @@ test('one link per plan at the regular price; the launch code is added until the
       assert.equal(planLink(p, AFTER), link);
     } else assert.equal(planLink(p, BEFORE), '');
   }
-  // the code takes the same amount off both plans, so one code gives both launch prices
-  assert.deepEqual([...new Set(PLANS.map(p => p.regular - p.sale))], [10]);
+  // one code, 50% off both plans, gives both launch prices
+  assert.equal(LAUNCH_PROMO, 'OPENORBIA50');
+  for (const p of PLANS) assert.equal(p.sale, p.regular * (1 - LAUNCH_DISCOUNT), p.id);
+  assert.equal(money(14.5), '$14.50');
+  assert.equal(money(29), '$29');
   assert.match(LAUNCH_PROMO, /^[A-Z0-9]+$/);
   assert.ok(!isPaymentLink('https://evil.example/buy.stripe.com/x') && !isPaymentLink('http://buy.stripe.com/x'));
 });
@@ -91,7 +95,7 @@ test('Max is the clear best value: more placements, growing, the guarantee, and 
   assert.equal(max.placements(), DIRECTORIES.length + AWESOME_LISTS.length);
   assert.ok(max.placements() > launch.placements());
   const before = renderDirectories(BEFORE), after = renderDirectories(AFTER);
-  assert.ok(before.includes('Want everything? Max is $20 more.') && after.includes('Want everything? Max is $20 more.'));
+  assert.ok(before.includes('Want everything? Max is $10 more.') && after.includes('Want everything? Max is $20 more.'));
   assert.ok(before.includes(`Up to ${max.placements()} placements, and growing`) && before.includes('Up to 25 placements<'));
   assert.ok(before.includes('Every directory we add in the next 3 months, submitted for you free'));
   assert.ok(before.includes('at least 10 live listings within 60 days'));
