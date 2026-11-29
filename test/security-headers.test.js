@@ -8,7 +8,7 @@ import { SECURITY_HEADERS, CSP, onRequest } from '../lib/security-headers.js';
 import { loadLaunches } from '../lib/self-seed.js';
 
 // These folders first load the Launch Week data (lib/self-seed.js), then add the same security headers
-const LOADS_LAUNCHES = new Set(['launches', 'launch', 'api']);
+const LOADS_LAUNCHES = new Set(['launches', 'launch', 'api', 'mcp']);
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const file = f => readFileSync(join(root, f), 'utf8');

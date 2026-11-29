@@ -61,8 +61,9 @@ test('/developers/: 200, canonical, the endpoint linked, a real sample, in the s
   assert.ok(llmsTxt().includes('https://openorbia.com/api/tools.json'));
 });
 
-test('the MCP server is a proposal only: a design doc, no endpoint', () => {
-  assert.ok(existsSync(new URL('../docs/mcp-server-design.md', import.meta.url)));
-  assert.ok(!existsSync(new URL('../functions/mcp', import.meta.url)));
-  assert.match(file('docs/mcp-server-design.md'), /not built/);
+test('the MCP server is built as the founder decided, and the design doc records the decisions', () => {
+  assert.ok(existsSync(new URL('../functions/mcp/index.js', import.meta.url)));
+  const doc = file('docs/mcp-server-design.md');
+  assert.match(doc, /## Founder's decisions \(2026-11-29\)/);
+  assert.ok(!doc.includes('not built'));
 });
