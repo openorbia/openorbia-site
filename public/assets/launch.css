@@ -408,7 +408,8 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 /* tool pages: the facts on the left, "At a glance" on the right (one column on small screens) */
 .tool-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start;padding-top:6px}
 .tool-main{min-width:0}
-.tool-main .ffacts dl,.docs-facts .facts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tool-main .ffacts dl,.docs-facts .facts{grid-template-columns:minmax(0,1fr)}
+.docs-facts .facts dd{overflow-wrap:break-word}
 .tool-side{position:sticky;top:20px;display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
 .tool-side h2{margin:0;font:500 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue-l)}
 .side-dl{margin:0;display:grid}
