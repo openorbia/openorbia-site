@@ -117,3 +117,24 @@ test('delivery times and the refund rule are on the page, matching what Stripe s
   assert.ok(html.includes('a full refund if you ask before we start'));
   assert.ok(html.includes('A report with every site and its status, within 7 days') && html.includes('A report within 14 days'));
 });
+
+test('the catalog table: every directory and list as a row, tabs and search for the script, and paging 25 at a time', async () => {
+  const { view, PER_PAGE } = await import('../public/assets/directories.js');
+  const html = renderDirectories(BEFORE);
+  const rows = [...html.matchAll(/<tr data-cat="([a-z]+)" data-q="([^"]*)">/g)];
+  assert.equal(rows.length, DIRECTORIES.length + AWESOME_LISTS.length, 'one row each');
+  assert.ok(html.includes('<div class="dir-tabs" role="group" aria-label="Filter by category" hidden>') && html.includes('id="dir-q"'), 'hidden until the script runs, so without JavaScript the full table shows');
+  assert.ok(html.includes('<th>Free to submit</th>') && !/Domain Rating|Dofollow/i.test(html.slice(html.indexOf('<thead>'), html.indexOf('</thead>'))), 'no columns we have no data for');
+  assert.ok(!/<img[^>]+src="https?:/i.test(html), 'no images from other sites');
+  const data = rows.map(m => ({ cat: m[1], q: m[2] }));
+  assert.equal(PER_PAGE, 25);
+  const all = view(data);
+  assert.equal(all.total, data.length);
+  assert.equal(all.shown.length, Math.min(PER_PAGE, data.length));
+  assert.equal(all.pages, Math.ceil(data.length / PER_PAGE));
+  const lists = view(data, { cat: 'awesome' });
+  assert.equal(lists.total, AWESOME_LISTS.length);
+  assert.ok(view(data, { q: 'product hunt' }).total >= 1);
+  assert.equal(view(data, { q: 'zzzz-nothing' }).total, 0);
+  assert.equal(view(data, { page: 99 }).page, all.pages, 'a page past the end shows the last page');
+});
