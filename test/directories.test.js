@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { DIRECTORIES, AWESOME_LISTS, PLANS, PAYMENT_LINKS, SALE_ENDS, isPaymentLink, onLaunchPrice, planLink, planOnSale, anyOnSale, DIRECTORY_PATHS, directoriesResponse, renderDirectories } from '../lib/directories.js';
+import { DIRECTORIES, AWESOME_LISTS, PLANS, PAYMENT_LINKS, LAUNCH_PROMO, SALE_ENDS, isPaymentLink, onLaunchPrice, planLink, planOnSale, anyOnSale, DIRECTORY_PATHS, directoriesResponse, renderDirectories } from '../lib/directories.js';
 import { sitemapXml } from '../lib/seo.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
 
@@ -32,14 +32,19 @@ test('two plans: launch prices until the end of Dec 31 (Central), regular prices
   assert.ok(!/was \$|<s>|<del>|line-through/.test(before), 'no crossed-out "was" price');
 });
 
-test('a plan is on sale only with enough checked directories and a real Stripe link for the current price', () => {
-  for (const kind of ['sale', 'regular']) for (const p of PLANS) {
-    const link = PAYMENT_LINKS[kind][p.id];
-    assert.ok(link === '' || isPaymentLink(link), `${kind} ${p.id}: an empty link or a buy.stripe.com link`);
+test('one link per plan at the regular price; the launch code is added until the sale ends, and never after', () => {
+  for (const p of PLANS) {
+    const link = PAYMENT_LINKS[p.id];
+    assert.ok(link === '' || isPaymentLink(link), `${p.id}: an empty link or a buy.stripe.com link`);
+    for (const now of [BEFORE, AFTER]) assert.equal(planOnSale(p, now), DIRECTORIES.length >= p.size && isPaymentLink(link), p.id);
+    if (isPaymentLink(link)) {
+      assert.equal(planLink(p, BEFORE), `${link}?prefilled_promo_code=${LAUNCH_PROMO}`);
+      assert.equal(planLink(p, AFTER), link);
+    } else assert.equal(planLink(p, BEFORE), '');
   }
-  for (const now of [BEFORE, AFTER]) for (const p of PLANS) assert.equal(planOnSale(p, now), DIRECTORIES.length >= p.size && isPaymentLink(planLink(p, now)), p.id);
-  assert.equal(planLink(PLANS[0], BEFORE), PAYMENT_LINKS.sale.launch);
-  assert.equal(planLink(PLANS[0], AFTER), PAYMENT_LINKS.regular.launch);
+  // the code takes the same amount off both plans, so one code gives both launch prices
+  assert.deepEqual([...new Set(PLANS.map(p => p.regular - p.sale))], [10]);
+  assert.match(LAUNCH_PROMO, /^[A-Z0-9]+$/);
   assert.ok(!isPaymentLink('https://evil.example/buy.stripe.com/x') && !isPaymentLink('http://buy.stripe.com/x'));
 });
 
