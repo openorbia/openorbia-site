@@ -168,3 +168,17 @@ test('MAKERS_CONFIRMED and MAKERS_INVITED stay for the launch check, but the sit
   assert.equal(MAKERS_INVITED, 26);
   assert.ok(!home.includes('makers confirmed') && !home.includes('invited</p>'));
 });
+
+test('the "For makers" box sends the link to /submit/, sits after the signup, and claims only what the site does', () => {
+  const box = home.slice(home.indexOf('<section class="mk" id="makers"'), home.indexOf('</section>', home.indexOf('<section class="mk"')));
+  assert.ok(home.indexOf('<section class="join"') < home.indexOf('<section class="mk"') && home.indexOf('<section class="mk"') < home.indexOf('<section class="week"'));
+  assert.match(box, /<form class="mk-form" action="\/submit\/" method="get">/);
+  assert.match(box, /name="url" type="url"/);
+  for (const href of ['/llms.txt', '/developers/#mcp', '/sitemap.xml', '/feeds/']) assert.ok(box.includes(`href="${href}"`), href);
+  assert.ok(!/\b\d[\d,]*\+?\s*(people|members|makers|community)\b/i.test(box), 'no community count that is not from data');
+  assert.ok(!/guarantee|rank #?1|backlink/i.test(box), 'no ranking promises');
+  const tp = file('lib/tool-pages.js');
+  assert.ok(!/toolHref\(tool\)\)}"[^>]*rel="[^"]*nofollow/.test(tp), 'the tool page link to the maker stays followed, as the box says');
+  const js = file('public/assets/forms.js');
+  assert.ok(js.includes("q.get('url')") && js.includes("form.dataset.kind === 'submit'"), '/submit/ fills the link from ?url=');
+});
