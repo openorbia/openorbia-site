@@ -528,3 +528,25 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 
 /* /developers/ (lib/developers.js) */
 .api-sample{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(5,7,15,.6);overflow-x:auto;max-width:100%;font:500 13px/1.5 var(--mono);color:var(--ink)}
+
+/* "First useful result" checklist (lib/first-result.js, public/assets/first-result.js) */
+.fr-how{margin:0 0 8px;color:var(--muted);font-size:14px}
+.fr-steps li{min-width:0}
+.fr-steps .fr-tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0;max-width:100%}
+.fr-steps .fr-tick input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#62e3a8;cursor:pointer}
+.fr-steps .fr-tick span{min-width:0;overflow-wrap:anywhere}
+.fr-steps .fr-copy{margin:6px 0 0 30px;display:block}
+.fr-steps li.fr-done .fr-tick span{color:var(--muted)}
+.fr-progress{margin:0 0 12px;font:600 14px var(--mono);color:#62e3a8}
+
+/* /stats/ (lib/stats.js) */
+.stat-grid .stat-n{display:block;font:800 clamp(26px,5vw,34px)/1.1 var(--display);color:var(--ink)}
+.stat-grid .stat-note{display:block;margin-top:4px;color:var(--muted);font-size:14px}
+
+/* /will-it-run/ (lib/will-it-run.js) */
+.wir-choices{display:flex;flex-wrap:wrap;gap:8px 16px;border:0;margin:0 0 8px;padding:0}
+.wir-choices .check{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.wir-status{margin:0;color:var(--muted);font-size:14.5px}
+.wir-verdict{display:block;margin:6px 0;font-weight:700}
+.wir-verdict.wir-ok{color:#62e3a8}.wir-verdict.wir-slow{color:#ffd166}.wir-verdict.wir-no{color:#ff8fa3}
+.wir-for{font-weight:400;color:var(--muted);font-size:14px}
