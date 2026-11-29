@@ -19,11 +19,13 @@ test('every link in a header menu is also in the footer, with the same words', (
   }
 });
 
-test('every shared list appears in the same order in the header and the footer', () => {
+test('every shared list appears in the same order in the header and the footer (open data: footer only)', () => {
   const header = Object.values(MENUS).join('');
   for (const [name, list] of Object.entries(NAV)) {
     const at = html => list.map(([href, label]) => html.indexOf(`href="${href}">${label}<`));
-    for (const [where, html] of [['header', header], ['footer', footer]]) {
+    // the open-data links are in the footer only (lib/nav-links.js, 2026-11-29)
+    const places = name === 'DATA_LINKS' ? [['footer', footer]] : [['header', header], ['footer', footer]];
+    for (const [where, html] of places) {
       const pos = at(html);
       assert.ok(pos.every(p => p >= 0), `${name}: all in the ${where}`);
       assert.deepEqual([...pos].sort((a, b) => a - b), pos, `${name}: same order in the ${where}`);
@@ -38,4 +40,11 @@ test('the four category headings in the footer link to the same category pages a
 test('Desktop app is a setup filter in both places', () => {
   assert.ok(NAV.SETUP_LINKS.some(([, l]) => l === 'Desktop app'));
   assert.ok(footer.includes('<a href="/launch-list/?setup=desktop">Desktop app</a>'));
+});
+
+test("the header's Launches menu is about launches only; the open-data links stay in the footer", () => {
+  for (const [href] of NAV.DATA_LINKS) {
+    assert.ok(!MENUS.launches.includes(`href="${href}"`), href);
+    assert.ok(footer.includes(`href="${href}"`), href);
+  }
 });
