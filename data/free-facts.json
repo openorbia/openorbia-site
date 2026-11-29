@@ -1179,5 +1179,94 @@
     "confidence": "high",
     "category": "sec",
     "lastChecked": "2026-11-19"
+  },
+  {
+    "repo": "Comfy-Org/ComfyUI",
+    "name": "ComfyUI",
+    "freeTier": "Free desktop app and local install (GPL-3.0); paid Comfy Cloud optional",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "You download models yourself and the node graph takes learning; partner API nodes for closed models are paid",
+    "paidDeps": {
+      "level": "none",
+      "what": "None for local models; paid API nodes and Comfy Cloud are optional"
+    },
+    "sources": [
+      "https://github.com/Comfy-Org/ComfyUI#readme",
+      "https://docs.comfy.org/installation/desktop/windows"
+    ],
+    "task": "Make images and video from text prompts with models on your own computer",
+    "level": "basic",
+    "confidence": "high",
+    "category": "biz",
+    "lastChecked": "2026-11-29"
+  },
+  {
+    "repo": "invoke-ai/InvokeAI",
+    "name": "InvokeAI",
+    "freeTier": "Free to use (Apache-2.0); installed with the free Invoke Launcher",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs an Nvidia GPU (4 GB VRAM for SD1.5, 8 GB for SDXL) or an Apple Silicon Mac with 16 GB; AMD on Linux only",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "sources": [
+      "https://github.com/invoke-ai/InvokeAI#readme",
+      "https://invoke.ai/start-here/system-requirements"
+    ],
+    "task": "Generate and edit images on a canvas with models on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-11-29"
+  },
+  {
+    "repo": "Acly/krita-ai-diffusion",
+    "name": "Krita AI Diffusion",
+    "freeTier": "Free plugin (GPL-3.0) with a local server it installs; paid cloud optional",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs Krita 5.2+ and an RTX 2060 or better, Apple Silicon or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk",
+    "paidDeps": {
+      "level": "none",
+      "what": "None with the local server; the optional online service sells tokens after a few free ones"
+    },
+    "sources": [
+      "https://github.com/Acly/krita-ai-diffusion#readme",
+      "https://docs.interstice.cloud/installation",
+      "https://www.interstice.cloud/service"
+    ],
+    "task": "Generate, inpaint and extend parts of your paintings with AI inside Krita",
+    "level": "basic",
+    "confidence": "high",
+    "category": "biz",
+    "lastChecked": "2026-11-29"
+  },
+  {
+    "repo": "chidiwilliams/buzz",
+    "name": "Buzz",
+    "freeTier": "Free desktop app (MIT); transcribes offline on your computer",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "The Windows installer is unsigned, so Windows shows a warning; Intel Macs need version 1.4.5 or earlier",
+    "paidDeps": {
+      "level": "none",
+      "what": "None; the OpenAI Whisper API is an optional backend with your own key"
+    },
+    "sources": [
+      "https://github.com/chidiwilliams/buzz#readme",
+      "https://github.com/chidiwilliams/buzz/blob/main/docs/docs/index.md"
+    ],
+    "task": "Turn recordings into transcripts and subtitles on your own computer",
+    "level": "basic",
+    "confidence": "high",
+    "category": "biz",
+    "lastChecked": "2026-11-29"
   }
 ]
