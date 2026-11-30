@@ -55,3 +55,33 @@
     setTimeout(() => { label.textContent = bar.dataset.code; }, 1600);
   });
 })();
+
+// The Next launch pill beside "Submit a tool" (lib/header.js): h:m:s to the next Monday opening on the launch clock, every second.
+// The zone comes from <meta name="openorbia-launch-zone"> (lib/voting-window.js), so this file never names one. Hidden until it has
+// a time, after the opening, and on phones (CSS), where the floating orbit clock shows instead.
+(() => {
+  const pill = document.getElementById('nl-pill'), out = document.getElementById('nl-pill-t');
+  const zone = document.querySelector('meta[name="openorbia-launch-zone"]')?.content;
+  if (!pill || !out || !zone) return;
+  let opens = null;
+  try {
+    const clock = new Intl.DateTimeFormat('en-US', { timeZone: zone, weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
+    const at = ms => Object.fromEntries(clock.formatToParts(ms).map(x => [x.type, x.value]));
+    const start = Math.ceil(Date.now() / 36e5) * 36e5;
+    for (let t = start; t < start + 8 * 864e5; t += 36e5) { const p = at(t); if (p.weekday === 'Mon' && Number(p.hour) === 0) { opens = t; break; } }
+  } catch { return; /* no Intl time zone support */ }
+  if (!opens) return;
+  const two = n => String(n).padStart(2, '0');
+  let lastMin = -1;
+  const step = () => {
+    const ms = opens - Date.now();
+    if (ms <= 0) { pill.hidden = true; return false; }
+    const s = Math.floor(ms / 1e3), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    const sec = document.createElement('b'); sec.textContent = two(s % 60);
+    out.replaceChildren((d ? d + 'd ' : '') + two(h) + ':' + two(m) + ':', sec);
+    const mins = Math.floor(ms / 6e4);
+    if (mins !== lastMin) { lastMin = mins; pill.setAttribute('aria-label', 'Next launch in ' + (d ? d + ' days ' : '') + h + ' hours ' + m + ' minutes: see this week’s launches'); }
+    return true;
+  };
+  if (step()) { pill.hidden = false; const t = setInterval(() => { if (!step()) clearInterval(t); }, 1e3); }
+})();

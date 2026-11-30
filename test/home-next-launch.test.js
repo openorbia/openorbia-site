@@ -1,4 +1,4 @@
-// The homepage hero's Next launch card, the "Make your tool easier to find on" row, and the promo bar's code shown as plain text
+// The Next launch pill in the header (beside Submit a tool), the "Make your tool easier to find on" row, and the promo bar's code shown as plain text
 // (no boxed square), modeled on the founder's reference on 2026-11-30.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,28 +11,33 @@ const home = file('public/index.html');
 const script = file('public/assets/local-time.js');
 const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('</section>', home.indexOf('<section class="hero">')));
 
-test('the hero has a Next launch card with h : m : s digits and a link to this week\'s launches', () => {
-  const card = hero.match(/<aside class="nl-card" id="nl-card"[\s\S]*?<\/aside>/)?.[0];
-  assert.ok(card, 'the card is inside the hero');
-  assert.match(card, /Next launch<\/p>/);
-  for (const u of ['d', 'h', 'm', 's']) assert.ok(card.includes(`data-u="${u}"`), u);
-  assert.match(card, /<a class="nl-foot" href="\/launches\/">/);
-  assert.ok(card.includes(' hidden>'), 'hidden until the script has a time to count down to');
-  assert.match(home, /grid-template-areas:"badge nl" "h1 nl" "lede orb" "find orb" "acts orb" "proof orb"/, 'the card sits top right, under "Submit a tool"');
-  assert.ok(/\.nl-card\{position:relative;[^}]*border:1px solid rgba\(255,216,77,\.6\)/.test(home),'a gold border, like the orbiting sale badge');
+test('the Next launch pill sits right after "Submit a tool" in the shared header, gold, hidden until it has a time', async () => {
+  const { headerHtml } = await import('../lib/header.js');
+  const nav = headerHtml('');
+  assert.ok(nav.includes('<a class="btn ghost" href="/submit/">Submit a tool</a>\n  <a class="nl-pill" id="nl-pill" href="/launches/"'), 'right next to Submit a tool, not under it');
+  assert.match(nav, /<a class="nl-pill" id="nl-pill"[^>]* hidden>/);
+  assert.ok(nav.includes('<span class="nl-pill-t" id="nl-pill-t">--:--:--</span>'));
+  assert.ok(HEADER_CSS.some(r => r.startsWith('.nl-pill{') && r.includes('border:1px solid rgba(255,216,77,.6)')), 'a gold border, like the orbiting sale badge');
+  assert.ok(HEADER_CSS.includes('@media (max-width:1039px){.nl-pill{display:none}}'), 'under 1040px the header would wrap: the floating orbit clock shows instead');
+  assert.ok(home.includes(nav.match(/<a class="nl-pill"[^>]*>/)[0]), 'the homepage header has it (npm run build:home)');
+  assert.ok(!home.includes('nl-card'), 'the hero card is gone');
 });
 
-test('the card counts down to the launch clock from the page meta and takes its count from /api/launches, never a typed number', () => {
-  const card = hero.match(/<aside class="nl-card"[\s\S]*?<\/aside>/)[0];
-  assert.ok(!/\d+\s*(?:tools?|products?)\b/.test(card), 'no hard-coded count in the page');
-  const block = script.slice(script.indexOf("getElementById('nl-card')"), script.indexOf('#orbit-clock: the countdown in'));
-  assert.ok(block.includes('opens-Date.now()'), 'counts to `opens`, the next Monday opening on the launch clock (meta openorbia-launch-zone)');
-  assert.ok(block.includes("fetch('/api/launches?limit=4')") && block.includes('String(j.total)'), 'the count is the API total');
-  assert.ok(!/timeZone\s*:/.test(block), 'the card never names a zone');
-  assert.ok(block.includes('/^\\/(?!\\/)/.test(l.logo_url)'), 'only same-site logo addresses (the CSP allows images from self only)');
+test('nav.js counts the pill down to the next Monday opening from the launch-clock meta, never naming a zone', () => {
+  const nav = file('public/assets/nav.js');
+  const block = nav.slice(nav.indexOf("getElementById('nl-pill')"));
+  assert.ok(block.includes('meta[name="openorbia-launch-zone"]') && block.includes("p.weekday === 'Mon' && Number(p.hour) === 0"));
+  assert.ok(block.includes('opens - Date.now()') && block.includes('pill.hidden = false'));
+  assert.ok(!/timeZone:\s*['"]/.test(block), 'the zone comes from the meta tag');
 });
 
-test('the floating orbit clock steps aside while the hero card is on screen', () => {
+test('the hero clips the planet rings at the screen edge, so the page never scrolls sideways', () => {
+  assert.ok(home.includes('.hero{overflow-x:clip;overflow-clip-margin:16px}'));
+  assert.ok(home.includes('@media (width>=1080px){.hero{overflow-clip-margin:calc((100vw - 1040px) / 2)}}'));
+});
+
+test('the floating orbit clock steps aside while the header pill is on screen', () => {
+  assert.ok(script.includes("document.getElementById('nl-pill')"));
   assert.ok(script.includes('orbit.hidden=hidden||!live||cardInView'));
   assert.ok(script.includes('new IntersectionObserver'));
 });
