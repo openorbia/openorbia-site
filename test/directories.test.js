@@ -116,7 +116,7 @@ test('the promise cards and the catalog stats are true: no "manual" claim, no Do
 test('delivery times and the refund rule are on the page, matching what Stripe shows (7-14 days)', () => {
   const html = renderDirectories(BEFORE);
   assert.ok(html.includes('Launch is done within 7 days, Max within 14'));
-  assert.ok(html.includes('a full refund if you ask before we start'));
+  assert.ok(html.includes('A full refund if you ask before we start'), 'in the FAQ');
   assert.ok(html.includes('A report with every site and its status, within 7 days') && html.includes('A report within 14 days'));
 });
 
@@ -153,4 +153,26 @@ test('the launch code card: shown until the sale ends with the code, the end dat
   assert.equal(countdown(((2 * 24 + 3) * 60 + 7) * 60000 + 500), '2d 03h 07m');
   assert.equal(countdown(65 * 60000), '01h 05m');
   assert.equal(countdown(0), '');
+});
+
+test('the explainer sections: four steps, why makers use it, beyond directories, coverage from the data, and an honest FAQ', async () => {
+  const { faqItems, faqJsonLd, coverage } = await import('../lib/directories.js');
+  const html = renderDirectories(BEFORE);
+  for (const id of ['how-h', 'why-h', 'beyond-h', 'cov-h', 'faq-h']) assert.ok(html.includes(`id="${id}"`), id);
+  assert.equal((html.match(/<span class="dir-step-n">/g) || []).length, 4);
+  // no claims we can't keep
+  assert.ok(!/100% manual|manual process|backlink profile|forums|niche blogs/i.test(html), 'no "manual" or backlink-campaign claims');
+  const faq = Object.fromEntries(faqItems(BEFORE));
+  assert.match(faq['Do you sell backlinks? Will I get 100+ links?'], /^No\. We don’t sell or buy links, and we don’t promise SEO results\./);
+  assert.match(faq['Can I use this if I launched on OpenOrbia?'], /paying never changes anything on OpenOrbia/);
+  assert.match(faq['Is this a subscription?'], /^No\. You pay once\./);
+  // the FAQ structured data says exactly what the page says
+  const ld = faqJsonLd(BEFORE);
+  assert.equal(ld['@type'], 'FAQPage');
+  assert.deepEqual(ld.mainEntity.map(q => q.name), faqItems(BEFORE).map(([q]) => q));
+  assert.ok(html.includes('"FAQPage"'));
+  // coverage counts come from the list
+  const cov = coverage();
+  assert.ok(cov.includes(`<b>GitHub awesome lists</b><span>${AWESOME_LISTS.length}</span>`));
+  assert.ok(cov.includes(`<b>Launch sites</b><span>${DIRECTORIES.filter(d => d.category === 'launch').length}</span>`));
 });
