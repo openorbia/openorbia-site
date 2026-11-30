@@ -1,13 +1,14 @@
 // The facts each comparison column shows, in one fixed order. One module for both places that use it: the /compare/<a>-vs-<b>/ pages
 // (lib/compare.js, on the server) and the pick-your-own table on /compare/ (compare-picker.js, in the browser). Each value is exactly
 // what the tool page shows; a missing one says "Not confirmed".
-import { factRows, paidSummary } from './facts.js?v=494ac0ae14';
+import { factRows, paidSummary, accessLabel } from './facts.js?v=bd9c1fb480';
 
 export const NOT_CONFIRMED = 'Not confirmed';
 
 export function compareRows(tool) {
   const f = tool.facts, shown = Object.fromEntries(factRows(f).map(r => [r.key, r.value]));
   return [
+    ['Access', accessLabel(f)],
     ['Free tier', shown.freeTier],
     ['Card required', shown.cardRequired],
     ['Your data', shown.dataLocation],

@@ -1,9 +1,10 @@
 // /compare/ (lib/compare-index.js): the filters ("what do you need?") and the side-by-side table for the tools the visitor ticks.
 // Only the facts already on each tool are used (tools.js, compare-rows.js); nothing is scored, nothing is sent anywhere. The ticked
 // tools go in the address (?tools=a,b) so a comparison can be shared. A file of its own: the Content Security Policy forbids inline scripts.
-import { toolBySlug } from './tools.js?v=c61a414975';
-import { compareRows } from './compare-rows.js?v=25738882fb';
-import { formatChecked } from './facts.js?v=494ac0ae14';
+import { toolBySlug } from './tools.js?v=e41069e341';
+import { compareRows } from './compare-rows.js?v=3d1d0e26ee';
+import { formatChecked } from './facts.js?v=bd9c1fb480';
+import { launchAction } from './launch-action.js?v=9bbfbbaa8f';
 
 const MAX = 4;
 const list = document.getElementById('cmpx-list');
@@ -61,6 +62,15 @@ if (list) {
       const th = cell('th', label); th.scope = 'row'; r.appendChild(th);
       for (const c of cols) r.appendChild(cell('td', c[i][1]));
     });
+    // "Get it": the tool's real link, from how it is set up; click-beacon.js (loaded on every page) counts the follow
+    const get = body.insertRow();
+    const gth = cell('th', 'Get it'); gth.scope = 'row'; get.appendChild(gth);
+    for (const tool of tools) {
+      const act = launchAction(tool), td = get.insertCell();
+      const a = document.createElement('a');
+      a.className = 'btn pri'; a.href = act.href; a.target = '_blank'; a.rel = 'noopener'; a.dataset.tool = tool.slug; a.textContent = act.label;
+      td.appendChild(a);
+    }
     table.replaceChildren(t);
     note.textContent = 'Facts checked against the official docs: ' + tools.map(x => `${x.name} ${formatChecked(x.facts.lastChecked) || 'Not confirmed'}`).join(' · ') + '.';
   }
