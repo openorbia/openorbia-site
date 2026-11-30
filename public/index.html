@@ -363,6 +363,7 @@ header .brand svg{width:52px;height:52px}
 .nl-pill:hover,.nl-pill:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(255,216,77,.6),0 0 24px rgba(255,216,77,.4)}
 @media (max-width:1039px){.nl-pill{display:none}}
 @media (max-width:640px){.promo-use{display:none}.promo-bar{font-size:13px;justify-content:flex-start}}
+@media (max-width:640px){header .brand{font-size:24px;gap:8px}header .brand svg{width:38px;height:38px}.promo-tag{display:none}.promo-bar{padding:8px 40px 8px 12px;gap:4px 12px;margin-bottom:8px}.promo-code{min-height:30px;padding:0 10px;font-size:13px}}
 .nav{position:relative}
 .mm{position:relative;display:flex;align-items:center}
 .mm-btn{display:inline-grid;place-items:center;width:28px;min-height:44px;margin-left:-2px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px}
@@ -484,7 +485,15 @@ html .vote,html .cf{font-variant-numeric:tabular-nums}
 .ft:hover,.frs:hover{border-color:rgba(143,166,255,.55);box-shadow:0 14px 36px rgba(91,124,255,.22)}
 .sec-h{position:relative;padding-bottom:10px}
 .sec-h::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue-l),var(--cyan))}
-.rail-next{display:none}
+.rail-next{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px}
+.rail-next[hidden]{display:none}
+.rail-next{font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.rail-next-k{display:inline-flex;align-items:center;gap:7px}
+.rail-next-k i{width:7px;height:7px;border-radius:50%;background:#ffd84d;box-shadow:0 0 10px #ffd84d}
+.rail-next-t{font:800 18px var(--mono);letter-spacing:.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.rail-next-t b{color:#ffd84d}
+@media (width>=1040px) and (width<1240px){.rail-next{display:none}}
+@media (max-width:560px){.orbit-clock{display:none}}
 /* ---- wide screens: Launch Week lives in a sticky right-hand column (this week's launches, then last week's winners) ---- */
 @media (width>=1240px){
 .wrap{max-width:none;padding-left:clamp(24px,3vw,72px);padding-right:clamp(24px,3vw,72px)}
@@ -492,13 +501,7 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:32px
 main.wrap>*{grid-column:1}
 main.wrap>.rail{grid-column:2;grid-row:1/span 12;position:sticky;top:64px;max-height:calc(100vh - 72px);margin-top:6px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px}
 #nl-pill,.orbit-clock{display:none}
-.rail-next:not([hidden]){display:flex}
-.rail-next{display:none;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px;font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.rail-next[hidden]{display:none}
-.rail-next-k{display:inline-flex;align-items:center;gap:7px}
-.rail-next-k i{width:7px;height:7px;border-radius:50%;background:#ffd84d;box-shadow:0 0 10px #ffd84d}
-.rail-next-t{font:800 18px var(--mono);letter-spacing:.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.rail-next-t b{color:#ffd84d}
+
 .rail .week,.rail .nextwk{margin:0 0 12px;padding:16px;text-align:left}
 .rail .week-head h2{font-size:22px;margin:0 0 6px}
 .rail .week-note{margin:0 0 8px;font-size:11px}
@@ -574,6 +577,16 @@ main.wrap>.hero{padding-right:100px}
 .join{padding:20px 22px;margin-bottom:24px}
 .mk-how,.mk-contact{margin:8px 0 0;color:#c9d2ee;font-size:14.5px}
 .mk-contact .copy{margin-left:8px}
+/* ---- phones: less scrolling. The featured tools swipe sideways, the category cards go two across, the makers box drops its extras ---- */
+@media (max-width:640px){
+.feat{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin-inline:-2px;scrollbar-width:thin}
+.feat>.ft{flex:0 0 84%;scroll-snap-align:start}
+.cat-row-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cats .cat p{display:none}
+.cat-subs li:nth-child(n+3){display:none}
+.mk-found,.mk-ticks,.mk-where{display:none}
+.trust-list li{padding:12px 14px}
+}
 </style>
 </head>
 <body>
