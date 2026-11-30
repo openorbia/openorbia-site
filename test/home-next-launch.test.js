@@ -91,14 +91,14 @@ test('the Next launch countdown stays in the header row, beside Submit a tool (a
   for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(!readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes(rule), f);
 });
 
-test('on wide screens the Next launch time is plain text above the winners in the right-hand column (the header box and the floating clock step aside); narrow screens keep the header pill', () => {
+test("on wide screens the Next launch time is plain text inside the Next week's launches block, above this week's launches (the header box and the floating clock step aside); narrow screens keep the header pill", () => {
   const rail = home.slice(home.indexOf('<aside class="rail"'), home.indexOf('</aside>'));
-  assert.ok(rail.indexOf('id="week"') < rail.indexOf('data-nl-line') && rail.indexOf('data-nl-line') < rail.indexOf('id="winners"'), 'this week, then the Next launch line, then the winners');
+  assert.ok(rail.indexOf('id="nextwk"') < rail.indexOf('data-nl-line') && rail.indexOf('data-nl-line') < rail.indexOf('id="week"'), "the Next launch line is in the next-week block, above this week's launches");
   assert.ok(rail.includes('data-nl-time') && /Next launch/.test(rail));
   assert.ok(home.includes('.rail-next{display:none}'), 'hidden unless the wide-screen rules show it');
   assert.ok(!/\.rail \.week,#nl-pill|\.rail \.week,\.orbit-clock/.test(home), "this week's launches are not hidden by the pill rule");
-  assert.ok(home.includes('#nl-pill,.orbit-clock{display:none}\n.rail-next:not([hidden]){display:flex}'), 'wide screens: no header box, no floating clock');
-  assert.ok(script.includes('[data-nl-time]') || file('public/assets/nav.js').includes('[data-nl-time]'));
+  assert.ok(home.includes('#nl-pill,.orbit-clock{display:none}' + String.fromCharCode(10) + '.rail-next:not([hidden]){display:flex}'), 'wide screens: no header box, no floating clock');
   const nav = file('public/assets/nav.js');
   assert.ok(nav.includes("querySelectorAll('[data-nl-time]')") && nav.includes("querySelectorAll('[data-nl-line]')"), 'nav.js ticks it with the pill and hides it once the week opens');
+  assert.ok(/\.rail \.countdown div\{text-align:center\}/.test(home) && /\.rail \.week-note\{text-align:center\}/.test(home), "the countdown and its note are centred in this week's block");
 });

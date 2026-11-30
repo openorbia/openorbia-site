@@ -164,6 +164,19 @@
   if (root) {
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
 
+    // "Next week's launches" (#nextwk): the next week's opening day, and its lineup once the server names one (the Wednesday before)
+    const nextBox = document.getElementById('nextwk');
+    const showUpcoming = up => {
+      if (!nextBox || !up || typeof up !== 'object') return;
+      const when = nextBox.querySelector('[data-nextwk-when]'), list = nextBox.querySelector('[data-nextwk-list]');
+      if (when && up.label) when.textContent = up.announced ? `Opens ${up.label}${up.opens_text ? `, ${up.opens_text}` : ''}.` : `Opens ${up.label}${up.opens_text ? `, ${up.opens_text}` : ''}. The lineup is announced ${up.lineup_label || 'the Wednesday before'}.`;
+      if (list && up.announced && Array.isArray(up.launches) && up.launches.length) {
+        const rows = up.launches.map(l => { const { mark, link } = launchBits(l); const li = el('li'); const row = el('div', 'mini-row'); row.append(mark, link); li.append(row); return li; });
+        list.replaceChildren(...rows);
+        list.hidden = false;
+      }
+    };
+
     // The heading reads "Launch Week 1 is coming" until the week opens, then "This week's launches"
     const heading = document.getElementById('week-h');
     const setHeading = text => { if (heading) heading.textContent = text; };
@@ -244,6 +257,7 @@
     const show = data => {
       if (!data || !data.ok) return;
       showWeekState(data);
+      showUpcoming(data.upcoming);
       if (!data.week) {
         // Nothing scheduled yet: keep the static "Coming Monday, Nov 23, 2026" and countdown, unless that time has already passed
         const cd = root.querySelector('[data-countdown]');
