@@ -38,3 +38,5 @@ form.addEventListener('submit',async e=>{
   }catch(err){msg.className='msg err';msg.textContent='Could not reach the server. Check your connection and try again.';}
   resetCheck();btn.disabled=false;btn.textContent="Get Monday's launches";
 });
+// The launch sale orbiting the hero planet: gone once the sale ends (data-sale-ends, the same moment as lib/promo.js SALE_ENDS)
+{const sale=document.getElementById('o3-sale'),ends=sale&&sale.dataset&&Number(sale.dataset.saleEnds);if(ends&&!(Date.now()<ends))sale.remove();}
