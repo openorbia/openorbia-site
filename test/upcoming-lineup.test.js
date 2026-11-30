@@ -87,3 +87,25 @@ test('homepage: once announced, next Monday\'s lineup is listed (up to 6) above 
   assert.equal(before.cta.textContent, 'Get the lineup by email');
   assert.ok(!before.dateRemoved);
 });
+
+test("the API gives the next week while this one is open: dates before the announcement, its launches after, and never a launch name early", async () => {
+  addLaunch(db, { slug: 'gamma-tool', name: 'Gamma Tool', launch_date: '2026-11-30', launch_week: 2 });
+  const OPEN = Date.parse('2026-11-23T12:00:00Z');   // week 1 is open (Monday, Nov 23)
+  const early = await (await launchesApiResponse({ request: req('/api/launches?limit=6'), env, now: OPEN })).json();
+  assert.equal(early.open, true);
+  assert.equal(early.upcoming.week, 2);
+  assert.equal(early.upcoming.announced, false);
+  assert.deepEqual(early.upcoming.launches, []);
+  assert.equal(early.upcoming.total, null);
+  assert.ok(early.upcoming.label && early.upcoming.lineup_label && early.upcoming.opens_text);
+  assert.ok(!JSON.stringify(early).includes('Gamma Tool'), 'no name before the announcement');
+  const later = await (await launchesApiResponse({ request: req('/api/launches?limit=6'), env, now: Date.parse('2026-11-26T12:00:00Z') })).json();
+  assert.equal(later.upcoming.announced, true);
+  assert.deepEqual(later.upcoming.launches.map(l => l.slug), ['gamma-tool']);
+  assert.equal(later.upcoming.total, 1);
+});
+
+test('with no week after the open one, upcoming is null', async () => {
+  const api = await (await launchesApiResponse({ request: req('/api/launches?limit=6'), env, now: Date.parse('2026-11-23T12:00:00Z') })).json();
+  assert.equal(api.upcoming, null);
+});
