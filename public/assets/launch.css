@@ -700,3 +700,14 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .dir-faq details p{margin:0;padding:0 16px 14px;color:#c9d2ee;font-size:14.5px}
 @media (max-width:860px){.dir-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.dir-steps li::after{display:none}.dir-why{grid-template-columns:1fr}}
 @media (max-width:520px){.dir-steps,.dir-why-grid{grid-template-columns:1fr}}
+
+/* /compare/ pick-your-own comparison */
+.cmpx-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:8px 0;border-top:1px solid var(--line)}
+.cmpx-row[hidden]{display:none}
+.cmpx-row .check{flex:1 1 320px;min-height:44px;display:flex;align-items:flex-start;gap:10px}
+.cmpx-open{font-size:14px}
+.cmpx-task select{margin-left:8px;min-height:44px}
+.cmpx-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmpx-table th,.cmpx-table td{vertical-align:top;text-align:left;padding:10px 12px;border-top:1px solid var(--line)}
+.cmpx-table tbody th{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-l);white-space:nowrap}
+#cmpx-table{overflow-x:auto}

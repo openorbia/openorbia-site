@@ -1,0 +1,20 @@
+// The facts each comparison column shows, in one fixed order. One module for both places that use it: the /compare/<a>-vs-<b>/ pages
+// (lib/compare.js, on the server) and the pick-your-own table on /compare/ (compare-picker.js, in the browser). Each value is exactly
+// what the tool page shows; a missing one says "Not confirmed".
+import { factRows, paidSummary } from './facts.js?v=494ac0ae14';
+
+export const NOT_CONFIRMED = 'Not confirmed';
+
+export function compareRows(tool) {
+  const f = tool.facts, shown = Object.fromEntries(factRows(f).map(r => [r.key, r.value]));
+  return [
+    ['Free tier', shown.freeTier],
+    ['Card required', shown.cardRequired],
+    ['Your data', shown.dataLocation],
+    ['Setup', shown.setup],
+    ['Paid service', paidSummary(f)],
+    ['License', tool.license],
+    ['Local AI', tool.localAI ? 'Works with local AI' : 'Not listed'],
+    ['The catch', shown.catch],
+  ].map(([label, value]) => [label, value || NOT_CONFIRMED]);
+}
