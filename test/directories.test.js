@@ -6,6 +6,7 @@ import { DIRECTORIES, AWESOME_LISTS, PLANS, PAYMENT_LINKS, LAUNCH_PROMO, LAUNCH_
 import { sitemapXml } from '../lib/seo.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
 
+const STRIPE_HOST = new URL('https://buy.stripe.com/').hostname;
 const BEFORE = Date.parse('2026-12-15T12:00:00Z'), AFTER = Date.parse('2027-01-02T12:00:00Z');
 
 test('every directory is sourced on its own https page, free to submit, and listed once', () => {
@@ -64,7 +65,7 @@ test('the page: the rules, the public list, "Opening soon" until a plan is on sa
   for (const d of DIRECTORIES) assert.ok(html.includes(`href="${d.url}"`), d.name);
   if (!anyOnSale()) {
     const hosts = [...html.matchAll(/href="(https:[^"]+)"/g)].map(m => new URL(m[1].replace(/&amp;/g, '&')).hostname);
-    assert.ok(html.includes('Opening soon') && !hosts.includes('buy.stripe.com'), 'no payment link while nothing is on sale');
+    assert.ok(html.includes('Opening soon') && hosts.every(h => h !== STRIPE_HOST), 'no payment link while nothing is on sale');
     assert.ok(html.includes('<meta name="robots" content="noindex">'));
     assert.deepEqual(DIRECTORY_PATHS, []);
     assert.ok(!sitemapXml().includes('/directories/'));
