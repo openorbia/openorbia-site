@@ -2,8 +2,10 @@
 #
 #   Pull request from a branch in this repo -> preview at pr-<number>.openorbia.pages.dev (the preview database, test Turnstile keys,
 #                                              no email). Pull requests from forks never get the Cloudflare token, so they never deploy.
-#   Push to main                            -> production, only after Khaja approves it in GitHub (the "production" environment
-#                                              must have Khaja as a required reviewer: see SECURITY-SETUP.md).
+#   Run workflow (workflow_dispatch) on main -> production. By hand only: a merge or a push to main never deploys. The production environment has
+#                                              no required reviewer (not available on this private repository's plan, as far
+#                                              as we know), so the gate is that Khaja starts the run himself: Actions -> Deploy -> Run workflow, branch main
+#                                              (README.md, "Deploy to production"). Tests run first in the same job.
 #
 # Tests run first in the same job, so nothing deploys that fails them. Database migrations and seeding stay manual on purpose.
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN (limited to Cloudflare Pages on the OpenOrbia account) and CLOUDFLARE_ACCOUNT_ID.
@@ -11,8 +13,7 @@ name: Deploy
 
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -69,7 +70,7 @@ jobs:
 
   production:
     name: Production
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:

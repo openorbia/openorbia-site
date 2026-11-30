@@ -12,10 +12,17 @@ Source for https://openorbia.com: a static site in `public/`, Cloudflare Pages F
 ## Deploy
 The site is deployed with wrangler (direct upload); the Cloudflare project is not connected to Git. GitHub Actions runs it (`.github/workflows/`):
 - Every pull request: tests, `seed:check`, a secret scan (Gitleaks) and CodeQL; a pull request from a branch in this repo also deploys a preview to `pr-<number>.openorbia.pages.dev`.
-- A merge to main: production deploys after Khaja approves it in GitHub (the `production` environment).
+- A merge to main does **not** deploy. Production is deployed by hand, only on Khaja's say-so: see "Deploy to production" below.
 - Database migrations and seeding stay manual (below). One-time GitHub and Cloudflare settings are in `SECURITY-SETUP.md`; how to report a problem is in `SECURITY.md`.
 
-By hand (needs `CLOUDFLARE_API_TOKEN` for the OpenOrbia account only):
+### Deploy to production
+Production only changes when the **Deploy** workflow is started by hand on `main` (it has no push trigger, so merging a pull request never deploys):
+1. Merge the pull request to `main` (this runs CI only). Check CI on main is green.
+2. GitHub → Actions → **Deploy** → **Run workflow**, branch **main** → Run workflow. The Production job runs the tests, then uploads with wrangler (`--branch main`) in the `production` environment.
+3. Open https://openorbia.com and check the change. To roll back, deploy the previous good commit: Cloudflare → Workers & Pages → openorbia → Deployments → Rollback, or revert the pull request and run **Deploy** again.
+The workflow refuses to run production from any branch other than `main`. Agents never start this run; only Khaja does.
+
+By hand from a computer (needs `CLOUDFLARE_API_TOKEN` for the OpenOrbia account only):
 
     npm run deploy            # production: stamps the assets, runs the tests, then uploads (--branch main)
     npm run deploy:preview    # the same for the launch-day preview
