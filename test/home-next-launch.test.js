@@ -1,4 +1,4 @@
-// The homepage hero's Next launch card, the "Make your startup easier to find on" row, and the promo bar's code shown as plain text
+// The homepage hero's Next launch card, the "Make your tool easier to find on" row, and the promo bar's code shown as plain text
 // (no boxed square), modeled on the founder's reference on 2026-11-30.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,10 +36,10 @@ test('the floating orbit clock steps aside while the hero card is on screen', ()
   assert.ok(script.includes('new IntersectionObserver'));
 });
 
-test('"Make your startup easier to find on" shows six self-hosted marks, named for screen readers, with no claim of partnership', () => {
+test('"Make your tool easier to find on" shows six self-hosted marks, named for screen readers, with no claim of partnership', () => {
   const row = hero.match(/<a class="find-on" href="#makers">[\s\S]*?<\/a>/)?.[0];
   assert.ok(row, 'the row is in the hero and links to the makers section, which explains how and says we do not control results');
-  assert.ok(row.includes('Make your startup easier to find on'));
+  assert.ok(row.includes('Make your tool easier to find on'));
   const names = ['google', 'gemini', 'claude', 'chatgpt', 'perplexity', 'grok'];
   assert.deepEqual([...row.matchAll(/<img src="([^"]+)"/g)].map(m => m[1]), names.map(n => `/assets/find-on/${n}.svg`));
   for (const n of names) {
