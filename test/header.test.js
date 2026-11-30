@@ -79,11 +79,14 @@ test('the launch sale bar: in every header, about our own paid service, with the
   assert.ok(nav.includes('localStorage.setItem(key') && nav.includes('try {'), 'closing it is remembered, and storage errors are caught');
 });
 
-test('the launch sale bar is plain text with no box, and the header wordmark is larger than the footer one (the orbiting sale badge on the homepage planet is untouched)', () => {
-  const bar = HEADER_CSS.split('\n').find(r => r.startsWith('.promo-bar{'));
-  assert.ok(bar && !/border|background|box-shadow/.test(bar), 'no box around the bar');
-  const tag = HEADER_CSS.split('\n').find(r => r.startsWith('.promo-tag{'));
-  assert.ok(tag && !/border/.test(tag), 'no box around the Launch sale tag');
+test('the launch sale bar runs edge to edge as a tinted band (a Launch sale pill, the code in a dashed box, a plans link), and the header wordmark is larger than the footer one (the orbiting sale badge on the homepage planet is untouched)', () => {
+  const rule = start => HEADER_CSS.split(String.fromCharCode(10)).find(r => r.startsWith(start));
+  const bar = rule('.promo-bar{');
+  assert.ok(bar && bar.includes('margin:0 calc(50% - 50vw) 12px') && bar.includes('linear-gradient(90deg') && bar.includes('border-bottom:1px solid'), 'full width, tinted, one line under it');
+  assert.ok(HEADER_CSS.includes('body{overflow-x:clip}'), 'the 100vw band never adds sideways scrolling');
+  assert.ok(HEADER_CSS.includes('header.wrap{padding-top:0}'), 'the band sits flush with the top of the window');
+  assert.ok(/border:1px solid[^}]*border-radius:999px/.test(rule('.promo-tag{')), 'the tag is a pill');
+  assert.ok(/border:1\.5px dashed/.test(rule('.promo-code{')), 'the code sits in a dashed box');
   assert.ok(HEADER_CSS.includes('header .brand{font-size:32px;gap:12px}') && HEADER_CSS.includes('header .brand svg{width:52px;height:52px}'));
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.ok(home.includes('class="o3-moon') && /OPENORBIA50/.test(home), 'the orbiting promo badge is still on the planet');
