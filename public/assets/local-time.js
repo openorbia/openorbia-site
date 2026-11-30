@@ -2,6 +2,7 @@
 // launch clock (the zone in <meta name="openorbia-launch-zone">, the time in <meta name="openorbia-launch-time">, both from
 // lib/voting-window.js, so this file never names a zone itself).
 // - #next-launch, for everyone: "Next launches in 2d 4h, Monday at 12:00 AM Central", counted down each minute.
+// - #next-card: the countdown as big ticking digits (h : m : s), with this week's launch count from /api/launches.
 // - #week-local, only for visitors outside the launch zone: the next opening and closing in the visitor's own time zone. It stays
 //   hidden when the visitor is already on the launch clock, or when the browser can't tell its zone.
 // A file of its own: the Content Security Policy forbids inline scripts.
@@ -21,6 +22,16 @@ try{
     if(nextEl&&opens&&launchTime){
       const tick=()=>{const ms=opens-Date.now();if(ms<=0){nextEl.textContent='New launches are live now.';return false;}nextEl.textContent='Next launches in '+left(ms)+', Monday at '+launchTime+'.';return true;};
       if(tick()){nextEl.hidden=false;const timer=setInterval(()=>{if(!tick())clearInterval(timer);},6e4);}
+    }
+    // #next-card: the same countdown as big digits, every second (days only when there are any), and this week's launch count
+    const card=document.getElementById('next-card');
+    if(card&&opens){
+      const u=k=>card.querySelector('[data-u="'+k+'"]'),dWrap=card.querySelector('.next-d'),two=n=>String(n).padStart(2,'0');
+      const step=()=>{const ms=opens-Date.now();if(ms<=0){card.hidden=true;return false;}const s=Math.floor(ms/1e3),d=Math.floor(s/86400);
+        dWrap.hidden=!d;u('d').textContent=String(d);u('h').textContent=two(Math.floor(s%86400/3600));u('m').textContent=two(Math.floor(s%3600/60));u('s').textContent=two(s%60);return true;};
+      if(step()){card.hidden=false;const t=setInterval(()=>{if(!step())clearInterval(t);},1e3);}
+      const count=document.getElementById('next-count');
+      if(count&&typeof fetch==='function')fetch('/api/launches').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.total>0&&j.week){count.textContent='';const b=document.createElement('b');b.textContent=String(j.total);count.append(b,' free tools in Launch Week '+j.week);}}).catch(()=>{});
     }
     const mine=Intl.DateTimeFormat().resolvedOptions().timeZone;
     if(el&&mine&&mine!==zone){
