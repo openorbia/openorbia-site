@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { TOOLS, toolBySlug } from '../public/assets/tools.js';
 import { firstResultProblems, renderFirstResult, FIRST_RESULT_LABELS, stepHtml, renderFirstResultStrip, toolsWithFirstResult } from '../lib/first-result.js';
-import { firstResultsHtml } from '../scripts/build-home.mjs';
 import { renderTool } from '../lib/tool-pages.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/free-facts.json', import.meta.url), 'utf8'));
@@ -125,25 +124,17 @@ test('the commands in the data are marked, render in <code> on the tool pages, a
 // ---- the homepage strip, "Get a first result" ----
 
 const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-const stripBlock = () => home.slice(home.indexOf('<!-- first-results:start -->') + '<!-- first-results:start -->'.length, home.indexOf('<!-- first-results:end -->')).trim();
-
-test('the homepage strip is exactly what the data gives (run npm run build:home after changing a first result)', () => {
-  assert.equal(stripBlock(), firstResultsHtml());
-});
-
-test('the strip comes right after the featured tools and lists the five tools: name, what you can finish, a link to its tool page', () => {
-  const at = s => home.indexOf(s);
-  assert.ok(at('id="featured-h"') < at('<h2 class="sec-h" id="frs-h">Get a first result</h2>') && at('id="frs-h"') < at('id="cats-h"'), 'after featured, before the categories');
-  assert.ok(home.indexOf('</section>', at('id="featured-h"')) < at('id="frs-h"'), 'its own section, not inside featured');
-  const items = [...stripBlock().matchAll(/<li><a class="frs" href="\/tool\/([a-z0-9-]+)\/#fr-h"><b>([^<]+)<\/b><span>([^<]+)<\/span><\/a><\/li>/g)];
-  assert.equal(items.length, 5);
-  for (const [, slug, name, finish] of items) {
+// changed 2026-11-30: the homepage no longer has a "Get a first result" strip; each featured card that has a first result links to it
+test('a featured card links to the first result when its tool has one, and the link target exists on the tool page', () => {
+  const cards = [...home.matchAll(/<article class="ft" data-tool-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 5);
+  assert.ok(!home.includes('id="frs-h"') && !home.includes('first-results:start'), 'no separate strip');
+  for (const [, slug, html] of cards) {
     const t = toolBySlug(slug);
-    assert.ok(t && t.name === name, slug);
-    assert.equal(finish.replace(/&#39;/g, "'").replace(/&amp;/g, '&'), t.facts.firstResult.canFinish, `${slug}: canFinish`);
-    assert.ok(renderTool(t).includes('id="fr-h"'), `${slug}: the link's target exists`);
+    const link = `<a class="ft-first" href="/tool/${slug}/#fr-h">Try a first result <span aria-hidden="true">→</span></a>`;
+    assert.equal(html.includes(link), !!t.facts.firstResult, `${slug}: link only where there is a first result`);
+    if (t.facts.firstResult) assert.ok(renderTool(t).includes('id="fr-h"'), `${slug}: the link's target exists`);
   }
-  assert.deepEqual(items.map(i => i[1]).sort(), [...SLUGS].sort());
 });
 
 test('the strip escapes names and text, and skips tools whose first result is missing or invalid', () => {

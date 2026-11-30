@@ -102,15 +102,16 @@ test('the hero: the same headline, the new lede, "Explore free tools" and "Find 
 
 // changed 2026-11-29 (founder): one box per audience, in order. Visitors first (this week, search, featured, first results,
 // categories), then the readers' signup, then the makers' box and how launching works, then Ask AI.
-test('the sections come in order: hero, search, the Discover/Compare/Get it path, featured tools, first results, this week, categories, signup, for makers, how launching works, Ask AI; none is empty', () => {
+test('the sections come in order: hero, search, featured tools, the trust strip, the launch column, categories, signup, for makers, Ask AI; none is empty', () => {
   const at = s => { const i = home.indexOf(s); assert.ok(i > 0, s); return i; };
-  const order = [at('<section class="hero">'), at('<section class="hsearch"'), at('<section class="path"'), at('<section class="featured"'), at('<section class="frs-sec"'), at('<section class="week" id="week"'), at('<section class="cats"'), at('<section class="join" id="join"'), at('<section class="mk" id="makers"'), at('<section class="how"'), at('<section class="askai"')];
+  const order = [at('<section class="hero">'), at('<section class="hsearch"'), at('<section class="featured"'), at('<section class="trust"'), at('<section class="week" id="week"'), at('<section class="cats"'), at('<section class="join" id="join"'), at('<section class="mk" id="makers"'), at('<section class="askai"')];
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   assert.equal(home.indexOf('<section', order[0] + 10), order[1], 'search comes right after the hero');
-  const path = home.slice(order[2], home.indexOf('</section>', order[2]));
-  for (const href of ['/launch-list/', '/compare/', '/how-we-check/']) assert.ok(path.includes(`href="${href}"`), href);
-  assert.ok(/Discover/.test(path) && /Compare/.test(path) && /Get it/.test(path));
-  assert.ok(!/utm_|affiliate|sponsor/i.test(path));
+  for (const gone of ['<section class="path"', '<section class="frs-sec"', '<section class="how"']) assert.ok(!home.includes(gone), `${gone} is gone (2026-11-30)`);
+  // the trust strip: four numbers from the Launch List itself, in the page by npm run build:home
+  const trust = home.slice(order[3], home.indexOf('</section>', order[3]));
+  assert.match(trust, /<ul class="trust-list">/);
+  for (const label of ['free AI tools listed', 'run free, no paid service', 'paid placements, ever', 'newest docs check']) assert.ok(trust.includes(`<span>${label}</span>`), label);
   assert.equal((home.match(/id="makers"/g) || []).length, 1, 'one #makers, so the signup link "below" lands on the makers box');
   for (const m of home.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)) assert.ok(m[1].replace(/<[^>]+>/g, '').trim().length > 20, 'a section has text');
 });
@@ -178,7 +179,7 @@ test('MAKERS_CONFIRMED and MAKERS_INVITED stay for the launch check, but the sit
 
 test('the "For makers" box sends the link to /submit/, sits after the signup, and claims only what the site does', () => {
   const box = home.slice(home.indexOf('<section class="mk" id="makers"'), home.indexOf('</section>', home.indexOf('<section class="mk"')));
-  assert.ok(home.indexOf('<section class="join"') < home.indexOf('<section class="mk"') && home.indexOf('<section class="mk"') < home.indexOf('<section class="how"'));
+  assert.ok(home.indexOf('<section class="join"') < home.indexOf('<section class="mk"') && home.indexOf('<section class="mk"') < home.indexOf('<section class="askai"'));
   assert.ok(box.includes('<a href="/directories/">Launch everywhere →</a>'), 'one line to the paid service, after the free launch');
   assert.match(box, /<form class="mk-form" action="\/submit\/" method="get">/);
   assert.match(box, /name="url" type="url"/);
