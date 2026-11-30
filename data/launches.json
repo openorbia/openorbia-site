@@ -1997,6 +1997,201 @@
         "level": "optional",
         "what": "Pro, $6 a month, for protection, background scans and alerts"
       }
+    },
+    {
+      "video_url": null,
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "lastChecked": "2026-11-30",
+      "slug": "riffwise",
+      "name": "Riffwise",
+      "tagline": "Drafts replies for X, Threads, Bluesky and Gmail",
+      "description": "A Chrome extension that drafts replies to posts and emails in your own voice.\n\nIt helps you answer faster on X, Threads, Bluesky and Gmail, and you edit every draft before you send it.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://riffwise.app",
+      "logo_url": "/launches/riffwise/logo.svg",
+      "screenshots": [
+        {
+          "src": "/launches/riffwise/shot-1.png",
+          "alt": "Riffwise home page with a reply draft example"
+        },
+        {
+          "src": "/launches/riffwise/shot-2.png",
+          "alt": "Riffwise page about Gmail reply drafts"
+        },
+        {
+          "src": "/launches/riffwise/shot-3.png",
+          "alt": "Riffwise page about replies on X"
+        }
+      ],
+      "maker_name": "Igor Sarkulov",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://riffwise.app"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/HotsnowFella"
+        }
+      ],
+      "maker_story": "I kept moving between a conversation and a separate AI chat just to find a starting point for a reply. I wanted a way to draft in context while keeping the decision with the person writing: review, edit, insert, copy or ignore. Nothing sends automatically.",
+      "license": "Proprietary (free plan)",
+      "freeTier": "40 reply drafts a month, no card",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (sent to OpenAI to write the draft)",
+      "setup": "Browser, ready to use",
+      "catch": "Needs a Riffwise account and desktop Chrome; your text and the post you reply to go to OpenAI to write the draft",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      }
+    },
+    {
+      "video_url": null,
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "lastChecked": "2026-11-30",
+      "slug": "chime-scheduler",
+      "name": "Chime Scheduler",
+      "tagline": "Schedule LinkedIn posts from your AI chat",
+      "description": "A hosted MCP server that lets Claude, ChatGPT and other AI assistants schedule and publish LinkedIn posts.\n\nIt helps you write a post in chat, say when it should go out, and have it posted on your profile at that time.",
+      "category": "biz",
+      "repo_url": "https://github.com/wednesday-solutions/chime-scheduler",
+      "website_url": "https://schedule.getchime.co/",
+      "logo_url": "/launches/chime-scheduler/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/chime-scheduler/shot-1.png",
+          "alt": "Chime Scheduler home page with setup steps"
+        },
+        {
+          "src": "/launches/chime-scheduler/shot-2.png",
+          "alt": "Chime Scheduler help page"
+        },
+        {
+          "src": "/launches/chime-scheduler/shot-3.png",
+          "alt": "Chime Scheduler setup docs on GitHub"
+        }
+      ],
+      "maker_name": "Wednesday Solutions",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://wednesday.is"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/wednesday-solutions"
+        }
+      ],
+      "maker_story": "We kept writing LinkedIn posts with Claude and then copying them into a scheduler. Chime Scheduler removes that step: the assistant that wrote the post schedules it. We made it free so more people use it alongside Chime, our LinkedIn engagement product.",
+      "license": "Proprietary (free-use license)",
+      "freeTier": "Free, up to 25 posts a day; works on Claude's free plan",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (stores your LinkedIn sign-in and posts)",
+      "setup": "Browser, ready to use",
+      "catch": "Personal LinkedIn profiles only; ChatGPT needs a paid plan; sign in to LinkedIn again every 60 days; not open source",
+      "paidDeps": {
+        "level": "optional",
+        "what": "ChatGPT Plus or higher, only if you use ChatGPT"
+      }
+    },
+    {
+      "video_url": null,
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "lastChecked": "2026-11-30",
+      "slug": "alr",
+      "name": "ALR",
+      "tagline": "Turns repeated AI decisions into fast local code",
+      "description": "An open-source Rust runtime that learns routine decisions from examples and then makes them locally on your CPU.\n\nIt helps you stop paying an AI model for the same routing or scoring decision again and again.",
+      "category": "biz",
+      "repo_url": "https://github.com/dilneiss/alr",
+      "website_url": null,
+      "logo_url": "/launches/alr/logo.webp",
+      "screenshots": [
+        {
+          "src": "/launches/alr/shot-1.png",
+          "alt": "ALR GitHub repository page"
+        },
+        {
+          "src": "/launches/alr/shot-2.png",
+          "alt": "ALR installation guide"
+        },
+        {
+          "src": "/launches/alr/shot-3.png",
+          "alt": "ALR documentation folder on GitHub"
+        }
+      ],
+      "maker_name": "Dilnei Soethe Spancerski",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://dilneispancerski.com"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dilneiss"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "freeTier": "Free and open source (MIT)",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "For developers building AI agents: you build it from source with Rust; young project with no releases yet",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      }
+    },
+    {
+      "video_url": null,
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "lastChecked": "2026-11-30",
+      "slug": "refinecv",
+      "name": "RefineCV",
+      "tagline": "Formats candidate CVs into your agency's template",
+      "description": "A web app that turns candidate CVs into branded, client-ready documents for recruitment agencies.\n\nIt helps you format a CV in seconds instead of half an hour, and export it to PDF or Word.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://refine-cv.com",
+      "logo_url": "/launches/refinecv/logo.svg",
+      "screenshots": [
+        {
+          "src": "/launches/refinecv/shot-1.png",
+          "alt": "RefineCV home page"
+        },
+        {
+          "src": "/launches/refinecv/shot-2.png",
+          "alt": "RefineCV features page"
+        },
+        {
+          "src": "/launches/refinecv/shot-3.png",
+          "alt": "RefineCV pricing with the free CVs"
+        }
+      ],
+      "maker_name": "Lingaa Thivakar",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://refine-cv.com"
+        }
+      ],
+      "maker_story": "RefineCV takes a candidate CV and rebuilds it in the agency's own branded template so it is ready to send to a client. Custom templates are free on every plan, and the live ATS integrations are Bullhorn and SAP SuccessFactors.",
+      "license": "Proprietary",
+      "freeTier": "10 CVs in total (one time), no card, they never expire",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (EU database; AI provider not named)",
+      "setup": "Browser, ready to use",
+      "catch": "Only 10 free CVs ever, then you pay per CV; the AI provider that reads candidate CVs is not named",
+      "paidDeps": {
+        "level": "required",
+        "what": "Paid per CV after the first 10"
+      }
     }
   ]
 }
