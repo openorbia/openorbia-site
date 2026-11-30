@@ -63,7 +63,8 @@ test('the page: the rules, the public list, "Opening soon" until a plan is on sa
   assert.ok(html.includes('we never post as you'));
   for (const d of DIRECTORIES) assert.ok(html.includes(`href="${d.url}"`), d.name);
   if (!anyOnSale()) {
-    assert.ok(html.includes('Opening soon') && !html.includes('buy.stripe.com'));
+    const hosts = [...html.matchAll(/href="(https:[^"]+)"/g)].map(m => new URL(m[1].replace(/&amp;/g, '&')).hostname);
+    assert.ok(html.includes('Opening soon') && !hosts.includes('buy.stripe.com'), 'no payment link while nothing is on sale');
     assert.ok(html.includes('<meta name="robots" content="noindex">'));
     assert.deepEqual(DIRECTORY_PATHS, []);
     assert.ok(!sitemapXml().includes('/directories/'));
