@@ -48,7 +48,7 @@ test('every link in the menus goes to a real page, and every Launch List filter 
   const pages = { '/launch-list/': 'public/launch-list/index.html', '/launches/': 'functions/launches/index.js', '/makers/': 'functions/makers/index.js',
     '/submit/': 'functions/submit/index.js', '/request/': 'functions/request/index.js', '/how-we-check/': 'functions/how-we-check/index.js', '/how-voting-works/': 'functions/how-voting-works/index.js',
     '/category/productivity/': 'functions/category/[slug].js', '/category/automation-and-ai/': 'functions/category/[slug].js', '/category/careers/': 'functions/category/[slug].js', '/category/security/': 'functions/category/[slug].js',
-    '/collection/self-hosted/': 'functions/collection/[slug].js', '/will-it-run/': 'functions/will-it-run/index.js', '/free-ai-apis/': 'functions/free-ai-apis/index.js',
+    '/collection/self-hosted/': 'functions/collection/[slug].js', '/will-it-run/': 'functions/will-it-run/index.js', '/compare/': 'functions/compare/index.js', '/free-ai-apis/': 'functions/free-ai-apis/index.js',
     '/hall-of-fame/': 'functions/hall-of-fame/index.js', '/free-ai-index/': 'functions/free-ai-index/index.js', '/stats/': 'functions/stats/index.js', '/developers/': 'functions/developers/index.js',
     '/feeds/': 'functions/feeds/index.js', '/verified-free/': 'functions/verified-free/index.js', '/embed/': 'functions/embed/index.js', '/tools/utm-builder/': 'functions/tools/utm-builder/index.js',
     '/wanted/': 'functions/wanted/index.js', '/categories/': 'functions/categories/index.js', '/directories/': 'functions/directories/index.js' };
