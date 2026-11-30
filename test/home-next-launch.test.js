@@ -33,9 +33,13 @@ test('nav.js counts the pill down to the next Monday opening from the launch-clo
 
 test('the hero clips the planet rings at the screen edge, so the page never scrolls sideways', () => {
   assert.ok(home.includes('.hero{overflow-x:clip;overflow-clip-margin:16px}'));
-  // Chrome drops calc() in overflow-clip-margin (the rings were cut at the hero's edge on wide screens), so it grows in fixed steps
+  // the hero's sideways clip cut the orbit rings at the page column's edge on wide screens (Chrome ignores calc() in overflow-clip-margin,
+  // and the margin does nothing with one clipped axis), so from 1200px the hero no longer clips and the sky fills the whole window
   assert.ok(!home.includes('overflow-clip-margin:calc('));
-  for (const [w, px] of [[1080, 40], [1120, 60], [1160, 80], [1200, 100]]) assert.ok(home.includes(`@media (width>=${w}px){.hero{overflow-clip-margin:${px}px}}`), `${w}px`);
+  assert.ok(home.includes('.hero{overflow-x:clip;overflow-clip-margin:16px}'), 'narrow screens keep the clip');
+  const wide = home.split(String.fromCharCode(10)).find(l => l.startsWith('@media (width>=1200px){body{overflow-x:clip}.hero{overflow:visible}'));
+  assert.ok(wide, 'the wide-screen rules');
+  assert.ok(wide.includes('.hero-sky,.hero-pad{left:50%;right:auto;width:100vw;margin-left:-50vw}') && wide.includes('.hero-sky b{right:calc(50vw - 520px)}') && wide.includes('.hero-pad .floor{right:calc(50vw - 520px)}'));
 });
 
 test('the floating orbit clock steps aside while the header pill is on screen', () => {
