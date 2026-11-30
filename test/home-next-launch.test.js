@@ -33,7 +33,9 @@ test('nav.js counts the pill down to the next Monday opening from the launch-clo
 
 test('the hero clips the planet rings at the screen edge, so the page never scrolls sideways', () => {
   assert.ok(home.includes('.hero{overflow-x:clip;overflow-clip-margin:16px}'));
-  assert.ok(home.includes('@media (width>=1080px){.hero{overflow-clip-margin:calc((100vw - 1040px) / 2)}}'));
+  // Chrome drops calc() in overflow-clip-margin (the rings were cut at the hero's edge on wide screens), so it grows in fixed steps
+  assert.ok(!home.includes('overflow-clip-margin:calc('));
+  for (const [w, px] of [[1080, 40], [1120, 60], [1160, 80], [1200, 100]]) assert.ok(home.includes(`@media (width>=${w}px){.hero{overflow-clip-margin:${px}px}}`), `${w}px`);
 });
 
 test('the floating orbit clock steps aside while the header pill is on screen', () => {
@@ -77,4 +79,10 @@ test('the makers headline types search and AI assistant names, while screen read
   assert.match(h2, /<span class="mk-type" id="mk-type" aria-hidden="true"[^>]*>search and AI assistants<\/span>/, 'without JavaScript the words stay');
   const js = file('public/assets/home.js');
   assert.ok(js.includes("getElementById('mk-type')") && js.includes("matchMedia('(prefers-reduced-motion:no-preference)')"), 'home.js types them, never for reduced motion');
+});
+
+test('on wide screens the Next launch countdown is pinned to the top-right corner of the window, in every copy of the header styles', () => {
+  const rule = '@media (width>=1300px){.nl-pill{position:fixed;top:14px;right:20px;z-index:45}}';
+  assert.ok(HEADER_CSS_TEXT.includes(rule), 'lib/header.js');
+  for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes(rule), f);
 });

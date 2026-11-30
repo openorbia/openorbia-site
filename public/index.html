@@ -120,7 +120,11 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue-l),var(--blu
 .hero .badge{grid-area:badge}.hero h1{grid-area:h1}.hero .lede{grid-area:lede}.hero .acts{grid-area:acts}.hero .proof{grid-area:proof}.hero .find-on{grid-area:find}
 /* the planet's spinning rings may reach past the hero; clip them at the screen edge so the page never scrolls sideways (scripts/check-width.mjs) */
 .hero{overflow-x:clip;overflow-clip-margin:16px}
-@media (width>=1080px){.hero{overflow-clip-margin:calc((100vw - 1040px) / 2)}}
+/* Chrome ignores calc() in overflow-clip-margin, so the clip margin grows in steps with the free space beside the page (the outer orbit rings reach about 90px past the hero) */
+@media (width>=1080px){.hero{overflow-clip-margin:40px}}
+@media (width>=1120px){.hero{overflow-clip-margin:60px}}
+@media (width>=1160px){.hero{overflow-clip-margin:80px}}
+@media (width>=1200px){.hero{overflow-clip-margin:100px}}
 /* "Make your tool easier to find on" + small marks of search engines and AI assistants: where a launch page can be found, not a partnership (the makers section says how, and that we don't control their results) */
 .find-on{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:-4px 0 16px;color:var(--muted);font-size:14.5px;text-decoration:none}
 .find-on-list{display:inline-flex;align-items:center;gap:10px}
@@ -360,6 +364,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padd
 .nl-pill-t b{color:#ffd84d}
 .nl-pill:hover,.nl-pill:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(255,216,77,.6),0 0 24px rgba(255,216,77,.4)}
 @media (max-width:1039px){.nl-pill{display:none}}
+@media (width>=1300px){.nl-pill{position:fixed;top:14px;right:20px;z-index:45}}
 @media (max-width:640px){.promo-use{display:none}.promo-bar{font-size:13px;justify-content:flex-start}}
 .nav{position:relative}
 .mm{position:relative;display:flex;align-items:center}
