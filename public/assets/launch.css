@@ -31,6 +31,8 @@ a{color:var(--blue-l)}
 :focus-visible{outline:2px solid var(--blue-l);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+/* wide windows: the page uses the whole window, with a margin that grows from 24px to 72px (the homepage has the same rule) */
+@media (width>=1240px){.wrap{max-width:none;padding-left:clamp(24px,3vw,72px);padding-right:clamp(24px,3vw,72px)}}
 h1,h2{text-wrap:balance}
 
 /* header and footer (same as the rest of the site) */
@@ -746,3 +748,5 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .cmpx-filters{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.1),rgba(127,231,255,.04))}
 .cmpx-out{padding:18px 20px;border:1px solid rgba(127,231,255,.4);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.12),rgba(127,231,255,.05))}
 .cmpx-row .check{border:0;background:none;padding:0;box-shadow:none;border-radius:0}
+/* wide windows, last so they win over the page rules above */
+@media (width>=1240px){.launch-strip .bl{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.faq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.form-grid{grid-template-columns:minmax(0,760px) minmax(300px,380px);justify-content:center;column-gap:clamp(40px,6vw,96px)}}
