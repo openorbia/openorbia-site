@@ -61,3 +61,14 @@ test('the promo code is plain emphasized text with its copy action, not a boxed 
   for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/assets/launch.css']) assert.ok(file(p).includes(css), p);
   assert.match(home, /<button type="button" class="promo-code" id="promo-copy" aria-label="Copy the code [A-Z0-9]+">/);
 });
+
+test('the makers headline types search and AI assistant names, while screen readers and crawlers get the plain words', () => {
+  const h2 = home.match(/<h2 id="mk-h">[\s\S]*?<\/h2>/)[0];
+  assert.ok(h2.includes('<span class="sr">search and AI assistants</span>'), 'the words a screen reader reads');
+  const names = h2.match(/data-names="([^"]+)"/)[1].split(',');
+  const pills = [...home.matchAll(/<li style="--i:\d">([^<]+)<\/li>/g)].map(m => m[1]);
+  assert.deepEqual(names, pills, 'the same names as "Your launch page is made to be found on"');
+  assert.match(h2, /<span class="mk-type" id="mk-type" aria-hidden="true"[^>]*>search and AI assistants<\/span>/, 'without JavaScript the words stay');
+  const js = file('public/assets/home.js');
+  assert.ok(js.includes("getElementById('mk-type')") && js.includes("matchMedia('(prefers-reduced-motion:no-preference)')"), 'home.js types them, never for reduced motion');
+});
