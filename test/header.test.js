@@ -51,7 +51,7 @@ test('every link in the menus goes to a real page, and every Launch List filter 
     '/collection/self-hosted/': 'functions/collection/[slug].js', '/will-it-run/': 'functions/will-it-run/index.js', '/free-ai-apis/': 'functions/free-ai-apis/index.js',
     '/hall-of-fame/': 'functions/hall-of-fame/index.js', '/free-ai-index/': 'functions/free-ai-index/index.js', '/stats/': 'functions/stats/index.js', '/developers/': 'functions/developers/index.js',
     '/feeds/': 'functions/feeds/index.js', '/verified-free/': 'functions/verified-free/index.js', '/embed/': 'functions/embed/index.js', '/tools/utm-builder/': 'functions/tools/utm-builder/index.js',
-    '/wanted/': 'functions/wanted/index.js', '/categories/': 'functions/categories/index.js' };
+    '/wanted/': 'functions/wanted/index.js', '/categories/': 'functions/categories/index.js', '/directories/': 'functions/directories/index.js' };
   const hrefs = [...new Set([...Object.values(MENUS).join('').matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&')))];
   for (const h of hrefs) {
     const url = new URL(h, 'https://openorbia.com');
