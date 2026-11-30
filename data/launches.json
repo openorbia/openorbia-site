@@ -1336,6 +1336,335 @@
       },
       "lastChecked": "2026-11-23",
       "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 1 (2026-11-19) and sent the details and images on 2026-11-23."
+    },
+    {
+      "slug": "open-webui",
+      "name": "Open WebUI",
+      "tagline": "Self-hosted chat for local or cloud AI models",
+      "description": "Self-hosted chat interface for local or cloud AI models. Works with Ollama.\n\nIt helps you chat with local or cloud AI models through a self-hosted web interface.",
+      "category": "biz",
+      "repo_url": "https://github.com/open-webui/open-webui",
+      "website_url": null,
+      "logo_url": "/launches/open-webui/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/open-webui/shot-1.png",
+          "alt": "Open WebUI website home page"
+        },
+        {
+          "src": "/launches/open-webui/shot-2.png",
+          "alt": "Open WebUI documentation home with the quick start"
+        },
+        {
+          "src": "/launches/open-webui/shot-3.png",
+          "alt": "Open WebUI GitHub repository page"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Open WebUI",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/open-webui"
+        }
+      ],
+      "maker_story": "",
+      "license": "Open WebUI License",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Self-hosted; Open WebUI License with a branding clause",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Has no models of its own: connect Ollama or an API. Removing branding needs permission or a license once users pass 50.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free, local) or your own OpenAI/Anthropic key"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 2 (2026-11-29)."
+    },
+    {
+      "slug": "dify",
+      "name": "Dify",
+      "tagline": "Build AI chatbots on your own docs and embed them",
+      "description": "Build an AI support chatbot on your own docs and embed it on your site.\n\nIt helps you build and run AI apps, chatbots and agent workflows without much code.",
+      "category": "biz",
+      "repo_url": "https://github.com/langgenius/dify",
+      "website_url": null,
+      "logo_url": "/launches/dify/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/dify/shot-1.png",
+          "alt": "Dify website home page"
+        },
+        {
+          "src": "/launches/dify/shot-2.png",
+          "alt": "Dify documentation home"
+        },
+        {
+          "src": "/launches/dify/shot-3.png",
+          "alt": "Dify GitHub repository page"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "LangGenius (Dify)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/langgenius"
+        }
+      ],
+      "maker_story": "",
+      "license": "Dify License",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Free self-hosted Community Edition; free cloud Sandbox (200 credits)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "License: no multi-workspace service without written permission from Dify, and the logo and copyright must stay",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own AI model keys, or local models; paid cloud plans not needed"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 2 (2026-11-29)."
+    },
+    {
+      "slug": "librechat",
+      "name": "LibreChat",
+      "tagline": "Self-hosted chat app for many AI models",
+      "description": "Self-hosted chat app for many AI models, with user accounts.\n\nIt helps you chat with many AI models in one self-hosted ChatGPT-style app.",
+      "category": "biz",
+      "repo_url": "https://github.com/LibreChat-AI/LibreChat",
+      "website_url": null,
+      "logo_url": "/launches/librechat/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/librechat/shot-1.png",
+          "alt": "LibreChat website home page"
+        },
+        {
+          "src": "/launches/librechat/shot-2.png",
+          "alt": "LibreChat documentation home"
+        },
+        {
+          "src": "/launches/librechat/shot-3.png",
+          "alt": "LibreChat GitHub repository page"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "LibreChat",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/LibreChat-AI"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Open source (MIT license); you host it yourself",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs your own AI API keys, or a local model via Ollama",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free) or your own OpenAI/Anthropic key"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 2 (2026-11-29)."
+    },
+    {
+      "slug": "ragflow",
+      "name": "RAGFlow",
+      "tagline": "Ask questions across piles of PDFs and manuals",
+      "description": "Ask questions across large piles of PDFs, contracts and manuals.\n\nIt helps you build a searchable knowledge base from your documents and chat with it.",
+      "category": "biz",
+      "repo_url": "https://github.com/infiniflow/ragflow",
+      "website_url": null,
+      "logo_url": "/launches/ragflow/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/ragflow/shot-1.png",
+          "alt": "RAGFlow website home page"
+        },
+        {
+          "src": "/launches/ragflow/shot-2.png",
+          "alt": "RAGFlow documentation, Quickstart page"
+        },
+        {
+          "src": "/launches/ragflow/shot-3.png",
+          "alt": "RAGFlow GitHub repository page"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "InfiniFlow",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/infiniflow"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Free when self-hosted (Apache-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Recommends 4 CPU cores, 16 GB RAM and 50 GB disk; models can run locally with Ollama or vLLM, or use your own key",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama or vLLM (free, local) or your own paid AI model key"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 2 (2026-11-29)."
+    },
+    {
+      "slug": "anythingllm",
+      "name": "AnythingLLM",
+      "tagline": "Chat with your business documents in a local AI app",
+      "description": "Chat with your business documents in an AI app. Desktop or server; works with local models.\n\nIt helps you chat with your own documents and run AI agents on a private, local AI app.",
+      "category": "biz",
+      "repo_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "website_url": null,
+      "logo_url": "/launches/anythingllm/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/anythingllm/shot-1.png",
+          "alt": "AnythingLLM website home page"
+        },
+        {
+          "src": "/launches/anythingllm/shot-2.png",
+          "alt": "AnythingLLM documentation home"
+        },
+        {
+          "src": "/launches/anythingllm/shot-3.png",
+          "alt": "AnythingLLM GitHub repository page"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Mintplex Labs",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Mintplex-Labs"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Free desktop app or self-hosted Docker (MIT); paid hosted option",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Multi-user and embed widget need the Docker version; local AI needs decent hardware",
+      "paidDeps": {
+        "level": "none",
+        "what": "None (built-in local model engine, or free Ollama)"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 2 (2026-11-29)."
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "tagline": "Run open AI models on your own computer or server",
+      "description": "Run open AI models on your own computer or server.\n\nIt helps you run open AI models on your own computer and chat with them or use them in apps.",
+      "category": "biz",
+      "repo_url": "https://github.com/ollama/ollama",
+      "website_url": null,
+      "logo_url": "/launches/ollama/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/ollama/shot-1.png",
+          "alt": "Ollama website home page"
+        },
+        {
+          "src": "/launches/ollama/shot-2.png",
+          "alt": "Ollama model library search page"
+        },
+        {
+          "src": "/launches/ollama/shot-3.png",
+          "alt": "Ollama GitHub repository page"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Ollama",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ollama"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Free & unlimited for local models (MIT); paid cloud optional",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Local models run on your own hardware; cloud models are billed per token on pay as you go",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 2 (2026-11-29)."
+    },
+    {
+      "slug": "strix",
+      "name": "Strix",
+      "tagline": "AI agents that find and confirm app vulnerabilities",
+      "description": "AI agents that find and confirm vulnerabilities in your apps.\n\nIt helps you run AI agents that pentest your apps and code and report vulnerabilities.",
+      "category": "sec",
+      "repo_url": "https://github.com/usestrix/strix",
+      "website_url": null,
+      "logo_url": "/launches/strix/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/strix/shot-1.png",
+          "alt": "Strix website home page"
+        },
+        {
+          "src": "/launches/strix/shot-2.png",
+          "alt": "Strix release notes on GitHub"
+        },
+        {
+          "src": "/launches/strix/shot-3.png",
+          "alt": "Strix GitHub repository page"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Strix",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/usestrix"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Free command-line tool (Apache-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker plus an AI key or local model; authorized testing only",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Local model via Ollama (free) or your own AI API key"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 2 (2026-11-29)."
     }
   ]
 }

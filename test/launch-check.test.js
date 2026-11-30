@@ -47,7 +47,8 @@ test('the bad fixture fails, and each entry fails for its own reason', () => {
     'too-many-shots': ['images', '6 screenshots; give 3 to 5'],
     'remote-logo': ['images', 'logo_url must be a file in public/launches/remote-logo/'],
     'not-monday': ['date', '2026-11-24 is not a Monday'],
-    'wrong-week': ['date', '"launch_week" is 2; Launch Week 1 is the one being prepared'],
+    // changed 2026-11-29: each launch is checked against its own week's Monday (Week 2 is Nov 30), not only Week 1
+    'wrong-week': ['date', "2026-11-23 is not Launch Week 2's launch day (2026-11-30)"],
     'placeholder-facts': ['facts', '"freeTier" looks like a placeholder ("TBD")'],
     'tested-no-date': ['facts', '"testedBy" is set, but "testedOn" is missing'],
     'aisoc-again': ['listing', 'same tool as "AiSOC" on the Launch List (/tool/aisoc/); add a "duplicateNote"'],
