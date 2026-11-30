@@ -25,7 +25,8 @@ test('the markup: hidden until the script runs, a link to the launches, a close 
   assert.ok(home.includes('<div class="orbit-clock" id="orbit-clock" hidden>'));
   assert.ok(home.includes('<a class="oc-link" href="/launches/" aria-label="Next launch countdown: see this week\'s launches">'));
   assert.ok(home.includes('<button type="button" class="oc-x" id="oc-x" aria-label="Hide the countdown">×</button>'));
-  assert.ok(home.includes('@media (max-width:900px){.orbit-clock{display:none}}'));
+  assert.ok(home.includes('@media (max-width:1199px){.orbit-clock{display:none}}'), 'only where there is room beside the content');
+  assert.ok(home.includes('.orbit-clock{position:fixed;right:max(24px,env(safe-area-inset-right));top:150px;'), 'top right, under the header');
   const week = home.slice(home.indexOf('<section class="week"'), home.indexOf('</section>', home.indexOf('<section class="week"')));
   assert.ok(week.includes('<p class="week-next" id="next-launch" role="timer" aria-live="off" hidden></p>'));
   assert.ok(!home.includes('id="next-card"'), 'one countdown, not two');
