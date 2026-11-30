@@ -190,3 +190,15 @@ test('the "For makers" box sends the link to /submit/, sits after the signup, an
   const js = file('public/assets/forms.js');
   assert.ok(js.includes("q.get('url')") && js.includes("form.dataset.kind === 'submit'"), '/submit/ fills the link from ?url=');
 });
+
+test('Launch Week lives in a right-hand rail on wide screens: this week and the winners sit in one aside, in the same place for narrow screens', () => {
+  const rail = home.slice(home.indexOf('<aside class="rail"'), home.indexOf('</aside>'));
+  assert.match(rail, /<aside class="rail" id="rail" aria-label="Launch Week">/);
+  assert.ok(rail.includes('<section class="week" id="week"') && rail.includes('<section class="winners" id="winners"'));
+  assert.ok(rail.indexOf('id="week"') < rail.indexOf('id="winners"'), 'this week first, then the winners');
+  assert.ok(home.indexOf('<section class="frs-sec"') < home.indexOf('<aside class="rail"') && home.indexOf('</aside>') < home.indexOf('<section class="cats"'), 'on narrow screens it keeps its place between first results and categories');
+  const css = home.split(String.fromCharCode(10)).filter(l => l.startsWith('@media (width>=1240px){') || l.startsWith('main.wrap>') || l.startsWith('.rail ') || l.startsWith('.wrap{max-width:1360px}')).join(' ');
+  for (const rule of ['main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px', 'main.wrap>.rail{grid-column:2;grid-row:2/span 5;position:sticky', '.wrap{max-width:1360px}', '.hero-sky b,.hero-pad .floor{right:calc(50vw - 680px)}']) assert.ok(home.includes(rule), rule);
+  assert.ok(css.length > 0);
+  assert.ok(!home.includes('.pstep'), 'the path band does not reuse the podium class');
+});
