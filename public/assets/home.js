@@ -40,3 +40,18 @@ form.addEventListener('submit',async e=>{
 });
 // The launch sale orbiting the hero planet: gone once the sale ends (data-sale-ends, the same moment as lib/promo.js SALE_ENDS)
 {const sale=document.getElementById('o3-sale'),ends=sale&&sale.dataset&&Number(sale.dataset.saleEnds);if(ends&&!(Date.now()<ends))sale.remove();}
+// The makers headline types the names in data-names one after another ("Put your free AI tool in front of ChatGPT."), deleting each
+// before the next, only while it is on screen. The words are aria-hidden: screen readers and crawlers read "search and AI assistants".
+// The headline keeps its first height, so the page never jumps. Reduced motion keeps the plain words.
+(()=>{const el=document.getElementById('mk-type');
+  if(!el||!window.matchMedia||!matchMedia('(prefers-reduced-motion:no-preference)').matches)return;
+  const names=(el.dataset.names||'').split(',').filter(Boolean);if(!names.length)return;
+  const h2=el.closest('h2');let on=false,timer=0,text=el.textContent,i=-1,phase='del';
+  const tick=()=>{timer=0;if(!on)return;let wait=60;
+    if(phase==='del'){text=text.slice(0,-1);wait=32;if(!text){i=(i+1)%names.length;phase='type';wait=260;}}
+    else{const w=names[i];text=w.slice(0,text.length+1);wait=85;if(text===w){phase='del';wait=1700;}}
+    el.textContent=text;timer=setTimeout(tick,wait);};
+  const start=()=>{if(h2&&!h2.style.minHeight)h2.style.minHeight=h2.offsetHeight+'px';if(!timer)timer=setTimeout(tick,900);};
+  if(typeof IntersectionObserver==='function')new IntersectionObserver(es=>{for(const e of es){on=e.isIntersecting;if(on)start();else if(timer){clearTimeout(timer);timer=0;}}}).observe(el);
+  else{on=true;start();}
+})();
