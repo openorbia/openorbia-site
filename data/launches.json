@@ -1847,6 +1847,156 @@
         "what": "None"
       },
       "lastChecked": "2026-11-30"
+    },
+    {
+      "video_url": null,
+      "maker_story": "",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "lastChecked": "2026-11-30",
+      "slug": "uvs-background-remover",
+      "name": "UVs Background Remover",
+      "tagline": "Remove image backgrounds in your browser, no signup",
+      "description": "A free background remover that runs in your web browser and cuts the subject out of a JPG, PNG or WebP photo.\n\nIt helps you make clean product shots or profile pictures without creating an account or sending the image to a server.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://uvstoolhub.com/tools/background-remover/",
+      "logo_url": "/launches/uvs-background-remover/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/uvs-background-remover/shot-1.jpg",
+          "alt": "Original photo beside the automatic cutout"
+        },
+        {
+          "src": "/launches/uvs-background-remover/shot-2.jpg",
+          "alt": "Refinement editor with keep and erase brushes"
+        },
+        {
+          "src": "/launches/uvs-background-remover/shot-3.jpg",
+          "alt": "Dark background check and export settings"
+        }
+      ],
+      "maker_name": "UVs Tool Hub",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://uvstoolhub.com"
+        }
+      ],
+      "license": "Proprietary (free to use)",
+      "freeTier": "Free, no account; JPG, PNG or WebP up to 20 MB and 12 MP",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (in your browser)",
+      "setup": "Browser, ready to use",
+      "catch": "The best-quality model is a ~192 MB first download; HEIC and AVIF need converting first; closed source",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      }
+    },
+    {
+      "video_url": null,
+      "maker_story": "",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "lastChecked": "2026-11-30",
+      "slug": "lastbrowser",
+      "name": "LastBrowser",
+      "tagline": "Open-source Windows browser with an optional AI sidebar",
+      "description": "A Windows web browser with a built-in AI sidebar that keeps your history, tabs and passwords on your PC.\n\nIt helps you summarize or ask about pages using a local Ollama model or your own AI provider key, with no account.",
+      "category": "biz",
+      "repo_url": "https://github.com/Loggableim/lastbrowser",
+      "website_url": "https://lastbrowser.com",
+      "logo_url": "/launches/lastbrowser/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/lastbrowser/shot-1.png",
+          "alt": "LastBrowser main window with a web page open"
+        },
+        {
+          "src": "/launches/lastbrowser/shot-2.png",
+          "alt": "Sidekick AI chat in the browser sidebar"
+        },
+        {
+          "src": "/launches/lastbrowser/shot-3.png",
+          "alt": "Built-in terminal panel in LastBrowser"
+        },
+        {
+          "src": "/launches/lastbrowser/shot-4.png",
+          "alt": "LastBrowser extension hub"
+        }
+      ],
+      "maker_name": "Dominik Rainer",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://lastbrowser.com"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Loggableim"
+        }
+      ],
+      "license": "GPL-3.0",
+      "freeTier": "Free browser (GPL-3.0); AI needs your own key or a local Ollama model",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud AI, if you pick it, gets tab content)",
+      "setup": "Desktop app",
+      "catch": "Windows 10/11 only (Linux preview); early 0.1 release; the site sells a license for business fleet use",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A cloud AI key for Sidekick; local Ollama is free"
+      }
+    },
+    {
+      "video_url": null,
+      "maker_story": "",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "lastChecked": "2026-11-30",
+      "slug": "excellent-for-mac",
+      "name": "Excellent for Mac",
+      "tagline": "See what your AI coding agents did on your Mac",
+      "description": "A Mac app that scans the logs your AI coding agents keep and flags risky things they did.\n\nIt helps you review what Claude Code, Codex, Cursor and others did on your own machine, with no account.",
+      "category": "sec",
+      "repo_url": null,
+      "website_url": "https://www.excellent.so/",
+      "logo_url": "/launches/excellent-for-mac/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/excellent-for-mac/shot-1.png",
+          "alt": "Sample scan report of agent activity"
+        },
+        {
+          "src": "/launches/excellent-for-mac/shot-2.png",
+          "alt": "Agents and sessions found on the Mac"
+        },
+        {
+          "src": "/launches/excellent-for-mac/shot-3.png",
+          "alt": "Pro protection settings for agent actions"
+        },
+        {
+          "src": "/launches/excellent-for-mac/shot-4.png",
+          "alt": "Optional usage stats setting, off by default"
+        }
+      ],
+      "maker_name": "Excellent Software",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://www.excellent.so/"
+        }
+      ],
+      "license": "Proprietary (free plan)",
+      "freeTier": "Manual scans and findings history, no account; a year of agent logs kept",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Apple silicon Macs with macOS 14+ only; blocking, background scans and alerts need Pro ($6 a month)",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Pro, $6 a month, for protection, background scans and alerts"
+      }
     }
   ]
 }
