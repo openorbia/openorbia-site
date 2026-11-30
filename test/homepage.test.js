@@ -207,3 +207,14 @@ test('Launch Week lives in a right-hand rail on wide screens: next week, then th
   assert.ok(home.includes('main.wrap>.hero{padding-right:100px}'), 'and keeps 100px clear on its right, so the rings stay out of the rail');
   assert.ok(!home.includes('.pstep'), 'the path band does not reuse the podium class');
 });
+
+test('a slim "Made a free AI tool?" bar sits between the search and the featured tools: one URL box that sends the link to /submit/, with no claims beyond launching for free', () => {
+  const start = home.indexOf('<section class="mkbar"');
+  assert.ok(start > home.indexOf('<section class="hsearch"') && start < home.indexOf('<section class="featured"'));
+  const bar = home.slice(start, home.indexOf('</section>', start));
+  assert.match(bar, /<form class="mk-form mkbar-form" action="\/submit\/" method="get">/);
+  assert.match(bar, /name="url" type="url"/);
+  assert.ok(bar.includes('Made a free AI tool?') && bar.includes('Launch it free'));
+  assert.ok(!/guarantee|rank #?1|backlink|sponsor|advert/i.test(bar));
+  assert.equal((home.match(/id="mkbar-url"/g) || []).length, 1);
+});
