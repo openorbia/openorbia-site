@@ -216,3 +216,14 @@ test('phones: a two-line sale bar and a smaller wordmark, the featured tools swi
   assert.ok(home.includes('@media (max-width:560px){.orbit-clock{display:none}}'), 'no floating clock over the text on phones');
   assert.ok(home.includes('.rail-next{display:flex;'), 'the countdown line is inline on phones');
 });
+
+test('a slim "Made a free AI tool?" bar sits between the search and the featured tools: one URL box that sends the link to /submit/, with no claims beyond launching for free', () => {
+  const start = home.indexOf('<section class="mkbar"');
+  assert.ok(start > home.indexOf('<section class="hsearch"') && start < home.indexOf('<section class="featured"'));
+  const bar = home.slice(start, home.indexOf('</section>', start));
+  assert.match(bar, /<form class="mk-form mkbar-form" action="\/submit\/" method="get">/);
+  assert.match(bar, /name="url" type="url"/);
+  assert.ok(bar.includes('Made a free AI tool?') && bar.includes('Launch it free'));
+  assert.ok(!/guarantee|rank #?1|backlink|sponsor|advert/i.test(bar));
+  assert.equal((home.match(/id="mkbar-url"/g) || []).length, 1);
+});
