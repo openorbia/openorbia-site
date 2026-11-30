@@ -54,7 +54,8 @@ test('the homepage signup box: static text that is true every week (launch.js pu
   assert.ok(join.includes('<span class="badge" id="join-week"><i></i><span data-week-text>Weekly launches</span></span>'));
   assert.ok(join.includes('<p id="join-week-line"><a href="/launches/">See this week\'s free AI tools</a>.</p>'));
   assert.ok(!join.includes('Launch Week 1 is'), 'no week state in the static HTML');
-  assert.ok(join.includes('a coming launch week'));
+  // changed 2026-11-29: the signup is for readers; makers are pointed to the For makers box below it
+  assert.ok(join.includes('<p>Makers: <a href="#makers">launch your tool for free below</a>.</p>'));
   for (const stale of ['Get in before the first launch', 'our first launch week']) assert.ok(!join.includes(stale), stale);
 });
 

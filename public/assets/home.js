@@ -18,14 +18,14 @@ const check=()=>{const t=document.querySelector('#wl [name="cf-turnstile-respons
 const waitForCheck=()=>new Promise(done=>{let tries=0;const poll=()=>{const v=check();if(v||++tries>=75)return done(v);setTimeout(poll,200);};poll();});
 const resetCheck=()=>{try{if(window.turnstile)window.turnstile.reset();}catch(e){/* no widget */}};
 const form=document.getElementById('wl'),msg=document.getElementById('wl-msg'),btn=document.getElementById('wl-btn'),toolRow=document.getElementById('toolRow');
-// "Your tool's website" is for makers only (CSS hides it without JavaScript too); readers are the default
-const syncTool=()=>{toolRow.hidden=form.role.value!=='maker';};
+// The signup is for readers (a hidden role field); makers launch from the For makers box. The tool field is gone, so every use of it is optional.
+const syncTool=()=>{if(toolRow)toolRow.hidden=form.role.value!=='maker';};
 syncTool();form.addEventListener('change',syncTool);
 form.addEventListener('submit',async e=>{
   e.preventDefault();msg.className='msg';
-  const email=form.email.value.trim(),tool=form.tool.value.trim();
+  const email=form.email.value.trim(),tool=form.tool?form.tool.value.trim():'';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className='msg err';msg.textContent='Enter a valid email address.';form.email.focus();return;}
-  if(tool && !/^https?:\/\/\S+\.\S+/.test(tool)){msg.className='msg err';msg.textContent="Your tool's website should start with https://";form.tool.focus();return;}
+  if(tool && !/^https?:\/\/\S+\.\S+/.test(tool)){msg.className='msg err';msg.textContent="Your tool's website should start with https://";form.tool&&form.tool.focus();return;}
   btn.disabled=true;
   let token=check();
   if(!token){if(window.openorbiaCheck)window.openorbiaCheck();btn.textContent='Checking...';token=await waitForCheck();}

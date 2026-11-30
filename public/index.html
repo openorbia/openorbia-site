@@ -378,21 +378,21 @@ html:not(.nav-js) .mm:focus-within>.mm-panel{display:block}
 .week-intro{color:#c9d2ee;margin:0 auto 8px;max-width:56ch;font-size:15px}
 .week-local{color:#9fb2ff;margin:0 auto 8px;max-width:56ch;font-size:14px}
 .week-next{margin:4px auto 8px;max-width:56ch;font:600 14px/1.4 var(--mono);color:#c9d2ee}
-/* the next-launch card: big ticking digits (local-time.js), seconds in gold, this week's count underneath */
-.next-card{width:min(420px,100%);margin:18px auto 10px;padding:18px 22px 0;border:1px solid rgba(127,231,255,.28);border-radius:16px;background:linear-gradient(160deg,rgba(18,24,52,.9),rgba(26,18,52,.9));box-shadow:0 0 32px rgba(91,124,255,.18);text-align:left}
-.next-k{margin:0;display:flex;align-items:center;gap:8px;font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#7fe7ff}
-.next-k i{width:8px;height:8px;border-radius:50%;background:#ffb020;box-shadow:0 0 10px #ffb020;animation:next-pulse 1.4s ease-in-out infinite}
-@keyframes next-pulse{50%{opacity:.35}}
-.next-digits{margin:10px 0 2px;display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
-.next-digits b{font:800 clamp(34px,6vw,44px)/1 var(--display);color:var(--ink)}
-.next-digits small{font:600 15px var(--mono);color:var(--muted);margin-right:2px}
-.next-digits em{font-style:normal;color:rgba(143,166,255,.45);font-size:24px;margin:0 6px}
-.next-digits .next-s{color:#ffd84d;text-shadow:0 0 18px rgba(255,216,77,.35)}
-.next-card .week-next{margin:6px 0 12px;max-width:none;font-size:12.5px;color:var(--muted)}
-.next-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -22px;padding:12px 22px;border-top:1px solid rgba(143,166,255,.18);color:#c9d2ee;text-decoration:none;font-size:14.5px}
-.next-foot:hover{color:var(--ink);background:rgba(143,166,255,.06)}
-.next-foot b{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.next-k i{animation:none}}
+/* the floating orbit countdown (local-time.js): bottom right on wide screens, a moon circling the time, hidden once closed */
+.orbit-clock{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:40}
+.oc-link{position:relative;display:grid;place-items:center;align-content:center;gap:2px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(36,30,86,.96),rgba(10,12,32,.96) 70%);border:1px solid rgba(127,231,255,.3);box-shadow:0 0 30px rgba(91,124,255,.35),0 12px 40px rgba(0,0,0,.5);text-decoration:none;text-align:center}
+.oc-link:hover,.oc-link:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(127,231,255,.6),0 0 36px rgba(91,124,255,.5)}
+.oc-orbit{position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(127,231,255,.35)}
+.oc-moon{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd84d 50%,#c98a00);box-shadow:0 0 12px #ffd84d}
+.oc-k{font:600 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#7fe7ff}
+.oc-t{font:800 19px/1.1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.oc-t small{display:block;font:600 11px var(--mono);color:#ffd84d}
+.oc-x{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:#0b1020;color:var(--muted);font-size:15px;line-height:1;cursor:pointer}
+.oc-x:hover,.oc-x:focus-visible{color:var(--ink);outline:none;border-color:rgba(127,231,255,.6)}
+@media (prefers-reduced-motion:no-preference){.oc-orbit{animation:oc-spin 12s linear infinite}}
+@keyframes oc-spin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.orbit-clock{display:none}}
+.mk-more{margin:10px 0 0;color:#c9d2ee}.mk-more a{font-weight:700}
 .winners{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:24px;margin-bottom:32px}.winners .sec-h{margin-top:0}.winners-intro{margin:0 0 12px;color:#c9d2ee;font-size:15px}.win-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.win-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(5,7,15,.45);min-width:0}.win-cat{grid-column:1/-1;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9fb2ff}.win-names{min-width:0;overflow-wrap:anywhere;font-weight:700}.win-votes{color:var(--muted);font-size:14px;white-space:nowrap}.winners-more{margin:0;font-size:14.5px}
 .week-promise{margin:12px auto 14px;max-width:56ch;font-size:14.5px;color:#c9d2ee}.week-promise b{color:#62e3a8}
 .askai{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:24px;margin-bottom:32px}.askai h2{margin:0 0 6px;font-size:20px}.askai p{margin:0 0 12px;color:#c9d2ee}.askai-links{display:flex;flex-wrap:wrap;gap:10px}.askai-mode{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.askai-mode button{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}.askai-mode button[aria-pressed=true]{color:var(--ink);border-color:rgba(143,166,255,.55);background:rgba(143,166,255,.12)}.askai-fields{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px;margin:0 0 14px}.askai-fields label{display:grid;gap:6px;min-width:0;font-size:13px;color:var(--muted)}.askai-fields select,.askai-fields input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:15px}.askai-fields option{background:#0b1020;color:#eef2ff}.askai-mode button:focus-visible,.askai-fields select:focus-visible,.askai-fields input:focus-visible{outline:2px solid #8fa6ff;outline-offset:2px}@media (max-width:560px){.askai-fields{grid-template-columns:minmax(0,1fr)}}.askai-see{margin-top:12px;color:var(--muted);font-size:13.5px}.askai-see summary{cursor:pointer;min-height:32px}.askai .askai-see p{margin:8px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
@@ -483,52 +483,6 @@ html .vote,html .cf{font-variant-numeric:tabular-nums}
     <div class="orb orb3d" aria-hidden="true"><div class="o3-scene" id="o3"><div class="o3-planet"></div><div class="o3-ring o3-r1"><div class="o3-spin"><div class="o3-face"><i class="o3-moon"></i></div></div></div><div class="o3-ring o3-r2"><div class="o3-spin"><div class="o3-face"><i class="o3-moon"></i></div></div></div><div class="o3-ring o3-r3"><div class="o3-spin"><div class="o3-face"><i class="o3-moon"></i></div></div></div><div class="o3-ring o3-r4" id="o3-sale" data-sale-ends="1798783200000"><div class="o3-spin"><div class="o3-face"><span class="o3-sale"><b>50% off</b><small>OPENORBIA50</small></span></div></div></div></div></div>
   </section>
 
-  <section class="join" id="join" aria-labelledby="join-h">
-    <div class="join-copy">
-      <span class="badge" id="join-week"><i></i><span data-week-text>Weekly launches</span></span>
-      <h2 id="join-h">Get each week's launches first.</h2>
-      <p class="join-line">Free AI tools with the catch shown, every Monday.</p>
-      <p id="join-week-line"><a href="/launches/">See this week's free AI tools</a>.</p>
-      <p>Makers: reserve a free spot in a coming launch week with the same form.</p>
-    </div>
-    <form id="wl" class="wl" method="post" action="/api/waitlist" novalidate>
-      <fieldset class="roles"><legend>I am</legend>
-        <label><input type="radio" name="role" value="reader" checked> Here for free AI tools</label>
-        <label><input type="radio" name="role" value="maker"> A maker with a free AI tool</label>
-      </fieldset>
-      <label class="f" for="wl-email">Email<input id="wl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
-      <label class="f" id="toolRow" for="wl-tool">Your tool's website <span class="opt">(optional)</span><input id="wl-tool" name="tool" type="url" inputmode="url" placeholder="https://"></label>
-      <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
-      <div class="cf-turnstile" data-sitekey="0x4AAAAAAFs-XgBfIiYO5loz" data-theme="dark" data-appearance="interaction-only"></div>
-      <div class="wl-actions"><button class="btn pri" type="submit" id="wl-btn">Get Monday's launches</button>
-        <a class="btn ghost" href="https://github.com/openorbia/openorbia-site/issues/new?template=submit-a-tool.yml" target="_blank" rel="noopener">Submit via GitHub</a></div>
-      <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
-      <p class="msg ok nojs-msg" id="wl-ok" role="status">You're subscribed. We'll email you each week's new launches.</p>
-      <p class="msg ok nojs-msg" id="wl-already" role="status">You're already subscribed.</p>
-      <p class="msg err nojs-msg" id="wl-bad-email" role="alert">Please enter a valid email address.</p>
-      <p class="msg err nojs-msg" id="wl-bad-link" role="alert">Your tool's website should start with https://</p>
-      <p class="msg err nojs-msg" id="wl-error" role="alert">Something went wrong. Please try again, or email launch@openorbia.com.</p>
-      <p class="fine">No spam. One email a week at most, and you can leave any time.</p>
-    </form>
-  </section>
-
-  <section class="mk" id="makers" aria-labelledby="mk-h">
-    <span class="badge"><i></i>For makers</span>
-    <h2 id="mk-h">Put your free AI tool in front of <em>search and AI assistants</em>.</h2>
-    <p class="mk-lede">Launch on OpenOrbia for free. Your tool gets a permanent page with its free facts checked against your docs, and a direct link to your site or repo.</p>
-    <form class="mk-form" action="/submit/" method="get">
-      <label class="sr" for="mk-url">Your tool's website or repo</label>
-      <input id="mk-url" name="url" type="url" inputmode="url" required maxlength="300" placeholder="https://yourtool.com" autocomplete="url">
-      <button class="btn pri" type="submit">Launch your tool for free →</button>
-    </form>
-    <ul class="mk-ticks">
-      <li>Free to launch, and <a href="/how-voting-works/">nobody can buy a spot</a></li>
-      <li>A direct, followed link to your site</li>
-      <li>Readable by AI: <a href="/llms.txt">llms.txt</a>, a <a href="/developers/">public API</a> and an <a href="/developers/#mcp">MCP server</a></li>
-    </ul>
-    <p class="mk-where">Your page is published to the <a href="/sitemap.xml">sitemap</a> for Google and Bing, to AI assistants that use our MCP server, and to the <a href="/feeds/">RSS and JSON feeds</a>.</p>
-  </section>
-
   <section class="week" id="week" aria-labelledby="week-h">
     <div class="week-head">
       <h2 id="week-h">This week's launches</h2>
@@ -538,12 +492,7 @@ html .vote,html .cf{font-variant-numeric:tabular-nums}
       <p class="week-lineup" data-lineup-date>Launch Week 1: Monday, Nov 23 – Sunday, Nov 29, 2026</p>
       <div><a class="btn ghost" href="/launches/" data-lineup-cta>See this week's launches →</a></div>
     </div>
-    <div class="next-card" id="next-card" hidden>
-      <p class="next-k"><i aria-hidden="true"></i>Next launch</p>
-      <p class="next-digits" aria-hidden="true"><span class="next-d" hidden><b data-u="d">0</b><small>d</small><em>:</em></span><b data-u="h">00</b><small>h</small><em>:</em><b data-u="m">00</b><small>m</small><em>:</em><b data-u="s" class="next-s">00</b><small>s</small></p>
     <p class="week-next" id="next-launch" role="timer" aria-live="off" hidden></p>
-      <a class="next-foot" href="/launches/" id="next-foot"><span id="next-count">See this week's launches</span><span aria-hidden="true">→</span></a>
-    </div>
     <p class="week-local" id="week-local" hidden></p>
     <p class="week-promise"><b>No paid placement. Ever.</b> Every launch is free to enter, and nobody can buy a spot, a rank or a vote.</p>
   </section>
@@ -634,7 +583,48 @@ html .vote,html .cf{font-variant-numeric:tabular-nums}
     </ul>
   </section>
 
-  <section class="how" id="makers" aria-label="How launching works">
+  <section class="join" id="join" aria-labelledby="join-h">
+    <div class="join-copy">
+      <span class="badge" id="join-week"><i></i><span data-week-text>Weekly launches</span></span>
+      <h2 id="join-h">Get each week's launches first.</h2>
+      <p class="join-line">Free AI tools with the catch shown, every Monday.</p>
+      <p id="join-week-line"><a href="/launches/">See this week's free AI tools</a>.</p>
+      <p>Makers: <a href="#makers">launch your tool for free below</a>.</p>
+    </div>
+    <form id="wl" class="wl" method="post" action="/api/waitlist" novalidate>
+      <input type="hidden" name="role" value="reader">
+      <label class="f" for="wl-email">Email<input id="wl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <div class="hp" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAFs-XgBfIiYO5loz" data-theme="dark" data-appearance="interaction-only"></div>
+      <div class="wl-actions"><button class="btn pri" type="submit" id="wl-btn">Get Monday's launches</button></div>
+      <p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
+      <p class="msg ok nojs-msg" id="wl-ok" role="status">You're subscribed. We'll email you each week's new launches.</p>
+      <p class="msg ok nojs-msg" id="wl-already" role="status">You're already subscribed.</p>
+      <p class="msg err nojs-msg" id="wl-bad-email" role="alert">Please enter a valid email address.</p>
+      <p class="msg err nojs-msg" id="wl-error" role="alert">Something went wrong. Please try again, or email launch@openorbia.com.</p>
+      <p class="fine">No spam. One email a week at most, and you can leave any time.</p>
+    </form>
+  </section>
+
+  <section class="mk" id="makers" aria-labelledby="mk-h">
+    <span class="badge"><i></i>For makers</span>
+    <h2 id="mk-h">Put your free AI tool in front of <em>search and AI assistants</em>.</h2>
+    <p class="mk-lede">Launch on OpenOrbia for free. Your tool gets a permanent page with its free facts checked against your docs, and a direct link to your site or repo.</p>
+    <form class="mk-form" action="/submit/" method="get">
+      <label class="sr" for="mk-url">Your tool's website or repo</label>
+      <input id="mk-url" name="url" type="url" inputmode="url" required maxlength="300" placeholder="https://yourtool.com" autocomplete="url">
+      <button class="btn pri" type="submit">Launch your tool for free →</button>
+    </form>
+    <ul class="mk-ticks">
+      <li>Free to launch, and <a href="/how-voting-works/">nobody can buy a spot</a></li>
+      <li>A direct, followed link to your site</li>
+      <li>Readable by AI: <a href="/llms.txt">llms.txt</a>, a <a href="/developers/">public API</a> and an <a href="/developers/#mcp">MCP server</a></li>
+    </ul>
+    <p class="mk-more">Want more reach after your launch? <a href="/directories/">Launch everywhere →</a></p>
+    <p class="mk-where">Your page is published to the <a href="/sitemap.xml">sitemap</a> for Google and Bing, to AI assistants that use our MCP server, and to the <a href="/feeds/">RSS and JSON feeds</a>.</p>
+  </section>
+
+  <section class="how" id="how-launching" aria-label="How launching works">
     <div><span class="n">01</span><b>Launch for free</b><span>Submit your tool and get a permanent page and a backlink.</span></div>
     <div><span class="n">02</span><b>Get upvoted</b><span>The community ranks each week's launches. Every launch gets a badge. The week's top three lead the results.</span></div>
     <div><span class="n">03</span><b>Get found</b><span>Reach people looking for free AI tools for productivity, automation, careers and security.</span></div>
@@ -658,6 +648,14 @@ Quote the pages, and say clearly when something isn't stated there.</p></details
   </section>
 
 </main>
+<div class="orbit-clock" id="orbit-clock" hidden>
+  <a class="oc-link" href="/launches/" aria-label="Next launch countdown: see this week's launches">
+    <span class="oc-orbit" aria-hidden="true"><span class="oc-moon"></span></span>
+    <span class="oc-k">Next launch</span>
+    <span class="oc-t" id="oc-time" aria-hidden="true">--:--:--</span>
+  </a>
+  <button type="button" class="oc-x" id="oc-x" aria-label="Hide the countdown">×</button>
+</div>
 
 <footer><div class="wrap">
 <div class="sf-top">
@@ -680,8 +678,8 @@ Quote the pages, and say clearly when something isn't stated there.</p></details
 </div>
 </div></footer>
 
-<script src="/assets/home.js?v=84cbb62c3f" defer></script>
-<script src="/assets/local-time.js?v=ed13ca6095" defer></script>
+<script src="/assets/home.js?v=ff1f8adb31" defer></script>
+<script src="/assets/local-time.js?v=5e947c9ba7" defer></script>
 <script src="/assets/winners.js?v=ec6a70bc46" defer></script>
 <script src="/assets/turnstile.js?v=0d9f5761a8" defer></script>
 <script src="/assets/launch.js?v=094323cd12" defer></script>
