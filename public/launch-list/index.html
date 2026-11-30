@@ -59,6 +59,8 @@ a{color:var(--blue-l)}
 ::placeholder{color:var(--muted);opacity:1}
 :focus-visible{outline:2px solid var(--blue-l);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+/* wide windows: the page uses the whole window, with a margin that grows from 24px to 72px (the homepage has the same rule) */
+@media (width>=1240px){.wrap{max-width:none;padding-left:clamp(24px,3vw,72px);padding-right:clamp(24px,3vw,72px)}}
 header{padding-block:22px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 22px/1 var(--wordmark);letter-spacing:-.03em}
 .brand svg{width:38px;height:38px}
