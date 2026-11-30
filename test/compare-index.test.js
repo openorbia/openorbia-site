@@ -25,10 +25,10 @@ test('every topic the filter offers is a topic some tool has, and every topic ha
   assert.ok(MAX_PICKED >= 2);
 });
 
-test('the compare rows are the same for the browser and the server: eight rows, a gap says Not confirmed', () => {
+test('the compare rows are the same for the browser and the server: nine rows, a gap says Not confirmed', () => {
   for (const t of TOOLS) {
     const rows = compareRows(t);
-    assert.equal(rows.length, 8, t.slug);
+    assert.equal(rows.length, 9, t.slug);
     for (const [, v] of rows) assert.ok(v && v.length, t.slug);
   }
 });

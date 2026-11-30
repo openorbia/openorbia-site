@@ -69,13 +69,23 @@ export const ROWS = [
 ["Agentic Security","msoedov/agentic_security","Scan your AI app or LLM endpoint with jailbreak and prompt-injection test datasets.","sec","os","Apache-2.0",1,0,{freeTier:"Free & open source (Apache 2.0); no SaaS, no account",cardRequired:"no",dataLocation:"Runs on your computer",setup:"Install & self-host",catch:"Needs Python 3.15+. Scanning a paid API costs one call per prompt; test datasets download from Hugging Face",paidDeps:{level:"optional",what:"None for the built-in mock or a local model; scanning a paid API bills per prompt"},task:"Scan your own AI app or model endpoint for jailbreaks and prompt injection",level:"basic",sources:["https://github.com/msoedov/agentic_security#readme","https://github.com/msoedov/agentic_security/blob/main/docs/cli.md"],lastChecked:"2026-11-19"}]
 ];
 
-// A row as an object. `website` is empty until we record one; pages only show a website link when it is set.
+// The tool's own website, only where we have checked it: it is the "homepage" the maintainers set on the tool's GitHub repo, the README
+// links to it, and it answered with HTTP 200 on 2026-11-30. A tool not listed here has no website we have verified, and its link stays
+// its GitHub repo (PurpleLlama sets no homepage; Krita AI Diffusion's homepage is the maker's paid cloud service, so we link the repo;
+// SOC Range is the founder's own tool and its repo is its home).
+export const WEBSITES = {
+  anythingllm: 'https://anythingllm.com', ollama: 'https://ollama.com', activepieces: 'https://www.activepieces.com',
+  meetily: 'https://meetily.ai', jan: 'https://www.jan.ai/', comfyui: 'https://www.comfy.org/', invokeai: 'https://invoke.ai/',
+  buzz: 'https://chidiwilliams.github.io/buzz/', 'reactive-resume': 'https://rxresu.me', aisoc: 'https://beenuar.github.io/AiSOC/',
+};
+
+// A row as an object. `website` is empty unless the tool is in WEBSITES; pages only show a website link when it is set.
 export function toTool(row) {
   const [name, repo, description, category, badge, license, localAI, founder, facts] = row;
   return {
     slug: slugOf(name), name, repo, description, category, badge, license,
     localAI: !!localAI, founder: !!founder, facts: facts || {},
-    github: `https://github.com/${repo}`, website: '',
+    github: `https://github.com/${repo}`, website: WEBSITES[slugOf(name)] || '',
     // the organization's logo in public/logos/ (scripts/fetch-logos.mjs), or '' for the letter tile
     logo: Object.hasOwn(LOGOS, slugOf(name)) ? LOGOS[slugOf(name)] : '',
   };

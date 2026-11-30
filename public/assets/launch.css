@@ -711,3 +711,12 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .cmpx-table th,.cmpx-table td{vertical-align:top;text-align:left;padding:10px 12px;border-top:1px solid var(--line)}
 .cmpx-table tbody th{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-l);white-space:nowrap}
 #cmpx-table{overflow-x:auto}
+.tg.opt{color:#ffd166;border-color:rgba(255,209,102,.45);background:rgba(255,209,102,.07);font-weight:700}
+
+/* Before you launch (tool pages) */
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.bl div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.bl dt{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-l)}
+.bl dd{margin:4px 0 0}
+.bl-go{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.cmpx-table td .btn{white-space:nowrap}

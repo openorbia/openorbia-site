@@ -40,12 +40,12 @@ test('one row per tool per Pacific day', async () => {
   ]);
 });
 
-test('every tool has a /go/ target: its repo', async () => {
+test('every tool has a /go/ target: its verified website, or else its repo', async () => {
   for (const [i, t] of TOOLS.entries()) {
     const res = await go(t.slug, { headers: { 'cf-connecting-ip': `198.51.100.${i + 1}` } });   // a different visitor each time: one visitor is limited to 30 a minute
     assert.equal(res.status, 302, t.slug);
-    assert.equal(res.headers.get('location'), `https://github.com/${t.repo}`, t.slug);
-    assert.equal(destination(t), t.github);
+    assert.equal(res.headers.get('location'), t.website || `https://github.com/${t.repo}`, t.slug);
+    assert.equal(destination(t), t.website || t.github);
   }
   assert.equal(rows().length, TOOLS.length);
   assert.ok(rows().every(r => r.count === 1));
@@ -83,7 +83,7 @@ test('an unknown or malformed slug is a 404 and counts nothing', async () => {
 test('HEAD requests (link checkers, previews) are sent on without being counted', async () => {
   const res = await go('meetily', { method: 'HEAD' });
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get('location'), 'https://github.com/Zackriya-Solutions/meetily');
+  assert.equal(res.headers.get('location'), 'https://meetily.ai');
   assert.deepEqual(rows(), []);
 });
 
@@ -93,7 +93,7 @@ test('counting never gets in the way of the link: no database, or a failing one,
   for (const e of [{}, { DB: db }, { DB: failing, VOTE_SECRET: SECRET }, { DB: failingWrite, VOTE_SECRET: SECRET }]) {
     const res = await go('meetily', { e });
     assert.equal(res.status, 302);
-    assert.equal(res.headers.get('location'), 'https://github.com/Zackriya-Solutions/meetily');
+    assert.equal(res.headers.get('location'), 'https://meetily.ai');
   }
 });
 

@@ -113,7 +113,7 @@ test('tags: local AI, the founder label and the "Not confirmed" note appear only
     assert.equal(html.includes("Built by Khaja Syed, OpenOrbia's founder") || html.includes('Built by Khaja Syed, OpenOrbia&#39;s founder'), t.founder, `${t.name}: founder label`);
     assert.equal(textOf(html).includes('"Not confirmed" means'), t.facts.cardRequired === 'unknown', `${t.name}: Not confirmed note`);
     assert.equal(/Card required\s*<\/dt>\s*<dd>Not confirmed/.test(html), t.facts.cardRequired === 'unknown');
-    assert.ok(!html.includes('Visit website'), `${t.name}: no website is recorded, so no website link`);
+    assert.equal(html.includes('Visit website'), !!t.website, `${t.name}: a website link only where a verified website is recorded`);
   }
   assert.deepEqual(TOOLS.filter(t => t.founder).map(t => t.name), ['SOC Range']);
   assert.ok(textOf(renderTool(toolBySlug('soc-range'))).includes('kept off the Launch Week leaderboard'));

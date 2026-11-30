@@ -87,7 +87,29 @@ export const NEEDS_PAID_LABEL = 'Needs paid service';
 // The green "Free" tag on cards: every tool that does not need a paid service to work (the rest carry NEEDS_PAID_LABEL). Paid
 // upgrades are fine and go in the catch; tools whose free part runs out are on /free-to-try/ instead (lib/free-to-try.js).
 export const FREE_LABEL = 'Free';
-export const freeTag = facts => (needsPaidService(facts) ? '' : `<span class="tg free">${FREE_LABEL}</span>`);
+export const OPTIONAL_PAID_LABEL = 'Free, optional paid parts';
+
+// The three access levels, worked out from paidDeps.level in the tool's own facts (read from its official docs) and nothing else:
+//   none     -> "free":     nothing in the docs needs paying for
+//   optional -> "optional": free to use, with a paid add-on or a paid cloud part the docs say is optional
+//   required -> "paid":     the core function needs a paid service (NEEDS_PAID_LABEL)
+// A tool with no paidDeps has no level: nothing is assumed, and the label says "Not confirmed" where one is needed.
+export const ACCESS_LEVELS = { none: 'free', optional: 'optional', required: 'paid' };
+export const ACCESS_LABELS = { free: FREE_LABEL, optional: OPTIONAL_PAID_LABEL, paid: NEEDS_PAID_LABEL };
+export const accessLevel = facts => {
+  const p = facts && typeof facts === 'object' ? facts.paidDeps : null;
+  return p && Object.hasOwn(ACCESS_LEVELS, p.level) ? ACCESS_LEVELS[p.level] : '';
+};
+export const accessLabel = facts => ACCESS_LABELS[accessLevel(facts)] || '';
+
+// The tag on cards and pages. A listing with no paidDeps keeps the plain green "Free" tag it always had (every Launch Week launch is free
+// by the program's rules), so this changes nothing for them. A "paid" tool gets its tag from the callers (NEEDS_PAID_LABEL), not here.
+export const freeTag = facts => {
+  const level = accessLevel(facts);
+  if (level === 'paid') return '';
+  if (level === 'optional') return `<span class="tg opt">${OPTIONAL_PAID_LABEL}</span>`;
+  return `<span class="tg free">${FREE_LABEL}</span>`;
+};
 export const needsPaidService = facts => !!facts && typeof facts === 'object' && !!facts.paidDeps && facts.paidDeps.level === 'required';
 
 // -> '' (nothing known) or "None", "Optional: Ollama (free) or your own OpenAI key", "Required: Paid Claude plan or API credits"
