@@ -90,3 +90,15 @@ test('the Next launch countdown stays in the header row, beside Submit a tool (a
   assert.ok(!HEADER_CSS_TEXT.includes(rule), 'lib/header.js');
   for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(!readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes(rule), f);
 });
+
+test('on wide screens the Next launch time is plain text above the winners in the right-hand column (the header box and the floating clock step aside); narrow screens keep the header pill', () => {
+  const rail = home.slice(home.indexOf('<aside class="rail"'), home.indexOf('</aside>'));
+  assert.ok(rail.indexOf('id="week"') < rail.indexOf('data-nl-line') && rail.indexOf('data-nl-line') < rail.indexOf('id="winners"'), 'this week, then the Next launch line, then the winners');
+  assert.ok(rail.includes('data-nl-time') && /Next launch/.test(rail));
+  assert.ok(home.includes('.rail-next{display:none}'), 'hidden unless the wide-screen rules show it');
+  assert.ok(!/\.rail \.week,#nl-pill|\.rail \.week,\.orbit-clock/.test(home), "this week's launches are not hidden by the pill rule");
+  assert.ok(home.includes('#nl-pill,.orbit-clock{display:none}\n.rail-next:not([hidden]){display:flex}'), 'wide screens: no header box, no floating clock');
+  assert.ok(script.includes('[data-nl-time]') || file('public/assets/nav.js').includes('[data-nl-time]'));
+  const nav = file('public/assets/nav.js');
+  assert.ok(nav.includes("querySelectorAll('[data-nl-time]')") && nav.includes("querySelectorAll('[data-nl-line]')"), 'nav.js ticks it with the pill and hides it once the week opens');
+});

@@ -75,10 +75,13 @@
   let lastMin = -1;
   const step = () => {
     const ms = opens - Date.now();
-    if (ms <= 0) { pill.hidden = true; return false; }
+    if (ms <= 0) { pill.hidden = true; for (const line of document.querySelectorAll('[data-nl-line]')) line.hidden = true; return false; }
     const s = Math.floor(ms / 1e3), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     const sec = document.createElement('b'); sec.textContent = two(s % 60);
     out.replaceChildren((d ? d + 'd ' : '') + two(h) + ':' + two(m) + ':', sec);
+    // the same time as plain text in the homepage's right-hand column (data-nl-time), shown only while there is a time to show
+    for (const line of document.querySelectorAll('[data-nl-line]')) line.hidden = false;
+    for (const t of document.querySelectorAll('[data-nl-time]')) { const b = document.createElement('b'); b.textContent = two(s % 60); t.replaceChildren((d ? d + 'd ' : '') + two(h) + ':' + two(m) + ':', b); }
     const mins = Math.floor(ms / 6e4);
     if (mins !== lastMin) { lastMin = mins; pill.setAttribute('aria-label', 'Next launch in ' + (d ? d + ' days ' : '') + h + ' hours ' + m + ' minutes: see this week’s launches'); }
     return true;

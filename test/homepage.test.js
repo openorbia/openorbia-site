@@ -102,12 +102,12 @@ test('the hero: the same headline, the new lede, "Explore free tools" and "Find 
 
 // changed 2026-11-29 (founder): one box per audience, in order. Visitors first (this week, search, featured, first results,
 // categories), then the readers' signup, then the makers' box and how launching works, then Ask AI.
-test('the sections come in order: hero, this week (the launch feed), search, the Discover/Compare/Get it path, featured tools, first results, categories, signup, for makers, how launching works, Ask AI; none is empty', () => {
+test('the sections come in order: hero, search, the Discover/Compare/Get it path, featured tools, first results, this week, categories, signup, for makers, how launching works, Ask AI; none is empty', () => {
   const at = s => { const i = home.indexOf(s); assert.ok(i > 0, s); return i; };
-  const order = [at('<section class="hero">'), at('<section class="week" id="week"'), at('<section class="hsearch"'), at('<section class="path"'), at('<section class="featured"'), at('<section class="frs-sec"'), at('<section class="cats"'), at('<section class="join" id="join"'), at('<section class="mk" id="makers"'), at('<section class="how"'), at('<section class="askai"')];
+  const order = [at('<section class="hero">'), at('<section class="hsearch"'), at('<section class="path"'), at('<section class="featured"'), at('<section class="frs-sec"'), at('<section class="week" id="week"'), at('<section class="cats"'), at('<section class="join" id="join"'), at('<section class="mk" id="makers"'), at('<section class="how"'), at('<section class="askai"')];
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  assert.equal(home.indexOf('<section', order[0] + 10), order[1], "this week's launches come right after the hero, as the feed");
-  const path = home.slice(order[3], home.indexOf('</section>', order[3]));
+  assert.equal(home.indexOf('<section', order[0] + 10), order[1], 'search comes right after the hero');
+  const path = home.slice(order[2], home.indexOf('</section>', order[2]));
   for (const href of ['/launch-list/', '/compare/', '/how-we-check/']) assert.ok(path.includes(`href="${href}"`), href);
   assert.ok(/Discover/.test(path) && /Compare/.test(path) && /Get it/.test(path));
   assert.ok(!/utm_|affiliate|sponsor/i.test(path));
@@ -191,13 +191,12 @@ test('the "For makers" box sends the link to /submit/, sits after the signup, an
   assert.ok(js.includes("q.get('url')") && js.includes("form.dataset.kind === 'submit'"), '/submit/ fills the link from ?url=');
 });
 
-test('the right-hand column holds the winners and two shortcut cards (no ads, no paid placement), right after the launch feed in the page, so narrow screens read feed, winners, shortcuts', () => {
+test('Launch Week lives in a right-hand rail on wide screens: this week and the winners sit in one aside, in the same place for narrow screens', () => {
   const rail = home.slice(home.indexOf('<aside class="rail"'), home.indexOf('</aside>'));
-  assert.match(rail, /<aside class="rail" id="rail" aria-label="Winners and shortcuts">/);
-  assert.ok(rail.includes('<section class="winners" id="winners"') && !rail.includes('id="week"'), 'the launch feed is not in the column');
-  for (const href of ['/category/productivity/', '/category/automation-and-ai/', '/category/careers/', '/category/security/', '/categories/', '/request/', '/compare/']) assert.ok(rail.includes(`href="${href}"`), href);
-  assert.ok(!/sponsor|advert|premium|your ad here|affiliate|utm_/i.test(rail), 'nothing can be bought here');
-  assert.ok(home.indexOf('<section class="week" id="week"') < home.indexOf('<aside class="rail"') && home.indexOf('</aside>') < home.indexOf('<section class="hsearch"'), 'the column follows the launch feed in the page');
+  assert.match(rail, /<aside class="rail" id="rail" aria-label="Launch Week">/);
+  assert.ok(rail.includes('<section class="week" id="week"') && rail.includes('<section class="winners" id="winners"'));
+  assert.ok(rail.indexOf('id="week"') < rail.indexOf('id="winners"'), 'this week first, then the winners');
+  assert.ok(home.indexOf('<section class="frs-sec"') < home.indexOf('<aside class="rail"') && home.indexOf('</aside>') < home.indexOf('<section class="cats"'), 'on narrow screens it keeps its place between first results and categories');
   const css = home.split(String.fromCharCode(10)).filter(l => l.startsWith('@media (width>=1240px){') || l.startsWith('main.wrap>') || l.startsWith('.rail ') || l.startsWith('.wrap{max-width:none')).join(' ');
   for (const rule of ['main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px', 'main.wrap>.rail{grid-column:2;grid-row:1/span 12;position:sticky', '.wrap{max-width:none;padding-left:clamp(24px,3vw,72px);padding-right:clamp(24px,3vw,72px)}', '.hero-sky b,.hero-pad .floor{right:calc(clamp(24px,3vw,72px) + 392px)}']) assert.ok(home.includes(rule), rule);
   assert.ok(css.length > 0);
