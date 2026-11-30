@@ -191,11 +191,12 @@ test('the "For makers" box sends the link to /submit/, sits after the signup, an
   assert.ok(js.includes("q.get('url')") && js.includes("form.dataset.kind === 'submit'"), '/submit/ fills the link from ?url=');
 });
 
-test('Launch Week lives in a right-hand rail on wide screens: this week and the winners sit in one aside, in the same place for narrow screens', () => {
+test('Launch Week lives in a right-hand rail on wide screens: next week, then this week, in one aside, in the same place for narrow screens (no winners on the homepage)', () => {
   const rail = home.slice(home.indexOf('<aside class="rail"'), home.indexOf('</aside>'));
   assert.match(rail, /<aside class="rail" id="rail" aria-label="Launch Week">/);
-  assert.ok(rail.includes('<section class="week" id="week"') && rail.includes('<section class="winners" id="winners"'));
-  assert.ok(rail.indexOf('id="week"') < rail.indexOf('id="winners"'), 'this week first, then the winners');
+  assert.ok(rail.includes('<section class="nextwk" id="nextwk"') && rail.includes('<section class="week" id="week"'));
+  assert.ok(rail.indexOf('id="nextwk"') < rail.indexOf('id="week"'), "next week's launches sit above this week's");
+  assert.ok(!home.includes('id="winners"') && !home.includes('winners.js'), 'the winners are not on the homepage (they live on /hall-of-fame/)');
   assert.ok(home.indexOf('<section class="frs-sec"') < home.indexOf('<aside class="rail"') && home.indexOf('</aside>') < home.indexOf('<section class="cats"'), 'on narrow screens it keeps its place between first results and categories');
   const css = home.split(String.fromCharCode(10)).filter(l => l.startsWith('@media (width>=1240px){') || l.startsWith('main.wrap>') || l.startsWith('.rail ') || l.startsWith('.wrap{max-width:none')).join(' ');
   for (const rule of ['main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px', 'main.wrap>.rail{grid-column:2;grid-row:1/span 12;position:sticky', '.wrap{max-width:none;padding-left:clamp(24px,3vw,72px);padding-right:clamp(24px,3vw,72px)}', '.hero-sky b,.hero-pad .floor{right:calc(clamp(24px,3vw,72px) + 392px)}']) assert.ok(home.includes(rule), rule);
