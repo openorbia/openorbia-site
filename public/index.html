@@ -392,7 +392,15 @@ html:not(.nav-js) .mm:focus-within>.mm-panel{display:block}
 @media (prefers-reduced-motion:no-preference){.oc-orbit{animation:oc-spin 12s linear infinite}}
 @keyframes oc-spin{to{transform:rotate(360deg)}}
 @media (max-width:1199px){.orbit-clock{top:auto;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.oc-link{width:86px;height:86px;gap:1px}.oc-orbit{inset:-6px}.oc-moon{width:9px;height:9px;margin-left:-4.5px;top:-4.5px}.oc-k{font-size:7.5px;letter-spacing:.12em}.oc-t{font-size:13px}.oc-x{width:22px;height:22px;font-size:13px;top:-6px;right:-6px}}
-.mk-more{margin:10px 0 0;color:#c9d2ee}.mk-more a{font-weight:700}
+.mk-more{margin:10px 0 0;color:#c9d2ee}
+/* For makers: where a launch page can be found, as name pills (no other companies' logos) that shimmer one after another */
+.mk-found{margin:16px 0 6px;display:grid;gap:8px}
+.mk-found-k{margin:0;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7fe7ff}
+.mk-found-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mk-found-list li{padding:6px 13px;border:1px solid rgba(143,166,255,.35);border-radius:999px;background:linear-gradient(135deg,rgba(91,124,255,.14),rgba(160,123,255,.10));color:var(--ink);font-weight:600;font-size:14px;box-shadow:0 0 12px rgba(91,124,255,.12)}
+.mk-found-n{margin:0;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.mk-found-list li{animation:mk-shimmer 8s ease-in-out infinite;animation-delay:calc(var(--i) * 1s)}}
+@keyframes mk-shimmer{0%,12%,100%{border-color:rgba(143,166,255,.35);box-shadow:0 0 12px rgba(91,124,255,.12)}6%{border-color:rgba(127,231,255,.9);box-shadow:0 0 18px rgba(127,231,255,.55),0 0 34px rgba(160,123,255,.35)}}.mk-more a{font-weight:700}
 .winners{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:24px;margin-bottom:32px}.winners .sec-h{margin-top:0}.winners-intro{margin:0 0 12px;color:#c9d2ee;font-size:15px}.win-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.win-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(5,7,15,.45);min-width:0}.win-cat{grid-column:1/-1;font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9fb2ff}.win-names{min-width:0;overflow-wrap:anywhere;font-weight:700}.win-votes{color:var(--muted);font-size:14px;white-space:nowrap}.winners-more{margin:0;font-size:14.5px}
 .week-promise{margin:12px auto 14px;max-width:56ch;font-size:14.5px;color:#c9d2ee}.week-promise b{color:#62e3a8}
 .askai{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:24px;margin-bottom:32px}.askai h2{margin:0 0 6px;font-size:20px}.askai p{margin:0 0 12px;color:#c9d2ee}.askai-links{display:flex;flex-wrap:wrap;gap:10px}.askai-mode{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.askai-mode button{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}.askai-mode button[aria-pressed=true]{color:var(--ink);border-color:rgba(143,166,255,.55);background:rgba(143,166,255,.12)}.askai-fields{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px;margin:0 0 14px}.askai-fields label{display:grid;gap:6px;min-width:0;font-size:13px;color:var(--muted)}.askai-fields select,.askai-fields input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:15px}.askai-fields option{background:#0b1020;color:#eef2ff}.askai-mode button:focus-visible,.askai-fields select:focus-visible,.askai-fields input:focus-visible{outline:2px solid #8fa6ff;outline-offset:2px}@media (max-width:560px){.askai-fields{grid-template-columns:minmax(0,1fr)}}.askai-see{margin-top:12px;color:var(--muted);font-size:13.5px}.askai-see summary{cursor:pointer;min-height:32px}.askai .askai-see p{margin:8px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
@@ -615,13 +623,18 @@ html .vote,html .cf{font-variant-numeric:tabular-nums}
       <input id="mk-url" name="url" type="url" inputmode="url" required maxlength="300" placeholder="https://yourtool.com" autocomplete="url">
       <button class="btn pri" type="submit">Launch your tool for free →</button>
     </form>
+    <div class="mk-found">
+      <p class="mk-found-k">Your launch page is made to be found on</p>
+      <ul class="mk-found-list" aria-label="Search engines and AI assistants"><li style="--i:0">Google</li><li style="--i:1">Bing</li><li style="--i:2">ChatGPT</li><li style="--i:3">Claude</li><li style="--i:4">Perplexity</li><li style="--i:5">Gemini</li><li style="--i:6">Copilot</li><li style="--i:7">Grok</li></ul>
+      <p class="mk-found-n">Indexed through our <a href="/sitemap.xml">sitemap</a>, readable by AI through <a href="/llms.txt">llms.txt</a> and our <a href="/developers/#mcp">MCP server</a>. We don't control their results.</p>
+    </div>
     <ul class="mk-ticks">
       <li>Free to launch, and <a href="/how-voting-works/">nobody can buy a spot</a></li>
       <li>A direct, followed link to your site</li>
       <li>Readable by AI: <a href="/llms.txt">llms.txt</a>, a <a href="/developers/">public API</a> and an <a href="/developers/#mcp">MCP server</a></li>
     </ul>
     <p class="mk-more">Want more reach after your launch? <a href="/directories/">Launch everywhere →</a></p>
-    <p class="mk-where">Your page is published to the <a href="/sitemap.xml">sitemap</a> for Google and Bing, to AI assistants that use our MCP server, and to the <a href="/feeds/">RSS and JSON feeds</a>.</p>
+    <p class="mk-where">Your page also goes out in our <a href="/feeds/">RSS and JSON feeds</a>.</p>
   </section>
 
   <section class="how" id="how-launching" aria-label="How launching works">
