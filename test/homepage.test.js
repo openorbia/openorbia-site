@@ -197,9 +197,11 @@ test('Launch Week lives in a right-hand rail on wide screens: this week and the 
   assert.ok(rail.includes('<section class="week" id="week"') && rail.includes('<section class="winners" id="winners"'));
   assert.ok(rail.indexOf('id="week"') < rail.indexOf('id="winners"'), 'this week first, then the winners');
   assert.ok(home.indexOf('<section class="frs-sec"') < home.indexOf('<aside class="rail"') && home.indexOf('</aside>') < home.indexOf('<section class="cats"'), 'on narrow screens it keeps its place between first results and categories');
-  const css = home.split(String.fromCharCode(10)).filter(l => l.startsWith('@media (width>=1240px){') || l.startsWith('main.wrap>') || l.startsWith('.rail ') || l.startsWith('.wrap{max-width:1360px}')).join(' ');
-  for (const rule of ['main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px', 'main.wrap>.rail{grid-column:2;grid-row:2/span 5;position:sticky', '.wrap{max-width:1360px}', '.hero-sky b,.hero-pad .floor{right:calc(50vw - 288px)}']) assert.ok(home.includes(rule), rule);
+  const css = home.split(String.fromCharCode(10)).filter(l => l.startsWith('@media (width>=1240px){') || l.startsWith('main.wrap>') || l.startsWith('.rail ') || l.startsWith('.wrap{max-width:none')).join(' ');
+  for (const rule of ['main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px', 'main.wrap>.rail{grid-column:2;grid-row:1/span 12;position:sticky', '.wrap{max-width:none;padding-left:clamp(24px,3vw,72px);padding-right:clamp(24px,3vw,72px)}', '.hero-sky b,.hero-pad .floor{right:calc(clamp(24px,3vw,72px) + 392px)}']) assert.ok(home.includes(rule), rule);
   assert.ok(css.length > 0);
   assert.ok(!home.includes('main.wrap>.hero,'), 'the hero stays in the main column, so the orbit rings cannot reach past the window edge');
+  assert.ok(!/max-width:1[0-9]{3}px\}/.test(home.slice(home.indexOf('@media (width>=1240px){'), home.indexOf('@media (width>=1240px){') + 400)), 'on wide screens the page is not held to a fixed-width column');
+  assert.ok(home.includes('main.wrap>.hero{padding-right:100px}'), 'and keeps 100px clear on its right, so the rings stay out of the rail');
   assert.ok(!home.includes('.pstep'), 'the path band does not reuse the podium class');
 });
