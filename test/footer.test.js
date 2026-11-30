@@ -23,13 +23,12 @@ test('the static pages carry exactly the shared footer, and the server-rendered 
   for (const [name, html] of Object.entries(server)) assert.equal(footerOf(html), footerHtml(new Date().getFullYear()), name);
 });
 
-test('the bottom bar has three parts: copyright and the founder credit (linked to his LinkedIn), Privacy / Security / Contact, and three icons', () => {
+test('the bottom bar has three parts: the copyright (no founder credit), Privacy / Security / Contact, and three icons', () => {
   const html = footerHtml(2026);
   const left = html.match(/<div class="sf-l">(.*?)<\/div>/s)[1];
-  // changed 2026-11-19: the founder asked for his name to link to his LinkedIn profile; it is the only personal profile linked
-  assert.equal(left, '<span>© 2026 OpenOrbia. All rights reserved.</span><a class="sf-founder" href="https://www.linkedin.com/in/khaja-syed-185a03234" rel="me noopener" target="_blank">Founded by Khaja Syed</a>');
-  assert.ok(!html.includes('Built by Khaja Syed'));
-  assert.deepEqual([...html.matchAll(/linkedin\.com\/in\/[^"]+/g)].map(m => m[0]), ['linkedin.com/in/khaja-syed-185a03234'], 'only the founder profile');
+  // changed 2026-11-30: the founder asked for "Founded by Khaja Syed" to come out of the footer (it stays on the About page)
+  assert.equal(left, '<span>© 2026 OpenOrbia. All rights reserved.</span>');
+  assert.ok(!html.includes('Khaja') && !html.includes('founder') && !/linkedin\.com\/in\//.test(html), 'no personal credit or profile in the footer');
   const middle = html.match(/<nav class="sf-m" aria-label="Footer">(.*?)<\/nav>/s)[1];
   const links = [...middle.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
   assert.deepEqual(links, [['/privacy/', 'Privacy'], ['/security/', 'Security'], ['/contact/', 'Contact']]);
@@ -125,4 +124,14 @@ test('every other link in the footer site map goes to a real page, and the conta
 test('the homepage has no numbers strip (45 tools / 43 run free / 0 paid / newest check)', () => {
   const home = file('public/index.html');
   assert.ok(!home.includes('facts-strip') && !home.includes('class="stats"') && !home.includes('stats:start'));
+});
+
+test('the footer is compact: one row of popular pages is always shown, and the full site map folds away behind "All site links"', () => {
+  const html = footerHtml(2026);
+  const quick = html.match(/<nav class="sf-quick" aria-label="Popular pages">(.*?)<\/nav>/s)[1];
+  const links = [...quick.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => m[1]);
+  assert.deepEqual(links, ['/category/productivity/', '/category/automation-and-ai/', '/category/careers/', '/category/security/', '/compare/', '/launches/', '/makers/', '/faq/']);
+  assert.match(html, /<details class="sf-more"><summary>All site links<\/summary>\s*<nav class="sf-map"/, 'the site map is inside the fold');
+  assert.ok(!html.includes('<details class="sf-more" open'), 'closed until opened');
+  assert.match(FOOTER_CSS, /\.sf-quick\{display:flex;flex-wrap:wrap/);
 });
