@@ -25,7 +25,8 @@ test('the markup: hidden until the script runs, a link to the launches, a close 
   assert.ok(home.includes('<div class="orbit-clock" id="orbit-clock" hidden>'));
   assert.ok(home.includes('<a class="oc-link" href="/launches/" aria-label="Next launch countdown: see this week\'s launches">'));
   assert.ok(home.includes('<button type="button" class="oc-x" id="oc-x" aria-label="Hide the countdown">×</button>'));
-  assert.ok(home.includes('@media (max-width:1199px){.orbit-clock{display:none}}'), 'only where there is room beside the content');
+  // changed 2026-11-29 (founder): phones and smaller screens get a small clock at the bottom right instead of none
+  assert.ok(home.includes('@media (max-width:1199px){.orbit-clock{top:auto;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.oc-link{width:86px;height:86px;'), 'small, bottom right, on narrower screens');
   assert.ok(home.includes('.orbit-clock{position:fixed;right:max(24px,env(safe-area-inset-right));top:150px;'), 'top right, under the header');
   const week = home.slice(home.indexOf('<section class="week"'), home.indexOf('</section>', home.indexOf('<section class="week"')));
   assert.ok(week.includes('<p class="week-next" id="next-launch" role="timer" aria-live="off" hidden></p>'));
