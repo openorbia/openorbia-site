@@ -7,6 +7,7 @@ Source for https://openorbia.com: a static site in `public/`, Cloudflare Pages F
 - `/launch-list/` the Launch List
 - `/launches/` this week's leaderboard (a countdown before launch day) and `/launch/<slug>/` one page per launch
 - `/api/launches` (JSON for the homepage), `/api/vote` (upvotes), `/api/waitlist`
+- `/admin/` and `/api/admin/` the admin dashboard, for allowlisted admins only (see Admin dashboard below)
 
 ## Deploy
 The site is deployed with wrangler (direct upload); the Cloudflare project is not connected to Git. GitHub Actions runs it (`.github/workflows/`):
@@ -85,3 +86,25 @@ Every Monday, `.github/workflows/source-check.yml` re-reads all official pages c
 ## See signups
 D1 → openorbia-db → Console:
 SELECT * FROM waitlist ORDER BY created_at DESC;
+
+## Admin dashboard
+`/admin/` shows launches, rankings, vote records, voting analytics, administrative vote adjustments and the audit log. The page is `lib/admin-page.js` with `public/assets/admin.js` and `admin.css`; the API is `/api/admin/*` (`lib/admin-api.js`).
+
+**Who can get in.** Every admin request is checked on the server (`lib/admin-auth.js`): the Cloudflare Access token in the `Cf-Access-Jwt-Assertion` header must have a valid RS256 signature from your Access team, the right audience and issuer, and must not be expired, and its email must be on the `ADMIN_EMAILS` allowlist. If any setting is missing, nobody gets in. So a route that Access doesn't cover by mistake is still closed.
+
+**Votes stay honest.** Visitor votes are never inserted, changed or deleted by the admin area, and the public pages still count the `votes` table only. An adjustment is a separate row in `vote_adjustments` with a required reason (10 to 500 characters), the admin's email and a time. Each one is logged in `admin_audit_log` in the same transaction. Mistakes are undone by marking the row reverted, with its own reason, and never by deleting it. The dashboard shows visitor votes, adjustments and the combined figure side by side. Adjustments don't appear on public pages.
+
+**One-time setup** (in the Cloudflare dashboard; nothing here is a secret, but keep the admin emails out of this public repository):
+1. Zero Trust → Access → Applications → add a self-hosted application covering `openorbia.com/admin` and `openorbia.com/api/admin`. To try it on previews, also cover `*.openorbia.pages.dev/admin` and `*.openorbia.pages.dev/api/admin`. Add a policy that allows only the admin emails. Docs: [Self-hosted public application](https://developers.cloudflare.com/cloudflare-one/applications/configure-apps/self-hosted-public-app/).
+2. Copy the application's **Application Audience (AUD) tag** and your team domain (`<team>.cloudflareaccess.com`). Docs: [Validate JWTs](https://developers.cloudflare.com/cloudflare-one/identity/authorization-cookie/validating-json/).
+3. Workers & Pages → openorbia → Settings → Variables and Secrets, for **Production** and again for **Preview**: `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `ADMIN_EMAILS` (comma-separated). Never set `ADMIN_DEV_EMAIL` there. Docs: [Pages environment variables](https://developers.cloudflare.com/pages/functions/bindings/#environment-variables).
+4. Create the two new tables, on the preview database first, then on the live one once it is approved. The migrations only add tables and indexes:
+
+       npm run db:migrate:preview
+       npm run db:migrate:remote
+
+   They must run before the code that uses them is deployed. Until they run, the admin pages answer with an error, and the public site is unaffected.
+
+**Locally:** add `ADMIN_EMAILS=you@example.test` and `ADMIN_DEV_EMAIL=you@example.test` to `.dev.vars`, then `npm run db:migrate:local` and `npm run dev`, and open http://127.0.0.1:8788/admin/. `ADMIN_DEV_EMAIL` only works when the request is to localhost.
+
+**Suspicious-pattern checks** (Voting analytics): bursts of 5 or more votes for one launch within a minute, launches with 10 or more votes that got at least half of them in one hour, voter hashes that upvoted most of a week's launches, votes stored outside the voting window, and duplicate rows (which the primary key prevents). The voter hash is a week-salted HMAC and no IP is stored, so these checks point at things to review by hand. They prove nothing on their own, and nothing is removed automatically (see How voting works).

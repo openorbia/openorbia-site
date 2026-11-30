@@ -98,3 +98,30 @@ CREATE TABLE IF NOT EXISTS requests (
   status       TEXT NOT NULL DEFAULT 'new',
   created_at   TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Admin vote adjustments (/admin/, lib/admin-api.js). Kept apart from votes on purpose: visitor votes are never inserted, changed or
+-- deleted by an admin, and the public pages keep counting the votes table only. Every row says who made it, when and why. A mistake is
+-- undone by marking the row reverted (with its own reason), never by deleting it. No foreign key, so the record outlives a launch.
+CREATE TABLE IF NOT EXISTS vote_adjustments (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  launch_slug   TEXT NOT NULL,
+  delta         INTEGER NOT NULL CHECK (delta <> 0 AND delta BETWEEN -1000 AND 1000),
+  reason        TEXT NOT NULL CHECK (length(trim(reason)) >= 10),
+  admin_email   TEXT NOT NULL,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  reverted_at   TEXT,
+  reverted_by   TEXT,
+  revert_reason TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_vote_adjustments_slug ON vote_adjustments(launch_slug);
+
+-- Everything an admin changes, append-only: adjustments made and reverted. details is JSON.
+CREATE TABLE IF NOT EXISTS admin_audit_log (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  admin_email TEXT NOT NULL,
+  action      TEXT NOT NULL,
+  target      TEXT NOT NULL DEFAULT '',
+  details     TEXT NOT NULL DEFAULT '{}',
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_admin_audit_created ON admin_audit_log(created_at);
