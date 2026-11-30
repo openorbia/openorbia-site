@@ -11,6 +11,39 @@ export function view(rows, { cat = 'all', q = '', page = 1 } = {}) {
   return { shown: hits.slice((p - 1) * PER_PAGE, p * PER_PAGE), total: hits.length, pages, page: p };
 }
 
+// milliseconds left -> "32d 04h 12m", or '' once it's over
+export function countdown(ms) {
+  if (!(ms > 0)) return '';
+  const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+  const two = n => String(n).padStart(2, '0');
+  return d > 0 ? `${d}d ${two(h)}h ${two(mm)}m` : `${two(h)}h ${two(mm)}m`;
+}
+
+if (typeof document !== 'undefined') {
+  // the launch code card: a live countdown and a copy button
+  const left = document.getElementById('dir-countdown');
+  if (left) {
+    const ends = Number(left.dataset.ends);
+    const tick = () => {
+      const t = countdown(ends - Date.now());
+      left.textContent = t ? ` · ${t} left` : '';
+      left.hidden = !t;
+      if (!t) document.querySelector('.dir-promo')?.remove();
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
+  const copy = document.getElementById('dir-copy');
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(copy.dataset.code); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Select and copy'; }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
+    });
+  }
+}
+
 if (typeof document !== 'undefined') {
   const trs = [...document.querySelectorAll('.dir-table tbody tr')];
   const tabs = document.querySelector('.dir-tabs');
