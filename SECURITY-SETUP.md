@@ -23,7 +23,7 @@ Use only the OpenOrbia accounts (the openorbia GitHub account and the personal C
 
 ## 3. GitHub environments (deploy approvals)
 - [ ] Settings → Environments → New environment `production`:
-  - Required reviewers: **openorbia** (you). Nothing reaches openorbia.com until you click Approve.
+  - Required reviewers are not available on this private repository's plan, so the gate is in the workflow instead: the Deploy workflow has no push trigger and production runs only when you start it by hand on main (README.md, "Deploy to production"). If the plan ever changes, add **openorbia** or a second account as a required reviewer as well.
   - Deployment branches and tags: **Selected branches → main** only.
 - [ ] Settings → Environments → New environment `preview` (no reviewers needed).
 

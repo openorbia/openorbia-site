@@ -3,7 +3,8 @@
 #
 #   Actions -> Seed launches -> Run workflow (on main)
 #
-# It waits for the founder's approval in the "production" environment, like a production deploy, and checks the data first (tests,
+# It runs only when the founder starts it by hand, like the production deploy (the "production" environment has no required
+# reviewer), and checks the data first (tests,
 # seed:check, the launch preflight). Re-seeding updates entries in place and never touches votes. "prune" also deletes launches that
 # are no longer in the file, but only ones with no votes whose week has not started; it never deletes a vote. Off unless chosen.
 # Needs CLOUDFLARE_API_TOKEN to have Account -> D1 -> Edit as well as Cloudflare Pages -> Edit (SECURITY-SETUP.md, section 2).
