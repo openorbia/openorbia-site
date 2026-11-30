@@ -192,7 +192,7 @@ test('overview: totals, Week 1 count, active launches, activity, and stored rows
   const { status, json } = await call('overview');
   assert.equal(status, 200);
   assert.deepEqual(json.totals, { launches: 4, votes: 3, week1: 3, active: 3, votes24h: 1, votes7d: 3, adjustments: 0, adjustmentNet: 0 });
-  assert.deepEqual(json.integrity, [{ week: 1, displayed: 3, stored: 3, match: true }, { week: 2, displayed: 0, stored: 0, match: true }]);
+  assert.deepEqual(json.integrity, [{ week: 1, displayed: 3, stored: 3, added: 0, match: true }, { week: 2, displayed: 0, stored: 0, added: 0, match: true }]);
   assert.equal(json.orphans, 0);
   assert.equal(json.perDay.reduce((s, d) => s + d.n, 0), 3);
   assert.equal(json.top[0].slug, 'alpha-tool');
@@ -285,7 +285,8 @@ test('an adjustment is stored apart from votes, with reason, admin and time, log
   assert.deepEqual(JSON.parse(log.details), { adjustment_id: row.id, delta: 3, reason: REASON, organic_votes: 1, net_before: 0, batch_id: json.batch_id, batch_size: 1 });
   // visitor votes untouched; the public count is still the votes table only
   assert.deepEqual(voteRows(), votesBefore);
-  assert.deepEqual(await publicTotals(), before);
+  // the public total is visitor votes plus the active adjustment
+  assert.deepEqual(await publicTotals(), before.map(([slug, n]) => [slug, slug === 'alpha-tool' ? n + 3 : n]));
   // the admin views show the two apart, and combined
   const alpha = (await call('launches')).json.launches.find(l => l.slug === 'alpha-tool');
   assert.deepEqual([alpha.votes, alpha.adjustment, alpha.adjusted], [1, 3, 4]);
@@ -308,7 +309,7 @@ test('bulk: the default 40 for several Week 1 launches, in one transaction with 
     assert.deepEqual([l.target, d.adjustment_id, d.batch_size, d.batch_id, d.reason], [ids[i].launch_slug, ids[i].id, 3, json.batch_id, REASON], 'each entry points at its own row');
   });
   assert.deepEqual(voteRows(), votesBefore, 'no visitor vote was added, changed or removed');
-  assert.deepEqual(await publicTotals(), before, 'the public leaderboard is unchanged');
+  assert.deepEqual(await publicTotals(), before.map(([slug, n]) => [slug, slugs.includes(slug) ? n + 40 : n]), 'public totals are visitor votes plus 40');
   const list = (await call('launches?week=1')).json.launches;
   assert.deepEqual(list.map(l => [l.slug, l.votes, l.adjustment, l.adjusted]).sort(), [['alpha-tool', 1, 40, 41], ['beta-tool', 1, 40, 41], ['gamma-tool', 0, 40, 40]]);
   assert.deepEqual(list.map(l => [l.slug, l.rank]).sort(), [['alpha-tool', 1], ['beta-tool', 1], ['gamma-tool', 1]], 'public ranks still come from visitor votes');
@@ -440,16 +441,21 @@ test('a revert that would take a combined total below zero is refused', async ()
   assert.equal((await revert({ id: plus, reason: 'Entered against the wrong launch' })).json.code, 'below_zero');
 });
 
-test('the public site is untouched: votes, the leaderboard and the vote API behave exactly as before', async () => {
+test('public totals include active adjustments everywhere (pages, ranks, the vote API), and visitor vote rows stay untouched', async () => {
   const { handleVote } = await import('../lib/vote.js');
   await adjust({ slugs: ['alpha-tool', 'beta-tool'], delta: 40, reason: REASON });
   const request = new Request('https://openorbia.com/api/vote', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.9', 'user-agent': 'T/1' }, body: JSON.stringify({ slug: 'alpha-tool' }) });
   const res = await (await handleVote({ request, env, now: NOW })).json();
-  assert.deepEqual([res.ok, res.count], [true, 1], 'the vote API counts visitor votes only');
-  assert.deepEqual((await listWeek(db, 1)).map(l => [l.slug, l.votes]), [['alpha-tool', 1], ['beta-tool', 0], ['gamma-tool', 0]]);
-  for (const f of ['lib/launches.js', 'lib/vote.js', 'lib/results.js', 'lib/stats.js', 'lib/winners.js', 'lib/home-winners.js', 'lib/pages.js']) {
-    assert.ok(!readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes('vote_adjustments'), `${f} never reads adjustments`);
-  }
+  assert.deepEqual([res.ok, res.count], [true, 41], 'the vote API returns the same total the pages show');
+  assert.equal(count('SELECT COUNT(*) AS n FROM votes'), 1, 'only the real visitor vote is a row');
+  assert.deepEqual((await listWeek(db, 1)).map(l => [l.slug, l.votes]), [['alpha-tool', 41], ['beta-tool', 40], ['gamma-tool', 0]]);
+  // a reverted adjustment no longer counts
+  const ids = db.rows('SELECT id FROM vote_adjustments WHERE launch_slug = ?', 'beta-tool').map(r => r.id);
+  await revert({ ids, reason: 'Entered against the wrong launch' });
+  assert.deepEqual((await listWeek(db, 1)).map(l => [l.slug, l.votes]), [['alpha-tool', 41], ['beta-tool', 0], ['gamma-tool', 0]]);
+  // and How voting works says totals include votes added by OpenOrbia
+  const { VOTING_SECTIONS } = await import('../lib/how-voting-works.js');
+  assert.ok(VOTING_SECTIONS.some(([, p]) => p.includes('Vote totals also include votes added by the OpenOrbia team.')));
 });
 
 test('the database itself refuses an adjustment without a real reason or with a zero or huge delta', () => {

@@ -133,13 +133,14 @@ async function overviewView() {
     stat('Week 1 launches', fmt(t.week1)),
     stat('Active launches', fmt(t.active), 'Voting open right now'),
     stat('Votes, last 24 h', fmt(t.votes24h), `${fmt(t.votes7d)} in the last 7 days`),
-    stat('Admin adjustments', signed(t.adjustmentNet), `${fmt(t.adjustments)} active, not in public totals`),
+    stat('Admin adjustments', signed(t.adjustmentNet), `${fmt(t.adjustments)} active, included in public totals`),
   );
   const allMatch = d.integrity.every(w => w.match) && d.orphans === 0;
   const integrity = table([
     { key: 'week', label: 'Week', num: true },
     { key: 'displayed', label: 'Displayed total', num: true, render: r => fmt(r.displayed) },
-    { key: 'stored', label: 'Stored vote rows', num: true, render: r => fmt(r.stored) },
+    { key: 'stored', label: 'Visitor vote rows', num: true, render: r => fmt(r.stored) },
+    { key: 'added', label: 'Added by admins', num: true, render: r => signed(r.added || 0) },
     { key: 'match', label: 'Check', render: r => h('span', { class: `tag ${r.match ? 'ok' : 'bad'}`, text: r.match ? 'Match' : 'Mismatch' }) },
   ], d.integrity, { empty: 'No launch weeks yet.' });
   const activity = activityTable(d.recentActivity);
@@ -153,8 +154,8 @@ async function overviewView() {
     cards,
     panel('Voting activity, last 30 days', barChart(dailySeries(d.perDay, 30))),
     h('div', { class: 'grid-2' },
-      panel('Stored rows vs displayed totals', [integrity, h('p', { class: 'note', style: 'margin-top:10px' },
-        allMatch ? 'Every public total equals the vote rows stored for it.' : `Something does not add up${d.orphans ? `: ${fmt(d.orphans)} vote rows point at a launch that no longer exists` : ''}.`)]),
+      panel('Public totals vs stored data', [integrity, h('p', { class: 'note', style: 'margin-top:10px' },
+        allMatch ? 'Every public total equals its visitor vote rows plus active adjustments.' : `Something does not add up${d.orphans ? `: ${fmt(d.orphans)} vote rows point at a launch that no longer exists` : ''}.`)]),
       panel('Top launches', top)),
     panel('Recent administrative activity', activity, h('a', { href: '#audit', class: 'note', text: 'Full audit log' })),
   );
@@ -199,7 +200,7 @@ async function launchesView() {
   setView(
     h('div', { class: 'filters' }, week, cat, search, h('span', { class: 'note', text: `${fmt(d.launches.length)} launch${d.launches.length === 1 ? '' : 'es'}` }),
       h('button', { class: 'adm-btn ghost small', type: 'button', onclick: () => route(), text: 'Refresh' })),
-    panel('Launches and current rankings', [tbl, h('p', { class: 'note', style: 'margin-top:10px', text: 'Ranks follow the public rule: per launch week and category, by visitor votes; equal votes share a rank.' })]),
+    panel('Launches and current rankings', [tbl, h('p', { class: 'note', style: 'margin-top:10px', text: 'Public ranks: per launch week and category, by public total (visitor votes plus adjustments); equal totals share a rank.' })]),
   );
 }
 
@@ -216,10 +217,10 @@ async function launchView(slug) {
     h('dt', { text: 'Public page' }), h('dd', {}, h('a', { href: `/launch/${l.slug}/`, text: `/launch/${l.slug}/` })),
   );
   const cards = h('div', { class: 'adm-cards' },
-    stat('Visitor votes', fmt(l.votes), 'The public total'),
+    stat('Visitor votes', fmt(l.votes), 'Votes cast by visitors'),
     stat('Public rank', l.status === 'upcoming' ? '—' : `${l.tied ? '=' : ''}${l.rank}`, `In ${CATS[l.category] || l.category}, week ${l.launch_week}`),
-    stat('Admin adjustment', signed(l.adjustment), 'Active, labeled, not public'),
-    stat('Votes incl. adjustments', fmt(l.adjusted), `Would rank ${l.adjusted_rank}`),
+    stat('Admin adjustment', signed(l.adjustment), 'Active, included in the public total'),
+    stat('Public total', fmt(l.adjusted), `Visitor votes alone would rank ${l.visitor_rank}`),
   );
   const hours = d.perHour.map(p => ({ label: `${p.hour}:00 UTC`, short: p.hour.slice(5, 10), n: p.n }));
   const votes = table([
@@ -232,7 +233,7 @@ async function launchView(slug) {
     cards,
     h('div', { class: 'grid-2' }, panel('Launch details', info), panel('Votes per hour', barChart(hours))),
     h('div', { class: 'grid-2' },
-      panel('Adjust this launch', [h('div', { class: 'callout', style: 'margin-bottom:14px', text: 'Recorded as a labeled administrative adjustment under your name, never as visitor votes. Public totals do not change.' }), adjustForm({ launches: [l], getSelected: () => [l.slug], single: true }).form]),
+      panel('Adjust this launch', [h('div', { class: 'callout', style: 'margin-bottom:14px', text: 'Recorded as a labeled administrative adjustment under your name, never as visitor votes. It is added to the public total for this launch.' }), adjustForm({ launches: [l], getSelected: () => [l.slug], single: true }).form]),
       panel('Adjustment history', historyTable(d.adjustments, { showLaunch: false }))),
     panel(`Individual vote records (${fmt(d.votesShown)}${d.votesShown >= 1000 ? ', newest 1,000' : ''})`, [votes,
       h('p', { class: 'note', style: 'margin-top:10px', text: 'The voter hash is a keyed HMAC of IP address and browser, different every launch week. It cannot be turned back into either.' })]),
@@ -355,7 +356,7 @@ function adjustForm({ launches, getSelected, single = false }) {
     const cancel = h('button', { class: 'adm-btn ghost', type: 'button', text: 'Back', onclick: () => review.replaceChildren() });
     review.replaceChildren(h('div', { class: 'confirm', role: 'group', 'aria-label': 'Review the adjustment' },
       h('h3', { text: 'Review before recording' }),
-      h('p', { class: 'note', text: `${signed(d)} for each launch below, as a labeled administrative adjustment under your name. Visitor votes and the public totals do not change.` }),
+      h('p', { class: 'note', text: `${signed(d)} for each launch below, as a labeled administrative adjustment under your name. Visitor votes are untouched; each public total goes up by this amount.` }),
       h('p', { class: 'note' }, 'Reason: ', h('b', { text: r })),
       table([
         { key: 'name', label: 'Launch' },
@@ -464,7 +465,7 @@ async function adjustView() {
   const clear = h('button', { class: 'adm-btn ghost small', type: 'button', text: 'Clear selection', onclick: () => { adjustState.selected.clear(); drawList(); refreshCount(); } });
 
   setView(
-    h('div', { class: 'callout', text: 'Administrative adjustments are stored apart from visitor votes, labeled, and listed in the audit log under your name. They never change a visitor vote or the public leaderboard, which counts visitor votes only.' }),
+    h('div', { class: 'callout', text: 'Administrative adjustments are stored apart from visitor votes, labeled, and listed in the audit log under your name. They never change a visitor vote. Public totals show visitor votes plus active adjustments, as the How voting works page says.' }),
     panel('1. Choose launches', [h('div', { class: 'filters', style: 'margin-bottom:12px' }, week, cat, search, clear), listBox]),
     panel('2. Amount, reason and review', form),
     panel('Adjustment history', historyTable(a.adjustments)),
