@@ -1756,6 +1756,97 @@
         "what": "Your own AI key, a free local model, or Orkas credits"
       },
       "lastChecked": "2026-11-30"
+    },
+    {
+      "slug": "akii-seo",
+      "name": "Akii SEO & AI Search Optimizer",
+      "tagline": "Claude Code plugin to audit and improve site SEO",
+      "description": "A free plugin for Claude Code that audits websites for SEO, schema markup and llms.txt issues.\n\nIt helps you plan content, generate schema markup and check how visible your site may be in AI search, from inside your Claude Code session.",
+      "category": "biz",
+      "repo_url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer",
+      "website_url": null,
+      "logo_url": "/launches/akii-seo/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/akii-seo/shot-1.png",
+          "alt": "Akii plugin GitHub repository page"
+        },
+        {
+          "src": "/launches/akii-seo/shot-2.png",
+          "alt": "Akii plugin privacy and telemetry notes"
+        },
+        {
+          "src": "/launches/akii-seo/shot-3.png",
+          "alt": "List of the plugin SEO skills on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Akii Technologies",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/akii-technologies-ltd"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Full plugin (MIT), no signup or usage cap",
+      "dataLocation": "Runs on your computer (through Claude Code)",
+      "setup": "Install & self-host",
+      "catch": "Needs a paid Claude Code plan; daily telemetry and a promo message are on by default (both can be turned off)",
+      "paidDeps": {
+        "level": "required",
+        "what": "Paid Claude Code plan or Anthropic API"
+      },
+      "lastChecked": "2026-11-30"
+    },
+    {
+      "slug": "resume-claim-guard",
+      "name": "Resume Claim Guard",
+      "tagline": "Prompt that keeps AI resume edits true to your facts",
+      "description": "A prompt and agent skill that makes an AI ask what you actually did before it tailors your resume to a job.\n\nIt helps you keep \"helped\" from becoming \"led\", avoid invented numbers, and get ready for interviewers' follow-up questions, in any chat AI including free ones.",
+      "category": "job",
+      "repo_url": "https://github.com/korey2028-prog/resume-claim-guard",
+      "website_url": null,
+      "logo_url": "/launches/resume-claim-guard/logo.svg",
+      "screenshots": [
+        {
+          "src": "/launches/resume-claim-guard/shot-1.png",
+          "alt": "Resume Claim Guard GitHub repository page"
+        },
+        {
+          "src": "/launches/resume-claim-guard/shot-2.png",
+          "alt": "The Resume Claim Guard prompt file"
+        },
+        {
+          "src": "/launches/resume-claim-guard/shot-3.png",
+          "alt": "Example from a job description to interview prep"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "korey2028-prog",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/korey2028-prog"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 2,
+      "launch_date": "2026-11-30",
+      "freeTier": "Everything: prompt and skill files (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (whichever chat AI you use)",
+      "setup": "Browser, ready to use",
+      "catch": "A copy-paste prompt, not an app; the full docs are mostly in Chinese",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-11-30"
     }
   ]
 }
