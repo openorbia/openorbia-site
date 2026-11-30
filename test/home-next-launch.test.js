@@ -94,9 +94,10 @@ test("on wide screens the Next launch time is plain text inside the Next week's 
   const rail = home.slice(home.indexOf('<aside class="rail"'), home.indexOf('</aside>'));
   assert.ok(rail.indexOf('id="nextwk"') < rail.indexOf('data-nl-line') && rail.indexOf('data-nl-line') < rail.indexOf('id="week"'), "the Next launch line is in the next-week block, above this week's launches");
   assert.ok(rail.includes('data-nl-time') && /Next launch/.test(rail));
-  assert.ok(home.includes('.rail-next{display:none}'), 'hidden unless the wide-screen rules show it');
+  assert.ok(home.includes('.rail-next[hidden]{display:none}'), 'hidden until there is a time to show');
   assert.ok(!/\.rail \.week,#nl-pill|\.rail \.week,\.orbit-clock/.test(home), "this week's launches are not hidden by the pill rule");
-  assert.ok(home.includes('#nl-pill,.orbit-clock{display:none}' + String.fromCharCode(10) + '.rail-next:not([hidden]){display:flex}'), 'wide screens: no header box, no floating clock');
+  assert.ok(home.includes('#nl-pill,.orbit-clock{display:none}'), 'wide screens: no header box, no floating clock');
+  assert.ok(home.includes('.rail-next{display:flex;') && home.includes('@media (width>=1040px) and (width<1240px){.rail-next{display:none}}') && home.includes('@media (max-width:560px){.orbit-clock{display:none}}'), 'phones: the line shows inline and the floating clock steps aside; the header pill zone hides the duplicate');
   const nav = file('public/assets/nav.js');
   assert.ok(nav.includes("querySelectorAll('[data-nl-time]')") && nav.includes("querySelectorAll('[data-nl-line]')"), 'nav.js ticks it with the pill and hides it once the week opens');
   assert.ok(/\.rail \.countdown div\{text-align:center\}/.test(home) && /\.rail \.week-note\{text-align:center\}/.test(home), "the countdown and its note are centred in this week's block");
