@@ -65,3 +65,16 @@ test('the menus keep the site rules: free launches, no paid placement, and no Ad
   assert.ok(MENUS.makers.includes('Free launches, no paid placement.'));
   assert.ok(!/advertis|sponsor|promoted/i.test(HEADER));
 });
+
+test('the launch sale bar: in every header, about our own paid service, with the code, the plans link, a close button and its end date', async () => {
+  const { promoBarHtml, SALE_ENDS, LAUNCH_PROMO } = await import('../lib/promo.js');
+  const bar = promoBarHtml();
+  assert.ok(HEADER.includes(bar), 'part of the shared header, so every page carries it');
+  assert.ok(bar.includes(`data-ends="${SALE_ENDS}"`) && bar.includes(`data-code="${LAUNCH_PROMO}"`));
+  assert.ok(bar.includes('our directory submission service') && bar.includes('href="/directories/"'));
+  assert.ok(bar.includes('id="promo-x"') && bar.includes('aria-label="Close the sale bar"'));
+  assert.ok(!/advertis|sponsor|promoted|featured|rank|vote/i.test(bar), 'never about a place, rank or vote on OpenOrbia');
+  const nav = file('public/assets/nav.js');
+  assert.ok(nav.includes("Date.now() < Number(bar.dataset.ends)"), 'hidden after the sale');
+  assert.ok(nav.includes('localStorage.setItem(key') && nav.includes('try {'), 'closing it is remembered, and storage errors are caught');
+});

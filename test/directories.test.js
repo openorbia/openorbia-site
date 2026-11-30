@@ -26,7 +26,9 @@ test('two plans: launch prices until the end of Dec 31 (Central), regular prices
   assert.deepEqual(PLANS.map(p => [p.id, p.sale, p.regular, p.size]), [['launch', 14.5, 29, 20], ['max', 24.5, 49, 20]]);
   assert.equal(SALE_ENDS, Date.parse('2027-01-01T06:00:00Z'), 'midnight Central');
   assert.ok(onLaunchPrice(BEFORE) && !onLaunchPrice(AFTER) && !onLaunchPrice(SALE_ENDS));
-  const before = renderDirectories(BEFORE), after = renderDirectories(AFTER);
+  // the page's own content, after the header (the header's sale bar is hidden by nav.js once the sale ends)
+  const body = html => html.slice(html.indexOf('</header>'));
+  const before = body(renderDirectories(BEFORE)), after = body(renderDirectories(AFTER));
   for (const p of PLANS) {
     assert.ok(before.includes(`${money(p.sale)}<span> launch price</span>`) && before.includes(`${money(p.regular)} from Jan 1, 2027 · 50% off until then`), `${p.id}: both prices shown before`);
     assert.ok(after.includes(`${money(p.regular)}<span> one time</span>`) && !after.includes('launch price') && !after.includes('50% off'), `${p.id}: regular after`);
