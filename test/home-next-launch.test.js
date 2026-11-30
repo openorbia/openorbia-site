@@ -65,11 +65,10 @@ test('"Make your tool easier to find on" shows six self-hosted marks, named for 
   assert.ok(existsSync(new URL('../public/assets/find-on/google.svg', import.meta.url)));
 });
 
-test('the promo code is plain emphasized text with its copy action, not a boxed square', () => {
+// changed 2026-11-30 (founder): the sale code sits in a dashed box in the full-width sale bar, like the reference he gave
+test('the promo code is a button in a dashed box, with its copy icon', () => {
   const css = HEADER_CSS.find(r => r.startsWith('.promo-code{'));
-  assert.match(css, /border:0/);
-  assert.match(css, /background:none/);
-  assert.ok(!/dashed/.test(HEADER_CSS.filter(r => r.startsWith('.promo-code')).join('')));
+  assert.match(css, /border:1\.5px dashed/);
   for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/assets/launch.css']) assert.ok(file(p).includes(css), p);
   assert.match(home, /<button type="button" class="promo-code" id="promo-copy" aria-label="Copy the code [A-Z0-9]+">/);
 });
