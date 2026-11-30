@@ -18,7 +18,8 @@ test('the hero has a Next launch card with h : m : s digits and a link to this w
   for (const u of ['d', 'h', 'm', 's']) assert.ok(card.includes(`data-u="${u}"`), u);
   assert.match(card, /<a class="nl-foot" href="\/launches\/">/);
   assert.ok(card.includes(' hidden>'), 'hidden until the script has a time to count down to');
-  assert.match(home, /grid-template-areas:"badge orb" "h1 orb" "lede orb" "find nl" "acts nl" "proof nl"/, 'the card sits in the right column');
+  assert.match(home, /grid-template-areas:"badge nl" "h1 nl" "lede orb" "find orb" "acts orb" "proof orb"/, 'the card sits top right, under "Submit a tool"');
+  assert.ok(/\.nl-card\{position:relative;[^}]*border:1px solid rgba\(255,216,77,\.6\)/.test(home),'a gold border, like the orbiting sale badge');
 });
 
 test('the card counts down to the launch clock from the page meta and takes its count from /api/launches, never a typed number', () => {
