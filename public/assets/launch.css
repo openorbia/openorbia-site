@@ -721,3 +721,29 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .bl dd{margin:4px 0 0}
 .bl-go{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 .cmpx-table td .btn{white-space:nowrap}
+
+/* ---- inner pages: the same soft glass, glow and gradient accents as the homepage ---- */
+.lhero{position:relative;margin-top:10px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.14),rgba(122,77,255,.06) 55%,rgba(127,231,255,.05));overflow:hidden}
+.lhero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(127,231,255,.2),transparent 70%);pointer-events:none}
+.lhero>*{position:relative;z-index:1}
+.lboard-hero{position:relative;isolation:isolate}
+.lboard-hero::before{content:"";position:absolute;z-index:-1;right:0;top:0;width:min(420px,70%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(91,124,255,.2),rgba(122,77,255,.07) 45%,transparent 70%);pointer-events:none}
+.about h2{position:relative;padding-bottom:10px}
+.about h2::after{content:"";position:absolute;left:0;bottom:0;width:40px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue-l),var(--cyan))}
+.launch-strip{padding:18px 20px 16px;margin-block:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.1),rgba(127,231,255,.04))}
+.launch-strip h2{margin:0 0 4px}
+.launch-strip .bl{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){.launch-strip .bl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts div,.alt,.tool-side,.side-dl div{transition:border-color .25s ease,box-shadow .25s ease}
+.facts div:hover,.alt:hover{border-color:rgba(143,166,255,.5);box-shadow:0 12px 30px rgba(91,124,255,.18)}
+.tool-side{box-shadow:inset 0 2px 0 rgba(127,231,255,.45)}
+@media (prefers-reduced-motion:no-preference){.alt{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}.alt:hover{transform:translateY(-3px)}}
+/* /compare/: tools as even, selectable cards; the filters in a glass panel */
+#cmpx-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.cmpx-row{align-content:space-between;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.cmpx-row:hover{border-color:rgba(143,166,255,.5);box-shadow:0 12px 30px rgba(91,124,255,.16)}
+.cmpx-row:has(.cmpx-pick:checked){border-color:rgba(127,231,255,.7);background:linear-gradient(135deg,rgba(91,124,255,.2),rgba(127,231,255,.07));box-shadow:0 0 0 1px rgba(127,231,255,.3),0 14px 34px rgba(91,124,255,.25)}
+.cmpx-row .check{flex:1 1 100%}
+.cmpx-filters{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.1),rgba(127,231,255,.04))}
+.cmpx-out{padding:18px 20px;border:1px solid rgba(127,231,255,.4);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.12),rgba(127,231,255,.05))}
+.cmpx-row .check{border:0;background:none;padding:0;box-shadow:none;border-radius:0}
