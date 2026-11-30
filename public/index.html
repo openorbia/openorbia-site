@@ -469,6 +469,12 @@ html .countdown b{font-variant-numeric:tabular-nums}
 html .vote,html .cf{font-variant-numeric:tabular-nums}
 .mk{border:1px solid var(--line);border-radius:20px;padding:28px;margin:8px 0 32px;background:linear-gradient(135deg,rgba(255,140,60,.10),rgba(91,124,255,.08) 60%,rgba(127,231,255,.04))}
 .mk h2{font:800 clamp(26px,3.6vw,38px)/1.08 var(--display);margin:14px 0 10px;text-wrap:balance}
+/* the makers headline: "search and AI assistants" as a moving hologram (cyan, blue, violet, pink), with a glow and a blinking cursor, like an assistant typing; still for reduced motion */
+.mk h2 em{font-style:italic;padding-right:.08em;background:linear-gradient(100deg,#7fe7ff 0%,#5b7cff 22%,#a07bff 42%,#ff7ad9 58%,#7fe7ff 78%,#5b7cff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(127,231,255,.35)) drop-shadow(0 0 28px rgba(160,123,255,.25))}
+.mk h2::after{content:"";display:inline-block;width:.09em;height:.82em;margin-left:.1em;vertical-align:-.06em;border-radius:2px;background:#7fe7ff;box-shadow:0 0 10px #7fe7ff,0 0 22px rgba(127,231,255,.6)}
+@media (prefers-reduced-motion:no-preference){.mk h2 em{animation:mk-holo 7s linear infinite}.mk h2::after{animation:mk-caret 1.1s steps(1) infinite}}
+@keyframes mk-holo{to{background-position:-250% 0}}
+@keyframes mk-caret{50%{opacity:0}}
 .mk-lede{color:var(--muted);margin:0 0 18px;max-width:62ch}
 .mk-form{display:flex;gap:8px;max-width:640px;padding:6px;border:1px solid var(--line);border-radius:14px;background:rgba(5,7,15,.6)}
 .mk-form input{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;padding:10px 12px}
