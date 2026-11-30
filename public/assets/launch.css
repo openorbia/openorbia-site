@@ -600,3 +600,41 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .dir-pager nav{display:flex;gap:6px}
 .dir-pager button{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--muted);font:inherit;cursor:pointer}
 .dir-pager button[aria-current=page]{color:var(--ink);border-color:rgba(143,166,255,.55);background:rgba(143,166,255,.12)}
+/* /directories/: the launch code card, a holographic chip with a moving border */
+@property --dir-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.dir-promo{position:relative;display:grid;gap:8px;width:fit-content;max-width:100%;margin:22px 0 4px;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(14,22,48,.92),rgba(24,16,52,.92));box-shadow:0 0 40px rgba(91,124,255,.22),0 0 80px rgba(160,123,255,.12);isolation:isolate}
+.dir-promo::before{content:"";position:absolute;inset:-1.5px;z-index:-1;border-radius:17.5px;background:conic-gradient(from var(--dir-a),#7fe7ff,#5b7cff,#a07bff,#ff7ad9,#7fe7ff);animation:dir-spin 6s linear infinite}
+.dir-promo::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;background:linear-gradient(135deg,#0c1330,#170f33)}
+@keyframes dir-spin{to{--dir-a:360deg}}
+.dir-promo-k{margin:0;display:flex;align-items:center;gap:8px;font:600 11.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#7fe7ff}
+.dir-promo-dot{width:8px;height:8px;border-radius:50%;background:#7fe7ff;box-shadow:0 0 10px #7fe7ff;animation:dir-pulse 1.6s ease-in-out infinite}
+@keyframes dir-pulse{50%{opacity:.35}}
+.dir-promo-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dir-promo-code{font:800 clamp(24px,4vw,34px)/1 var(--mono);letter-spacing:.14em;background:linear-gradient(90deg,#e9f0ff,#9fb2ff 40%,#d8a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 22px rgba(143,166,255,.35)}
+.dir-promo-copy{min-height:36px;padding:6px 14px;border:1px solid rgba(127,231,255,.45);border-radius:10px;background:rgba(127,231,255,.08);color:#bff4ff;font:600 13px var(--mono);letter-spacing:.08em;cursor:pointer}
+.dir-promo-copy:hover,.dir-promo-copy:focus-visible{background:rgba(127,231,255,.16);outline:none;box-shadow:0 0 0 2px rgba(127,231,255,.5)}
+.dir-promo-t{margin:0;font:500 13px var(--mono);color:#c9d2ee;letter-spacing:.03em}
+.dir-countdown{color:#ffd84d;font-variant-numeric:tabular-nums}
+.dir-promo-n{margin:0;font-size:13.5px;color:var(--muted)}
+.dir-promo-n b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.dir-promo::before,.dir-promo-dot{animation:none}}
+/* /directories/ plans: real buttons, check marks, and Max lit like the launch code card */
+.dir-plan{position:relative;grid-template-rows:auto auto auto auto 1fr auto}
+.dir-name-k{font:700 18px/1.2 var(--display);color:var(--ink)}
+.dir-inc{list-style:none;padding-left:0}
+.dir-inc li{position:relative;padding-left:24px}
+.dir-inc li::before{content:"✓";position:absolute;left:2px;top:0;color:#7fe7ff;font-weight:800}
+.dir-buy-row{display:grid;gap:10px;align-self:end;margin-top:6px}
+.dir-buy{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;border:1px solid rgba(143,166,255,.45);border-radius:12px;color:var(--ink);font-weight:700;text-decoration:none;transition:background .2s,box-shadow .2s}
+.dir-buy:hover,.dir-buy:focus-visible{background:rgba(143,166,255,.12);outline:none;box-shadow:0 0 0 2px rgba(143,166,255,.45)}
+.dir-buy[aria-disabled=true]{opacity:.6;cursor:default}
+.dir-buy-best{border:0;color:#fff;background:linear-gradient(90deg,#5b7cff,#a07bff);box-shadow:0 8px 28px rgba(110,110,255,.45)}
+.dir-buy-best:hover,.dir-buy-best:focus-visible{background:linear-gradient(90deg,#6a88ff,#b08cff);box-shadow:0 10px 34px rgba(110,110,255,.6),0 0 0 2px rgba(255,255,255,.5)}
+.dir-best{border-color:transparent;background:linear-gradient(160deg,rgba(28,30,72,.95),rgba(34,20,66,.95));isolation:isolate;box-shadow:0 0 40px rgba(91,124,255,.22),0 0 80px rgba(160,123,255,.12)}
+.dir-best::before{content:"";position:absolute;inset:-1.5px;z-index:-1;border-radius:17.5px;background:conic-gradient(from var(--dir-a),#7fe7ff,#5b7cff,#a07bff,#ff7ad9,#7fe7ff);animation:dir-spin 6s linear infinite}
+.dir-best::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;background:linear-gradient(160deg,#141a42,#1d1240)}
+.dir-ribbon{position:absolute;top:14px;right:14px;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#7fe7ff,#a07bff);color:#0b1020;font:800 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.dir-best::before{animation:none}.dir-buy{transition:none}}
+.dir-plan .dir-inc{align-content:start}
+.dir-plan a.dir-buy{color:var(--ink)}
+.dir-plan a.dir-buy-best{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}

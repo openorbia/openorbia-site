@@ -140,3 +140,17 @@ test('the catalog table: every directory and list as a row, tabs and search for 
   assert.equal(view(data, { q: 'zzzz-nothing' }).total, 0);
   assert.equal(view(data, { page: 99 }).page, all.pages, 'a page past the end shows the last page');
 });
+
+test('the launch code card: shown until the sale ends with the code, the end date and the countdown hook; gone after', async () => {
+  const { promoCard } = await import('../lib/directories.js');
+  const { countdown } = await import('../public/assets/directories.js');
+  const card = promoCard(BEFORE);
+  assert.ok(card.includes(`<code class="dir-promo-code" id="dir-code">${LAUNCH_PROMO}</code>`));
+  assert.ok(card.includes('Launch sale · 50% off') && card.includes('Ends Dec 31, 2026 at 11:59 PM Central'));
+  assert.ok(card.includes(`data-ends="${SALE_ENDS}"`) && card.includes('id="dir-copy"'));
+  assert.equal(promoCard(AFTER), '', 'no code shown after the sale');
+  assert.ok(renderDirectories(BEFORE).includes('dir-promo') && !renderDirectories(AFTER).includes('dir-promo'));
+  assert.equal(countdown(((2 * 24 + 3) * 60 + 7) * 60000 + 500), '2d 03h 07m');
+  assert.equal(countdown(65 * 60000), '01h 05m');
+  assert.equal(countdown(0), '');
+});
