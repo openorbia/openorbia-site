@@ -121,7 +121,8 @@ test('every other link in the footer site map goes to a real page, and the conta
   assert.ok(map.includes('<a href="/faq/">FAQ</a>') && map.includes('<a href="/contact/">Contact us</a>'));
 });
 
-test('the homepage has no numbers strip (45 tools / 43 run free / 0 paid / newest check)', () => {
+// changed 2026-11-30: the homepage has a trust strip again, but it is written from the Launch List by npm run build:home (see homepage.test.js), so it cannot go stale
+test('the homepage has no hand-written facts strip: only the generated trust strip', () => {
   const home = file('public/index.html');
   assert.ok(!home.includes('facts-strip') && !home.includes('class="stats"') && !home.includes('stats:start'));
 });

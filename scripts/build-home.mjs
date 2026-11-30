@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Writes the featured tools into public/index.html (between <!-- featured:start --> and <!-- featured:end -->), the "Get a first
-// result" strip (between <!-- first-results:start --> and <!-- first-results:end -->), the category cards (between
+// Writes the featured tools into public/index.html (between <!-- featured:start --> and <!-- featured:end -->), the trust strip
+// (between <!-- trust:start --> and <!-- trust:end -->), the category cards (between
 // <!-- categories:start --> and <!-- categories:end -->, from lib/categories.js), the shared header, and the shared
 // footer, whose site map lists tools from the Launch List, into the three static pages.
 // Run it after changing data/free-facts.json or the Launch List:  node scripts/build-home.mjs   (npm run build:home)
@@ -16,10 +16,9 @@ import { MARK, launchLockHead, jsonLdTag } from '../lib/layout.js';
 import { homeCategoriesHtml, homeAudiencesHtml, categoryStats } from '../lib/categories.js';
 import { starStats, homeStarsHtml, listStarsHtml } from '../lib/stars.js';
 import { defaultCardsHtml, defaultRows } from '../public/assets/launch-list.js';
-import { renderFirstResultStrip } from '../lib/first-result.js';
 import { launchOpensAt, launchClosesAt, weekdayLabel } from '../lib/time.js';
 import { FIRST_LAUNCH_WEEK } from '../lib/site.js';
-import { needsPaidService } from '../public/assets/facts.js';
+import { needsPaidService, formatChecked } from '../public/assets/facts.js';
 import { llmsTxt, llmsFullTxt } from '../lib/llms.js';
 import { closesPhrase } from '../lib/voting-window.js';
 
@@ -29,8 +28,14 @@ export const confidenceByRepo = Object.fromEntries(data.map(e => [e.repo, e.conf
 
 export function featuredHtml() { return renderFeatured(pickFeatured(TOOLS, confidenceByRepo)); }
 
-// the "Get a first result" strip: every tool with a first result (lib/first-result.js)
-export const firstResultsHtml = () => renderFirstResultStrip(TOOLS);
+// The trust strip under the featured tools, from the Launch List itself so it never goes stale: how many tools are listed, how many
+// run free (none needs a paid service), the paid-placement rule, and the newest docs check
+export function trustHtml(tools = TOOLS) {
+  const free = tools.filter(t => !needsPaidService(t.facts)).length;
+  const newest = tools.map(t => t.facts && t.facts.lastChecked).filter(Boolean).sort().pop();
+  const item = (b, label) => `<li><b>${b}</b><span>${label}</span></li>`;
+  return `<ul class="trust-list">${item(tools.length, 'free AI tools listed')}${item(free, 'run free, no paid service')}${item(0, 'paid placements, ever')}${item(formatChecked(newest) || 'Not confirmed', 'newest docs check')}</ul>`;
+}
 
 // The homepage week box's dates: "Launch Week 1: Monday, Nov 23 – Sunday, Nov 29, 2026", worked out from the first launch week
 // (lib/time.js). It stays true after the week, so the static box (what crawlers and visitors without JavaScript see) never goes stale;
@@ -132,7 +137,7 @@ function fill(html, name, inner, page = 'public/index.html') {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const home = new URL('public/index.html', root);
-  const filled = fill(fill(fill(fill(fill(readFileSync(home, 'utf8'), 'featured', featuredHtml()), 'first-results', firstResultsHtml()), 'categories', homeCategoriesHtml()), 'audiences', homeAudiencesHtml()), 'stars', homeStarsHtml(stats(), categoryStats()));
+  const filled = fill(fill(fill(fill(fill(readFileSync(home, 'utf8'), 'featured', featuredHtml()), 'trust', trustHtml()), 'categories', homeCategoriesHtml()), 'audiences', homeAudiencesHtml()), 'stars', homeStarsHtml(stats(), categoryStats()));
   if (!LINEUP_RE.test(filled)) { console.error('public/index.html has no <p class="week-lineup" data-lineup-date>'); process.exit(1); }
   writeFileSync(home, withWeekIntro(filled.replace(LINEUP_RE, lineupHtml())));
   const list = new URL('public/launch-list/index.html', root);
