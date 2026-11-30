@@ -380,6 +380,7 @@ html .countdown b,html .vote,html .rank{font-variant-numeric:tabular-nums}
 /* final results: /launches/week-<n>/results/ */
 .res-sec{margin:0 0 30px}
 .res-sec h2{margin:0 0 12px;font:500 12.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue-l)}
+.hof-when{margin:-4px 0 14px;font-size:13.5px;color:var(--muted)}
 .res-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .res-row{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .res-rank{flex:none;min-width:30px;text-align:center;font:500 16px var(--mono);color:var(--muted)}
