@@ -2,7 +2,9 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { launchClosesAt } from '../lib/time.js';
-import { podiums, placeOf, winnerBadgeSvg, winnerBadgeResponse, hallOfFameResponse } from '../lib/winners.js';
+import { podiums, placeOf, winnerBadgeSvg, winnerBadgeResponse, hallOfFameResponse, closedText, medalClass } from '../lib/winners.js';
+import { closesText } from '../lib/voting-window.js';
+import { dayLabelLong } from '../lib/time.js';
 import { kitResponse } from '../lib/launch-kit.js';
 import { sitemapXml } from '../lib/seo.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
@@ -73,4 +75,40 @@ test('the Hall of Fame lists each closed week’s top 3 per category, links the 
   assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/hall-of-fame/">'));
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/hall-of-fame/</loc>'));
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/hall-of-fame')).headers.get('location'), '/hall-of-fame/');
+});
+
+test('the Hall of Fame says when each week closed, read off the enforced instant, and its ranks and upvotes come from the votes table', async () => {
+  seedWeek();
+  // Launch Week 1 (Mon Nov 23, 2026) closed Sunday Nov 29 at 11:59 PM on the launch clock: 05:59 UTC on Nov 30
+  assert.equal(new Date(launchClosesAt(DATE)).toISOString(), '2026-11-30T05:59:00.000Z');
+  assert.equal(closedText(DATE), `Voting closed ${dayLabelLong(launchClosesAt(DATE))} at ${closesText(DATE)}. Final ranks.`);
+  assert.ok(closedText(DATE).startsWith('Voting closed Sunday, Nov 29, 2026 at '));
+  const html = await (await hallOfFameResponse({ env, now: CLOSED })).text();
+  assert.ok(html.includes(`<p class="hof-when">${closedText(DATE)}</p>`));
+  // the numbers are counted, not typed: A 10, then B and C tied for 2nd on 7, listed by name; E alone in Security teams
+  const rows = [...html.matchAll(/aria-label="([^"]+)">[^<]+<\/span><a class="res-name" href="\/launch\/([a-z]+)\/"><b>(?:<span class="hof-trophy" aria-hidden="true">🏆<\/span>⁠)?[^<]+<\/b><span>[^<]*<\/span><\/a><span class="res-votes">([^<]+)</g)].map(m => [m[2], m[1], m[3]]);
+  assert.deepEqual(rows, [['a', 'Rank 1', '10 upvotes'], ['b', 'Tied for rank 2', '7 upvotes'], ['c', 'Tied for rank 2', '7 upvotes'], ['e', 'Rank 1', '3 upvotes']]);
+  for (let i = 0; i < 4; i++) db.sql(`INSERT INTO votes (launch_slug, voter_hash, created_at) VALUES ('c', 'late${i}', 'x')`);   // more votes in the table -> a different order, with nothing else changed
+  const again = await (await hallOfFameResponse({ env, now: CLOSED })).text();
+  assert.ok(again.indexOf('href="/launch/c/"') < again.indexOf('href="/launch/a/"'), 'C (11) now ranks above A (10)');
+});
+
+test('Hall of Fame medals follow the shared rank: gold, silver, bronze, a tie keeps its place’s medal, and only #1 gets the trophy', async () => {
+  // job: A 10, B 7, C 7 -> 1, =2, =2 ; sec: E 5, F 3, G 3 -> 1, =2, =2 ; biz: H 4, I 3, J 2, K 2 -> 1, 2, =3, =3
+  seedWeek();
+  for (const [slug, cat, votes] of [['f', 'sec', 3], ['g', 'sec', 3], ['h', 'biz', 4], ['i', 'biz', 3], ['j', 'biz', 2], ['k', 'biz', 2]]) {
+    addLaunch(db, { slug, name: slug.toUpperCase(), category: cat, launch_week: 1, launch_date: DATE });
+    addVotes(slug, votes);
+  }
+  for (let i = 0; i < 2; i++) db.sql(`INSERT INTO votes (launch_slug, voter_hash, created_at) VALUES ('e', 'more${i}', 'x')`);
+  const html = await (await hallOfFameResponse({ env, now: CLOSED })).text();
+  const rows = Object.fromEntries([...html.matchAll(/<span class="([^"]+)" aria-label="([^"]+)">([^<]+)<\/span><a class="res-name" href="\/launch\/([a-z]+)\/"><b>(<span class="hof-trophy" aria-hidden="true">🏆<\/span>⁠)?/g)]
+    .map(m => [m[4], [m[1], m[2], m[3], Boolean(m[5])]]));
+  const gold = 'res-rank medal medal-gold', silver = 'res-rank medal medal-silver', bronze = 'res-rank medal medal-bronze';
+  assert.deepEqual(rows, {
+    h: [gold, 'Rank 1', '1', true], i: [silver, 'Rank 2', '2', false], j: [bronze, 'Tied for rank 3', '=3', false], k: [bronze, 'Tied for rank 3', '=3', false],
+    a: [gold, 'Rank 1', '1', true], b: [silver, 'Tied for rank 2', '=2', false], c: [silver, 'Tied for rank 2', '=2', false],
+    e: [gold, 'Rank 1', '1', true], f: [silver, 'Tied for rank 2', '=2', false], g: [silver, 'Tied for rank 2', '=2', false],
+  });
+  assert.equal(medalClass(4), 'res-rank', 'below 3rd: unchanged');
 });
