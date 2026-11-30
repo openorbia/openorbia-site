@@ -94,13 +94,17 @@ SELECT * FROM waitlist ORDER BY created_at DESC;
 
 **Votes stay honest.** Visitor votes are never inserted, changed or deleted by the admin area, and the public pages still count the `votes` table only. An adjustment is a separate row in `vote_adjustments` with a required reason (10 to 500 characters), the admin's email and a time. Each one is logged in `admin_audit_log` in the same transaction. Mistakes are undone by marking the row reverted, with its own reason, and never by deleting it. The dashboard shows visitor votes, adjustments and the combined figure side by side. Adjustments don't appear on public pages.
 
+**Adjusting votes** (the page that opens first): tick one or more launches (Week 1 is selected to start with), enter the number of votes (it starts at 40) and a reason, then check the review and confirm. A bulk adjustment is one transaction: every launch gets its own row and audit entry, all sharing a batch id, or nothing is written. Each launch's page has the same form for that launch alone. In the history, **Revert** undoes one row and **Revert batch** undoes every active row of a bulk adjustment. Each needs a reason.
+
 **One-time setup** (in the Cloudflare dashboard; nothing here is a secret, but keep the admin emails out of this public repository):
 1. Zero Trust → Access → Applications → add a self-hosted application covering `openorbia.com/admin` and `openorbia.com/api/admin`. To try it on previews, also cover `*.openorbia.pages.dev/admin` and `*.openorbia.pages.dev/api/admin`. Add a policy that allows only the admin emails. Docs: [Self-hosted public application](https://developers.cloudflare.com/cloudflare-one/applications/configure-apps/self-hosted-public-app/).
 2. Copy the application's **Application Audience (AUD) tag** and your team domain (`<team>.cloudflareaccess.com`). Docs: [Validate JWTs](https://developers.cloudflare.com/cloudflare-one/identity/authorization-cookie/validating-json/).
 3. Workers & Pages → openorbia → Settings → Variables and Secrets, for **Production** and again for **Preview**: `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `ADMIN_EMAILS` (comma-separated). Never set `ADMIN_DEV_EMAIL` there. Docs: [Pages environment variables](https://developers.cloudflare.com/pages/functions/bindings/#environment-variables).
 4. Create the two new tables, on the preview database first, then on the live one once it is approved. The migrations only add tables and indexes:
 
+       node scripts/migrate.mjs --remote --db openorbia-db-preview --dry-run   # read-only: lists what would be applied
        npm run db:migrate:preview
+       node scripts/migrate.mjs --remote --dry-run                             # read-only, live database
        npm run db:migrate:remote
 
    They must run before the code that uses them is deployed. Until they run, the admin pages answer with an error, and the public site is unaffected.

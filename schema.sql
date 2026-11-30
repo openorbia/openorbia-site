@@ -111,7 +111,8 @@ CREATE TABLE IF NOT EXISTS vote_adjustments (
   created_at    TEXT NOT NULL DEFAULT (datetime('now')),
   reverted_at   TEXT,
   reverted_by   TEXT,
-  revert_reason TEXT
+  revert_reason TEXT,
+  batch_id      TEXT                      -- shared by the rows of one bulk adjustment
 );
 CREATE INDEX IF NOT EXISTS idx_vote_adjustments_slug ON vote_adjustments(launch_slug);
 

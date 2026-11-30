@@ -128,6 +128,12 @@ label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:5
 .kv dt{color:var(--muted)}.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .back{font-size:14px}
 
+.confirm{margin-top:14px;padding:14px 16px;border:1px solid color-mix(in srgb,var(--violet) 45%,transparent);border-radius:12px;background:var(--panel-2)}
+.confirm h3{font-size:15px;margin-bottom:6px}
+.confirm .note{margin:4px 0}
+td.pick,th:first-child input[type=checkbox]{width:1%}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);cursor:pointer}
+
 .adm-denied{max-width:520px;margin:12vh auto;padding:0 16px;text-align:center}
 .adm-denied h1{font-size:26px;margin-bottom:10px}
 .adm-denied p{color:var(--muted)}

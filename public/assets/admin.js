@@ -231,7 +231,9 @@ async function launchView(slug) {
     h('p', { class: 'back' }, h('a', { href: '#launches', text: '← All launches' })),
     cards,
     h('div', { class: 'grid-2' }, panel('Launch details', info), panel('Votes per hour', barChart(hours))),
-    adjustmentPanel({ slug: l.slug, name: l.name, adjustments: d.adjustments }),
+    h('div', { class: 'grid-2' },
+      panel('Adjust this launch', [h('div', { class: 'callout', style: 'margin-bottom:14px', text: 'Recorded as a labeled administrative adjustment under your name, never as visitor votes. Public totals do not change.' }), adjustForm({ launches: [l], getSelected: () => [l.slug], single: true }).form]),
+      panel('Adjustment history', historyTable(d.adjustments, { showLaunch: false }))),
     panel(`Individual vote records (${fmt(d.votesShown)}${d.votesShown >= 1000 ? ', newest 1,000' : ''})`, [votes,
       h('p', { class: 'note', style: 'margin-top:10px', text: 'The voter hash is a keyed HMAC of IP address and browser, different every launch week. It cannot be turned back into either.' })]),
   );
@@ -312,79 +314,161 @@ async function analyticsView() {
   );
 }
 
-function adjustmentPanel({ slug = '', name = '', adjustments, launches = null }) {
-  const flash = h('div', { role: 'status' });
-  const launchField = launches
-    ? h('label', {}, 'Launch', h('select', { name: 'slug', required: true }, h('option', { value: '', text: 'Choose a launch' }),
-      launches.map(l => h('option', { value: l.slug, text: `${l.name} (week ${l.launch_week}, ${fmt(l.votes)} votes)` }))))
-    : h('input', { type: 'hidden', name: 'slug', value: slug });
+// ---- adjusting votes: the main job of this dashboard ----
+
+const DEFAULT_DELTA = Number(app.dataset.defaultDelta) || 40;
+const say = (box, cls, msg) => box.replaceChildren(h('div', { class: `flash ${cls}`, role: cls === 'err' ? 'alert' : 'status', text: msg }));
+
+// The form, with its review step. launches: rows from /api/admin/launches; getSelected() -> the chosen slugs.
+function adjustForm({ launches, getSelected, single = false }) {
+  const flash = h('div');
+  const delta = h('input', { name: 'delta', type: 'number', step: '1', min: '-1000', max: '1000', value: String(DEFAULT_DELTA), required: true });
+  const reason = h('textarea', { name: 'reason', required: true, minlength: '10', maxlength: '500', placeholder: 'Why this adjustment is being made (kept in the audit log)' });
+  const count = h('p', { class: 'note' });
+  const review = h('div');
+  const bySlug = new Map(launches.map(l => [l.slug, l]));
+  const refreshCount = () => {
+    if (single) return;
+    const n = getSelected().length;
+    count.textContent = n ? `${n} launch${n === 1 ? '' : 'es'} selected` : 'No launches selected yet: tick them in the list above.';
+  };
   const form = h('form', { class: 'form', novalidate: true },
-    launches ? launchField : [launchField, h('p', { class: 'note', text: `Launch: ${name}` })],
+    single ? null : count,
     h('div', { class: 'form-row' },
-      h('label', {}, 'Reason (required, 10–500 characters; shown in the audit log)', h('textarea', { name: 'reason', required: true, minlength: '10', maxlength: '500' })),
-      h('label', {}, 'Adjustment (whole number, + or −)', h('input', { name: 'delta', type: 'number', step: '1', min: '-1000', max: '1000', required: true }))),
-    h('label', { style: 'flex-direction:row;align-items:center;gap:8px' }, h('input', { type: 'checkbox', name: 'confirm', required: true }),
-      'I understand this is recorded as an administrative adjustment under my name. It is not a visitor vote, and it does not change any visitor vote or the public totals.'),
-    h('div', {}, h('button', { class: 'adm-btn', type: 'submit', text: 'Record adjustment' })),
-    flash);
-  form.addEventListener('submit', async e => {
+      h('label', {}, 'Reason (required, 10–500 characters)', reason),
+      h('label', {}, 'Votes to add (use − to remove)', delta, h('span', { class: 'note', text: `Whole number, −1000 to 1000. Starts at ${DEFAULT_DELTA}.` }))),
+    h('div', {}, h('button', { class: 'adm-btn', type: 'submit', text: 'Review adjustment' })),
+    flash, review);
+
+  form.addEventListener('submit', e => {
     e.preventDefault();
-    const f = new FormData(form);
-    const delta = Number(f.get('delta'));
-    const reason = String(f.get('reason') || '').trim();
-    const target = String(f.get('slug') || '');
-    const say = (cls, msg) => flash.replaceChildren(h('div', { class: `flash ${cls}`, text: msg }));
-    if (!target) return say('err', 'Choose a launch.');
-    if (!Number.isInteger(delta) || delta === 0 || Math.abs(delta) > 1000) return say('err', 'The adjustment must be a whole number from −1000 to 1000, not 0.');
-    if (reason.length < 10 || reason.length > 500) return say('err', 'Give a reason of 10 to 500 characters.');
-    if (!f.get('confirm')) return say('err', 'Tick the box to confirm.');
-    const btn = form.querySelector('button[type=submit]');
-    btn.disabled = true;
-    try {
-      await api('adjustments', { method: 'POST', body: { slug: target, delta, reason } });
-      say('ok', 'Adjustment recorded.');
-      setTimeout(route, 600);
-    } catch (err) {
-      say('err', err.message);
-      btn.disabled = false;
-    }
+    review.replaceChildren(); flash.replaceChildren();
+    const slugs = getSelected();
+    const d = Number(delta.value), r = reason.value.trim();
+    if (!slugs.length) return say(flash, 'err', 'Choose at least one launch.');
+    if (!Number.isInteger(d) || d === 0 || Math.abs(d) > 1000) return say(flash, 'err', 'Votes to add must be a whole number from −1000 to 1000, not 0.');
+    if (r.length < 10 || r.length > 500) return say(flash, 'err', 'Give a reason of 10 to 500 characters.');
+    const rows = slugs.map(s => bySlug.get(s)).filter(Boolean);
+    const negative = rows.filter(l => l.adjusted + d < 0);
+    if (negative.length) return say(flash, 'err', `That would take ${negative.map(l => l.name).join(', ')} below zero.`);
+    const confirmBtn = h('button', { class: 'adm-btn', type: 'button', text: `Confirm: record ${rows.length} adjustment${rows.length === 1 ? '' : 's'}` });
+    const cancel = h('button', { class: 'adm-btn ghost', type: 'button', text: 'Back', onclick: () => review.replaceChildren() });
+    review.replaceChildren(h('div', { class: 'confirm', role: 'group', 'aria-label': 'Review the adjustment' },
+      h('h3', { text: 'Review before recording' }),
+      h('p', { class: 'note', text: `${signed(d)} for each launch below, as a labeled administrative adjustment under your name. Visitor votes and the public totals do not change.` }),
+      h('p', { class: 'note' }, 'Reason: ', h('b', { text: r })),
+      table([
+        { key: 'name', label: 'Launch' },
+        { key: 'votes', label: 'Visitor votes', num: true, render: l => fmt(l.votes) },
+        { key: 'adjustment', label: 'Adjustment', num: true, render: l => `${signed(l.adjustment)} → ${signed(l.adjustment + d)}` },
+        { key: 'adjusted', label: 'Combined', num: true, render: l => `${fmt(l.adjusted)} → ${fmt(l.adjusted + d)}` },
+      ], rows),
+      h('div', { class: 'filters', style: 'margin-top:12px' }, confirmBtn, cancel)));
+    confirmBtn.focus();
+    confirmBtn.addEventListener('click', async () => {
+      confirmBtn.disabled = true; cancel.disabled = true;
+      try {
+        const res = await api('adjustments', { method: 'POST', body: { slugs, delta: d, reason: r } });
+        review.replaceChildren();
+        say(flash, 'ok', `Recorded ${res.adjustments.length} adjustment${res.adjustments.length === 1 ? '' : 's'}.`);
+        if (!single) adjustState.selected.clear();
+        setTimeout(() => route(), 900);
+      } catch (err) {
+        say(flash, 'err', err.message);
+        confirmBtn.disabled = false; cancel.disabled = false;
+      }
+    });
   });
-  return h('div', { class: 'grid-2' },
-    panel('Record an administrative adjustment', [h('div', { class: 'callout', style: 'margin-bottom:14px', text: 'For legitimate, documented corrections only. Visitor vote records are never changed. Adjustments are stored separately, labeled as administrative, and listed in the audit log.' }), form]),
-    panel('Adjustment history', adjustmentsTable(adjustments, !!launches)));
+  refreshCount();
+  return { form, refreshCount };
 }
 
-function adjustmentsTable(rows, showLaunch) {
+function historyTable(rows, { showLaunch = true } = {}) {
+  // the active rows of each bulk batch, so a whole batch can be reverted in one go
+  const activeInBatch = new Map();
+  for (const r of rows) if (r.batch_id && !r.reverted_at) activeInBatch.set(r.batch_id, [...(activeInBatch.get(r.batch_id) || []), r.id]);
   return table([
     { key: 'created_at', label: 'When', render: r => timeCell(r.created_at) },
     showLaunch ? { key: 'launch_slug', label: 'Launch', render: r => h('td', {}, h('a', { href: `#launch/${r.launch_slug}`, text: r.name || r.launch_slug })) } : null,
     { key: 'delta', label: 'Change', num: true, render: r => h('td', { class: `num ${r.delta > 0 ? 'pos' : 'neg'}`, text: signed(r.delta) }) },
     { key: 'reason', label: 'Reason', wrap: true },
     { key: 'admin_email', label: 'Admin' },
-    { key: 'reverted_at', label: 'State', render: r => h('td', {}, r.reverted_at
-      ? h('span', { class: 'tag closed', title: `Reverted by ${r.reverted_by}: ${r.revert_reason}`, text: `Reverted ${when(r.reverted_at)}` })
-      : [h('span', { class: 'tag admin', text: 'Active' }), ' ', h('button', { class: 'adm-btn danger small', type: 'button', onclick: e => revertForm(e.target, r), text: 'Revert' })]) },
-  ].filter(Boolean), rows, { search: r => `${r.launch_slug} ${r.reason} ${r.admin_email}`, empty: 'No adjustments.' });
+    { key: 'batch_id', label: 'Batch', render: r => h('td', { title: r.batch_id || '' }, r.batch_id ? h('code', { text: r.batch_id.slice(0, 8) }) : '—') },
+    { key: 'reverted_at', label: 'State', nosort: true, render: r => {
+      if (r.reverted_at) return h('td', {}, h('span', { class: 'tag closed', title: `Reverted by ${r.reverted_by}: ${r.revert_reason}`, text: `Reverted ${when(r.reverted_at)}` }));
+      const batch = activeInBatch.get(r.batch_id) || [];
+      return h('td', {}, h('span', { class: 'tag admin', text: 'Active' }), ' ',
+        h('button', { class: 'adm-btn danger small', type: 'button', onclick: e => revertForm(e.target, [r.id], 'this adjustment'), text: 'Revert' }),
+        batch.length > 1 ? [' ', h('button', { class: 'adm-btn danger small', type: 'button', onclick: e => revertForm(e.target, batch, `all ${batch.length} active adjustments in this batch`), text: 'Revert batch' })] : null);
+    } },
+  ].filter(Boolean), rows, { search: r => `${r.launch_slug} ${r.name || ''} ${r.reason} ${r.admin_email} ${r.batch_id || ''}`, empty: 'No adjustments yet.' });
 }
 
-function revertForm(button, row) {
+function revertForm(button, ids, what) {
   const cell = button.closest('td');
-  const reason = h('input', { type: 'text', placeholder: 'Reason for reverting (10+ characters)', 'aria-label': 'Reason for reverting', maxlength: '500', style: 'min-width:220px' });
+  const reason = h('input', { type: 'text', placeholder: 'Reason for reverting (10+ characters)', 'aria-label': `Reason for reverting ${what}`, maxlength: '500', style: 'min-width:220px' });
   const msg = h('span', { class: 'note' });
-  const go = h('button', { class: 'adm-btn danger small', type: 'button', text: 'Confirm revert', onclick: async () => {
+  const go = h('button', { class: 'adm-btn danger small', type: 'button', text: ids.length > 1 ? `Confirm: revert ${ids.length}` : 'Confirm revert', onclick: async () => {
     const r = reason.value.trim();
     if (r.length < 10) { msg.textContent = ' Give a reason of at least 10 characters.'; return; }
     go.disabled = true;
-    try { await api('adjustments/revert', { method: 'POST', body: { id: row.id, reason: r } }); route(); }
+    try { await api('adjustments/revert', { method: 'POST', body: { ids, reason: r } }); route(); }
     catch (err) { msg.textContent = ` ${err.message}`; go.disabled = false; }
   } });
-  cell.replaceChildren(h('div', { class: 'filters' }, reason, go, h('button', { class: 'adm-btn ghost small', type: 'button', text: 'Cancel', onclick: () => route() }), msg));
+  cell.replaceChildren(h('div', { class: 'filters' }, h('span', { class: 'note', text: `Revert ${what}? The record stays, marked reverted.` }), reason, go,
+    h('button', { class: 'adm-btn ghost small', type: 'button', text: 'Cancel', onclick: () => route() }), msg));
   reason.focus();
 }
 
-async function adjustmentsView() {
-  const [a, l] = await Promise.all([api('adjustments'), api('launches')]);
-  setView(adjustmentPanel({ adjustments: a.adjustments, launches: l.launches }));
+const adjustState = { week: '1', category: '', q: '', selected: new Set() };
+async function adjustView() {
+  const [l, a] = await Promise.all([api('launches'), api('adjustments')]);
+  if (adjustState.week && !l.weeks.map(String).includes(adjustState.week)) adjustState.week = l.weeks.length ? String(l.weeks[0]) : '';
+  const known = new Set(l.launches.map(x => x.slug));
+  for (const s of [...adjustState.selected]) if (!known.has(s)) adjustState.selected.delete(s);
+  const visible = () => l.launches.filter(x => (!adjustState.week || String(x.launch_week) === adjustState.week)
+    && (!adjustState.category || x.category === adjustState.category)
+    && (!adjustState.q || x.name.toLowerCase().includes(adjustState.q) || x.slug.includes(adjustState.q)));
+  const { form, refreshCount } = adjustForm({ launches: l.launches, getSelected: () => [...adjustState.selected] });
+
+  const listBox = h('div');
+  const drawList = () => {
+    const rows = visible();
+    const all = rows.length > 0 && rows.every(x => adjustState.selected.has(x.slug));
+    const pickAll = h('input', { type: 'checkbox', 'aria-label': 'Select every launch shown', checked: all, onchange: e => {
+      for (const x of rows) { if (e.target.checked) adjustState.selected.add(x.slug); else adjustState.selected.delete(x.slug); }
+      drawList(); refreshCount();
+    } });
+    const box = x => h('input', { type: 'checkbox', 'aria-label': `Select ${x.name}`, checked: adjustState.selected.has(x.slug), onchange: e => {
+      if (e.target.checked) adjustState.selected.add(x.slug); else adjustState.selected.delete(x.slug);
+      drawList(); refreshCount();
+    } });
+    listBox.replaceChildren(table([
+      { key: 'pick', label: pickAll, nosort: true, render: x => h('td', { class: 'pick' }, box(x)) },
+      { key: 'name', label: 'Launch', render: x => h('td', {}, h('a', { href: `#launch/${x.slug}`, text: x.name })) },
+      { key: 'category', label: 'Category', render: x => CATS[x.category] || x.category },
+      { key: 'rank', label: 'Public rank', num: true, render: x => (x.status === 'upcoming' ? '—' : `${x.tied ? '=' : ''}${x.rank}`) },
+      { key: 'votes', label: 'Visitor votes', num: true, render: x => fmt(x.votes) },
+      { key: 'adjustment', label: 'Adjustment', num: true, render: x => h('td', { class: `num ${x.adjustment > 0 ? 'pos' : x.adjustment < 0 ? 'neg' : ''}`, text: x.adjustment ? signed(x.adjustment) : '—' }) },
+      { key: 'adjusted', label: 'Combined', num: true, render: x => h('td', { class: 'num' }, h('b', { text: fmt(x.adjusted) })) },
+    ], rows, { empty: 'No launches match.' }));
+  };
+  drawList();
+
+  const week = h('select', { 'aria-label': 'Launch week', onchange: e => { adjustState.week = e.target.value; drawList(); } },
+    h('option', { value: '', text: 'All weeks' }), l.weeks.map(w => h('option', { value: String(w), selected: String(w) === adjustState.week, text: `Week ${w}` })));
+  const cat = h('select', { 'aria-label': 'Category', onchange: e => { adjustState.category = e.target.value; drawList(); } },
+    h('option', { value: '', text: 'All categories' }), Object.entries(l.categories).map(([k, v]) => h('option', { value: k, selected: k === adjustState.category, text: v })));
+  const search = h('input', { type: 'search', placeholder: 'Search by tool name', 'aria-label': 'Search by tool name', value: adjustState.q,
+    oninput: e => { adjustState.q = e.target.value.trim().toLowerCase().slice(0, 80); drawList(); } });
+  const clear = h('button', { class: 'adm-btn ghost small', type: 'button', text: 'Clear selection', onclick: () => { adjustState.selected.clear(); drawList(); refreshCount(); } });
+
+  setView(
+    h('div', { class: 'callout', text: 'Administrative adjustments are stored apart from visitor votes, labeled, and listed in the audit log under your name. They never change a visitor vote or the public leaderboard, which counts visitor votes only.' }),
+    panel('1. Choose launches', [h('div', { class: 'filters', style: 'margin-bottom:12px' }, week, cat, search, clear), listBox]),
+    panel('2. Amount, reason and review', form),
+    panel('Adjustment history', historyTable(a.adjustments)),
+  );
 }
 
 async function auditView() {
@@ -394,15 +478,15 @@ async function auditView() {
 
 // ---- router ----
 
-const ROUTES = { overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, adjustments: adjustmentsView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', adjustments: 'Adjustments', audit: 'Audit log', launch: 'Launch' };
+const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, audit: auditView };
+const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {
-  const hash = location.hash.replace(/^#/, '') || 'overview';
+  const hash = location.hash.replace(/^#/, '') || 'adjust';
   const [path] = hash.split('?');
   const [name, arg] = path.split('/');
-  const key = (ROUTES[name] || name === 'launch') ? name : 'overview';
+  const key = (ROUTES[name] || name === 'launch') ? name : 'adjust';
   for (const a of document.querySelectorAll('[data-nav]')) {
     if (a.dataset.nav === (key === 'launch' ? 'launches' : key)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
