@@ -33,3 +33,25 @@
   const kbd = document.querySelector('.nsearch kbd');
   if (kbd && /Mac|iPhone|iPad/.test(navigator.platform)) kbd.textContent = '⌘K';
 })();
+
+// The launch sale bar (lib/promo.js): hidden after the sale ends (data-ends) or once this visitor closes it; the code copies on
+// click. Browser storage can be blocked, so every read and write is wrapped and the bar still works without it.
+(() => {
+  const bar = document.getElementById('promo-bar');
+  if (!bar) return;
+  const key = `openorbia-promo-closed-${bar.dataset.code}`;
+  let closed = false;
+  try { closed = localStorage.getItem(key) === '1'; } catch { /* storage blocked */ }
+  if (closed || !(Date.now() < Number(bar.dataset.ends))) { bar.hidden = true; return; }
+  document.getElementById('promo-x')?.addEventListener('click', () => {
+    bar.hidden = true;
+    try { localStorage.setItem(key, '1'); } catch { /* storage blocked */ }
+  });
+  const copy = document.getElementById('promo-copy');
+  copy?.addEventListener('click', async () => {
+    const label = copy.firstChild;
+    try { await navigator.clipboard.writeText(bar.dataset.code); label.textContent = 'Copied'; }
+    catch { label.textContent = bar.dataset.code; return; }
+    setTimeout(() => { label.textContent = bar.dataset.code; }, 1600);
+  });
+})();
