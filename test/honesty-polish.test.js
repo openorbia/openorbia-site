@@ -64,12 +64,13 @@ test('homepage copy says only what is true', () => {
   assert.ok(!/replaces paid software/i.test(home));
 });
 
-test('the waitlist is for readers by default; "Your tool\'s website" shows only for makers, with or without JavaScript', () => {
-  assert.ok(home.includes('<label><input type="radio" name="role" value="reader" checked> Here for free AI tools</label>'));
-  assert.ok(!/value="maker" checked/.test(home));
-  assert.ok(home.includes('@supports selector(:has(*)){.wl:not(:has(input[name="role"][value="maker"]:checked)) #toolRow{display:none}}'));
+// changed 2026-11-29 (founder): the signup is for readers only; makers launch from the For makers box
+test('the signup is for readers only: a hidden reader role, no tool field and no maker choice, and the script copes without them', () => {
+  const form = home.slice(home.indexOf('<form id="wl"'), home.indexOf('</form>', home.indexOf('<form id="wl"')));
+  assert.ok(form.includes('<input type="hidden" name="role" value="reader">'));
+  assert.ok(!form.includes('value="maker"') && !form.includes('id="toolRow"') && !form.includes('Submit via GitHub'));
   const js = file('public/assets/home.js');
-  assert.ok(js.includes("const syncTool=()=>{toolRow.hidden=form.role.value!=='maker';};") && js.includes('form.reset();syncTool();'));
+  assert.ok(js.includes("const syncTool=()=>{if(toolRow)toolRow.hidden=form.role.value!=='maker';};") && js.includes("tool=form.tool?form.tool.value.trim():'';"));
 });
 
 test('hero: one badge, short enough for one line (launch.js puts in the week and its state); the week box keeps its heading but no second pill', () => {

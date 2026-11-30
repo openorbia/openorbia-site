@@ -63,8 +63,8 @@ test('the homepage search goes to the Launch List with the same filters, above t
   assert.deepEqual(parseFilters('?q=resume&for=job&setup=browser&os=1&free=0'), { ...emptyFilters(), q: 'resume', for: 'job', setup: 'browser', os: true, free: false });
 });
 
-test('the signup sits right under the hero, with the Monday line and no subscriber counts or "trusted by"', () => {
-  const join = home.slice(home.indexOf('<section class="join" id="join"'), home.indexOf('<section class="week"'));
+test('the signup has the Monday line and no subscriber counts or "trusted by"', () => {
+  const join = home.slice(home.indexOf('<section class="join" id="join"'), home.indexOf('<section class="mk"'));
   assert.ok(join.includes('<p class="join-line">Free AI tools with the catch shown, every Monday.</p>'));
   assert.ok(!/trusted by|\d[\d,]*\+? (subscribers|readers)/i.test(home));
 });

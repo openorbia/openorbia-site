@@ -87,7 +87,8 @@ test('the homepage waitlist has the Turnstile widget with the same public site k
 test('the homepage form posts without JavaScript and every message it can be sent to exists', () => {
   const html = readFileSync(new URL('public/index.html', root), 'utf8');
   assert.match(html, /<form id="wl" class="wl" method="post" action="\/api\/waitlist"/);
-  for (const id of ['wl-ok', 'wl-already', 'wl-bad-email', 'wl-bad-link', 'wl-error']) assert.ok(html.includes(`id="${id}"`), id);
+  // changed 2026-11-29: the signup is for readers only (no tool field), so there is no bad-link message any more
+  for (const id of ['wl-ok', 'wl-already', 'wl-bad-email', 'wl-error']) assert.ok(html.includes(`id="${id}"`), id);
   assert.match(html, /\.nojs-msg:target\{display:block\}/);
 });
 
@@ -133,7 +134,7 @@ test('every page has a skip link to a main that can take focus', async () => {
   assert.match(readFileSync(new URL('public/assets/launch.css', root), 'utf8'), /\.skip:focus\{top:12px\}/);
 });
 
-test('the "Submit a tool" issue form has every field and the homepage links to it next to the signup button', () => {
+test('the "Submit a tool" issue form has every field and the For makers page links to it', () => {
   const yml = readFileSync(new URL('.github/ISSUE_TEMPLATE/submit-a-tool.yml', root), 'utf8');
   assert.match(yml, /^name: Submit a tool$/m);
   for (const label of ['Tool name', 'Repo URL', 'Website', 'Category', 'License', "What's free", 'Card required', 'Where your data goes', 'Setup', 'Maker contact']) {
@@ -143,8 +144,8 @@ test('the "Submit a tool" issue form has every field and the homepage links to i
     assert.ok(yml.includes(`- ${option}`), option);
   }
   assert.ok(yml.includes('This issue is public'), 'tells makers the contact details are public');
-  const html = readFileSync(new URL('public/index.html', root), 'utf8');
-  assert.match(html, /id="wl-btn">Get Monday's launches<\/button>\s*<a class="btn ghost" href="https:\/\/github\.com\/openorbia\/openorbia-site\/issues\/new\?template=submit-a-tool\.yml"/);
+  // changed 2026-11-29: the homepage signup is for readers only; makers find the GitHub form on For makers (test/makers.test.js)
+  assert.ok(readFileSync(new URL('lib/makers.js', root), 'utf8').includes('issues/new?template=submit-a-tool.yml'));
 });
 
 test('the Submit a tool form applies the tool-submission label', () => {

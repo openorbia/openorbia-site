@@ -94,7 +94,7 @@ test('Turnstile is described as running in the browser and connecting to Cloudfl
 });
 
 test('"What we collect" covers submitting through GitHub: a public issue under GitHub\'s privacy policy', () => {
-  assert.ok(file('public/index.html').includes('issues/new?template=submit-a-tool.yml'), 'the homepage links to the GitHub issue form');
+  assert.ok(file('lib/makers.js').includes('issues/new?template=submit-a-tool.yml'), 'For makers links to the GitHub issue form');
   assert.ok(text.includes('Submitting through GitHub.') && text.includes('It is public, and GitHub\'s privacy policy applies.'));
 });
 

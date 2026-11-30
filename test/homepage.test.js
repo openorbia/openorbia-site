@@ -100,11 +100,14 @@ test('the hero: the same headline, the new lede, "Explore free tools" and "Find 
   assert.match(home, /\.hero\{padding-block:clamp\(16px,3vh,24px\) 12px/);
 });
 
-test('the sections come in order: hero, signup, this week, search, featured tools, first results, audiences and tasks, how launching works; none is empty', () => {
+// changed 2026-11-29 (founder): one box per audience, in order. Visitors first (this week, search, featured, first results,
+// categories), then the readers' signup, then the makers' box and how launching works, then Ask AI.
+test('the sections come in order: hero, this week, search, featured tools, first results, categories, signup, for makers, how launching works, Ask AI; none is empty', () => {
   const at = s => { const i = home.indexOf(s); assert.ok(i > 0, s); return i; };
-  const order = [at('<section class="hero">'), at('<section class="join" id="join"'), at('<section class="week" id="week"'), at('<section class="hsearch"'), at('<section class="featured"'), at('<section class="frs-sec"'), at('<section class="cats"'), at('<section class="how"')];
+  const order = [at('<section class="hero">'), at('<section class="week" id="week"'), at('<section class="hsearch"'), at('<section class="featured"'), at('<section class="frs-sec"'), at('<section class="cats"'), at('<section class="join" id="join"'), at('<section class="mk" id="makers"'), at('<section class="how"'), at('<section class="askai"')];
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  assert.equal(home.indexOf('<section', order[0] + 10), order[1], 'the signup comes right after the hero');
+  assert.equal(home.indexOf('<section', order[0] + 10), order[1], 'this week comes right after the hero');
+  assert.equal((home.match(/id="makers"/g) || []).length, 1, 'one #makers, so the signup link "below" lands on the makers box');
   for (const m of home.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)) assert.ok(m[1].replace(/<[^>]+>/g, '').trim().length > 20, 'a section has text');
 });
 
@@ -171,7 +174,8 @@ test('MAKERS_CONFIRMED and MAKERS_INVITED stay for the launch check, but the sit
 
 test('the "For makers" box sends the link to /submit/, sits after the signup, and claims only what the site does', () => {
   const box = home.slice(home.indexOf('<section class="mk" id="makers"'), home.indexOf('</section>', home.indexOf('<section class="mk"')));
-  assert.ok(home.indexOf('<section class="join"') < home.indexOf('<section class="mk"') && home.indexOf('<section class="mk"') < home.indexOf('<section class="week"'));
+  assert.ok(home.indexOf('<section class="join"') < home.indexOf('<section class="mk"') && home.indexOf('<section class="mk"') < home.indexOf('<section class="how"'));
+  assert.ok(box.includes('<a href="/directories/">Launch everywhere →</a>'), 'one line to the paid service, after the free launch');
   assert.match(box, /<form class="mk-form" action="\/submit\/" method="get">/);
   assert.match(box, /name="url" type="url"/);
   for (const href of ['/llms.txt', '/developers/#mcp', '/sitemap.xml', '/feeds/']) assert.ok(box.includes(`href="${href}"`), href);
