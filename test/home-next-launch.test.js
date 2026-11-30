@@ -85,8 +85,8 @@ test('the makers headline types search and AI assistant names, while screen read
   assert.ok(js.includes("getElementById('mk-type')") && js.includes("matchMedia('(prefers-reduced-motion:no-preference)')"), 'home.js types them, never for reduced motion');
 });
 
-test('on wide screens the Next launch countdown is pinned to the top-right corner of the window, in every copy of the header styles', () => {
-  const rule = '@media (width>=1300px){.nl-pill{position:fixed;top:14px;right:20px;z-index:45}}';
-  assert.ok(HEADER_CSS_TEXT.includes(rule), 'lib/header.js');
-  for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes(rule), f);
+test('the Next launch countdown stays in the header row, beside Submit a tool (at the right end of the full-width header), and is never pinned over the top banner', () => {
+  const rule = '.nl-pill{position:fixed';
+  assert.ok(!HEADER_CSS_TEXT.includes(rule), 'lib/header.js');
+  for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(!readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes(rule), f);
 });
