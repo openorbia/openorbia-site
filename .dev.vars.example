@@ -3,3 +3,7 @@
 VOTE_SECRET=local-dev-only-change-me
 # Optional: leave empty locally so no real email is sent. In production: npx wrangler pages secret put BREVO_API_KEY --project-name openorbia
 BREVO_API_KEY=
+# Admin dashboard (/admin/, README.md "Admin dashboard"). Locally there is no Cloudflare Access: ADMIN_DEV_EMAIL signs you in, but only on
+# localhost. In production and preview set ACCESS_TEAM_DOMAIN, ACCESS_AUD and ADMIN_EMAILS in the Pages settings, never ADMIN_DEV_EMAIL.
+ADMIN_EMAILS=you@example.test
+ADMIN_DEV_EMAIL=you@example.test

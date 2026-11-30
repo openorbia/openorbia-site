@@ -3,6 +3,7 @@
 //
 //   node scripts/migrate.mjs --local     the local database used by `npm run dev`
 //   node scripts/migrate.mjs --remote    the live openorbia-db
+//   add --dry-run to only run each migration's read-only "already applied?" check and list what would be applied (changes nothing)
 //
 // Run it BEFORE deploying code that reads a new column (and after the schema is created with `npm run db:schema:*`).
 
@@ -15,6 +16,7 @@ import { MIGRATIONS } from '../lib/migrations.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const mode = args.includes('--remote') ? 'remote' : 'local';
+const dryRun = args.includes('--dry-run');
 const db = args.includes('--db') ? args[args.indexOf('--db') + 1] : 'openorbia-db';
 if (!/^[A-Za-z0-9_-]{1,64}$/.test(String(db))) { console.error('--db must be a database name like openorbia-db'); process.exit(2); }
 
@@ -29,10 +31,12 @@ function query(sql) {
   return JSON.parse(r.stdout.slice(start))[0].results;
 }
 
-console.log(`Migrating ${db} (${mode})...`);
+console.log(`${dryRun ? 'Checking (dry run, read-only)' : 'Migrating'} ${db} (${mode})...`);
 for (const m of MIGRATIONS) {
   const [{ n }] = query(m.applied);
   if (n > 0) { console.log(`  already applied: ${m.name}`); continue; }
+  if (dryRun) { console.log(`  would apply: ${m.name}
+    ${m.sql}`); continue; }
   query(m.sql);
   console.log(`  applied: ${m.name}`);
 }
