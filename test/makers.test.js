@@ -49,3 +49,10 @@ test('every page has the same nav (Tools, Launches, Makers, Submit a tool), and 
   assert.ok(NAV.includes('<a class="mm-top" href="/makers/">Makers</a>'), 'the nav names For makers');
   assert.ok(file('public/index.html').includes('<a href="/makers/">see how launching works</a>'));
 });
+
+// Changed 2026-12-01 at the founder's request: makers see one easy line, not a list of proofs. Invited makers just reply; makers who
+// submit themselves are confirmed before launch, usually by one reply. The detailed checks stay with the team, off the page.
+test('/makers/ explains maker confirmation in one easy line, with no list of proofs', () => {
+  assert.ok(text.includes('If we invited you, replying to our email is all it takes. If you submit yourself, we confirm you’re the maker before your launch, usually with a single reply.'));
+  assert.ok(!text.includes('one of three ways') && !text.includes('README links to its OpenOrbia page'));
+});
