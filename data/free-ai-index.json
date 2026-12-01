@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "860ccb60",
+ "toolsHash": "5d088b30",
  "entries": [
   {
    "date": "2026-10-30",
@@ -447,6 +447,64 @@
     "localAI": 41,
     "openSource": 46,
     "checkedWithin3Months": 51
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "added": [
+    {
+     "slug": "orkas",
+     "name": "Orkas"
+    },
+    {
+     "slug": "lastbrowser",
+     "name": "LastBrowser"
+    },
+    {
+     "slug": "chime-scheduler",
+     "name": "Chime Scheduler"
+    },
+    {
+     "slug": "akii-seo",
+     "name": "Akii SEO"
+    },
+    {
+     "slug": "alr",
+     "name": "ALR"
+    },
+    {
+     "slug": "resume-claim-guard",
+     "name": "Resume Claim Guard"
+    },
+    {
+     "slug": "hol-guard",
+     "name": "HOL Guard"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 58,
+    "audiences": {
+     "biz": 25,
+     "job": 16,
+     "sec": 17
+    },
+    "card": {
+     "no": 54,
+     "yes": 2,
+     "notConfirmed": 2
+    },
+    "paidService": {
+     "none": 16,
+     "optional": 39,
+     "required": 3,
+     "notStated": 0
+    },
+    "localAI": 44,
+    "openSource": 52,
+    "checkedWithin3Months": 58
    }
   }
  ]

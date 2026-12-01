@@ -22,7 +22,9 @@ test('a tool whose card fact is Not confirmed is never featured: Reactive Resume
   assert.equal(rr.facts.cardRequired, 'unknown', 'its README and docs say "no paid tier" but never mention a card (checked again 2026-11-25)');
   assert.equal(canFeature(rr), false);
   assert.ok(!cards().some(c => c.slug === 'reactive-resume'));
-  assert.ok(cards().some(c => c.slug === 'resume-matcher'), 'the job seekers slot');
+  // the job seekers slot goes to a job tool that can be featured, never Reactive Resume (Resume Matcher until 2026-12-01, when Resume Claim Guard
+  // joined: it has no paid dependency, which ranks first in lib/featured.js)
+  assert.ok(cards().some(c => TOOLS.find(t => t.slug === c.slug)?.category === 'job' && canFeature(TOOLS.find(t => t.slug === c.slug))), 'the job seekers slot');
   for (const t of TOOLS.filter(canFeature)) assert.ok(['yes', 'no'].includes(t.facts.cardRequired), t.name);
 });
 
