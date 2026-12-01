@@ -9,7 +9,7 @@ import { launchOpensAt, launchClosesAt, LAUNCH_ZONE } from '../lib/time.js';
 import { handleVote } from '../lib/vote.js';
 import { launchLockHead } from '../lib/layout.js';
 import { FIRST_LAUNCH_WEEK } from '../lib/site.js';
-import { weekIntroText } from '../scripts/build-home.mjs';
+import { weekIntroText, lineupHtml } from '../scripts/build-home.mjs';
 import { createDb, addLaunch } from './helpers/d1.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -116,7 +116,7 @@ test('no page code writes a time zone itself: only lib/voting-window.js words it
 
 test('the static pages say a time zone only where build:home writes it from lib/voting-window.js', () => {
   for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) {
-    const generated = [launchLockHead(), weekIntroText()];
+    const generated = [launchLockHead(), weekIntroText(), lineupHtml()];
     let html = file(p);
     for (const g of generated) html = html.split(g).join('');
     const hits = html.split('\n').filter(l => ZONE_WORDS.test(l));

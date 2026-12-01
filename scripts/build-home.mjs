@@ -16,11 +16,9 @@ import { MARK, launchLockHead, jsonLdTag } from '../lib/layout.js';
 import { homeCategoriesHtml, homeAudiencesHtml, categoryStats } from '../lib/categories.js';
 import { starStats, homeStarsHtml, listStarsHtml } from '../lib/stars.js';
 import { defaultCardsHtml, defaultRows } from '../public/assets/launch-list.js';
-import { launchOpensAt, launchClosesAt, weekdayLabel } from '../lib/time.js';
-import { FIRST_LAUNCH_WEEK } from '../lib/site.js';
 import { needsPaidService, formatChecked } from '../public/assets/facts.js';
 import { llmsTxt, llmsFullTxt } from '../lib/llms.js';
-import { closesPhrase } from '../lib/voting-window.js';
+import { closesPhrase, windowRange } from '../lib/voting-window.js';
 
 const root = new URL('../', import.meta.url);
 const data = JSON.parse(readFileSync(new URL('data/free-facts.json', root), 'utf8'));
@@ -54,10 +52,7 @@ export function trustHtml(tools = TOOLS) {
 // (lib/time.js). It stays true after the week, so the static box (what crawlers and visitors without JavaScript see) never goes stale;
 // launch.js replaces the whole box with the live launches as soon as it loads.
 export const LINEUP_RE = /<p class="week-lineup" data-lineup-date>[^<]*<\/p>/;
-export const lineupHtml = () => {
-  const d = FIRST_LAUNCH_WEEK.date, year = d.slice(0, 4);
-  return `<p class="week-lineup" data-lineup-date>Launch Week ${FIRST_LAUNCH_WEEK.week}: ${weekdayLabel(launchOpensAt(d))} – ${weekdayLabel(launchClosesAt(d))}, ${year}</p>`;
-};
+export const lineupHtml = () => `<p class="week-lineup" data-lineup-date>A new launch week starts every Monday. Voting runs ${windowRange()}.</p>`;
 
 
 // The Launch List's counts, from the Launch List itself: the tools that run free (no required paid service) in the title,

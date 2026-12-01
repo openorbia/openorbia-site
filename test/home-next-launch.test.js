@@ -16,7 +16,7 @@ test('the Next launch pill sits right after "Submit a tool" in the shared header
   const nav = headerHtml('');
   assert.ok(nav.includes('<a class="btn ghost" href="/submit/">Submit a tool</a>\n  <a class="nl-pill" id="nl-pill" href="/launches/"'), 'right next to Submit a tool, not under it');
   assert.match(nav, /<a class="nl-pill" id="nl-pill"[^>]* hidden>/);
-  assert.ok(nav.includes('<span class="nl-pill-t" id="nl-pill-t">--:--:--</span>'));
+  assert.ok(nav.includes('<span class="nl-pill-t" id="nl-pill-t">Every Monday</span>'), 'no --:--:-- placeholder for crawlers or visitors without JavaScript');
   assert.ok(HEADER_CSS.some(r => r.startsWith('.nl-pill{') && r.includes('border:1px solid rgba(255,216,77,.6)')), 'a gold border, like the orbiting sale badge');
   assert.ok(HEADER_CSS.includes('@media (max-width:1039px){.nl-pill{display:none}}'), 'under 1040px the header would wrap: the floating orbit clock shows instead');
   assert.ok(home.includes(nav.match(/<a class="nl-pill"[^>]*>/)[0]), 'the homepage header has it (npm run build:home)');
@@ -75,12 +75,13 @@ test('the promo code is a button in a dashed box, with its copy icon', async () 
 });
 
 test('the makers headline types search and AI assistant names, while screen readers and crawlers get the plain words', () => {
-  const h2 = home.match(/<h2 id="mk-h">[\s\S]*?<\/h2>/)[0];
-  assert.ok(h2.includes('<span class="sr">search and AI assistants</span>'), 'the words a screen reader reads');
+  const h2 = home.match(/<h2 id="mk-h"[^>]*>[\s\S]*?<\/h2>/)[0];
+  assert.ok(h2.includes('aria-label="Put your free AI tool in front of search and AI assistants"'), 'the words a screen reader reads');
+  assert.equal(h2.split('search and AI assistants').length - 1, 2, 'once in the label, once in the visible words: never repeated in the text itself');
   const names = h2.match(/data-names="([^"]+)"/)[1].split(',');
   const pills = [...home.matchAll(/<li style="--i:\d">([^<]+)<\/li>/g)].map(m => m[1]);
   assert.deepEqual(names, pills, 'the same names as "Your launch page is made to be found on"');
-  assert.match(h2, /<span class="mk-type" id="mk-type" aria-hidden="true"[^>]*>search and AI assistants<\/span>/, 'without JavaScript the words stay');
+  assert.match(h2, /<span class="mk-type" id="mk-type"[^>]*>search and AI assistants<\/span>/, 'without JavaScript the words stay');
   const js = file('public/assets/home.js');
   assert.ok(js.includes("getElementById('mk-type')") && js.includes("matchMedia('(prefers-reduced-motion:no-preference)')"), 'home.js types them, never for reduced motion');
 });
