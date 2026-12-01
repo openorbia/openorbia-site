@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
-import { renderLaunch, renderLeaderboard, launchFactsBox, freeSignal, NOT_CONFIRMED_YET } from '../lib/pages.js';
+import { renderLaunch, renderLeaderboard, launchFactsBox, freeSignal, NOT_CONFIRMED_YET, PAID_LAUNCH_NOTE } from '../lib/pages.js';
 import { tieRanks, rankByCategory } from '../lib/results.js';
 import { validateLaunches } from '../lib/launch-data.js';
 import { COMMUNITY, COMMUNITY_OPEN } from '../lib/footer.js';
@@ -172,4 +172,17 @@ test('homepage rows: the shared rank, the logo (or an initial), the category chi
 test('the Preview job checks every audited page at 320px, 375px, 1280px and 1366px', () => {
   assert.deepEqual(SCREENS.map(s => s.width), [320, 375, 1280, 1366]);
   assert.ok(file('.github/workflows/deploy.yml').includes('node scripts/check-width.mjs "$PREVIEW_URL"'));
+});
+
+// Added 2026-12-01 (outside audit: why is a "Needs paid service" tool in Launch Week?): the lineup explains it, only when needed
+test('the lineup explains "Needs paid service" under the list, only when a launch on it shows that label', () => {
+  const week = { week: 1, opensAt: Date.UTC(2026, 10, 23, 8, 1), open: true, closed: false };
+  const free = launch({ slug: 'a', name: 'A', facts: FULL });
+  const paid = launch({ slug: 'b', name: 'B', facts: { ...FULL, paidDeps: { level: 'required', what: 'A paid AI plan' } } });
+  const withPaid = renderLeaderboard({ week, now: NOW, launches: [free, paid] });
+  assert.ok(withPaid.includes(PAID_LAUNCH_NOTE));
+  assert.ok(withPaid.indexOf(PAID_LAUNCH_NOTE) > withPaid.indexOf('</ol>'), 'under the lineup');
+  assert.ok(PAID_LAUNCH_NOTE.includes('“Needs paid service”') && PAID_LAUNCH_NOTE.includes('href="/makers/"'));
+  assert.ok(!renderLeaderboard({ week, now: NOW, launches: [free] }).includes(PAID_LAUNCH_NOTE), 'no paid-service launch, no note');
+  assert.ok(!renderLeaderboard({ week, now: NOW, launches: [launch({ slug: 'c', name: 'C', facts: {} })] }).includes(PAID_LAUNCH_NOTE), 'unchecked facts show no label, so no note');
 });
