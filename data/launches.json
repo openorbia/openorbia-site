@@ -2192,6 +2192,1181 @@
         "level": "required",
         "what": "Paid per CV after the first 10"
       }
+    },
+    {
+      "slug": "inbox-zero",
+      "name": "Inbox Zero",
+      "tagline": "AI email assistant that sorts your inbox and drafts replies",
+      "description": "AI email assistant that sorts your inbox and drafts replies.\n\nIt helps you sort your Gmail or Outlook inbox and pre-draft replies with AI.",
+      "category": "biz",
+      "repo_url": "https://github.com/elie222/inbox-zero",
+      "website_url": null,
+      "logo_url": "/launches/inbox-zero/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/inbox-zero/shot-1.png",
+          "alt": "Inbox Zero GitHub repository page"
+        },
+        {
+          "src": "/launches/inbox-zero/shot-2.png",
+          "alt": "Inbox Zero website home page"
+        },
+        {
+          "src": "/launches/inbox-zero/shot-3.png",
+          "alt": "Inbox Zero documentation page (docs.getinboxzero.com)"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Elie Steinbock",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/elie222"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free when self-hosted (AGPL)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Self-hosting needs your own Google OAuth app (Microsoft is optional); AI can run on Ollama (free) or your own key",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free, local) or your own paid AI key; your own Google OAuth app"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "paperless-gpt",
+      "name": "paperless-gpt",
+      "tagline": "AI reads, tags and files your scanned receipts and invoices",
+      "description": "AI reads, tags and files your scanned receipts and invoices.\n\nIt helps you auto-title, tag and OCR scanned documents in paperless-ngx using AI.",
+      "category": "biz",
+      "repo_url": "https://github.com/icereed/paperless-gpt",
+      "website_url": null,
+      "logo_url": "/launches/paperless-gpt/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/paperless-gpt/shot-1.png",
+          "alt": "paperless-gpt GitHub repository page"
+        },
+        {
+          "src": "/launches/paperless-gpt/shot-2.png",
+          "alt": "paperless-gpt documentation page on GitHub"
+        },
+        {
+          "src": "/launches/paperless-gpt/shot-3.png",
+          "alt": "paperless-gpt releases page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Icereed",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/icereed"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free and open source when self-hosted (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs an existing paperless-ngx install plus an OpenAI key or Ollama",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free, local) or an OpenAI key; needs paperless-ngx (free)"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "open-notebook",
+      "name": "Open Notebook",
+      "tagline": "Self-hosted notebook that lets you chat with your documents",
+      "description": "Private, self-hosted NotebookLM alternative: chat with your documents, PDFs and web pages.\n\nIt helps you chat with your own documents, PDFs and web pages and turn them into notes.",
+      "category": "biz",
+      "repo_url": "https://github.com/lfnovo/open-notebook",
+      "website_url": null,
+      "logo_url": "/launches/open-notebook/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/open-notebook/shot-1.png",
+          "alt": "Open Notebook GitHub repository page"
+        },
+        {
+          "src": "/launches/open-notebook/shot-2.png",
+          "alt": "Open Notebook website home page"
+        },
+        {
+          "src": "/launches/open-notebook/shot-3.png",
+          "alt": "Open Notebook documentation page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Luis Novo",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lfnovo"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free & open source (MIT); you pay only for a cloud AI if you use one",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker. No password by default: bind it to 127.0.0.1 or set one. Podcasts need a text-to-speech provider; Ollama has none",
+      "paidDeps": {
+        "level": "optional",
+        "what": "None with free local models through Ollama; cloud providers such as OpenAI bill per use"
+      },
+      "lastChecked": "2026-11-19",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "comfyui",
+      "name": "ComfyUI",
+      "tagline": "Make AI images and video locally with a node-based editor",
+      "description": "Make AI images and video on your own computer with a node-based editor.\n\nIt helps you make images and video from text prompts with models on your own computer.",
+      "category": "biz",
+      "repo_url": "https://github.com/Comfy-Org/ComfyUI",
+      "website_url": "https://www.comfy.org/",
+      "logo_url": "/launches/comfyui/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/comfyui/shot-1.png",
+          "alt": "ComfyUI GitHub repository page"
+        },
+        {
+          "src": "/launches/comfyui/shot-2.png",
+          "alt": "ComfyUI website home page"
+        },
+        {
+          "src": "/launches/comfyui/shot-3.png",
+          "alt": "ComfyUI releases page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Comfy Org",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Comfy-Org"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free desktop app and local install (GPL-3.0); paid Comfy Cloud optional",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "You download models yourself and the node graph takes learning; partner API nodes for closed models are paid",
+      "paidDeps": {
+        "level": "none",
+        "what": "None for local models; paid API nodes and Comfy Cloud are optional"
+      },
+      "lastChecked": "2026-11-29",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "invokeai",
+      "name": "InvokeAI",
+      "tagline": "Create and edit AI images on a canvas in a local web app",
+      "description": "Create and edit AI images on a canvas, in a local web app on your own computer.\n\nIt helps you generate and edit images on a canvas with models on your own computer.",
+      "category": "biz",
+      "repo_url": "https://github.com/invoke-ai/InvokeAI",
+      "website_url": "https://invoke.ai/",
+      "logo_url": "/launches/invokeai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/invokeai/shot-1.png",
+          "alt": "InvokeAI GitHub repository page"
+        },
+        {
+          "src": "/launches/invokeai/shot-2.png",
+          "alt": "InvokeAI website home page"
+        },
+        {
+          "src": "/launches/invokeai/shot-3.png",
+          "alt": "InvokeAI documentation page (invoke.ai)"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Invoke",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/invoke-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free to use (Apache-2.0); installed with the free Invoke Launcher",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs an Nvidia GPU (4 GB VRAM for SD1.5, 8 GB for SDXL) or an Apple Silicon Mac with 16 GB; AMD on Linux only",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-11-29",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "krita-ai-diffusion",
+      "name": "Krita AI Diffusion",
+      "tagline": "AI image generation and inpainting inside the Krita app",
+      "description": "Generate, inpaint and extend images with AI inside the free Krita painting app.\n\nIt helps you generate, inpaint and extend parts of your paintings with AI inside Krita.",
+      "category": "biz",
+      "repo_url": "https://github.com/Acly/krita-ai-diffusion",
+      "website_url": null,
+      "logo_url": "/launches/krita-ai-diffusion/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/krita-ai-diffusion/shot-1.png",
+          "alt": "Krita AI Diffusion GitHub repository page"
+        },
+        {
+          "src": "/launches/krita-ai-diffusion/shot-2.png",
+          "alt": "Krita AI Diffusion documentation page (docs.interstice.cloud)"
+        },
+        {
+          "src": "/launches/krita-ai-diffusion/shot-3.png",
+          "alt": "Krita AI Diffusion releases page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Acly",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Acly"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free plugin (GPL-3.0) with a local server it installs; paid cloud optional",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs Krita 5.2+ and an RTX 2060 or better, Apple Silicon or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk",
+      "paidDeps": {
+        "level": "none",
+        "what": "None with the local server; the optional online service sells tokens after a few free ones"
+      },
+      "lastChecked": "2026-11-29",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "buzz",
+      "name": "Buzz",
+      "tagline": "Transcribe and translate audio offline with Whisper",
+      "description": "Transcribe and translate audio offline on your computer, powered by Whisper.\n\nIt helps you turn recordings into transcripts and subtitles on your own computer.",
+      "category": "biz",
+      "repo_url": "https://github.com/chidiwilliams/buzz",
+      "website_url": "https://chidiwilliams.github.io/buzz/",
+      "logo_url": "/launches/buzz/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/buzz/shot-1.png",
+          "alt": "Buzz GitHub repository page"
+        },
+        {
+          "src": "/launches/buzz/shot-2.png",
+          "alt": "Buzz website home page"
+        },
+        {
+          "src": "/launches/buzz/shot-3.png",
+          "alt": "Buzz documentation page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Chidi Williams",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/chidiwilliams"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free desktop app (MIT); transcribes offline on your computer",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "The Windows installer is unsigned, so Windows shows a warning; Intel Macs need version 1.4.5 or earlier",
+      "paidDeps": {
+        "level": "none",
+        "what": "None; the OpenAI Whisper API is an optional backend with your own key"
+      },
+      "lastChecked": "2026-11-29",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "anarlog",
+      "name": "Anarlog",
+      "tagline": "Bot-free meeting notes with transcripts and AI summaries",
+      "description": "Desktop app that records and transcribes your meetings without a bot joining the call, with AI summaries and chat. Formerly Hyprnote.\n\nIt helps you record meetings, get transcripts and summarize action items with local AI.",
+      "category": "biz",
+      "repo_url": "https://github.com/fastrepl/anarlog",
+      "website_url": null,
+      "logo_url": "/launches/anarlog/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/anarlog/shot-1.png",
+          "alt": "Anarlog GitHub repository page"
+        },
+        {
+          "src": "/launches/anarlog/shot-2.png",
+          "alt": "Anarlog website home page"
+        },
+        {
+          "src": "/launches/anarlog/shot-3.png",
+          "alt": "Anarlog documentation page (docs.anarlog.so)"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Fastrepl",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/fastrepl"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT core",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free desktop app (MIT community edition); hosted AI and sync are optional",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+      "setup": "Desktop app",
+      "catch": "On-device transcription needs an Apple Silicon Mac; summaries and chat need a local model server or an AI provider you set up",
+      "paidDeps": {
+        "level": "none",
+        "what": "None; summaries can use free local Ollama, your own API key, or optional hosted AI"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "thunderai",
+      "name": "ThunderAI",
+      "tagline": "Thunderbird add-on that drafts and summarizes email with AI",
+      "description": "Thunderbird add-on that drafts replies to and summarizes emails in your inbox with AI, including local Ollama models.\n\nIt helps you draft replies to customer emails and summarize long threads with local AI.",
+      "category": "biz",
+      "repo_url": "https://github.com/micz/ThunderAI",
+      "website_url": null,
+      "logo_url": "/launches/thunderai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/thunderai/shot-1.png",
+          "alt": "ThunderAI GitHub repository page"
+        },
+        {
+          "src": "/launches/thunderai/shot-2.png",
+          "alt": "ThunderAI website home page"
+        },
+        {
+          "src": "/launches/thunderai/shot-3.png",
+          "alt": "ThunderAI releases page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Mic",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/micz"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free Thunderbird add-on (GPL-3.0); no API key needed with local Ollama",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+      "setup": "Desktop app",
+      "catch": "Email text goes to the AI provider you pick; Ollama needs OLLAMA_ORIGINS set; calendar and task actions need the ThunderAI Sparks add-on",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free, local); OpenAI, Gemini or Claude APIs need your own key"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "local-deep-research",
+      "name": "Local Deep Research",
+      "tagline": "Self-hosted AI research reports from web search",
+      "description": "Self-hosted research assistant: search the web with a bundled SearXNG and get a written report from a local AI model.\n\nIt helps you research a question and get a written report using local AI and web search.",
+      "category": "biz",
+      "repo_url": "https://github.com/LearningCircuit/local-deep-research",
+      "website_url": null,
+      "logo_url": "/launches/local-deep-research/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/local-deep-research/shot-1.png",
+          "alt": "Local Deep Research GitHub repository page"
+        },
+        {
+          "src": "/launches/local-deep-research/shot-2.png",
+          "alt": "Local Deep Research releases page on GitHub"
+        },
+        {
+          "src": "/launches/local-deep-research/shot-3.png",
+          "alt": "Local Deep Research community discussions on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "LearningCircuit",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/LearningCircuit"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free and open source when self-hosted (MIT); no search API key needed",
+      "cardRequired": "no",
+      "dataLocation": "Your server (search queries go to web search engines)",
+      "setup": "Install & self-host",
+      "catch": "Search queries go to internet search engines via SearXNG; needs a reasonably large local model; port 5000 is reachable on your network unless restricted",
+      "paidDeps": {
+        "level": "none",
+        "what": "None; local models via Ollama and the bundled SearXNG have no API costs"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "onyx",
+      "name": "Onyx",
+      "tagline": "Self-hosted AI chat and agents over your company documents",
+      "description": "Self-hosted AI chat and agents that answer questions from your company documents.\n\nIt helps you ask questions about your company documents with self-hosted AI chat and agents.",
+      "category": "biz",
+      "repo_url": "https://github.com/onyx-dot-app/onyx",
+      "website_url": null,
+      "logo_url": "/launches/onyx/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/onyx/shot-1.png",
+          "alt": "Onyx GitHub repository page"
+        },
+        {
+          "src": "/launches/onyx/shot-2.png",
+          "alt": "Onyx website home page"
+        },
+        {
+          "src": "/launches/onyx/shot-3.png",
+          "alt": "Onyx releases page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Onyx",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/onyx-dot-app"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT core",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free self-hosted Community Edition (MIT core); Enterprise features are paid",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Standard needs 4 vCPU, 10 GB RAM, 32 GB disk (Lite can't index documents); Enterprise features are paid; ports 80 and 3000 are reachable on your network",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama, vLLM or LiteLLM (free, self-hosted) or your own AI key; Enterprise is paid"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "elevateli",
+      "name": "ElevateLI",
+      "tagline": "Chrome extension that reviews your LinkedIn profile with AI",
+      "description": "Chrome extension that scores your LinkedIn profile and suggests AI improvements.\n\nIt helps you score your LinkedIn profile and get AI suggestions to improve it.",
+      "category": "job",
+      "repo_url": "https://github.com/prPMDev/elevateli",
+      "website_url": null,
+      "logo_url": "/launches/elevateli/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/elevateli/shot-1.png",
+          "alt": "ElevateLI GitHub repository page"
+        },
+        {
+          "src": "/launches/elevateli/shot-2.png",
+          "alt": "ElevateLI releases page on GitHub"
+        },
+        {
+          "src": "/launches/elevateli/shot-3.png",
+          "alt": "ElevateLI community discussions on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Prashant R",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/prPMDev"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "MIT-licensed Chrome extension, no account; AI use billed by your provider",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Not on the Chrome Web Store (load unpacked); AI needs your own key or Ollama",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Local model (free) or your own Gemini/OpenAI/Anthropic key"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "ai-job-hunter",
+      "name": "AI Job Hunter",
+      "tagline": "Desktop app that finds jobs and writes tailored applications",
+      "description": "Desktop app that finds jobs, scores them against your résumé and writes tailored cover letters and résumés\n\nIt helps you find jobs and write tailored resumes and cover letters with AI.",
+      "category": "job",
+      "repo_url": "https://github.com/saeedkolivand/ai-job-hunter-app",
+      "website_url": null,
+      "logo_url": "/launches/ai-job-hunter/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/ai-job-hunter/shot-1.png",
+          "alt": "AI Job Hunter GitHub repository page"
+        },
+        {
+          "src": "/launches/ai-job-hunter/shot-2.png",
+          "alt": "AI Job Hunter website home page"
+        },
+        {
+          "src": "/launches/ai-job-hunter/shot-3.png",
+          "alt": "AI Job Hunter documentation page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Saeed Kolivand",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/saeedkolivand"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free and open source; runs offline with Ollama or uses your own API key",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Large, fast-changing app; crash reports go to Sentry by default (can turn off)",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free, offline) or your own OpenAI/Anthropic/Gemini key"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "dossier",
+      "name": "Dossier",
+      "tagline": "Self-hosted assistant for tailored resumes and cover letters",
+      "description": "Self-hosted job application assistant that drafts a tailored resume and cover letter for each job you paste and tracks your applications.\n\nIt helps you draft a tailored resume and cover letter for each job and track applications.",
+      "category": "job",
+      "repo_url": "https://github.com/AienTech/dossier",
+      "website_url": null,
+      "logo_url": "/launches/dossier/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/dossier/shot-1.png",
+          "alt": "Dossier GitHub repository page"
+        },
+        {
+          "src": "/launches/dossier/shot-2.png",
+          "alt": "Dossier website home page"
+        },
+        {
+          "src": "/launches/dossier/shot-3.png",
+          "alt": "Dossier documentation page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Alien",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AienTech"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free and self-hosted (AGPL-3.0); no plans or tiers",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives what it writes from",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama or LM Studio (free, local), or your own OpenAI-compatible/Anthropic/Mistral key"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "stellenpilot",
+      "name": "Stellenpilot",
+      "tagline": "Local job search for Germany with tailored CVs and letters",
+      "description": "Daily job search for Germany that scores each job 0–100 against your CV (resume) and writes a tailored CV and cover letter, with mock interview practice and an applications board.\n\nIt helps you find jobs in Germany and get a tailored CV and cover letter for the top match.",
+      "category": "job",
+      "repo_url": "https://github.com/srvskr1/stellenpilot",
+      "website_url": null,
+      "logo_url": "/launches/stellenpilot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/stellenpilot/shot-1.png",
+          "alt": "Stellenpilot GitHub repository page"
+        },
+        {
+          "src": "/launches/stellenpilot/shot-2.png",
+          "alt": "Stellenpilot website home page"
+        },
+        {
+          "src": "/launches/stellenpilot/shot-3.png",
+          "alt": "Stellenpilot documentation page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Sourav Sarker",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/srvskr1"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free and local (MIT), no account; built-in local AI model",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+      "setup": "Install & self-host",
+      "catch": "German job sources only, and LinkedIn is not included; some sources (Adzuna, TheirStack) need a free key",
+      "paidDeps": {
+        "level": "none",
+        "what": "None (built-in local model); Claude or OpenAI keys are optional"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "resumeforge",
+      "name": "ResumeForge",
+      "tagline": "Local resume workbench with job tracking and mock interviews",
+      "description": "Local resume workbench: edit and export your resume, track job applications, practice mock interviews and generate tailored resumes with AI.\n\nIt helps you tailor your resume to a job and practice mock interviews on your own computer.",
+      "category": "job",
+      "repo_url": "https://github.com/magicapple123/ResumeForge",
+      "website_url": null,
+      "logo_url": "/launches/resumeforge/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/resumeforge/shot-1.png",
+          "alt": "ResumeForge GitHub repository page"
+        },
+        {
+          "src": "/launches/resumeforge/shot-2.png",
+          "alt": "ResumeForge website home page"
+        },
+        {
+          "src": "/launches/resumeforge/shot-3.png",
+          "alt": "ResumeForge releases page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Magicapple",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/magicapple123"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free app (Apache-2.0), no account; matching and exports need no AI model",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+      "setup": "Desktop app",
+      "catch": "Installers are unsigned and not notarized; Chinese-first project with an English README; AI generation needs a model",
+      "paidDeps": {
+        "level": "none",
+        "what": "None; generation uses Ollama or LM Studio (free, local) or your own hosted key"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "applypack",
+      "name": "ApplyPack",
+      "tagline": "Self-hosted job search console using public job APIs and RSS",
+      "description": "Finds live job postings from public APIs and RSS, scores your resume, drafts cover letters, prepares interview questions and tracks your applications.\n\nIt helps you find live job postings, score your resume and draft cover letters.",
+      "category": "job",
+      "repo_url": "https://github.com/applypack/applypack",
+      "website_url": null,
+      "logo_url": "/launches/applypack/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/applypack/shot-1.png",
+          "alt": "ApplyPack GitHub repository page"
+        },
+        {
+          "src": "/launches/applypack/shot-2.png",
+          "alt": "ApplyPack website home page"
+        },
+        {
+          "src": "/launches/applypack/shot-3.png",
+          "alt": "ApplyPack documentation page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "ApplyPack",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/applypack"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free (MIT); no accounts, no subscription, no telemetry",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+      "setup": "Install & self-host",
+      "catch": "By default a local model only scores postings; letters go to another engine unless Ollama is the only one or you tick it under “Used for”",
+      "paidDeps": {
+        "level": "none",
+        "what": "None: local Ollama or Gemini CLI free tier ($0); paid AI keys are optional"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "local-ai-interviewer",
+      "name": "Local AI Interviewer",
+      "tagline": "Offline mock interviews for tech roles, graded by local AI",
+      "description": "Mock interviews for tech roles on a local Ollama model: spoken questions, follow-ups and a scored report quoting your answers; can use your resume.\n\nIt helps you practice a mock interview for a tech role and get a scored report.",
+      "category": "job",
+      "repo_url": "https://github.com/Yuvakunaal/local-ai-interviewer",
+      "website_url": null,
+      "logo_url": "/launches/local-ai-interviewer/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/local-ai-interviewer/shot-1.png",
+          "alt": "Local AI Interviewer GitHub repository page"
+        },
+        {
+          "src": "/launches/local-ai-interviewer/shot-2.png",
+          "alt": "Local AI Interviewer releases page on GitHub"
+        },
+        {
+          "src": "/launches/local-ai-interviewer/shot-3.png",
+          "alt": "Local AI Interviewer community discussions on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Boggavarapu Yuva Satya Kunaal",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Yuvakunaal"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free (MIT), no account and no API key; runs on local Ollama",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (Groq only if you switch it on)",
+      "setup": "Install & self-host",
+      "catch": "Young project (created Nov 2026, one maintainer); tech roles only; needs Chrome or Edge and about 8 GB RAM for the model",
+      "paidDeps": {
+        "level": "none",
+        "what": "None; Ollama with qwen3.5:4b runs locally (a free Groq key is optional)"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "garak",
+      "name": "garak",
+      "tagline": "Scans LLM apps for jailbreaks, prompt injection and leaks",
+      "description": "Scans AI chatbots and LLM apps for jailbreaks, prompt injection and data leaks.\n\nIt helps you scan AI chatbots and language models for jailbreaks, leaks and other weaknesses.",
+      "category": "sec",
+      "repo_url": "https://github.com/NVIDIA/garak",
+      "website_url": null,
+      "logo_url": "/launches/garak/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/garak/shot-1.png",
+          "alt": "garak GitHub repository page"
+        },
+        {
+          "src": "/launches/garak/shot-2.png",
+          "alt": "garak releases page on GitHub"
+        },
+        {
+          "src": "/launches/garak/shot-3.png",
+          "alt": "garak community discussions on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "NVIDIA Corporation",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/NVIDIA"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free command-line scanner (Apache-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs a target model to test: a local Hugging Face model, or an API (OpenAI, Cohere, Groq and others) with your own key",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Local Hugging Face model (free) or a paid API like OpenAI"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "nemo-guardrails",
+      "name": "NeMo Guardrails",
+      "tagline": "Add programmable safety rules to AI chatbots",
+      "description": "Add programmable safety rules to AI chatbots.\n\nIt helps you add safety rules and guardrails to chatbots built on AI language models.",
+      "category": "sec",
+      "repo_url": "https://github.com/NVIDIA-NeMo/Guardrails",
+      "website_url": null,
+      "logo_url": "/launches/nemo-guardrails/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/nemo-guardrails/shot-1.png",
+          "alt": "NeMo Guardrails GitHub repository page"
+        },
+        {
+          "src": "/launches/nemo-guardrails/shot-2.png",
+          "alt": "NeMo Guardrails releases page on GitHub"
+        },
+        {
+          "src": "/launches/nemo-guardrails/shot-3.png",
+          "alt": "NeMo Guardrails documentation page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "NVIDIA",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/NVIDIA-NeMo"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free Python library (Apache-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Collects anonymous usage telemetry (opt out with DO_NOT_TRACK=1); you choose and configure the LLM it guards",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama/vLLM (free, local) or a paid OpenAI/NVIDIA/Anthropic key"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "vigil",
+      "name": "Vigil",
+      "tagline": "AI SOC platform for alert triage with your own LLM",
+      "description": "AI SOC platform for alert triage and investigation with your own LLM.\n\nIt helps you triage security alerts and cases with AI agents in your own SOC.",
+      "category": "sec",
+      "repo_url": "https://github.com/Vigil-SOC/vigil",
+      "website_url": null,
+      "logo_url": "/launches/vigil/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/vigil/shot-1.png",
+          "alt": "Vigil GitHub repository page"
+        },
+        {
+          "src": "/launches/vigil/shot-2.png",
+          "alt": "Vigil website home page"
+        },
+        {
+          "src": "/launches/vigil/shot-3.png",
+          "alt": "Vigil documentation page (vigilsoc.org)"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Vigil",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Vigil-SOC"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free when self-hosted with Docker (Apache-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Runs several Docker services (PostgreSQL, Redis, Bifrost); AI needs your own provider key or local Ollama",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Local Ollama (free) or your own Anthropic/OpenAI key"
+      },
+      "lastChecked": "2026-11-14",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 3 from its public docs (founder approved 2026-12-01); maker not yet confirmed."
+    },
+    {
+      "slug": "metis",
+      "name": "Metis",
+      "tagline": "AI security code review by Arm, with local Ollama models",
+      "description": "AI security code review for your own codebase, from Arm's Product Security Team; can use local models through Ollama.\n\nIt helps you review your own codebase for security issues with AI, using a local model.",
+      "category": "sec",
+      "repo_url": "https://github.com/arm/metis",
+      "website_url": null,
+      "logo_url": "/launches/metis/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/metis/shot-1.png",
+          "alt": "Metis GitHub repository page"
+        },
+        {
+          "src": "/launches/metis/shot-2.png",
+          "alt": "Metis documentation page on GitHub"
+        },
+        {
+          "src": "/launches/metis/shot-3.png",
+          "alt": "Metis releases page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Arm",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/arm"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free & open source (Apache-2.0); local models via Ollama need no paid API",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (code chunks go to a cloud AI if you use one)",
+      "setup": "Install & self-host",
+      "catch": "Needs Python with uv. OpenAI is the default LLM; free local use needs Ollama with a chat and an embedding model, such as llama3.1:8b",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free, local) or a cloud provider such as OpenAI (the default) with your key"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "cisco-mcp-scanner",
+      "name": "Cisco MCP Scanner",
+      "tagline": "Scans MCP servers for malicious tools with YARA and AI",
+      "description": "Scans the MCP servers your AI apps use for threats such as malicious or poisoned tools, with a YARA analyzer that needs no key.\n\nIt helps you scan the MCP servers on your computer for malicious or poisoned tools.",
+      "category": "sec",
+      "repo_url": "https://github.com/cisco-ai-defense/mcp-scanner",
+      "website_url": null,
+      "logo_url": "/launches/cisco-mcp-scanner/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/cisco-mcp-scanner/shot-1.png",
+          "alt": "Cisco MCP Scanner GitHub repository page"
+        },
+        {
+          "src": "/launches/cisco-mcp-scanner/shot-2.png",
+          "alt": "Cisco MCP Scanner releases page on GitHub"
+        },
+        {
+          "src": "/launches/cisco-mcp-scanner/shot-3.png",
+          "alt": "Cisco MCP Scanner community discussions on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Cisco AI Defense",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cisco-ai-defense"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free & open source CLI (Apache-2.0); YARA scanning needs no API key",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (LLM analyzer sends text to the endpoint you set)",
+      "setup": "Install & self-host",
+      "catch": "Needs Python 3.13 via uv. The optional LLM analyzer sends tool, prompt and resource text to the endpoint you set; VirusTotal upload is off by default",
+      "paidDeps": {
+        "level": "optional",
+        "what": "None for YARA scans; Cisco AI Defense, cloud LLM and VirusTotal keys are optional"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "spikee",
+      "name": "Spikee",
+      "tagline": "Prompt-injection test kit for LLM apps and guardrails",
+      "description": "Builds prompt-injection test datasets and runs them against your own LLM app or guardrails, for systems you are authorized to test.\n\nIt helps you test your own LLM app or guardrail against prompt-injection datasets.",
+      "category": "sec",
+      "repo_url": "https://github.com/ReversecLabs/spikee",
+      "website_url": null,
+      "logo_url": "/launches/spikee/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/spikee/shot-1.png",
+          "alt": "Spikee GitHub repository page"
+        },
+        {
+          "src": "/launches/spikee/shot-2.png",
+          "alt": "Spikee website home page"
+        },
+        {
+          "src": "/launches/spikee/shot-3.png",
+          "alt": "Spikee documentation folder on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Reversec Labs",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ReversecLabs"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free & open source (Apache-2.0); basic judges run locally with no LLM",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (prompts go to the target you set)",
+      "setup": "Install & self-host",
+      "catch": "For systems you are authorized to test. You write a custom target module for your own app; LLM judges send responses to the provider you pick",
+      "paidDeps": {
+        "level": "optional",
+        "what": "None with local Ollama or llama.cpp and the canary/regex judges; cloud judges use your key"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "augustus",
+      "name": "Augustus",
+      "tagline": "Go LLM jailbreak scanner that tests local Ollama models",
+      "description": "A Go tool inspired by garak that jailbreak-tests LLMs, including local Ollama models, on systems you are authorized to test.\n\nIt helps you jailbreak-test a local AI model you run, with no API key.",
+      "category": "sec",
+      "repo_url": "https://github.com/praetorian-inc/augustus",
+      "website_url": null,
+      "logo_url": "/launches/augustus/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/augustus/shot-1.png",
+          "alt": "Augustus GitHub repository page"
+        },
+        {
+          "src": "/launches/augustus/shot-2.png",
+          "alt": "Augustus releases page on GitHub"
+        },
+        {
+          "src": "/launches/augustus/shot-3.png",
+          "alt": "Augustus community discussions on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Praetorian",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/praetorian-inc"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 3,
+      "launch_date": "2026-12-07",
+      "freeTier": "Free & open source (Apache-2.0); scans local Ollama models with no API key",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (prompts go to the target and judge you set)",
+      "setup": "Install & self-host",
+      "catch": "For systems you are authorized to test. Needs Go 1.27.0+; LLM-judge and multi-turn probes need a judge model; the lmrc probe uses offensive language",
+      "paidDeps": {
+        "level": "optional",
+        "what": "None for local Ollama targets; judge-based probes need a judge model (docs use OpenAI)"
+      },
+      "lastChecked": "2026-12-01",
+      "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
     }
   ]
 }

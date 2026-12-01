@@ -27,7 +27,7 @@ test('the homepage hero shows the stars from the data, with the date they were c
   const st = starStats(TOOLS, stars);
   const line = home.match(/<span class="proof-main">([\s\S]*?)<\/span><\/p>/)[1];
   // changed 2026-11-29: the founder asked for the stars only, as one pill; the tool counts are on the Launch List and /about/
-  assert.equal(line, `<span class="proof-star" aria-hidden="true">★</span><span><b>${st.label} GitHub stars</b> across the free AI tools listed on OpenOrbia.</span><small>Count checked ${st.checked.replace('Nov', 'November')}.</small>`);
+  assert.equal(line, `<span class="proof-star" aria-hidden="true">★</span><span><b>${st.label} GitHub stars</b> across the free AI tools listed on OpenOrbia.</span><small>Count checked ${st.checked.replace(/^(Nov|Dec)/, m => ({ Nov: 'November', Dec: 'December' })[m])}.</small>`);
   assert.ok(!home.includes('title="Stars counted on GitHub'), 'the date is no longer only in a tooltip');
 });
 
