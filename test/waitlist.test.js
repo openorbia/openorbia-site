@@ -144,8 +144,8 @@ test('the "Submit a tool" issue form has every field and the For makers page lin
     assert.ok(yml.includes(`- ${option}`), option);
   }
   assert.ok(yml.includes('This issue is public'), 'tells makers the contact details are public');
-  // changed 2026-11-29: the homepage signup is for readers only; makers find the GitHub form on For makers (test/makers.test.js)
-  assert.ok(readFileSync(new URL('lib/makers.js', root), 'utf8').includes('issues/new?template=submit-a-tool.yml'));
+  // changed 2026-12-01: For makers links to the site's /submit/ form, not this issue form (the repository is private); the form is kept
+  assert.ok(readFileSync(new URL('lib/makers.js', root), 'utf8').includes("const SUBMIT_URL = '/submit/';"));
 });
 
 test('the Submit a tool form applies the tool-submission label', () => {

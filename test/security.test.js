@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { renderSecurity, securityResponse, SECURITY_SECTIONS, REPORT_URL } from '../lib/security.js';
+import { renderSecurity, securityResponse, SECURITY_SECTIONS } from '../lib/security.js';
 import { renderPrivacy, COOKIE_LINE } from '../lib/privacy.js';
 import { STATIC_PATHS } from '../lib/seo.js';
 import { footerHtml, CONTACT_EMAIL } from '../lib/footer.js';
@@ -49,26 +49,25 @@ test('SECURITY.md and /security/ say the same things: every sentence on the page
   for (const s of SECURITY_SECTIONS.filter(s => s.h)) assert.ok(md.includes(`## ${s.h}\n`), `SECURITY.md heading: ${s.h}`);
 });
 
-test('the wording: a small, independent site; hello@openorbia.com; GitHub private reporting first; the cookie line as on /privacy/', () => {
+// Changed 2026-12-01: reports go by email only. GitHub private vulnerability reporting is on a private repository, so outsiders get a 404.
+test('the wording: a small, independent site; reports by email to hello@openorbia.com, no GitHub link; the cookie line as on /privacy/', () => {
   for (const t of [md, text(html)]) {
     assert.ok(t.includes('is a small, independent site.') && !/volunteer/i.test(t));
     assert.ok(t.includes('hello@openorbia.com') && !t.includes('launch@openorbia.com'));
-    const gh = t.indexOf('GitHub private vulnerability reporting'), mail = t.indexOf('Or email hello@openorbia.com');
-    assert.ok(gh > 0 && mail > gh, 'GitHub reporting comes first');
+    assert.ok(t.includes('Email hello@openorbia.com with "Security" in the subject.'));
+    assert.ok(!t.includes('private vulnerability reporting') && !t.includes('security/advisories'), 'no link into the private repository');
   }
   assert.equal(CONTACT_EMAIL, 'hello@openorbia.com');
-  assert.ok(html.includes(`<a href="${REPORT_URL}" rel="noopener">GitHub private vulnerability reporting</a>`));
   assert.ok(html.includes('<a href="mailto:hello@openorbia.com">hello@openorbia.com</a>'));
   assert.ok(html.includes(`<li>${COOKIE_LINE}</li>`) && renderPrivacy().includes(`<li>${COOKIE_LINE}</li>`), 'the same cookie line on both pages');
   assert.ok(md.includes(`- ${COOKIE_LINE}\n`));
   assert.ok(html.includes('<a href="/.well-known/security.txt">https://openorbia.com/.well-known/security.txt</a>'));
 });
 
-test('security.txt has the six fields, points at our policy and itself, and expires in under a year (renew it before then)', () => {
+test('security.txt has the five fields (email is the one contact), points at our policy and itself, and expires in under a year (renew it before then)', () => {
   const txt = file('public/.well-known/security.txt');
   assert.equal(txt, [
     'Contact: mailto:hello@openorbia.com',
-    'Contact: https://github.com/openorbia/openorbia-site/security/advisories/new',
     'Expires: 2027-11-04T00:00:00.000Z',
     'Preferred-Languages: en',
     'Policy: https://openorbia.com/security/',
@@ -78,5 +77,5 @@ test('security.txt has the six fields, points at our policy and itself, and expi
   const left = expires - Date.now();
   assert.ok(left > 0, 'security.txt has expired: set a new Expires date');
   assert.ok(left < 365 * 24 * 3600 * 1000, 'Expires should be less than a year away (RFC 9116)');
-  assert.ok(txt.includes(`Contact: ${REPORT_URL}`) && txt.includes(`Contact: mailto:${CONTACT_EMAIL}`));
+  assert.ok(txt.includes(`Contact: mailto:${CONTACT_EMAIL}`) && !txt.includes('github.com'));
 });

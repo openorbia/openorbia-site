@@ -22,9 +22,8 @@ test('the Launch List feed has the same tools as the Launch List with the same f
   }
   const all = toolItems('');
   assert.ok(!all.some(x => needsPaidService(TOOLS.find(t => `https://openorbia.com/tool/${t.slug}/` === x.url).facts)), 'runs-free view by default');
-  // "all tools" has more than the runs-free default (compared before the FEED_LIMIT cap, which both reach once the list passes 50)
-  const count = q => ROWS.filter(r => matchesRow(r, parseFilters(q))).length;
-  assert.ok(count('?free=0') > count(''));
+  // with more run-free tools than FEED_LIMIT both views are capped, so check that ?free=0 really adds the paid-service tools
+  assert.ok(toolItems('?free=0').some(x => needsPaidService(TOOLS.find(t => `https://openorbia.com/tool/${t.slug}/` === x.url).facts)));
 });
 
 test('a Launch List item says only what the tool page says: description, free tier, card, catch and the check date', () => {

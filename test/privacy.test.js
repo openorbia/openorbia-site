@@ -93,11 +93,11 @@ test('Turnstile is described as running in the browser and connecting to Cloudfl
   assert.ok(text.includes('it runs in your browser and connects to Cloudflare directly'));
 });
 
-test('"What we collect" covers submitting through GitHub: a public issue under GitHub\'s privacy policy', () => {
-  assert.ok(file('lib/makers.js').includes('issues/new?template=submit-a-tool.yml'), 'For makers links to the GitHub issue form');
-  assert.ok(text.includes('Submitting through GitHub.') && text.includes('It is public, and GitHub\'s privacy policy applies.'));
+// Changed 2026-12-01: "Submit via GitHub" is gone (the repository is private), so the privacy page no longer describes it
+test('"What we collect" no longer describes submitting through GitHub, and For makers links to the site form', () => {
+  assert.ok(!text.includes('Submitting through GitHub.'));
+  assert.ok(!file('lib/makers.js').includes('issues/new?template=submit-a-tool.yml'), 'For makers no longer links to the GitHub issue form');
 });
-
 test('"How long we keep it" matches the code: no automatic deletion of signups, submissions or requests; clicks are counts; vote codes per week; rate limits expire', () => {
   assert.ok(html.includes('<h2 id="keep-h">How long we keep it</h2>'));
   assert.ok(html.indexOf('id="keep-h"') > html.indexOf('id="dont-h"') && html.indexOf('id="keep-h"') < html.indexOf('id="services-h"'));

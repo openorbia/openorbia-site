@@ -2,10 +2,10 @@
 // card() and defaultCardsHtml() also run in Node: scripts/build-home.mjs writes the default list into the page, so the tools are
 // in the HTML for crawlers and for visitors without JavaScript, and the first render here puts back the same markup.
 import{cardFactsHtml,needsPaidService,NEEDS_PAID_LABEL,freeTag}from"./facts.js?v=2b8cc6864a";
-import{parseFilters,filterQuery,matchesRow,sortRows}from"./launch-filters.js?v=8df27671fd";
-import{ADDED}from"./added.js?v=9cd8cee087";
-import{ROWS as T,CATEGORIES as CAT,slugOf}from"./tools.js?v=dab184ff2d";
-import{LOGOS}from"./logos.js?v=d893162255";
+import{parseFilters,filterQuery,matchesRow,sortRows}from"./launch-filters.js?v=85b86d6e66";
+import{ADDED}from"./added.js?v=00af49b1c7";
+import{ROWS as T,CATEGORIES as CAT,slugOf}from"./tools.js?v=eefa86059d";
+import{LOGOS}from"./logos.js?v=be7e6574ee";
 
 const COL={biz:["#5b7cff","#7a4dff"],job:["#2fb8a0","#5b7cff"],sec:["#ff6b8a","#7a4dff"]};
 const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));

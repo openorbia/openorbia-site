@@ -391,6 +391,101 @@ Transcribe and translate audio offline on your computer, powered by Whisper.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/chidiwilliams/buzz#readme, https://github.com/chidiwilliams/buzz/blob/main/docs/docs/index.md
 
+### Orkas
+
+Desktop app where a team of AI agents does your tasks.
+
+- Page: https://openorbia.com/tool/orkas/
+- Source code: https://github.com/Orkas-AI/Orkas
+- License: MIT
+- Free tier: Free app (MIT), 500 starter credits; your own key or local model after
+- Card required: Not confirmed
+- Your data: Runs on your computer (cloud AI only if you pick one)
+- Setup: Desktop app
+- Paid service: Optional: Your own AI key, a free local model, or Orkas credits
+- The catch: After the 500 starter credits you need your own AI key, a local model or paid credits; the packaged app needs sign-in
+- Helps you: Have a team of AI agents research and draft a document on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Nov 30, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Orkas-AI/Orkas#readme
+
+### LastBrowser
+
+Open-source Windows browser with an optional AI chat sidebar.
+
+- Page: https://openorbia.com/tool/lastbrowser/
+- Source code: https://github.com/Loggableim/lastbrowser
+- License: GPL-3.0
+- Free tier: Free browser (GPL-3.0); AI needs your own key or a local Ollama model
+- Card required: No
+- Your data: Runs on your computer (cloud AI, if you pick it, gets tab content)
+- Setup: Desktop app
+- Paid service: Optional: A cloud AI key for Sidekick; local Ollama is free
+- The catch: Windows 10/11 only (Linux preview); early 0.1 release; the site sells a license for business fleet use
+- Helps you: Ask about a web page with a local Ollama model, in a browser sidebar
+- Local AI: Works with local AI
+- Facts checked against the docs: Nov 30, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Loggableim/lastbrowser#readme, https://lastbrowser.com
+
+### Chime Scheduler
+
+Schedule LinkedIn posts from your AI chat.
+
+- Page: https://openorbia.com/tool/chime-scheduler/
+- Source code: https://github.com/wednesday-solutions/chime-scheduler
+- License: Free-use license
+- Free tier: Free, up to 25 posts a day; works on Claude's free plan
+- Card required: No
+- Your data: Vendor cloud (stores your LinkedIn sign-in and posts)
+- Setup: Browser, ready to use
+- Paid service: Optional: ChatGPT Plus or higher, only if you use ChatGPT
+- The catch: Personal LinkedIn profiles only; ChatGPT needs a paid plan; sign in to LinkedIn again every 60 days; not open source
+- Helps you: Write a LinkedIn post in your AI chat and schedule it to publish later
+- Local AI: Not listed
+- Facts checked against the docs: Nov 30, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/wednesday-solutions/chime-scheduler#readme, https://schedule.getchime.co/
+
+### Akii SEO
+
+Claude Code plugin to audit and improve site SEO.
+
+- Page: https://openorbia.com/tool/akii-seo/
+- Source code: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer
+- License: MIT
+- Free tier: Full plugin (MIT), no signup or usage cap
+- Card required: Yes
+- Your data: Runs on your computer (through Claude Code)
+- Setup: Install & self-host
+- Paid service: Required: Paid Claude Code plan or Anthropic API
+- The catch: Needs a paid Claude Code plan; it sends daily telemetry and shows a promo message unless you turn them off
+- Helps you: Audit a website's SEO, schema markup and llms.txt from inside Claude Code
+- Local AI: Not listed
+- Facts checked against the docs: Nov 30, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer#readme, https://claude.com/pricing
+
+### ALR
+
+Turns repeated decisions in AI agents into fast local code.
+
+- Page: https://openorbia.com/tool/alr/
+- Source code: https://github.com/dilneiss/alr
+- License: MIT
+- Free tier: Free and open source (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: For developers building AI agents: you build it from source with Rust; young project with no releases yet
+- Helps you: Replace a repeated AI routing or scoring call with a fast local decision
+- Local AI: Works with local AI
+- Facts checked against the docs: Nov 30, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/dilneiss/alr#readme
+
 ### Anarlog
 
 Desktop app that records and transcribes your meetings without a bot joining the call, with AI summaries and chat. Formerly Hyprnote.
@@ -753,6 +848,25 @@ Desktop app that finds jobs, scores them against your résumé and writes tailor
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/saeedkolivand/ai-job-hunter-app#readme, https://aijobhunter.app, https://github.com/saeedkolivand/ai-job-hunter-app/blob/main/docs/knowledge/decision-records/0020-crash-reporting.md
+
+### Resume Claim Guard
+
+Prompt that keeps AI resume edits true to your facts.
+
+- Page: https://openorbia.com/tool/resume-claim-guard/
+- Source code: https://github.com/korey2028-prog/resume-claim-guard
+- License: MIT
+- Free tier: Everything: prompt and skill files (MIT)
+- Card required: No
+- Your data: Vendor cloud (whichever chat AI you use)
+- Setup: Browser, ready to use
+- Paid service: None
+- The catch: A copy-paste prompt, not an app; the full docs are mostly in Chinese
+- Helps you: Tailor your resume to a job without the AI inventing what you did
+- Local AI: Not listed
+- Facts checked against the docs: Nov 30, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/korey2028-prog/resume-claim-guard#readme
 
 ### Dossier
 
@@ -1155,6 +1269,25 @@ Scan your AI app or LLM endpoint with jailbreak and prompt-injection test datase
 - Facts checked against the docs: Nov 19, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/msoedov/agentic_security#readme, https://github.com/msoedov/agentic_security/blob/main/docs/cli.md
+
+### HOL Guard
+
+Approves or blocks risky actions by AI coding agents.
+
+- Page: https://openorbia.com/tool/hol-guard/
+- Source code: https://github.com/hashgraph-online/hol-guard
+- License: Apache-2.0
+- Free tier: Guard Local: full local protection on one machine (Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Needs Python 3.10+; team history, sync and shared views are paid (Guard Cloud)
+- Helps you: Approve or block risky commands before your AI coding agent runs them
+- Local AI: Not listed
+- Facts checked against the docs: Nov 30, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/hashgraph-online/hol-guard#readme, https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/local-vs-cloud.md
 
 ### Metis
 

@@ -155,7 +155,7 @@ test('canFeature: the founder\'s own tools are never featured, nor a tool with f
   // (featureOnHomepage: false until they have been through a launch, 2026-12-01) fail canFeature; nothing else does
   const founders = TOOLS.filter(t => t.founder);
   assert.deepEqual(founders.map(t => t.name), ['SOC Range']);
-  assert.deepEqual(TOOLS.filter(t => !canFeature(t)).map(t => t.name).sort(), ['Anarlog', 'ApplyPack', 'Augustus', 'Cisco MCP Scanner', 'Dossier', 'HexStrike AI', 'Local AI Interviewer', 'Local Deep Research', 'Metis', 'Onyx', 'Reactive Resume', 'ResumeForge', 'SOC Range', 'Spikee', 'Stellenpilot', 'ThunderAI']);
+  assert.deepEqual(TOOLS.filter(t => !canFeature(t)).map(t => t.name).sort(), ['Anarlog', 'ApplyPack', 'Augustus', 'Cisco MCP Scanner', 'Dossier', 'HexStrike AI', 'Local AI Interviewer', 'Local Deep Research', 'Metis', 'Onyx', 'Orkas', 'Reactive Resume', 'ResumeForge', 'SOC Range', 'Spikee', 'Stellenpilot', 'ThunderAI']);   // + the 13 Launch Week 3 additions (featureOnHomepage: false until launched, 2026-12-01)
   // so none of them is on the homepage
   for (const t of [...founders, toolBySlug('hexstrike-ai'), toolBySlug('reactive-resume')]) assert.ok(!home.includes(`data-tool-slug="${t.slug}"`), t.name);
 });

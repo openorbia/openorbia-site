@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "0e4cd300",
+ "toolsHash": "2749321e",
  "entries": [
   {
    "date": "2026-10-30",
@@ -453,6 +453,26 @@
    "date": "2026-12-01",
    "added": [
     {
+     "slug": "orkas",
+     "name": "Orkas"
+    },
+    {
+     "slug": "lastbrowser",
+     "name": "LastBrowser"
+    },
+    {
+     "slug": "chime-scheduler",
+     "name": "Chime Scheduler"
+    },
+    {
+     "slug": "akii-seo",
+     "name": "Akii SEO"
+    },
+    {
+     "slug": "alr",
+     "name": "ALR"
+    },
+    {
      "slug": "anarlog",
      "name": "Anarlog"
     },
@@ -467,6 +487,10 @@
     {
      "slug": "onyx",
      "name": "Onyx"
+    },
+    {
+     "slug": "resume-claim-guard",
+     "name": "Resume Claim Guard"
     },
     {
      "slug": "dossier",
@@ -489,6 +513,10 @@
      "name": "Local AI Interviewer"
     },
     {
+     "slug": "hol-guard",
+     "name": "HOL Guard"
+    },
+    {
      "slug": "metis",
      "name": "Metis"
     },
@@ -509,26 +537,26 @@
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 64,
+    "tools": 71,
     "audiences": {
-     "biz": 24,
-     "job": 20,
-     "sec": 20
+     "biz": 29,
+     "job": 21,
+     "sec": 21
     },
     "card": {
-     "no": 62,
-     "yes": 1,
-     "notConfirmed": 1
+     "no": 67,
+     "yes": 2,
+     "notConfirmed": 2
     },
     "paidService": {
-     "none": 19,
-     "optional": 43,
-     "required": 2,
+     "none": 22,
+     "optional": 46,
+     "required": 3,
      "notStated": 0
     },
-    "localAI": 54,
-    "openSource": 59,
-    "checkedWithin3Months": 64
+    "localAI": 57,
+    "openSource": 65,
+    "checkedWithin3Months": 71
    }
   }
  ]

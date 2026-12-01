@@ -116,7 +116,7 @@ const factsFile = JSON.parse(readFileSync(new URL('data/free-facts.json', root),
 
 test('Launch List: every row has valid Free facts (allowed values only, no testedBy)', () => {
   const { rows } = listRows();
-  assert.equal(rows.length, 64);   // Twenty removed 2026-11-11; Open Notebook, Langflow, Agentic Security added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 13 Launch Week 3 tools added 2026-12-01
+  assert.equal(rows.length, 71);   // Twenty removed 2026-11-11; Open Notebook, Langflow, Agentic Security added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01
   const allowed = ['freeTier', 'cardRequired', 'dataLocation', 'setup', 'catch', 'lastChecked', 'paidDeps', 'sources', 'task', 'level', 'featureOnHomepage', 'firstResult'];
   for (const r of rows) {
     const f = r[8];
@@ -203,7 +203,8 @@ test('cardRequired "unknown" is valid: "Not confirmed yet" on launch pages, "Not
   const { rows } = listRows();
   const unknown = rows.filter(r => r[8].cardRequired === 'unknown').map(r => r[0]).sort();
   // Reactive Resume: its README and docs say "no paid tier" but neither states whether a card is needed (re-checked 2026-11-14)
-  assert.deepEqual([...unknown], ['Reactive Resume']);
+  // Orkas: its README says the packaged app signs you in with 500 free credits, but not whether a card is needed (checked 2026-11-30)
+  assert.deepEqual([...unknown], ['Orkas', 'Reactive Resume']);
 });
 
 test('Launch List: AI Job Hunter is a Job Seekers row with the exact facts, also in the data file', () => {

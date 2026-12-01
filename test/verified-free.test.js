@@ -3,9 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { RULES, MAX_AGE_DAYS, verifiedFree, verifiedTools, verifiedLine, renderVerified, verifiedResponse, VERIFIED_PATH } from '../lib/verified-free.js';
+import { RULES, MAX_AGE_DAYS, verifiedFree, verifiedTools, verifiedLine, renderVerified, verifiedResponse, VERIFIED_PATH, missReasons, verifiedCounts, verifiedMissLine } from '../lib/verified-free.js';
 import { renderTool } from '../lib/tool-pages.js';
 import { TOOLS, toolBySlug } from '../public/assets/tools.js';
+import { formatChecked } from '../public/assets/facts.js';
 import { SLASH_PAGES } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
 import { footerHtml } from '../lib/footer.js';
@@ -62,4 +63,41 @@ test('/verified-free/: the rules, the count from data, every qualifying tool lin
   assert.ok(SLASH_PAGES.test('/verified-free'));
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/verified-free/</loc>'));
   assert.ok(footerHtml(2026).includes('<a href="/verified-free/">Verified Free standard</a>'));
+});
+
+// Added 2026-12-01: an outside audit asked why only 46 of 51 tools qualify. The page now says how the counts fit and why each
+// tool misses; a tool page that misses says which rule keeps it out.
+test('each missed rule has its own plain reason, and a card needed only for a required paid service says so', () => {
+  const why = (facts, extra) => missReasons(tool({ ...good, ...facts }, extra), NOW);
+  assert.deepEqual(why({}), []);
+  assert.deepEqual(why({ cardRequired: 'unknown' }), ['Its official docs don’t say whether a payment card is needed.']);
+  assert.deepEqual(why({ cardRequired: 'yes' }), ['It needs a payment card.']);
+  assert.deepEqual(why({ cardRequired: 'yes', paidDeps: { level: 'required', what: 'A paid AI plan' } }),
+    ['It needs a payment card, for the paid service it requires.', 'It needs a paid service to be useful: A paid AI plan.']);
+  assert.deepEqual(why({ catch: '' }), ['Its catch isn’t written down yet.']);
+  assert.deepEqual(why({ sources: [] }), ['No official source is linked for its facts yet.']);
+  assert.deepEqual(why({ lastChecked: '2026-01-02' }), ['Its last check (' + formatChecked('2026-01-02') + ') is more than 3 months old.']);
+  assert.match(why({}, { founder: true })[0], /built by OpenOrbia’s founder/);
+  assert.match(why({ featureOnHomepage: false })[0], /ruled it out of featuring/);
+});
+
+test('the counts chain: listed, then runs free, then Verified Free, and every missing tool is named with its reason', () => {
+  const c = verifiedCounts(NOW);
+  assert.equal(c.listed, TOOLS.length);
+  assert.ok(c.verified <= c.runsFree && c.runsFree <= c.listed);
+  assert.equal(c.verified, verifiedTools(NOW).length);
+  const html = renderVerified(NOW);
+  assert.ok(html.includes(`The Launch List has ${c.listed} tools. ${c.runsFree} of them run free with no paid service required`));
+  const missing = TOOLS.filter(t => !verifiedFree(t, NOW).ok);
+  assert.equal(missing.length, c.listed - c.verified);
+  for (const t of missing) assert.ok(html.includes(`<a href="/tool/${t.slug}/">`) && missReasons(t, NOW).length, t.slug);
+  assert.ok(!html.includes('Its page shows which fact is missing'), 'the old promise is replaced by the real list');
+});
+
+test('a tool page that misses says why, and a verified tool page shows only the verified line', () => {
+  for (const t of TOOLS) {
+    const html = renderTool(t), ok = verifiedFree(t).ok;
+    assert.equal(html.includes('class="tool-note verified-miss"'), !ok, t.slug);
+    if (!ok) assert.equal(verifiedMissLine(t).startsWith('<p class="tool-note verified-miss">Not <a href="/verified-free/">OpenOrbia Verified Free</a> today. '), true, t.slug);
+  }
 });
