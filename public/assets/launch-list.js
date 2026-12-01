@@ -1,8 +1,8 @@
 // The Launch List page script (cards, filters). A module file of its own so the Content Security Policy can forbid inline scripts.
 // card() and defaultCardsHtml() also run in Node: scripts/build-home.mjs writes the default list into the page, so the tools are
 // in the HTML for crawlers and for visitors without JavaScript, and the first render here puts back the same markup.
-import{cardFactsHtml,needsPaidService,NEEDS_PAID_LABEL,freeTag}from"./facts.js?v=bd9c1fb480";
-import{parseFilters,filterQuery,matchesRow,sortRows}from"./launch-filters.js?v=f83283022b";
+import{cardFactsHtml,needsPaidService,NEEDS_PAID_LABEL,freeTag}from"./facts.js?v=2b8cc6864a";
+import{parseFilters,filterQuery,matchesRow,sortRows}from"./launch-filters.js?v=345fbfac90";
 import{ADDED}from"./added.js?v=72301c32c4";
 import{ROWS as T,CATEGORIES as CAT,slugOf}from"./tools.js?v=e41069e341";
 import{LOGOS}from"./logos.js?v=5cff206c62";

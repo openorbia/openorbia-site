@@ -64,10 +64,18 @@ export function cardRows(facts) {
   return [['Free', or(f.freeTier)], ['Card', CARD_LABELS[f.cardRequired] || 'Not confirmed'], ['Catch', or(f.catch)]];
 }
 
+// The homepage's featured cards show five rows, so every card answers the same questions: Free, Card, Paid (the paid service the docs
+// name, if any), Setup and the Catch. A missing fact says "Not confirmed". The Launch List keeps the three-row card.
+export function cardRowsFull(facts) {
+  const f = facts && typeof facts === 'object' ? facts : {};
+  const or = v => text(v) || 'Not confirmed';
+  return [['Free', or(f.freeTier)], ['Card', CARD_LABELS[f.cardRequired] || 'Not confirmed'], ['Paid', or(paidSummary(f))], ['Setup', or(f.setup)], ['Catch', or(f.catch)]];
+}
+
 // The rows, then the trust marks: "✓ Docs checked <date>" when the docs were checked, and "✓ Hands-on tested" only with testedBy
 // and testedOn. Both link to /how-we-check/.
-export function cardFactsHtml(facts) {
-  const rows = cardRows(facts).map(([k, v]) => `<div class="cf-${k.toLowerCase()}"><dt>${k}</dt><dd>${escHtml(v)}</dd></div>`).join('');
+export function cardFactsHtml(facts, full = false) {
+  const rows = (full ? cardRowsFull(facts) : cardRows(facts)).map(([k, v]) => `<div class="cf-${k.toLowerCase()}"><dt>${k}</dt><dd>${escHtml(v)}</dd></div>`).join('');
   const checked = formatChecked(facts && facts.lastChecked);
   const marks = [
     checked ? `<a class="mark mark-docs" href="${HOW_WE_CHECK}"><span aria-hidden="true">✓</span> Docs checked ${checked}</a>` : '',
