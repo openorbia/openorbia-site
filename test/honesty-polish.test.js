@@ -20,7 +20,7 @@ test('no lineup yet: the box offers it by email, with the date it is announced (
   assert.equal(weekdayLabel(at), 'Wednesday, Nov 18');
   assert.ok(at > launchOpensAt(FIRST_LAUNCH_WEEK.date) - 7 * 864e5, 'after the Monday deadline');
   assert.ok(home.includes(lineupHtml()), 'the page carries the computed line (npm run build:home writes it)');
-  assert.ok(home.includes('<p class="week-lineup" data-lineup-date>A new launch week starts every Monday. Voting runs Monday 12:00 AM to Sunday 11:59 PM Central.</p>'));
+  assert.ok(home.includes('<p class="week-lineup" data-lineup-date hidden></p>'), 'no second copy of the voting time: the intro line above it already says it');
   // calendar arithmetic: a launch the Monday after a daylight saving change still gets the Wednesday before it
   assert.equal(weekdayLabel(lineupAnnouncedAt('2027-03-15')), 'Wednesday, Mar 10');
   assert.ok(Number.isNaN(lineupAnnouncedAt('not-a-date')));

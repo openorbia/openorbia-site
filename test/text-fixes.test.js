@@ -55,7 +55,7 @@ test('the homepage signup box: static text that is true every week (launch.js pu
   assert.ok(join.includes('<p id="join-week-line"><a href="/launches/">See this week\'s free AI tools</a>.</p>'));
   assert.ok(!join.includes('Launch Week 1 is'), 'no week state in the static HTML');
   // changed 2026-11-29: the signup is for readers; makers are pointed to the For makers box below it
-  assert.ok(join.includes('<p>Makers: <a href="#makers">launch your tool for free below</a>.</p>'));
+  assert.ok(!join.includes("launch your tool for free below"), "the makers pointer lives in the makers bar and box, not here");
   for (const stale of ['Get in before the first launch', 'our first launch week']) assert.ok(!join.includes(stale), stale);
 });
 

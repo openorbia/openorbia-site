@@ -116,7 +116,7 @@ test('no page code writes a time zone itself: only lib/voting-window.js words it
 
 test('the static pages say a time zone only where build:home writes it from lib/voting-window.js', () => {
   for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) {
-    const generated = [launchLockHead(), weekIntroText(), lineupHtml()];
+    const generated = [launchLockHead(), weekIntroText()];
     let html = file(p);
     for (const g of generated) html = html.split(g).join('');
     const hits = html.split('\n').filter(l => ZONE_WORDS.test(l));
