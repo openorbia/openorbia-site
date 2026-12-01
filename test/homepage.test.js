@@ -213,7 +213,7 @@ test('Launch Week lives in a right-hand rail on wide screens: next week, then th
 
 test('phones: a two-line sale bar and a smaller wordmark, the featured tools swipe sideways, categories go two across, the countdown shows inline instead of floating', () => {
   const { HEADER_CSS } = { HEADER_CSS: readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8') };
-  assert.ok(HEADER_CSS.includes('@media (max-width:640px){header .brand{font-size:24px;gap:8px}header .brand svg{width:38px;height:38px}.promo-tag{display:none}'));
+  assert.ok(HEADER_CSS.includes('@media (max-width:640px){header .brand{font-size:28px;gap:9px}header .brand svg{width:44px;height:44px}.promo-tag{display:none}'));
   const phone = home.slice(home.indexOf('@media (max-width:640px){\n.feat{'));
   for (const rule of ['.feat{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory', '.feat>.ft{flex:0 0 84%;scroll-snap-align:start}', '.cat-row-4{grid-template-columns:repeat(2,minmax(0,1fr))}', '.mk-found,.mk-ticks,.mk-where{display:none}', '.cat-subs a{white-space:normal;max-width:100%}']) assert.ok(phone.includes(rule), rule);
   assert.ok(home.includes('@media (max-width:560px){.orbit-clock{display:none}}'), 'no floating clock over the text on phones');

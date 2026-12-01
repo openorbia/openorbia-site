@@ -88,7 +88,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padd
 .sf svg{width:22px;height:22px;fill:currentColor;flex:none}
 @media (max-width:820px){.sf{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.sf-l{justify-items:center;white-space:normal}.sf-r{justify-content:center}}
 body{overflow-x:clip}
-header.wrap{padding-top:0}
+header.wrap{padding-top:16px}
+header.wrap:has(.promo-bar){padding-top:0}
 .promo-bar{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin:0 calc(50% - 50vw) 12px;padding:10px 52px 10px 16px;font-size:15px;color:#e1e6f7;background:linear-gradient(90deg,rgba(91,124,255,.26),rgba(160,123,255,.22) 50%,rgba(255,168,76,.2));border-bottom:1px solid rgba(143,166,255,.32)}
 .promo-tag{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(5,7,15,.4);font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#ffd84d}
 .promo-tag i{width:7px;height:7px;border-radius:50%;background:#ffd84d;box-shadow:0 0 8px #ffd84d}
@@ -102,8 +103,9 @@ header.wrap{padding-top:0}
 .promo-x{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .promo-x:hover,.promo-x:focus-visible{color:var(--ink);background:rgba(255,255,255,.06);outline:none}
 .promo-bar[hidden]{display:none}
-header .brand{font-size:32px;gap:12px}
-header .brand svg{width:52px;height:52px}
+header .brand{font-size:44px;gap:14px}
+header .brand svg{width:66px;height:66px}
+@media (max-width:1239px){header .brand{font-size:36px;gap:12px}header .brand svg{width:56px;height:56px}}
 @property --nl-a{syntax:"<angle>";inherits:false;initial-value:0deg}
 /* the Next launch pill beside "Submit a tool" (nav.js counts down to the Monday opening on the launch clock): a gold border like the orbiting sale badge, with a gold light circling it; screens under 1040px (where the header would wrap) and phones get the floating orbit clock instead */
 .nl-pill{position:relative;display:inline-flex;flex-direction:column;justify-content:center;gap:2px;min-height:44px;padding:4px 14px;border:1px solid rgba(255,216,77,.6);border-radius:12px;background:linear-gradient(135deg,rgba(26,20,60,.95),rgba(16,26,60,.95));box-shadow:0 0 14px rgba(255,216,77,.3),0 0 30px rgba(160,123,255,.2);text-decoration:none;line-height:1.1}
@@ -118,7 +120,8 @@ header .brand svg{width:52px;height:52px}
 .nl-pill:hover,.nl-pill:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(255,216,77,.6),0 0 24px rgba(255,216,77,.4)}
 @media (max-width:1039px){.nl-pill{display:none}}
 @media (max-width:640px){.promo-use{display:none}.promo-bar{font-size:13px;justify-content:flex-start}}
-@media (max-width:640px){header .brand{font-size:24px;gap:8px}header .brand svg{width:38px;height:38px}.promo-tag{display:none}.promo-bar{padding:8px 40px 8px 12px;gap:4px 12px;margin-bottom:8px}.promo-code{min-height:30px;padding:0 10px;font-size:13px}}
+@media (max-width:640px){header .brand{font-size:28px;gap:9px}header .brand svg{width:44px;height:44px}.promo-tag{display:none}.promo-bar{padding:8px 40px 8px 12px;gap:4px 12px;margin-bottom:8px}.promo-code{min-height:30px;padding:0 10px;font-size:13px}}
+@media (max-width:380px){header .brand{font-size:24px;gap:8px}header .brand svg{width:38px;height:38px}}
 .nav{position:relative}
 .mm{position:relative;display:flex;align-items:center}
 .mm-btn{display:inline-grid;place-items:center;width:28px;min-height:44px;margin-left:-2px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px}

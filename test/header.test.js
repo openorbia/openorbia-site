@@ -83,23 +83,22 @@ test('the launch sale bar runs edge to edge as a tinted band (a Launch sale pill
   const bar = rule('.promo-bar{');
   assert.ok(bar && bar.includes('margin:0 calc(50% - 50vw) 12px') && bar.includes('linear-gradient(90deg') && bar.includes('border-bottom:1px solid'), 'full width, tinted, one line under it');
   assert.ok(HEADER_CSS.includes('body{overflow-x:clip}'), 'the 100vw band never adds sideways scrolling');
-  assert.ok(HEADER_CSS.includes('header.wrap{padding-top:0}'), 'the band sits flush with the top of the window');
+  assert.ok(HEADER_CSS.includes('header.wrap:has(.promo-bar){padding-top:0}'), 'a band, when shown, sits flush with the top of the window');
   assert.ok(/border:1px solid[^}]*border-radius:999px/.test(rule('.promo-tag{')), 'the tag is a pill');
   assert.ok(/border:1\.5px dashed/.test(rule('.promo-code{')), 'the code sits in a dashed box');
-  assert.ok(HEADER_CSS.includes('header .brand{font-size:32px;gap:12px}') && HEADER_CSS.includes('header .brand svg{width:52px;height:52px}'));
+  assert.ok(HEADER_CSS.includes('header .brand{font-size:44px;gap:14px}') && HEADER_CSS.includes('header .brand svg{width:66px;height:66px}'));
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.ok(home.includes('class="o3-moon') && !/OPENORBIA50/.test(home), 'moons still orbit, but no promo badge');
 });
 
-test('the top bar says what OpenOrbia is, not a paid service (outside audit, 2026-12-01): an announcement in every header, a close button, no code, and the sale flag is off', async () => {
-  const { promoBarHtml, announcementBarHtml, SHOW_SALE_BAR } = await import('../lib/promo.js');
+test('no top bar on any page (the founder, 2026-12-01); the announcement and sale bars are kept behind SHOW_TOP_BAR', async () => {
+  const { promoBarHtml, announcementBarHtml, SHOW_SALE_BAR, SHOW_TOP_BAR } = await import('../lib/promo.js');
+  assert.equal(SHOW_TOP_BAR, false);
   assert.equal(SHOW_SALE_BAR, false);
-  const bar = promoBarHtml();
-  assert.equal(bar, announcementBarHtml());
-  assert.ok(HEADER.includes(bar), 'part of the shared header, so every page carries it');
-  assert.ok(bar.includes('New free AI tools every Monday.') && bar.includes('Every listing checked against official documentation.') && bar.includes('href="/how-we-check/"'));
-  assert.ok(bar.includes('id="promo-x"') && bar.includes('data-code="announce"'));
-  assert.ok(!/OPENORBIA50|% off|directory submission|promo-code|promo-copy/i.test(bar), 'no sale, no code');
-  const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.ok(home.includes(bar), 'the homepage carries the same bar');
+  assert.equal(promoBarHtml(), '');
+  assert.ok(announcementBarHtml().includes('Every listing checked against official documentation.'), 'the announcement is kept for later');
+  assert.ok(!/OPENORBIA50|% off|directory submission|promo-code|promo-copy/i.test(announcementBarHtml()), 'no sale, no code');
+  assert.ok(!HEADER.includes('promo-bar'));
+  for (const f of STATIC) assert.ok(!file(f).includes('id="promo-bar"'), f);
+  assert.ok(HEADER_CSS.includes('header.wrap{padding-top:16px}'), 'without a bar the nav keeps a little space above it');
 });
