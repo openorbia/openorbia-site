@@ -775,3 +775,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .hwc-steps li b,.hwc-levels li b{display:block;color:var(--ink);font:700 16px var(--display);margin-bottom:2px}
 .hwc-levels li:nth-child(3){border-style:dashed;color:var(--muted)}
 .cat-note{margin:8px 0 0;color:var(--muted);font-size:14px}
+.suggest{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.suggest h2{font-size:15px;margin:0 0 8px}
+.suggest ul{margin:0 0 8px;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.suggest[hidden],.sg-none[hidden]{display:none}
