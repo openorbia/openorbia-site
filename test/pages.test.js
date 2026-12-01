@@ -73,7 +73,7 @@ test('external links open safely, and only https links are rendered', async () =
   for (const m of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) assert.match(m[0], /rel="(?:me )?noopener"/, m[0]);
   // changed 2026-11-06: Discussion is always there with the Community link; with no maker story there is no maker comment
   assert.ok(!html.includes('class="comment"'), 'no maker story, no maker comment');
-  assert.ok(html.includes('Questions for the maker? <a href="https://github.com/openorbia/openorbia-site/discussions/categories/q-a">Ask in Community</a>'));
+  assert.ok(!html.includes('github.com/openorbia/openorbia-site/discussions'), 'no Community link while the repository is private (COMMUNITY_OPEN is false)');
 });
 
 test('everything from the database is escaped (no script injection)', async () => {
