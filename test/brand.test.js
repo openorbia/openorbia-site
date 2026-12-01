@@ -236,7 +236,7 @@ test('the header is the same height on every page, so the wordmark sits in the s
   }
   assert.ok(rulesOf(file(PAGES.css)).some(r => r.startsWith('.btn{') && r.includes('min-height:44px')), 'the shared stylesheet gives every button 44px');
   // the nav is the shared header (Tools, Launches, Makers menus and Submit a tool), the same on every page: see test/header.test.js
-  for (const [name, f] of Object.entries(PAGES)) if (name !== 'css') assert.ok(file(f).includes(headerHtml(MARK)), name);
+  for (const [name, f] of Object.entries(PAGES)) if (name !== 'css') assert.ok(file(f).includes(headerHtml(MARK, name !== 'home')), name);   // the homepage has no top bar
   assert.ok(!file(PAGES.home).includes('hide-sm'));
 });
 

@@ -14,11 +14,11 @@ import { parseFilters, matchesRow } from '../public/assets/launch-filters.js';
 
 const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const STATIC = ['public/index.html', 'public/launch-list/index.html', 'public/404.html'];
-const headerOf = html => html.slice(html.indexOf('<header class="wrap">'), html.indexOf('</header>') + '</header>'.length);
+const headerOf = html => html.slice(html.indexOf('<header class="wrap'), html.indexOf('</header>') + '</header>'.length);
 const HEADER = headerHtml(MARK);
 
 test('the static pages carry exactly the shared header, and the server-rendered pages use it', () => {
-  for (const f of STATIC) assert.equal(headerOf(file(f)), HEADER, f);
+  for (const f of STATIC) assert.equal(headerOf(file(f)), f === 'public/index.html' ? headerHtml(MARK, false) : HEADER, f);   // the homepage has no top bar (2026-12-01)
   const server = {
     layout: layout({ title: 't', description: 'd', path: '/', body: '' }), makers: renderMakers(), howWeCheck: renderHowWeCheck(), howVoting: renderHowVotingWorks(),
     submit: renderSubmit(), request: renderRequest(), tool: renderTool(toolBySlug('meetily')),
@@ -101,5 +101,6 @@ test('the top bar says what OpenOrbia is, not a paid service (outside audit, 202
   assert.ok(bar.includes('id="promo-x"') && bar.includes('data-code="announce"'));
   assert.ok(!/OPENORBIA50|% off|directory submission|promo-code|promo-copy/i.test(bar), 'no sale, no code');
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.ok(home.includes(bar), 'the homepage carries the same bar');
+  assert.ok(!home.includes('id="promo-bar"') && home.includes('<header class="wrap no-bar">'), 'the homepage has no top bar (the founder, 2026-12-01)');
+  for (const f of ['public/launch-list/index.html', 'public/404.html']) assert.ok(file(f).includes(bar), f);
 });
