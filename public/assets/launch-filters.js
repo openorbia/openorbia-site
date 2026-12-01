@@ -13,7 +13,7 @@ import { needsPaidService } from './facts.js?v=2b8cc6864a';
 // The ways to order the list (sort= in the address): the default is the list's own order
 export const SORTS = { verified: 'Recently verified', new: 'Newest additions', az: 'A to Z' };
 
-export const SETUP_FILTERS = { browser: 'No install', desktop: 'Desktop app', selfhost: 'Self-host' };
+export const SETUP_FILTERS = { browser: 'No install', desktop: 'Desktop app', selfhost: 'Self-hosted' };   // 'Self-hosted' since 2026-12-01, the same word as the menus and /collection/self-hosted/
 const SETUP_KEY = { 'Browser, ready to use': 'browser', 'Desktop app': 'desktop', 'Install & self-host': 'selfhost' };
 // own keys only: "constructor" or "__proto__" in the data or in a URL must never match a table lookup
 const own = (table, key) => typeof key === 'string' && Object.hasOwn(table, key);
