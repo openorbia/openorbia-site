@@ -49,11 +49,11 @@ test('the wording credits the stars to the tools on GitHub, with the date, and n
   for (const html of [homeStarsHtml(s), listStarsHtml(s)]) {
     assert.match(html, /GitHub stars/);
     // the count date is on the page itself (the homepage used to keep it in a tooltip)
-    assert.match(html, /(?:counted on GitHub|GitHub stars between them, as of) [A-Z][a-z]{2} \d{1,2}, \d{4}|counted on GitHub, [A-Z][a-z]{2} \d{1,2}, \d{4}/i);
+    assert.match(html, /(?:counted on GitHub|GitHub stars between them, as of) [A-Z][a-z]{2} \d{1,2}, \d{4}|counted on GitHub, [A-Z][a-z]{2} \d{1,2}, \d{4}|Count checked [A-Z][a-z]+ \d{1,2}, \d{4}/i);
     assert.doesNotMatch(html, /title="/, 'not hidden in a tooltip');
     assert.doesNotMatch(html, /users|#1|number one|trusted by/i);
   }
-  assert.match(homeStarsHtml(s), /GitHub stars<\/b> across the free AI tools we list/);
+  assert.match(homeStarsHtml(s), /GitHub stars<\/b> across the free AI tools listed on OpenOrbia\./);
   assert.doesNotMatch(homeStarsHtml(s), /solo makers|proof-sub/, 'the homepage has one star line (the second line was removed 2026-11-19 at the founder\'s request)');
   assert.match(listStarsHtml(s), /Home to free AI tools with/);
 });
