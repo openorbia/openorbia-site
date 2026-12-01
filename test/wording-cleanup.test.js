@@ -34,7 +34,7 @@ test('the new line is in the hero, the head (meta, OG, structured data), the foo
   const home = file('public/index.html');
   const head = home.slice(0, home.indexOf('</head>'));
   assert.equal(head.split(SLOGAN).length - 1, 3, 'meta description, og:description and the Organization description');
-  assert.ok(home.includes(`<p class="lede">${SLOGAN} `));
+  // the hero lede was rewritten 2026-12-01 (see homepage.test.js); the one-line slogan stays in the head, the footers and the feeds
   for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) assert.ok(file(p).includes(`<p>${SLOGAN} Checked against their official docs.`), `${p} footer`);
   assert.ok(file('public/launch-list/index.html').includes(`<meta property="og:description" content="${SLOGAN}`));
   for (const p of ['lib/feeds.js', 'lib/llms.js', 'lib/email.js', 'lib/makers.js', 'lib/faq.js', '.github/ISSUE_TEMPLATE/submit-a-tool.yml']) {

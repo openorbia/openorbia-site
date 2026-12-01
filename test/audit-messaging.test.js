@@ -49,3 +49,21 @@ test('Submit tells makers what to expect: public site or repo, what happens if a
 test('the homepage newsletter promises the weekly list of genuinely free tools', () => {
   assert.ok(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes("<h2 id=\"join-h\">Get the week's genuinely free AI tools.</h2>"));
 });
+
+test('Submit and Categories say what an outside audit asked for: the optional service is separate, and category counts overlap', async () => {
+  assert.ok(renderSubmit().includes('Launching is always free. Our separate, optional <a href="/directories/">directory submission service</a> does not affect your listing, launch eligibility, ranking or votes.'));
+  const { renderCategories } = await import('../lib/categories-index.js');
+  assert.ok(renderCategories().includes('<p class="cat-note">Some tools fit more than one category, so the counts on this page add up to more than the number of tools.</p>'));
+});
+
+test('How we check shows the five checks as a numbered flow and the three levels as cards', () => {
+  const css = readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('.hwc-steps li::before{content:counter(hs)') && css.includes('.hwc-levels{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}'));
+});
+
+test('the featured cards on the homepage answer the same five questions: Free, Card, Paid, Setup and Catch', () => {
+  const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const cards = [...home.matchAll(/<article class="ft" data-tool-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 5);
+  for (const [, slug, html] of cards) for (const k of ['free', 'card', 'paid', 'setup', 'catch']) assert.ok(html.includes(`<div class="cf-${k}">`), `${slug}: ${k}`);
+});
