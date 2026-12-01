@@ -51,8 +51,8 @@ export function trustHtml(tools = TOOLS) {
 // The homepage week box's dates: "Launch Week 1: Monday, Nov 23 – Sunday, Nov 29, 2026", worked out from the first launch week
 // (lib/time.js). It stays true after the week, so the static box (what crawlers and visitors without JavaScript see) never goes stale;
 // launch.js replaces the whole box with the live launches as soon as it loads.
-export const LINEUP_RE = /<p class="week-lineup" data-lineup-date>[^<]*<\/p>/;
-export const lineupHtml = () => `<p class="week-lineup" data-lineup-date>A new launch week starts every Monday. Voting runs ${windowRange()}.</p>`;
+export const LINEUP_RE = /<p class="week-lineup" data-lineup-date[^>]*>[^<]*<\/p>/;
+export const lineupHtml = () => '<p class="week-lineup" data-lineup-date hidden></p>';
 
 
 // The Launch List's counts, from the Launch List itself: the tools that run free (no required paid service) in the title,
