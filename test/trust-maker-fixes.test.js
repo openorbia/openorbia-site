@@ -39,7 +39,7 @@ test('/makers/ gives the Week 1 dates, what happens after submitting, the maker 
   const t = text(renderMakers());
   for (const s of [
     // changed 2026-11-19: Week 1 assets are due Saturday, Nov 21 (FIRST_LAUNCH_WEEK.assetsDue); the Nov 18 lineup date is left out
-    'Assets due Saturday, Nov 21: logo, screenshots, description and your story', 'Voting Monday 12:00 AM to Sunday 11:59 PM Central',
+    'Assets due One week before your launch day: logo, screenshots, description and your story', 'Lineup announced The Wednesday before launch day', 'Voting Monday 12:00 AM to Sunday 11:59 PM Central',
     'After you submit', 'We reply within 2 days with a decision or any questions.',
     'Your maker kit', 'ready-to-post text for X and LinkedIn', 'You get it as soon as your launch page is set up from your assets, before launch day',
     "Launch-week makers in security and AI are featured in Khaja's Cyber Chronicle newsletter.",

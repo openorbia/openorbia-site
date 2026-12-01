@@ -10,12 +10,12 @@ const root = new URL('../', import.meta.url);
 const html = renderMakers();
 const text = html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
 
-test('/makers/ covers what makers get, the rules, the free facts, the checklist and Launch Week 1', () => {
+test('/makers/ covers what makers get, the rules, the free facts, the checklist and the weekly dates', () => {
   for (const t of ['A launch page', 'Community upvotes', 'A feature', 'LinkedIn and X', 'newsletter', 'All of it free',
     'open-source license, or a real free plan', 'No trials and no credit card', 'Updated in the last 6 months', 'AI is a core part',
     "What's free", 'Card required', 'Where your data goes', 'Setup', 'The catch', 'Last checked',
     'Logo, 512px square', 'Tagline, up to 60 characters', 'Description, 2 to 3 sentences', '3 to 5 screenshots', '60-second video or GIF', 'Links: website and source code', 'Your name and handles', 'Your maker story',
-    'Launch Week 1', 'Monday, Nov 23', 'Monday 12:00 AM to Sunday 11:59 PM Central']) assert.ok(text.includes(t), t);
+    'Every launch week', 'A new launch week starts every Monday', 'Monday 12:00 AM to Sunday 11:59 PM Central']) assert.ok(text.includes(t), t);
 });
 
 test('/makers/ says every launch is featured from its launch day, and points to the maker kit for the badge', () => {
