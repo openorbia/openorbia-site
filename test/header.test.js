@@ -86,7 +86,7 @@ test('the launch sale bar runs edge to edge as a tinted band (a Launch sale pill
   assert.ok(HEADER_CSS.includes('header.wrap:has(.promo-bar){padding-top:0}'), 'a band, when shown, sits flush with the top of the window');
   assert.ok(/border:1px solid[^}]*border-radius:999px/.test(rule('.promo-tag{')), 'the tag is a pill');
   assert.ok(/border:1\.5px dashed/.test(rule('.promo-code{')), 'the code sits in a dashed box');
-  assert.ok(HEADER_CSS.includes('header .brand{font-size:32px;gap:12px}') && HEADER_CSS.includes('header .brand svg{width:52px;height:52px}'));
+  assert.ok(HEADER_CSS.includes('header .brand{font-size:44px;gap:14px}') && HEADER_CSS.includes('header .brand svg{width:66px;height:66px}'));
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.ok(home.includes('class="o3-moon') && !/OPENORBIA50/.test(home), 'moons still orbit, but no promo badge');
 });
