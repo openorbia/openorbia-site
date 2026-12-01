@@ -19,7 +19,7 @@ const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').repl
 
 test('there is one tool per Launch List row, each with its own URL-safe slug', () => {
   assert.equal(TOOLS.length, ROWS.length);
-  assert.equal(TOOLS.length, 51);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29
+  assert.equal(TOOLS.length, 58);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length);
   for (const t of TOOLS) assert.match(t.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, t.name);
   assert.equal(slugOf('Open WebUI'), 'open-webui');
@@ -102,7 +102,10 @@ test('Alternatives follow the job, not the category: Jan suggests other local ch
   assert.deepEqual(jan, ['anythingllm', 'ollama', 'open-webui']);
   // Twenty (a CRM, AI not its core) was removed from the Launch List on 2026-11-11
   assert.equal(toolBySlug('twenty'), null);
-  assert.deepEqual(alternatives(toolBySlug('postiz')), [], 'a tool with no peer (the only social media scheduler) has no alternatives');
+  // changed 2026-12-01: Chime Scheduler (LinkedIn posts from your AI chat) joined, so Postiz now has one peer; a tool with no peer
+  // still has none (Akii SEO is the only SEO tool)
+  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler'], 'the two social post schedulers suggest each other');
+  assert.deepEqual(alternatives(toolBySlug('akii-seo')), [], 'a tool with no peer has no alternatives');
   assert.ok(alternatives(toolBySlug('grillkit')).every(a => TOPICS[a.slug].includes('interview')), 'interview tools suggest interview tools');
 });
 

@@ -1268,5 +1268,156 @@
     "confidence": "high",
     "category": "biz",
     "lastChecked": "2026-11-29"
+  },
+  {
+    "repo": "Orkas-AI/Orkas",
+    "name": "Orkas",
+    "freeTier": "Free app (MIT), 500 starter credits; your own key or local model after",
+    "cardRequired": "unknown",
+    "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+    "setup": "Desktop app",
+    "catch": "After the 500 starter credits you need your own AI key, a local model or paid credits; the packaged app needs sign-in",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Your own AI key, a free local model, or Orkas credits"
+    },
+    "sources": [
+      "https://github.com/Orkas-AI/Orkas#readme"
+    ],
+    "task": "Have a team of AI agents research and draft a document on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-11-30"
+  },
+  {
+    "repo": "Loggableim/lastbrowser",
+    "name": "LastBrowser",
+    "freeTier": "Free browser (GPL-3.0); AI needs your own key or a local Ollama model",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (cloud AI, if you pick it, gets tab content)",
+    "setup": "Desktop app",
+    "catch": "Windows 10/11 only (Linux preview); early 0.1 release; the site sells a license for business fleet use",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A cloud AI key for Sidekick; local Ollama is free"
+    },
+    "sources": [
+      "https://github.com/Loggableim/lastbrowser#readme",
+      "https://lastbrowser.com"
+    ],
+    "task": "Ask about a web page with a local Ollama model, in a browser sidebar",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-11-30"
+  },
+  {
+    "repo": "wednesday-solutions/chime-scheduler",
+    "name": "Chime Scheduler",
+    "freeTier": "Free, up to 25 posts a day; works on Claude's free plan",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (stores your LinkedIn sign-in and posts)",
+    "setup": "Browser, ready to use",
+    "catch": "Personal LinkedIn profiles only; ChatGPT needs a paid plan; sign in to LinkedIn again every 60 days; not open source",
+    "paidDeps": {
+      "level": "optional",
+      "what": "ChatGPT Plus or higher, only if you use ChatGPT"
+    },
+    "sources": [
+      "https://github.com/wednesday-solutions/chime-scheduler#readme",
+      "https://schedule.getchime.co/"
+    ],
+    "task": "Write a LinkedIn post in your AI chat and schedule it to publish later",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-11-30"
+  },
+  {
+    "repo": "akii-technologies-ltd/akii-seo-ai-search-optimizer",
+    "name": "Akii SEO",
+    "freeTier": "Full plugin (MIT), no signup or usage cap",
+    "cardRequired": "yes",
+    "dataLocation": "Runs on your computer (through Claude Code)",
+    "setup": "Install & self-host",
+    "catch": "Needs a paid Claude Code plan; it sends daily telemetry and shows a promo message unless you turn them off",
+    "paidDeps": {
+      "level": "required",
+      "what": "Paid Claude Code plan or Anthropic API"
+    },
+    "sources": [
+      "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer#readme",
+      "https://claude.com/pricing"
+    ],
+    "task": "Audit a website's SEO, schema markup and llms.txt from inside Claude Code",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-11-30"
+  },
+  {
+    "repo": "dilneiss/alr",
+    "name": "ALR",
+    "freeTier": "Free and open source (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers building AI agents: you build it from source with Rust; young project with no releases yet",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "sources": [
+      "https://github.com/dilneiss/alr#readme"
+    ],
+    "task": "Replace a repeated AI routing or scoring call with a fast local decision",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-11-30"
+  },
+  {
+    "repo": "korey2028-prog/resume-claim-guard",
+    "name": "Resume Claim Guard",
+    "freeTier": "Everything: prompt and skill files (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (whichever chat AI you use)",
+    "setup": "Browser, ready to use",
+    "catch": "A copy-paste prompt, not an app; the full docs are mostly in Chinese",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "sources": [
+      "https://github.com/korey2028-prog/resume-claim-guard#readme"
+    ],
+    "task": "Tailor your resume to a job without the AI inventing what you did",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-11-30"
+  },
+  {
+    "repo": "hashgraph-online/hol-guard",
+    "name": "HOL Guard",
+    "freeTier": "Guard Local: full local protection on one machine (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs Python 3.10+; team history, sync and shared views are paid (Guard Cloud)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "sources": [
+      "https://github.com/hashgraph-online/hol-guard#readme",
+      "https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/local-vs-cloud.md"
+    ],
+    "task": "Approve or block risky commands before your AI coding agent runs them",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-11-30"
   }
 ]
