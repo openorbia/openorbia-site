@@ -5,7 +5,6 @@ import { renderMakers, makersResponse } from '../lib/makers.js';
 import { renderNotFound } from '../lib/pages.js';
 import { layout, MARK } from '../lib/layout.js';
 import { headerHtml } from '../lib/header.js';
-import { promoBarHtml } from '../lib/promo.js';
 
 const root = new URL('../', import.meta.url);
 const html = renderMakers();
@@ -43,7 +42,7 @@ test('/makers/ is a normal page: one h1, skip link, canonical, 200 HTML', async 
 test('every page has the same nav (Tools, Launches, Makers, Submit a tool), and the homepage points to it too', () => {
   const file = f => readFileSync(new URL(f, root), 'utf8');
   const NAV = headerHtml(MARK);
-  for (const [name, h] of Object.entries({ layout: layout({ title: 't', description: 'd', path: '/', body: '' }), notFound: renderNotFound(), home: file('public/index.html').replace('<header class="wrap no-bar">', '<header class="wrap">' + promoBarHtml()), list: file('public/launch-list/index.html'), notFoundStatic: file('public/404.html') })) {
+  for (const [name, h] of Object.entries({ layout: layout({ title: 't', description: 'd', path: '/', body: '' }), notFound: renderNotFound(), home: file('public/index.html'), list: file('public/launch-list/index.html'), notFoundStatic: file('public/404.html') })) {
     assert.ok(h.includes(NAV), name + ': nav');
   }
   assert.ok(NAV.includes('<a class="mm-top" href="/makers/">Makers</a>'), 'the nav names For makers');

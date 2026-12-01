@@ -115,7 +115,7 @@ export function withListJsonLd(html, data = listJsonLd()) {
 // The static pages carry the footer with <span id="yr">2026</span>; a small script there puts in this year
 export const STATIC_PAGES = ['public/index.html', 'public/launch-list/index.html', 'public/404.html'];
 export const staticFooter = () => footerHtml('<span id="yr">2026</span>');
-export const staticHeader = page => headerHtml(MARK, page !== 'public/index.html');
+export const staticHeader = () => headerHtml(MARK);
 
 // The launch curtain's head block (lib/layout.js launchLockHead) between <!-- launch-lock:start --> and <!-- launch-lock:end -->
 const LOCK_RE = /<!-- launch-lock:start -->\n[\s\S]*?<!-- launch-lock:end -->/;
@@ -165,9 +165,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // the shared header (lib/header.js) too, so a menu change reaches the static pages without copying it by hand
   for (const page of STATIC_PAGES) {
     const file = new URL(page, root), html = readFileSync(file, 'utf8');
-    const start = html.indexOf('<header class="wrap'), end = html.indexOf('</header>') + '</header>'.length;
+    const start = html.indexOf('<header class="wrap">'), end = html.indexOf('</header>') + '</header>'.length;
     if (start < 0 || end < start) { console.error(`${page} has no <header class="wrap">`); process.exit(1); }
-    writeFileSync(file, html.slice(0, start) + staticHeader(page) + html.slice(end));
+    writeFileSync(file, html.slice(0, start) + staticHeader() + html.slice(end));
   }
   // /llms.txt and /llms-full.txt for AI assistants (lib/llms.js), from the same Launch List
   writeFileSync(new URL('public/llms.txt', root), llmsTxt());
