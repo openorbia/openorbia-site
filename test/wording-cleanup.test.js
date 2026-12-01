@@ -12,7 +12,9 @@ import { createDb } from './helpers/d1.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const file = p => readFileSync(join(root, p), 'utf8');
-const SLOGAN = 'Free AI tools: open source, or a real free plan with no trial and no card.';
+const SLOGAN = 'Free AI tools: open source, or a real free plan with no trial and no card to sign up. Any paid service a tool needs is shown up front.';
+// the same promise, short enough for a meta description (under 160 characters); changed 2026-12-01 so it never reads as "no tool ever needs a card"
+const SHORT_SLOGAN = 'Free AI tools: open source, or a real free plan, no trial or card to sign up.';
 const OK = "You're subscribed. We'll email you each week's new launches.";
 const ALREADY = "You're already subscribed.";
 
@@ -33,12 +35,12 @@ test('none of the old wording is left in the site: "free and open-source", "Join
 test('the new line is in the hero, the head (meta, OG, structured data), the footer, the Launch List, the feeds, llms.txt and the email', () => {
   const home = file('public/index.html');
   const head = home.slice(0, home.indexOf('</head>'));
-  assert.equal(head.split(SLOGAN).length - 1, 3, 'meta description, og:description and the Organization description');
+  assert.equal(head.split(SHORT_SLOGAN).length - 1, 3, 'meta description, og:description and the Organization description');
   // the hero lede was rewritten 2026-12-01 (see homepage.test.js); the one-line slogan stays in the head, the footers and the feeds
   for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) assert.ok(file(p).includes(`<p>${SLOGAN} Checked against their official docs.`), `${p} footer`);
-  assert.ok(file('public/launch-list/index.html').includes(`<meta property="og:description" content="${SLOGAN}`));
+  assert.ok(file('public/launch-list/index.html').includes(`<meta property="og:description" content="${SHORT_SLOGAN}`));
   for (const p of ['lib/feeds.js', 'lib/llms.js', 'lib/email.js', 'lib/makers.js', 'lib/faq.js', '.github/ISSUE_TEMPLATE/submit-a-tool.yml']) {
-    assert.ok(file(p).includes('open source, or a real free plan with no trial and no card'), p);
+    assert.ok(file(p).includes('open source, or a real free plan with no trial and no card to sign up'), p);
   }
 });
 

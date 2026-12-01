@@ -76,13 +76,14 @@ test('the promo code is a button in a dashed box, with its copy icon', async () 
 
 test('the makers headline types search and AI assistant names, while screen readers and crawlers get the plain words', () => {
   const h2 = home.match(/<h2 id="mk-h"[^>]*>[\s\S]*?<\/h2>/)[0];
-  assert.ok(h2.includes('aria-label="Put your free AI tool in front of search and AI assistants"'), 'the words a screen reader reads');
-  assert.equal(h2.split('search and AI assistants').length - 1, 2, 'once in the label, once in the visible words: never repeated in the text itself');
+  assert.ok(!h2.includes('aria-label'), 'no label in the page: text extractors read the words once');
+  assert.equal(h2.split('search engines and AI assistants').length - 1, 1, 'the plain words appear exactly once');
   const names = h2.match(/data-names="([^"]+)"/)[1].split(',');
   const pills = [...home.matchAll(/<li style="--i:\d">([^<]+)<\/li>/g)].map(m => m[1]);
   assert.deepEqual(names, pills, 'the same names as "Your launch page is made to be found on"');
-  assert.match(h2, /<span class="mk-type" id="mk-type"[^>]*>search and AI assistants<\/span>/, 'without JavaScript the words stay');
+  assert.match(h2, /<span class="mk-type" id="mk-type"[^>]*>search engines and AI assistants<\/span>/, 'without JavaScript the words stay');
   const js = file('public/assets/home.js');
+  assert.ok(js.includes("h2.setAttribute('aria-label'"), 'home.js labels the heading with the plain sentence once the typing starts');
   assert.ok(js.includes("getElementById('mk-type')") && js.includes("matchMedia('(prefers-reduced-motion:no-preference)')"), 'home.js types them, never for reduced motion');
 });
 

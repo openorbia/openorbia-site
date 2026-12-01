@@ -21,9 +21,9 @@ test('/how-we-check/ says tools are checked against their official docs, not by 
   assert.ok(!t.includes('checked by hand'));
 });
 
-test('the submit page states the rule: free AI tools, open source or a real free plan with no trial and no card', () => {
+test('the submit page states the rule: free AI tools, open source or a real free plan with no trial and no card to sign up', () => {
   const html = renderSubmit({ siteKey: 'k' });
-  assert.ok(html.includes('Free AI tools: open source, or a real free plan with no trial and no card.'));
+  assert.ok(html.includes('Free AI tools: open source, or a real free plan with no trial and no card to sign up. Any paid service a tool needs is shown up front.'));
   assert.ok(!html.includes('Free and open-source AI tools only'));
   assert.ok(!/by hand/.test(html));
 });

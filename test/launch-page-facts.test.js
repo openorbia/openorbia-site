@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { renderLaunch, renderLeaderboard, launchFactsBox, freeSignal, NOT_CONFIRMED_YET } from '../lib/pages.js';
 import { tieRanks, rankByCategory } from '../lib/results.js';
 import { validateLaunches } from '../lib/launch-data.js';
-import { COMMUNITY } from '../lib/footer.js';
+import { COMMUNITY, COMMUNITY_OPEN } from '../lib/footer.js';
 import { SCREENS } from '../scripts/check-width.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -92,11 +92,12 @@ test('a sample launch has 3 screenshots for the preview; its images exist and on
 
 // ---- 3. Ask in Community ----
 
-test('Discussion ends with "Questions for the maker? Ask in Community", with or without a maker story', () => {
+// Changed 2026-12-01: the Community line is left out while COMMUNITY_OPEN is false (the repository is private, so its Discussions 404)
+test('Discussion has the "Ask in Community" line only while Community is open, with or without a maker story', () => {
   const line = `<p class="tool-note ask-maker">Questions for the maker? <a href="${COMMUNITY.qa}">Ask in Community</a></p>`;
   for (const story of ['Hello.', '']) {
     const html = renderLaunch({ launch: launch({ maker_story: story }), now: NOW });
-    assert.ok(html.includes('<h2 id="c-h">Discussion</h2>') && html.includes(line), `story: ${JSON.stringify(story)}`);
+    assert.ok(html.includes('<h2 id="c-h">Discussion</h2>') && html.includes(line) === COMMUNITY_OPEN, `story: ${JSON.stringify(story)}`);
     assert.equal(html.includes('class="comment"'), !!story);
   }
 });

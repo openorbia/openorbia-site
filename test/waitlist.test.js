@@ -96,7 +96,7 @@ test('the homepage form posts without JavaScript and every message it can be sen
 // engines connect them as one organization. The launch date is on the page itself (badge, countdown), not in the description.
 // changed 2026-11-19 (platform positioning): four categories instead of three audiences. The LinkedIn, X and GitHub profiles need the
 // same words (docs/seo/SEO_FIXES.md, owner tasks).
-const ORG_DESCRIPTION = 'Free AI tools: open source, or a real free plan with no trial and no card. New launches every Monday for productivity, automation, careers and security.';
+const ORG_DESCRIPTION = 'Free AI tools: open source, or a real free plan, no trial or card to sign up. New launches every Monday for productivity, automation, careers and security.';
 
 test('homepage meta description, og:description and the Organization data all use the one OpenOrbia description', () => {
   const html = readFileSync(new URL('public/index.html', root), 'utf8');
