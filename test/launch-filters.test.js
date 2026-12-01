@@ -20,8 +20,8 @@ test('filters are read from and written to the URL: /launch-list/?for=job&setup=
   assert.deepEqual(s, { ...emptyFilters(), for: 'job', setup: 'browser' });
   assert.equal(filterQuery(s), '?for=job&setup=browser');
   assert.equal(filterQuery(emptyFilters()), '');
-  const all = { for: 'sec', setup: 'selfhost', free: false, os: true, local: true, q: 'red team' };
-  assert.equal(filterQuery(all), '?for=sec&setup=selfhost&free=0&os=1&local=1&q=red+team');
+  const all = { for: 'sec', setup: 'selfhost', free: false, os: true, local: true, q: 'red team', sort: 'verified' };
+  assert.equal(filterQuery(all), '?for=sec&setup=selfhost&free=0&os=1&local=1&q=red+team&sort=verified');
   assert.deepEqual(parseFilters(filterQuery(all)), all, 'what is written can be read back');
 });
 
@@ -154,4 +154,49 @@ test('tool pages: the label only where a paid service is required, and "Paid par
     assert.ok(html.includes('href="/launch-list/?for='), `${t.name}: category links use ?for=`);
     assert.ok(!html.includes('/launch-list/#'), `${t.name}: no old #category links`);
   }
+});
+
+// ---- sorting (added 2026-12-01 after an outside audit) ----
+import { SORTS, sortRows } from '../public/assets/launch-filters.js';
+import { slugOf } from '../public/assets/tools.js';
+
+test('sort is read from the address, only the three known keys are accepted, and the default is the list order', () => {
+  assert.deepEqual(Object.keys(SORTS), ['verified', 'new', 'az']);
+  assert.equal(emptyFilters().sort, '');
+  assert.equal(parseFilters('?sort=az').sort, 'az');
+  assert.equal(parseFilters('?sort=constructor').sort, '');
+  assert.equal(parseFilters('?sort=__proto__').sort, '');
+  assert.equal(parseFilters('?sort=popular').sort, '');
+  assert.equal(filterQuery({ ...emptyFilters(), sort: 'new' }), '?sort=new');
+  assert.equal(filterQuery({ ...emptyFilters(), sort: 'nope' }), '');
+});
+
+const row = (name, lastChecked) => [name, 'o/' + name, 'd', 'biz', 'os', 'MIT', 0, 0, lastChecked ? { lastChecked } : {}];
+
+test('sortRows: recently verified first, newest additions first, A to Z; ties and the default keep the list order', () => {
+  const a = row('Bravo', '2026-11-01'), b = row('alpha', '2026-11-20'), c = row('Charlie', '2026-11-20'), d = row('Delta', '');
+  const rows = [a, b, c, d];
+  assert.equal(sortRows(rows, '', {}, slugOf), rows, 'default: untouched');
+  assert.equal(sortRows(rows, 'bogus', {}, slugOf), rows);
+  assert.deepEqual(sortRows(rows, 'verified', {}, slugOf).map(r => r[0]), ['alpha', 'Charlie', 'Bravo', 'Delta'], 'newest check first, ties in list order, no date last');
+  assert.deepEqual(sortRows(rows, 'az', {}, slugOf).map(r => r[0]), ['alpha', 'Bravo', 'Charlie', 'Delta'], 'case-insensitive');
+  const added = { bravo: '2026-10-30', alpha: '2026-11-10', charlie: '2026-11-10' };
+  assert.deepEqual(sortRows(rows, 'new', added, slugOf).map(r => r[0]), ['Charlie', 'alpha', 'Bravo', 'Delta'], 'newest day first, later in the list is newer within a day, undated last');
+  assert.deepEqual(rows.map(r => r[0]), ['Bravo', 'alpha', 'Charlie', 'Delta'], 'the input is not changed');
+});
+
+test('the Launch List page has the sort control, the compare link on every card, and added.js matches the Free AI Index', async () => {
+  const page = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
+  assert.match(page, /<select id="sort" aria-label="Sort tools"><option value="">Default order<\/option><option value="verified">Recently verified<\/option><option value="new">Newest additions<\/option><option value="az">A to Z<\/option><\/select>/);
+  const { card } = await import('../public/assets/launch-list.js');
+  for (const r of ROWS) assert.ok(card(r).includes(`<a class="cmp" href="/compare/?tools=${slugOf(r[0])}">Compare</a>`), r[0]);
+  const { addedModule } = await import('../scripts/build-home.mjs');
+  assert.equal(readFileSync(new URL('../public/assets/added.js', import.meta.url), 'utf8'), addedModule(), 'run npm run build:home after npm run build:index');
+  const { ADDED } = await import('../public/assets/added.js');
+  for (const r of ROWS) assert.match(ADDED[slugOf(r[0])] || '', /^\d{4}-\d{2}-\d{2}$/, `${r[0]} has a date it joined the list`);
+});
+
+test('the Launch List script imports every name it uses in the browser (these tests do not run the page code)', () => {
+  const js = file('public/assets/launch-list.js');
+  for (const name of ['sortRows', 'ADDED', 'parseFilters', 'filterQuery', 'matchesRow']) assert.ok(new RegExp(String.raw`import\{[^}]*\b` + name + String.raw`\b[^}]*\}from`).test(js), `${name} is imported`);
 });

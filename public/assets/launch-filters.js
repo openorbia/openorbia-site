@@ -10,6 +10,9 @@ import { FOR_OPTIONS, inAudience } from './tools.js?v=e41069e341';
 import { needsPaidService } from './facts.js?v=bd9c1fb480';
 
 // The three ways to get started, in the words people use; the keys are what goes in the URL
+// The ways to order the list (sort= in the address): the default is the list's own order
+export const SORTS = { verified: 'Recently verified', new: 'Newest additions', az: 'A to Z' };
+
 export const SETUP_FILTERS = { browser: 'No install', desktop: 'Desktop app', selfhost: 'Self-host' };
 const SETUP_KEY = { 'Browser, ready to use': 'browser', 'Desktop app': 'desktop', 'Install & self-host': 'selfhost' };
 // own keys only: "constructor" or "__proto__" in the data or in a URL must never match a table lookup
@@ -17,7 +20,7 @@ const own = (table, key) => typeof key === 'string' && Object.hasOwn(table, key)
 export const setupKey = facts => (own(SETUP_KEY, facts && facts.setup) ? SETUP_KEY[facts.setup] : '');
 
 // The defaults: the runs-free view, so a tool that needs a paid service is never in the default list or count
-export const emptyFilters = () => ({ for: 'all', setup: '', free: true, os: false, local: false, q: '' });
+export const emptyFilters = () => ({ for: 'all', setup: '', free: true, os: false, local: false, q: '', sort: '' });
 
 // location.search (and location.hash) -> a filter state. Anything not recognised is ignored.
 export function parseFilters(search = '', hash = '') {
@@ -33,6 +36,8 @@ export function parseFilters(search = '', hash = '') {
   state.os = p.get('os') === '1';
   state.local = p.get('local') === '1';
   state.q = (p.get('q') || '').trim().slice(0, 80);
+  const sort = p.get('sort');
+  if (own(SORTS, sort)) state.sort = sort;
   return state;
 }
 
@@ -45,6 +50,7 @@ export function filterQuery(state) {
   if (state.os) p.set('os', '1');
   if (state.local) p.set('local', '1');
   if (state.q && state.q.trim()) p.set('q', state.q.trim().slice(0, 80));
+  if (own(SORTS, state.sort)) p.set('sort', state.sort);
   const s = p.toString();
   return s ? `?${s}` : '';
 }
@@ -60,4 +66,20 @@ export function matchesRow(t, state) {
   const q = String(state.q || '').trim().toLowerCase();
   // the search looks in the name, the repo, the description and the plain-language task line ("Tailor your resume to each job...")
   return !q || `${name} ${repo} ${desc} ${(facts && facts.task) || ''}`.toLowerCase().includes(q);
+}
+
+// Order rows [name, repo, description, category, badge, license, local AI, founder, facts] for `sort`; the default order is left as it is.
+//   verified: the most recently docs-checked first (facts.lastChecked, a tool with no date last)
+//   new:      the most recently added first (`added` maps a slug to the day it joined the list; within a day, later in the list is newer)
+//   az:       by name
+// Ties keep the list's own order, so the result never jumps around. `slug` turns a name into its slug.
+export function sortRows(rows, sort, added = {}, slug = n => n) {
+  if (!own(SORTS, sort)) return rows;
+  const idx = new Map(rows.map((r, i) => [r, i]));
+  const by = {
+    verified: (a, b) => String((b[8] && b[8].lastChecked) || '').localeCompare(String((a[8] && a[8].lastChecked) || '')) || idx.get(a) - idx.get(b),
+    new: (a, b) => String(added[slug(b[0])] || '').localeCompare(String(added[slug(a[0])] || '')) || idx.get(b) - idx.get(a),
+    az: (a, b) => a[0].localeCompare(b[0], 'en', { sensitivity: 'base' }) || idx.get(a) - idx.get(b),
+  };
+  return [...rows].sort(by[sort]);
 }
