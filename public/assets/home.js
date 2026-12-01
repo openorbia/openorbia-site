@@ -41,7 +41,9 @@ form.addEventListener('submit',async e=>{
 // The launch sale orbiting the hero planet: gone once the sale ends (data-sale-ends, the same moment as lib/promo.js SALE_ENDS)
 {const sale=document.getElementById('o3-sale'),ends=sale&&sale.dataset&&Number(sale.dataset.saleEnds);if(ends&&!(Date.now()<ends))sale.remove();}
 // The makers headline types the names in data-names one after another ("Put your free AI tool in front of ChatGPT."), deleting each
-// before the next, only while it is on screen. The words are aria-hidden: screen readers and crawlers read "search and AI assistants".
+// before the next, only while it is on screen. The page itself carries the plain words once ("search engines and AI assistants"), with no
+// aria-label, so text extractors never read them twice (an outside audit on 2026-12-01 saw "search and AI assistants" doubled). Only
+// once the typing starts does the heading get an aria-label with the plain sentence, so screen readers never hear half a name.
 // The headline keeps its first height, so the page never jumps. Reduced motion keeps the plain words.
 (()=>{const el=document.getElementById('mk-type');
   if(!el||!window.matchMedia||!matchMedia('(prefers-reduced-motion:no-preference)').matches)return;
@@ -51,7 +53,7 @@ form.addEventListener('submit',async e=>{
     if(phase==='del'){text=text.slice(0,-1);wait=32;if(!text){i=(i+1)%names.length;phase='type';wait=260;}}
     else{const w=names[i];text=w.slice(0,text.length+1);wait=85;if(text===w){phase='del';wait=1700;}}
     el.textContent=text;timer=setTimeout(tick,wait);};
-  const start=()=>{if(h2&&!h2.style.minHeight)h2.style.minHeight=h2.offsetHeight+'px';if(!timer)timer=setTimeout(tick,900);};
+  const start=()=>{if(h2&&!h2.hasAttribute('aria-label'))h2.setAttribute('aria-label',h2.textContent.replace(/s+/g,' ').trim().replace(/.$/,''));if(h2&&!h2.style.minHeight)h2.style.minHeight=h2.offsetHeight+'px';if(!timer)timer=setTimeout(tick,900);};
   if(typeof IntersectionObserver==='function')new IntersectionObserver(es=>{for(const e of es){on=e.isIntersecting;if(on)start();else if(timer){clearTimeout(timer);timer=0;}}}).observe(el);
   else{on=true;start();}
 })();
