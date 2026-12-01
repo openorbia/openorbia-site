@@ -2,7 +2,8 @@
 // card() and defaultCardsHtml() also run in Node: scripts/build-home.mjs writes the default list into the page, so the tools are
 // in the HTML for crawlers and for visitors without JavaScript, and the first render here puts back the same markup.
 import{cardFactsHtml,needsPaidService,NEEDS_PAID_LABEL,freeTag}from"./facts.js?v=bd9c1fb480";
-import{parseFilters,filterQuery,matchesRow}from"./launch-filters.js?v=e58662ebff";
+import{parseFilters,filterQuery,matchesRow,sortRows}from"./launch-filters.js?v=f83283022b";
+import{ADDED}from"./added.js?v=72301c32c4";
 import{ROWS as T,CATEGORIES as CAT,slugOf}from"./tools.js?v=e41069e341";
 import{LOGOS}from"./logos.js?v=5cff206c62";
 
@@ -16,7 +17,7 @@ function logo(name,a,b){
 export function card(t){
   const [name,repo,desc,c,badge,lic,local,founder,facts]=t,[a,b]=COL[c];
   const claim="mailto:launch@openorbia.com?subject="+encodeURIComponent("Claim listing: "+name)+"&body="+encodeURIComponent("Hi OpenOrbia, I maintain "+name+" (https://github.com/"+repo+") and would like to claim the listing.");
-  return `<article class="card"><div class="top">${logo(name,a,b)}<div><h2><a href="/tool/${slugOf(name)}/">${esc(name)}</a></h2><div class="by">${esc(repo)}</div></div></div><p>${esc(desc)}</p>${cardFactsHtml(facts)}<div class="tags">${freeTag(facts)}<span class="tg cat">${CAT[c]}</span><span class="tg ${badge}">${badge==="os"?"Open source":"Free self-hosted"} · ${esc(lic)}</span>${local?'<span class="tg loc">Works with local AI</span>':''}${founder?`<span class="tg fnd">Built by Khaja Syed, OpenOrbia's founder</span>`:''}${needsPaidService(facts)?`<span class="tg paid">${NEEDS_PAID_LABEL}</span>`:''}</div><div class="foot"><a href="https://github.com/${repo}" data-tool="${slugOf(name)}" target="_blank" rel="noopener">View on GitHub ↗</a>${founder?'':`<a class="claim" href="${claim}">Claim listing</a>`}</div></article>`;
+  return `<article class="card"><div class="top">${logo(name,a,b)}<div><h2><a href="/tool/${slugOf(name)}/">${esc(name)}</a></h2><div class="by">${esc(repo)}</div></div></div><p>${esc(desc)}</p>${cardFactsHtml(facts)}<div class="tags">${freeTag(facts)}<span class="tg cat">${CAT[c]}</span><span class="tg ${badge}">${badge==="os"?"Open source":"Free self-hosted"} · ${esc(lic)}</span>${local?'<span class="tg loc">Works with local AI</span>':''}${founder?`<span class="tg fnd">Built by Khaja Syed, OpenOrbia's founder</span>`:''}${needsPaidService(facts)?`<span class="tg paid">${NEEDS_PAID_LABEL}</span>`:''}</div><div class="foot"><a href="https://github.com/${repo}" data-tool="${slugOf(name)}" target="_blank" rel="noopener">View on GitHub ↗</a><a class="cmp" href="/compare/?tools=${slugOf(name)}">Compare</a>${founder?'':`<a class="claim" href="${claim}">Claim listing</a>`}</div></article>`;
 }
 // the default view (no filters: All, Runs free on), as the page HTML carries it, and its count
 export const defaultRows=()=>T.filter(t=>matchesRow(t,parseFilters("","")));
@@ -26,7 +27,7 @@ if(typeof document!=="undefined"){
 const st=parseFilters(location.search,location.hash);
 const grid=document.getElementById("grid"),count=document.getElementById("count");
 function render(){
-  const r=T.filter(t=>matchesRow(t,st));
+  const r=sortRows(T.filter(t=>matchesRow(t,st)),st.sort,ADDED,slugOf);
   grid.innerHTML=r.length?r.map(card).join(""):'<div class="empty">No tools match. Try another search.</div>';
   count.textContent=r.length+" TOOLS";
 }
@@ -37,12 +38,14 @@ function sync(){
   document.querySelectorAll(".chip[data-f]").forEach(x=>x.setAttribute("aria-pressed",!!st[FLAG[x.dataset.f]]));
   document.querySelectorAll(".chip[data-setup]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.setup===st.setup));
   const q=document.getElementById("q");if(q.value!==st.q)q.value=st.q;
+  const so=document.getElementById("sort");if(so&&so.value!==st.sort)so.value=st.sort;
 }
 const url=()=>history.replaceState(null,"",location.pathname+filterQuery(st));
 const change=()=>{sync();render();url();};
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;st.for=b.dataset.c;change();});
 document.querySelectorAll(".chip[data-f]").forEach(b=>b.addEventListener("click",()=>{const k=FLAG[b.dataset.f];st[k]=!st[k];change();}));
 document.querySelectorAll(".chip[data-setup]").forEach(b=>b.addEventListener("click",()=>{st.setup=st.setup===b.dataset.setup?"":b.dataset.setup;change();}));
+const sortEl=document.getElementById("sort");if(sortEl)sortEl.addEventListener("change",()=>{st.sort=sortEl.value;change();});
 document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;render();url();});
 sync();if(location.hash)url();
 document.getElementById("yr").textContent=new Date().getFullYear();
