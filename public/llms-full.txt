@@ -486,6 +486,44 @@ Turns repeated decisions in AI agents into fast local code.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/dilneiss/alr#readme
 
+### UVs Background Remover
+
+Remove image backgrounds in your browser, with the AI running on your device.
+
+- Page: https://openorbia.com/tool/uvs-background-remover/
+- Source code: Not published (closed source)
+- License: Proprietary (free to use)
+- Free tier: Free, no account; JPG, PNG or WebP up to 20 MB and 12 MP
+- Card required: No
+- Your data: Runs on your computer (in your browser)
+- Setup: Browser, ready to use
+- Paid service: None
+- The catch: The best-quality model is a ~192 MB first download; HEIC and AVIF need converting first; closed source
+- Helps you: Remove the background from a photo without uploading it anywhere
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://uvstoolhub.com/tools/background-remover/
+
+### Riffwise
+
+Chrome extension that drafts replies for X, Threads, Bluesky and Gmail.
+
+- Page: https://openorbia.com/tool/riffwise/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 40 reply drafts a month, no card
+- Card required: No
+- Your data: Vendor cloud (AI provider not named)
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro, €5.99 a month, for 500 drafts a month
+- The catch: Needs a Riffwise account and desktop Chrome; the text you reply to is sent to its servers to write the draft
+- Helps you: Draft a reply to a post on X, Threads or Bluesky in your own voice
+- Local AI: Not listed
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://riffwise.app/
+
 ## Job seekers
 
 ### career-ops
@@ -1117,6 +1155,25 @@ Approves or blocks risky actions by AI coding agents.
 - Facts checked against the docs: Nov 30, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/hashgraph-online/hol-guard#readme, https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/local-vs-cloud.md
+
+### Excellent for Mac
+
+See what your AI coding agents did on your Mac, with each risky action explained.
+
+- Page: https://openorbia.com/tool/excellent-for-mac/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Manual scans and findings history, no account; a year of agent logs kept
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: Optional: Pro, $6 a month, for blocking, background scans and alerts
+- The catch: Mac app for Apple silicon and macOS 14+ (a command-line version runs on Linux); blocking, background scans and alerts need Pro
+- Helps you: Scan your AI coding agents' logs and get each risky action explained
+- Local AI: Not listed
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.excellent.so/, https://www.excellent.so/pricing
 
 ## Pages
 

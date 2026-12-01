@@ -21,7 +21,7 @@ test('the Launch List note gives the month of the oldest check, written by build
 });
 
 test('every row was checked on or after the Nov 14 re-check, in the data file and on the Launch List', () => {
-  assert.equal(data.length, 58);   // Twenty removed (#30); 3 tools added 2026-11-19, checked that day; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01
+  assert.equal(data.length, 61);   // Twenty removed (#30); 3 tools added 2026-11-19, checked that day; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01
   for (const e of data) assert.ok(e.lastChecked >= RECHECKED, e.name);
   for (const t of TOOLS) assert.ok(t.facts.lastChecked >= RECHECKED, t.name);
   for (const t of TOOLS) assert.equal(t.facts.lastChecked, data.find(e => e.repo === t.repo).lastChecked, `${t.name}: same date in both`);

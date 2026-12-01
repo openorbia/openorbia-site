@@ -25,7 +25,7 @@ test('data/stars.json has a real date and a whole-number count for listed tools 
     assert.ok(repos.has(repo), `${repo} is on the Launch List`);
     assert.ok(Number.isInteger(n) && n >= 0, repo);
   }
-  assert.ok(Object.keys(data.stars).length >= TOOLS.length - 2, 'most tools are counted (npm run fetch:stars)');
+  assert.ok(Object.keys(data.stars).length >= TOOLS.filter(t => t.github).length - 2, 'most tools with a GitHub repository are counted (npm run fetch:stars); closed-source tools have no stars');
 });
 
 test('the stats add up the saved counts and name the two most-starred tools', () => {

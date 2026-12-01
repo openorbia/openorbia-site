@@ -19,7 +19,7 @@ const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').repl
 
 test('there is one tool per Launch List row, each with its own URL-safe slug', () => {
   assert.equal(TOOLS.length, ROWS.length);
-  assert.equal(TOOLS.length, 58);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01
+  assert.equal(TOOLS.length, 61);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length);
   for (const t of TOOLS) assert.match(t.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, t.name);
   assert.equal(slugOf('Open WebUI'), 'open-webui');
@@ -37,7 +37,7 @@ test('every tool page has the full picture: name, description, category, license
     assert.ok(textOf(html).includes(CATEGORIES[t.category]), `${t.name}: category`);
     assert.ok(html.includes(`<span class="tg ${t.badge}">`) || html.includes('class="tg os"') || html.includes('class="tg fsh"'), `${t.name}: license badge`);
     assert.ok(textOf(html).includes(t.license), `${t.name}: license`);
-    assert.ok(html.includes(`href="${t.github}" data-tool="${t.slug}"`), `${t.name}: the tool link is the real repo address, marked for counting`);
+    assert.ok(html.includes(`href="${t.github || t.website}" data-tool="${t.slug}"`), `${t.name}: the tool link is the real repo address (or the website of a closed-source tool), marked for counting`);
     assert.ok(!html.includes('/go/'), `${t.name}: no /go/ links on the page`);
     assert.match(html, new RegExp(`<link rel="canonical" href="https://openorbia\\.com/tool/${t.slug}/">`), `${t.name}: canonical`);
     // the whole Free facts box
@@ -57,7 +57,8 @@ test('titles and descriptions are unique per page, in the "Is X free?" form, and
     const html = renderTool(t);
     const title = get(html, /<title>([^<]+)<\/title>/).replace(/&#39;/g, "'");
     const desc = get(html, /<meta name="description" content="([^"]+)"/).replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
-    assert.equal(title, `Is ${t.name} free? The catch and setup | OpenOrbia`);
+    assert.equal(title, toolTitle(t));   // "Is X free? The catch and setup", or "The catch" alone when the name is too long (2026-12-01)
+    assert.ok(title.startsWith(`Is ${t.name} free? The catch`));
     assert.ok(title.length <= 62, `${t.slug}: ${title.length} characters`);
     assert.equal(title, toolTitle(t));
     assert.ok(desc.length >= 60 && desc.length <= 160, `${t.name}: description length ${desc.length}`);
@@ -104,7 +105,7 @@ test('Alternatives follow the job, not the category: Jan suggests other local ch
   assert.equal(toolBySlug('twenty'), null);
   // changed 2026-12-01: Chime Scheduler (LinkedIn posts from your AI chat) joined, so Postiz now has one peer; a tool with no peer
   // still has none (Akii SEO is the only SEO tool)
-  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler'], 'the two social post schedulers suggest each other');
+  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler', 'riffwise'], 'the social posting tools suggest each other');
   assert.deepEqual(alternatives(toolBySlug('akii-seo')), [], 'a tool with no peer has no alternatives');
   assert.ok(alternatives(toolBySlug('grillkit')).every(a => TOPICS[a.slug].includes('interview')), 'interview tools suggest interview tools');
 });
@@ -138,7 +139,7 @@ test('/tool/<slug>/ answers 200 for a tool and a noindex 404 for anything else',
 test('every Launch List card name links to its tool page, and every link has a page', () => {
   const html = (file('public/launch-list/index.html') + file('public/assets/launch-list.js'));
   assert.ok(html.includes('<h2><a href="/tool/${slugOf(name)}/">${esc(name)}</a></h2>'));
-  assert.ok(html.includes(`import{ROWS as T,CATEGORIES as CAT,slugOf}from"${asset('tools.js').replace('/assets/', './')}"`));
+  assert.ok(html.includes(`import{ROWS as T,CATEGORIES as CAT,slugOf,isWebOnly,repoLabel,WEBSITES}from"${asset('tools.js').replace('/assets/', './')}"`));
   for (const row of ROWS) assert.ok(toolBySlug(slugOf(row[0])), `${row[0]} has a page`);
 });
 
