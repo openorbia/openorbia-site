@@ -66,10 +66,9 @@ test('the menus keep the site rules: free launches, no paid placement, and no Ad
   assert.ok(!/advertis|sponsor|promoted/i.test(HEADER));
 });
 
-test('the launch sale bar: in every header, about our own paid service, with the code, the plans link, a close button and its end date', async () => {
-  const { promoBarHtml, SALE_ENDS, LAUNCH_PROMO } = await import('../lib/promo.js');
-  const bar = promoBarHtml();
-  assert.ok(HEADER.includes(bar), 'part of the shared header, so every page carries it');
+test('the launch sale bar (kept for when SHOW_SALE_BAR is turned back on): about our own paid service, with the code, the plans link, a close button and its end date', async () => {
+  const { saleBarHtml, SALE_ENDS, LAUNCH_PROMO } = await import('../lib/promo.js');
+  const bar = saleBarHtml();
   assert.ok(bar.includes(`data-ends="${SALE_ENDS}"`) && bar.includes(`data-code="${LAUNCH_PROMO}"`));
   assert.ok(bar.includes('our directory submission service') && bar.includes('href="/directories/"'));
   assert.ok(bar.includes('id="promo-x"') && bar.includes('aria-label="Close the sale bar"'));
@@ -89,5 +88,18 @@ test('the launch sale bar runs edge to edge as a tinted band (a Launch sale pill
   assert.ok(/border:1\.5px dashed/.test(rule('.promo-code{')), 'the code sits in a dashed box');
   assert.ok(HEADER_CSS.includes('header .brand{font-size:32px;gap:12px}') && HEADER_CSS.includes('header .brand svg{width:52px;height:52px}'));
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.ok(home.includes('class="o3-moon') && /OPENORBIA50/.test(home), 'the orbiting promo badge is still on the planet');
+  assert.ok(home.includes('class="o3-moon') && !/OPENORBIA50/.test(home), 'moons still orbit, but no promo badge');
+});
+
+test('the top bar says what OpenOrbia is, not a paid service (outside audit, 2026-12-01): an announcement in every header, a close button, no code, and the sale flag is off', async () => {
+  const { promoBarHtml, announcementBarHtml, SHOW_SALE_BAR } = await import('../lib/promo.js');
+  assert.equal(SHOW_SALE_BAR, false);
+  const bar = promoBarHtml();
+  assert.equal(bar, announcementBarHtml());
+  assert.ok(HEADER.includes(bar), 'part of the shared header, so every page carries it');
+  assert.ok(bar.includes('New free AI tools every Monday.') && bar.includes('Every listing checked against official documentation.') && bar.includes('href="/how-we-check/"'));
+  assert.ok(bar.includes('id="promo-x"') && bar.includes('data-code="announce"'));
+  assert.ok(!/OPENORBIA50|% off|directory submission|promo-code|promo-copy/i.test(bar), 'no sale, no code');
+  const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.ok(home.includes(bar), 'the homepage carries the same bar');
 });

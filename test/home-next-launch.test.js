@@ -66,11 +66,12 @@ test('"Make your tool easier to find on" shows six self-hosted marks, named for 
 });
 
 // changed 2026-11-30 (founder): the sale code sits in a dashed box in the full-width sale bar, like the reference he gave
-test('the promo code is a button in a dashed box, with its copy icon', () => {
+test('the promo code is a button in a dashed box, with its copy icon', async () => {
   const css = HEADER_CSS.find(r => r.startsWith('.promo-code{'));
   assert.match(css, /border:1\.5px dashed/);
   for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/assets/launch.css']) assert.ok(file(p).includes(css), p);
-  assert.match(home, /<button type="button" class="promo-code" id="promo-copy" aria-label="Copy the code [A-Z0-9]+">/);
+  const { saleBarHtml } = await import('../lib/promo.js');   // the sale bar is off on the pages (2026-12-01) but its markup and styles are kept
+  assert.match(saleBarHtml(), /<button type="button" class="promo-code" id="promo-copy" aria-label="Copy the code [A-Z0-9]+">/);
 });
 
 test('the makers headline types search and AI assistant names, while screen readers and crawlers get the plain words', () => {
