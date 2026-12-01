@@ -24,7 +24,8 @@ test('/makers/ says every launch is featured from its launch day, and points to 
 });
 
 test('/makers/ has the two buttons and the address as text with a copy button', () => {
-  assert.match(html, /<a class="btn pri" href="https:\/\/github\.com\/openorbia\/openorbia-site\/issues\/new\?template=submit-a-tool\.yml"[^>]*>Submit via GitHub<\/a>/);
+  assert.match(html, /<a class="btn pri" href="\/submit\/">Submit a tool<\/a>/);   // the site's form; the GitHub issue form is on a private repository (2026-12-01)
+  assert.ok(!html.includes('issues/new'), 'no link to the private GitHub issue form');
   assert.match(html, /<a class="btn ghost" href="mailto:launch@openorbia\.com">Email launch@openorbia\.com<\/a>/);
   assert.match(html, /<code id="mk-mail">launch@openorbia\.com<\/code><button class="copy" type="button" data-copy="launch@openorbia\.com"/);
   assert.match(readFileSync(new URL('public/assets/launch.js', root), 'utf8'), /\[data-copy\]/);

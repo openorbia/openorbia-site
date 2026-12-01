@@ -38,7 +38,7 @@ Result: no person or agent can push to main directly, and every change runs the 
 
 ## 5. GitHub security features (free on public repos)
 Settings → Advanced Security (or "Code security"):
-- [ ] Private vulnerability reporting: **Enable** (SECURITY.md points people to it)
+- [ ] Private vulnerability reporting: **Enable** (only reachable once the repository is public; until then SECURITY.md and security.txt point to email only)
 - [ ] Dependabot alerts: **Enable**; Dependabot security updates: **Enable**
 - [ ] Secret scanning: **Enable**; Push protection: **Enable** (blocks a push that contains a known key format)
 - [ ] Code scanning: leave as is; the CodeQL workflow in this repo runs it
