@@ -6,8 +6,7 @@ OpenOrbia (https://openorbia.com) is a small, independent site. We take security
 
 ## Reporting a problem
 Please report security issues privately, not in a public issue:
-- First choice: GitHub private vulnerability reporting. On our repository, open Security, then Report a vulnerability. (Direct link: https://github.com/openorbia/openorbia-site/security/advisories/new)
-- Or email hello@openorbia.com with "Security" in the subject.
+- Email hello@openorbia.com with "Security" in the subject.
 
 Include what you found, where (URL or file), and how to reproduce it. We aim to reply within 7 days.
 
