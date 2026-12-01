@@ -82,11 +82,10 @@ test('the moons carry the logos of the top launches in leaderboard order, skippi
   assert.ok(css.includes('.o3-moon.has-logo img{opacity:1}') && css.includes('.o3-moon img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;opacity:0;'));
 });
 
-test('the launch sale orbits the planet: a fourth, slow orbit with the code, facing the viewer, ending with the sale', async () => {
-  const { SALE_ENDS, LAUNCH_PROMO } = await import('../lib/promo.js');
+// changed 2026-12-01 (founder, after an outside audit): the sale badge no longer orbits the planet, so no paid-service promo sits above the fold
+test('no sale badge orbits the planet: the markup is gone (its styles and the sale.remove() guard stay for a possible return)', () => {
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.ok(home.includes(`<div class="o3-ring o3-r4" id="o3-sale" data-sale-ends="${SALE_ENDS}"><div class="o3-spin"><div class="o3-face"><span class="o3-sale"><b>50% off</b><small>${LAUNCH_PROMO}</small></span></div></div></div>`));
-  assert.match(home, /\.o3-sale\{[^}]*rotateZ\(calc\(-1 \* var\(--t\)\)\) rotateX\(calc\(-1 \* var\(--x\)\)\)/, 'faces the viewer like the moons');
-  assert.ok(home.includes('@media (max-width:820px){.o3-r4{display:none}}'));
-  assert.ok(readFileSync(new URL('../public/assets/home.js', import.meta.url), 'utf8').includes("sale.remove()"));
+  assert.ok(!home.includes('id="o3-sale"') && !home.includes('<span class="o3-sale">') && !/OPENORBIA50|50% off/.test(home));
+  const orb = home.split(String.fromCharCode(10)).find(l => l.includes('class="orb orb3d"'));
+  assert.equal((orb.match(/<div/g) || []).length, (orb.match(/<\/div>/g) || []).length, 'the planet markup is balanced');
 });

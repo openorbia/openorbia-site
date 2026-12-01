@@ -88,7 +88,7 @@ test('the launch sale bar runs edge to edge as a tinted band (a Launch sale pill
   assert.ok(/border:1\.5px dashed/.test(rule('.promo-code{')), 'the code sits in a dashed box');
   assert.ok(HEADER_CSS.includes('header .brand{font-size:32px;gap:12px}') && HEADER_CSS.includes('header .brand svg{width:52px;height:52px}'));
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.ok(home.includes('class="o3-moon') && /OPENORBIA50/.test(home), 'the orbiting promo badge is still on the planet');
+  assert.ok(home.includes('class="o3-moon') && !/OPENORBIA50/.test(home), 'moons still orbit, but no promo badge');
 });
 
 test('the top bar says what OpenOrbia is, not a paid service (outside audit, 2026-12-01): an announcement in every header, a close button, no code, and the sale flag is off', async () => {
