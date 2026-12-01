@@ -763,3 +763,5 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .cmpx-row .check{border:0;background:none;padding:0;box-shadow:none;border-radius:0}
 /* wide windows, last so they win over the page rules above */
 @media (width>=1240px){.launch-strip .bl{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.faq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.form-grid{grid-template-columns:minmax(0,760px) minmax(300px,380px);justify-content:center;column-gap:clamp(40px,6vw,96px)}}
+.hwc-note{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(91,124,255,.08);color:#c9d2ee;max-width:70ch;font-size:15px}
+.hwc-note b{color:var(--ink)}

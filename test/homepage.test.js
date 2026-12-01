@@ -227,3 +227,8 @@ test('a slim "Made a free AI tool?" bar sits between the search and the featured
   assert.ok(!/guarantee|rank #?1|backlink|sponsor|advert/i.test(bar));
   assert.equal((home.match(/id="mkbar-url"/g) || []).length, 1);
 });
+
+test('the homepage says what a check is not (not a security audit) and that category counts overlap', () => {
+  assert.match(home, /<p class="trust-note">A documentation check, <b>not a security audit<\/b>/);
+  assert.match(home, /<p class="cat-note">Some tools fit more than one category, so these counts add up to more than the number of tools\.<\/p>/);
+});
