@@ -7,8 +7,10 @@ import { ASSISTANTS, WHO, TASK_MAX, aboutPrompt, findPrompt, cleanTask, askHref 
 import { CATEGORIES, AUDIENCES } from '../public/assets/tools.js';
 
 const file = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
-const home = file('public/index.html');
-const section = home.slice(home.indexOf('<section class="askai"'), home.indexOf('</section>', home.indexOf('<section class="askai"')));
+import { renderAbout } from '../lib/about.js';
+// on the About page since 2026-12-02 (it was the last section of the homepage)
+const about = renderAbout();
+const section = about.slice(about.indexOf('<section class="askai"'), about.indexOf('</section>', about.indexOf('<section class="askai"')));
 const unesc = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 test('without JavaScript: every button carries the Check OpenOrbia question, shown under "See the question"', () => {
@@ -18,7 +20,8 @@ test('without JavaScript: every button carries the Check OpenOrbia question, sho
   const shown = section.match(/<p id="askai-q">([\s\S]*?)<\/p>/)[1];
   assert.equal(unesc(shown), aboutPrompt());
   assert.ok(section.includes('<div id="askai-tools" hidden>'), 'the picker shows only once the script runs');
-  assert.ok(home.includes(`<script type="module" src="${asset('ask-ai.js')}"></script>`), 'loaded as a stamped file (CSP)');
+  assert.ok(about.includes(`<script type="module" src="${asset('ask-ai.js')}"></script>`), 'loaded as a stamped file (CSP)');
+  assert.ok(!file('public/index.html').includes('askai'), 'no longer on the homepage');
   assert.ok(existsSync(new URL('../public/assets/ask-ai.js', import.meta.url)));
 });
 

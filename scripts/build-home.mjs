@@ -13,7 +13,7 @@ import { pickFeatured, renderFeatured } from '../lib/featured.js';
 import { footerHtml } from '../lib/footer.js';
 import { headerHtml } from '../lib/header.js';
 import { MARK, launchLockHead } from '../lib/layout.js';
-import { homeCategoriesHtml, homeAudiencesHtml, categoryStats } from '../lib/categories.js';
+import { homeCategoriesHtml, categoryStats } from '../lib/categories.js';
 import { starStats, homeStarsHtml } from '../lib/stars.js';
 import { needsPaidService, formatChecked } from '../public/assets/facts.js';
 import { llmsTxt, llmsFullTxt } from '../lib/llms.js';
@@ -87,7 +87,7 @@ function fill(html, name, inner, page = 'public/index.html') {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const home = new URL('public/index.html', root);
-  const filled = fill(fill(fill(fill(fill(readFileSync(home, 'utf8'), 'featured', featuredHtml()), 'trust', trustHtml()), 'categories', homeCategoriesHtml()), 'audiences', homeAudiencesHtml()), 'stars', homeStarsHtml(stats(), categoryStats()));
+  const filled = fill(fill(fill(fill(readFileSync(home, 'utf8'), 'featured', featuredHtml()), 'trust', trustHtml()), 'categories', homeCategoriesHtml()), 'stars', homeStarsHtml(stats(), categoryStats()));
   if (!LINEUP_RE.test(filled)) { console.error('public/index.html has no <p class="week-lineup" data-lineup-date>'); process.exit(1); }
   writeFileSync(home, withWeekIntro(filled.replace(LINEUP_RE, lineupHtml())));
   writeFileSync(new URL('public/assets/added.js', root), addedModule());

@@ -59,7 +59,6 @@ test('once the week has launches, the box shows "See the lineup" again; with non
 
 test('homepage copy says only what is true', () => {
   assert.ok(!home.includes('The top three earn a badge.'));
-  assert.ok(home.includes('<p>Free AI for private chat, automation, transcription and images.</p>'));
   assert.ok(!/replaces paid software/i.test(home));
 });
 

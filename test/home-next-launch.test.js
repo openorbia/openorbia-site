@@ -49,12 +49,11 @@ test('there is no floating orbit clock', () => {
 
 // Changed 2026-12-01 (website review): the makers' "Make your tool easier to find on" row left the visitors' hero; the makers section
 // below says the same ("Your launch page is made to be found on" with the same names), and its honest line stays
-test('the hero has no maker row; the makers section names where launch pages can be found, with no claim of partnership', () => {
+test('the hero has no maker row; makers get the slim bar under the search and one line in the signup box', () => {
   assert.ok(!hero.includes('class="find-on"') && !hero.includes('Make your tool easier to find on'));
-  const mk = home.slice(home.indexOf('<section class="mk"'), home.indexOf('</section>', home.indexOf('<section class="mk"')));
-  assert.ok(mk.includes('Google') && mk.includes('ChatGPT') && mk.includes('Perplexity'));
-  assert.ok(!/partner|official|endorse|as seen/i.test(mk.replace(/officially|official docs/gi, '')));
-  assert.ok(home.includes("We don't control their results."), 'the honest line in the makers section stays');
+  assert.ok(home.includes('<section class="mkbar" aria-label="Launch your tool">'));
+  assert.ok(home.includes('<p class="join-mk">'));
+  assert.ok(!home.includes('id="mk-type"') && !file('public/assets/home.js').includes('mk-type'), 'the typing headline left with the makers section');
 });
 
 // changed 2026-11-30 (founder): the sale code sits in a dashed box in the full-width sale bar, like the reference he gave
@@ -66,18 +65,6 @@ test('the promo code is a button in a dashed box, with its copy icon', async () 
   assert.match(saleBarHtml(), /<button type="button" class="promo-code" id="promo-copy" aria-label="Copy the code [A-Z0-9]+">/);
 });
 
-test('the makers headline types search and AI assistant names, while screen readers and crawlers get the plain words', () => {
-  const h2 = home.match(/<h2 id="mk-h"[^>]*>[\s\S]*?<\/h2>/)[0];
-  assert.ok(!h2.includes('aria-label'), 'no label in the page: text extractors read the words once');
-  assert.equal(h2.split('search engines and AI assistants').length - 1, 1, 'the plain words appear exactly once');
-  const names = h2.match(/data-names="([^"]+)"/)[1].split(',');
-  const pills = [...home.matchAll(/<li style="--i:\d">([^<]+)<\/li>/g)].map(m => m[1]);
-  assert.deepEqual(names, pills, 'the same names as "Your launch page is made to be found on"');
-  assert.match(h2, /<span class="mk-type" id="mk-type"[^>]*>search engines and AI assistants<\/span>/, 'without JavaScript the words stay');
-  const js = file('public/assets/home.js');
-  assert.ok(js.includes("h2.setAttribute('aria-label'"), 'home.js labels the heading with the plain sentence once the typing starts');
-  assert.ok(js.includes("getElementById('mk-type')") && js.includes("matchMedia('(prefers-reduced-motion:no-preference)')"), 'home.js types them, never for reduced motion');
-});
 
 test('the Next launch countdown stays in the header row, beside Submit a tool (at the right end of the full-width header), and is never pinned over the top banner', () => {
   const rule = '.nl-pill{position:fixed';
