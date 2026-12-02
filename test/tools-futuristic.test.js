@@ -13,6 +13,9 @@ test('the page has the lit search field, a live status line, a decorative orb an
   assert.ok(html.includes('<div class="tp-field"><input id="q" name="q" type="search"'));
   assert.ok(html.includes('<p class="tp-live" id="tp-live" role="status" aria-live="polite"></p>'));
   assert.match(html, /<div class="tp-orb" aria-hidden="true">/);
+  assert.ok(html.includes('<div class="tp-floor" aria-hidden="true"></div>'), 'a decorative grid floor');
+  assert.ok(html.includes('<i class="tp-planet"></i>') && html.split('class="tp-moon"').length - 1 === 2, 'a solid planet with two moons');
+  assert.match(css, /\.tp-hero\{text-align:center;/, 'the heading stays centred');
   assert.match(html, /<script type="module" src="\/assets\/tools-fx\.js\?v=[0-9a-f]+"><\/script>/);
   assert.ok(html.includes('<form class="tp-search" action="/tools/" method="get" role="search">'), 'the form still submits to the server');
 });
@@ -24,7 +27,9 @@ test('the script has no network code and writes text only; the tilt is mouse-onl
 });
 
 test('motion stops for reduced motion, touch gets no tilt, the orb shows only on wide screens, and hidden cards really hide', () => {
-  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.tp-field::before,\.tp-field::after,\.tp-globe,\.tp-halo,\.tp-sat\{animation:none\}/);
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.tp-field::before,\.tp-field::after\{animation:none\}/);
+  assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{\.tp-floor\{animation:tpFloor/, 'the floor only moves when motion is welcome');
+  assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{\.tp-spin\{animation:tpSpin/, 'the moons only orbit when motion is welcome');
   assert.match(css, /@media \(hover:none\),\(pointer:coarse\)\{\.tp-card\{transform:none\}/);
   assert.match(css, /\.tp-orb\{display:none\}\n@media \(min-width:1280px\)\{/);
   assert.ok(css.includes('.tp-card[hidden]{display:none}'));
