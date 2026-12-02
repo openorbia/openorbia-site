@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CATEGORIES, toolBySlug } from '../public/assets/tools.js';
+import { CATEGORIES, toolBySlug, AUDIENCES as LIST_AUDIENCES } from '../public/assets/tools.js';
 import { CATEGORIES as LAUNCH_CATEGORIES } from '../lib/launch-data.js';
 import { CATEGORIES as FORM_CATEGORIES, AUDIENCES } from '../lib/forms.js';
 import { MENUS } from '../lib/header.js';
@@ -18,7 +18,9 @@ const PAGES = ['public/index.html', 'public/404.html', '.github/ISSUE_TEMPLATE/s
 
 test('the three audience labels are the same in every list of them', () => {
   assert.deepEqual(CATEGORIES, LABELS);
-  assert.deepEqual(LAUNCH_CATEGORIES, LABELS);
+  assert.deepEqual(LAUNCH_CATEGORIES, { ...LABELS, dev: 'Developers' });   // Launch Week's fourth audience (since 2026-12-02)
+  assert.equal(LAUNCH_CATEGORIES.dev, LIST_AUDIENCES.dev);                   // the same label as the Developers browse audience
+  assert.equal(FORM_CATEGORIES.dev, LAUNCH_CATEGORIES.dev);
   for (const [k, v] of Object.entries(LABELS)) {
     assert.equal(FORM_CATEGORIES[k], v);
     assert.equal(AUDIENCES[k], v);

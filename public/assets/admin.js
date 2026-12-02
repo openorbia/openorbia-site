@@ -28,7 +28,7 @@ const svg = (tag, attrs = {}, ...kids) => {
 };
 const fmt = n => new Intl.NumberFormat('en-US').format(Number(n) || 0);
 const signed = n => (n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : '0');
-const CATS = { biz: 'Small businesses', job: 'Job seekers', sec: 'Security teams' };
+const CATS = { biz: 'Small businesses', job: 'Job seekers', sec: 'Security teams', dev: 'Developers' };
 // Stored times are UTC ("2026-11-23 06:01:02" or ISO); shown in the viewer's own time, with the UTC value on hover
 const toDate = s => (s ? new Date(/[zZ]$/.test(s) ? s : `${String(s).replace(' ', 'T')}Z`) : null);
 const when = s => { const d = toDate(s); return d && !Number.isNaN(d.getTime()) ? d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—'; };
