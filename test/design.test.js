@@ -80,14 +80,17 @@ test('tool pages: the facts beside an "At a glance" panel that keeps "checked ag
 
 // ---- the form pages ----
 
-test('Submit: the same fields in four groups, beside "What happens next"; Find me a free tool gets "How it works"', async () => {
+test('Submit: the link first, then three groups and "More details", beside "What happens next"; Find me a free tool gets "How it works"', async () => {
   const { renderSubmit, renderRequest } = await import('../lib/form-pages.js');
   const html = renderSubmit({ siteKey: 'k' });
   const groups = [...html.matchAll(/<fieldset class="fgroup"><legend>([^<]+)<\/legend>/g)].map(m => m[1]);
-  assert.deepEqual(groups, ['Your tool', 'What&#39;s free', 'About you', 'For your launch page']);
-  for (const id of ['tool_name', 'url', 'category', 'license', 'free_tier', 'card_required', 'setup', 'paid_level', 'paid_deps', 'maker_name', 'email', 'assets_link']) {
+  assert.deepEqual(groups, ['Your tool', 'Three quick questions', 'About you']);
+  for (const id of ['tool_name', 'url', 'description', 'category', 'license', 'free_tier', 'setup', 'paid_deps', 'maker_name', 'email', 'image_url', 'assets_link']) {
     assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, id);
   }
+  for (const name of ['free_kind', 'card_required', 'paid_level']) assert.ok(html.includes(`<input type="radio" name="${name}"`), name);
+  assert.ok(html.indexOf('id="url"') < html.indexOf('id="after-link"') && html.indexOf('id="after-link"') < html.indexOf('id="tool_name"'), 'the link comes first');
+  assert.ok(html.includes('<details class="more" id="more"><summary>More details</summary>'));
   assert.ok(html.includes('<h2 id="next-h">What happens next</h2>') && html.includes('Free to launch. No paid placement, ever.'));
   assert.ok(html.indexOf('<form class="form"') < html.indexOf('<aside class="form-side"'));
   const req = renderRequest({ siteKey: 'k' });
