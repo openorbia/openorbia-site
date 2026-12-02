@@ -84,16 +84,17 @@ test('the search also matches the plain-language task line', () => {
   assert.ok(!ROWS.some(r => matchesRow(r, { ...parseFilters(''), q: 'zzzz-no-such-task' })));
 });
 
-test('the hero: the same headline, the discovery lede, "Explore free AI tools" and "How we verify tools" (Find my free setup stays as a link); the signup stays further down', () => {
+test('the hero: the same headline, the discovery lede, search as the one main action (Find my free setup stays as a link); the signup stays further down', () => {
   // the founder's headline stays; changed 2026-11-19 (platform positioning): the lede names every kind of task, not three
   // audiences, and says what is free and what is not
   assert.ok(home.includes('<h1>Where free AI tools <em>take off</em>.</h1>'));
   // changed 2026-12-01 (outside audit): the hero says it is a place to find AI tools that are actually free, then what you get
   assert.ok(home.includes('<p class="lede"><b class="lede-lead">Find AI tools that are actually free.</b> Discover AI tools that are open source or have a real free plan, for productivity, automation, careers and security. See what you get for free, what needs a paid API, and what each tool needs before you install or sign up.</p>'));
   const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('</section>', home.indexOf('<section class="hero">')));
-  assert.deepEqual([...hero.matchAll(/<a class="btn (pri|ghost)" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2], m[3]]),
-    [['pri', '/launch-list/', 'Explore free AI tools'], ['ghost', '/how-we-check/', 'How we verify tools']]);
-  assert.ok(hero.includes('<a class="hero-setup" href="/request/">Not sure? Find my free setup →</a>'), 'the setup helper stays, as a link');
+  // changed 2026-12-01 (website review): no buttons in the hero; the search right under it is the one main action
+  assert.ok(!/<a class="btn /.test(hero) && !hero.includes('class="acts"'));
+  assert.ok(home.indexOf('<section class="hsearch"') > home.indexOf('<section class="hero">'));
+  assert.ok(home.includes('<a class="hs-setup" href="/request/">'), 'the setup helper stays, as a link by the search');
   assert.ok(!hero.includes('Get launch updates') && !hero.includes('href="#join"'), 'the launch-updates link is out of the hero');
   assert.match(home, /<section class="join" id="join"/, 'the waitlist section stays');
   // changed 2026-11-23 (founder: bigger 3D hero): on phones the planet sits above the headline, kept to 136px so the buttons

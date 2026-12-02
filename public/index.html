@@ -571,6 +571,8 @@ main.wrap>.hero{padding-right:100px}
 .hsearch .hs-row input{min-height:56px;font-size:17px}
 .hsearch .hs-row .btn{min-height:56px;padding-inline:26px}
 .hs-try{margin:14px 0 6px;color:var(--muted);font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.hs-setup{margin-left:6px;color:var(--blue-l);font-weight:500}
+.hs-setup:hover{text-decoration:underline}
 .hsearch .tasks{margin:0 0 12px}
 .hsearch .tasks a{min-height:36px;padding:6px 13px;font-size:14px}
 .trustpts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;color:#c9d2ee;font-size:14.5px}
@@ -637,11 +639,6 @@ main.wrap>.hero{padding-right:100px}
     <h1>Where free AI tools <em>take off</em>.</h1>
     <p class="lede"><b class="lede-lead">Find AI tools that are actually free.</b> Discover AI tools that are open source or have a real free plan, for productivity, automation, careers and security. See what you get for free, what needs a paid API, and what each tool needs before you install or sign up.</p>
     
-    <div class="acts">
-      <a class="btn pri" href="/launch-list/">Explore free AI tools</a>
-      <a class="btn ghost" href="/how-we-check/">How we verify tools</a>
-      <a class="hero-setup" href="/request/">Not sure? Find my free setup →</a>
-    </div>
     <!-- stars:start -->
     <p class="proof"><span class="proof-main"><span class="proof-star" aria-hidden="true">★</span><span><b>2M+ GitHub stars</b> across the free AI tools listed on OpenOrbia.</span><small>Count checked December 1, 2026.</small></span></p>
     <!-- stars:end -->
@@ -652,15 +649,9 @@ main.wrap>.hero{padding-right:100px}
     <h2 class="sr" id="hs-h">Search the Launch List</h2>
     <form class="hs" action="/launch-list/" method="get" role="search">
       <div class="hs-row"><input id="hs-q" name="q" type="search" placeholder="Search free AI tools" aria-label="Search free AI tools" maxlength="80" autocomplete="off"><button class="btn pri" type="submit">Search</button></div>
-      <div class="hs-filters">
-        <label>For <select name="for"><option value="">Everyone</option><option value="biz">Small businesses</option><option value="job">Job seekers</option><option value="sec">Security teams</option></select></label>
-        <label>Setup <select name="setup"><option value="">Any setup</option><option value="browser">No install</option><option value="desktop">Desktop app</option><option value="selfhost">Self-hosted</option></select></label>
-        <label class="hs-check"><input type="checkbox" name="os" value="1"> Open source</label>
-        <label class="hs-check"><input type="checkbox" name="local" value="1"> Works with local AI</label>
-        <label class="hs-check"><input type="checkbox" name="free" value="1" checked> Runs free</label><input type="hidden" name="free" value="0">
-      </div>
+      <input type="hidden" name="free" value="1">
     </form>
-    <p class="hs-try">Try:</p>
+    <p class="hs-try">Try: <a class="hs-setup" href="/request/">or tell us your task and get a free setup →</a></p>
     <ul class="tasks" aria-label="Popular tasks">
       <li><a href="/launch-list/?for=biz&amp;q=transcribe">Transcribe meetings</a></li>
       <li><a href="/launch-list/?for=job&amp;q=tailor">Tailor a resume</a></li>

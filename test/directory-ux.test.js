@@ -48,16 +48,16 @@ test('every tool on the Launch List gets all three rows and a docs-checked date,
   }
 });
 
-test('the homepage search goes to the Launch List with the same filters, above the featured tools', () => {
+test('the homepage search is one box that goes to the Launch List, above the featured tools', () => {
   const s = home.slice(home.indexOf('<section class="hsearch"'), home.indexOf('<section class="featured"'));
   assert.ok(s.length > 0 && home.indexOf('<section class="hsearch"') < home.indexOf('<section class="featured"'));
   assert.ok(s.includes('<form class="hs" action="/launch-list/" method="get" role="search">'));
   assert.match(s, /<input id="hs-q" name="q" type="search"[^>]*aria-label="Search free AI tools"/);
-  const opts = name => { const a = s.indexOf(`<select name="${name}">`); return [...s.slice(a, s.indexOf('</select>', a)).matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)].map(m => [m[1], m[2]]); };
-  assert.deepEqual(opts('for').slice(1), Object.entries(CATEGORIES));
-  assert.deepEqual(opts('setup').slice(1), Object.entries(SETUP_FILTERS));
-  for (const c of ['name="os" value="1"', 'name="local" value="1"', 'name="free" value="1" checked']) assert.ok(s.includes(`<input type="checkbox" ${c}>`), c);
-  assert.ok(s.indexOf('name="free" value="1" checked') < s.indexOf('<input type="hidden" name="free" value="0">'), 'the hidden free=0 comes after the box');
+  // changed 2026-12-01 (website review: one main action): one box, no dropdowns or checkboxes; the Launch List has every filter,
+  // and the form keeps the default Runs free view
+  assert.ok(!s.includes('<select') && !s.includes('type="checkbox"'));
+  assert.ok(s.includes('<input type="hidden" name="free" value="1">'));
+  assert.ok(s.includes('<a class="hs-setup" href="/request/">'), 'Find my free setup stays, next to the Try chips');
   // what the form sends, read by the Launch List: untouched it is the default view; unticking Runs free turns it off
   assert.deepEqual(parseFilters('?q=&for=&setup=&free=1&free=0'), emptyFilters());
   assert.deepEqual(parseFilters('?q=resume&for=job&setup=browser&os=1&free=0'), { ...emptyFilters(), q: 'resume', for: 'job', setup: 'browser', os: true, free: false });
