@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderToolsPage } from '../lib/tools-page.js';
+import { renderToolsPage, orbitTools } from '../lib/tools-page.js';
+import STARS from '../data/stars.json' with { type: 'json' };
 
 const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const css = file('public/assets/launch.css');
@@ -14,7 +15,7 @@ test('the page has the lit search field, a live status line, a decorative orb an
   assert.ok(html.includes('<p class="tp-live" id="tp-live" role="status" aria-live="polite"></p>'));
   assert.match(html, /<div class="tp-orb" aria-hidden="true">/);
   assert.ok(html.includes('<div class="tp-floor" aria-hidden="true"></div>'), 'a decorative grid floor');
-  assert.ok(html.includes('<i class="tp-planet"></i>') && html.split('class="tp-moon"').length - 1 === 2, 'a solid planet with two moons');
+  assert.ok(html.includes('<i class="tp-planet"></i>') && html.split('class="tp-moon"').length - 1 === 6, 'a solid planet with six logo moons');
   assert.match(css, /\.tp-hero\{text-align:center;/, 'the heading stays centred');
   assert.match(html, /<script type="module" src="\/assets\/tools-fx\.js\?v=[0-9a-f]+"><\/script>/);
   assert.ok(html.includes('<form class="tp-search" action="/tools/" method="get" role="search">'), 'the form still submits to the server');
@@ -29,8 +30,19 @@ test('the script has no network code and writes text only; the tilt is mouse-onl
 test('motion stops for reduced motion, touch gets no tilt, the orb shows only on wide screens, and hidden cards really hide', () => {
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.tp-field::before,\.tp-field::after\{animation:none\}/);
   assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{\.tp-floor\{animation:tpFloor/, 'the floor only moves when motion is welcome');
-  assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{\.tp-spin\{animation:tpSpin/, 'the moons only orbit when motion is welcome');
+  assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\{\.tp-spin\{transform:none;animation:tpSpin/, 'the moons only orbit when motion is welcome');
   assert.match(css, /@media \(hover:none\),\(pointer:coarse\)\{\.tp-card\{transform:none\}/);
   assert.match(css, /\.tp-orb\{display:none\}\n@media \(min-width:1280px\)\{/);
   assert.ok(css.includes('.tp-card[hidden]{display:none}'));
+});
+
+test('the moons are the six most-starred tools on GitHub (their own count, data/stars.json), each with its own logo, in star order', () => {
+  const tools = orbitTools();
+  assert.equal(tools.length, 6);
+  const stars = tools.map(t => STARS.stars[t.repo]);
+  assert.deepEqual(stars, [...stars].sort((a, b) => b - a));
+  assert.ok(stars.every(n => n >= 1000), 'every moon is a tool with thousands of stars');
+  const html = renderToolsPage();
+  for (const t of tools) assert.ok(html.includes(`<img class="tp-moon" src="${t.logo}"`), t.slug);
+  assert.equal(new Set(tools.map(t => t.slug)).size, 6);
 });
