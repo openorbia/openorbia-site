@@ -8,7 +8,7 @@
 // It writes:
 //   - the imports between modules in public/assets/ (tools.js imports ./logos.js?v=...), leaves first, so a module's version
 //     also changes when something it imports changes
-//   - the links in the static pages (public/index.html, public/launch-list/index.html, public/404.html)
+//   - the links in the static pages (public/index.html, public/404.html)
 //   - lib/asset-versions.js, which the server-rendered pages use (layout.js, form-pages.js)
 // Running it again with nothing changed changes nothing. test/assets.test.js fails when a version is out of date.
 
@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const assets = join(root, 'public', 'assets');
-const PAGES = ['public/index.html', 'public/launch-list/index.html', 'public/404.html'];
+const PAGES = ['public/index.html', 'public/404.html'];
 
 export const hashOf = text => createHash('sha256').update(text).digest('hex').slice(0, 10);
 const names = readdirSync(assets).filter(f => /\.(css|js)$/.test(f)).sort();

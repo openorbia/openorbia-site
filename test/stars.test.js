@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { starLabel, starStats, homeStarsHtml, listStarsHtml } from '../lib/stars.js';
+import { starLabel, starStats, homeStarsHtml } from '../lib/stars.js';
 
 import { TOOLS } from '../public/assets/tools.js';
 
@@ -38,15 +38,14 @@ test('the stats add up the saved counts and name the two most-starred tools', ()
   assert.deepEqual([fake.total, fake.counted, fake.tools, fake.top], [4000, 2, 3, ['B', 'A']], 'an uncounted tool adds nothing');
 });
 
-test('the homepage and the Launch List carry the star lines exactly as build:home writes them', () => {
+test('the homepage carries the star line exactly as build:home writes it (the Launch List line retired with the page, 2026-12-02)', () => {
   const s = starStats(TOOLS, data);
   assert.ok(file('public/index.html').includes(`<!-- stars:start -->\n    ${homeStarsHtml(s)}\n    <!-- stars:end -->`), 'run npm run build:home');
-  assert.ok(file('public/launch-list/index.html').includes(`<!-- stars:start -->\n    ${listStarsHtml(s)}\n    <!-- stars:end -->`), 'run npm run build:home');
 });
 
 test('the wording credits the stars to the tools on GitHub, with the date, and never as OpenOrbia users or a ranking', () => {
   const s = starStats(TOOLS, data);
-  for (const html of [homeStarsHtml(s), listStarsHtml(s)]) {
+  for (const html of [homeStarsHtml(s)]) {
     assert.match(html, /GitHub stars/);
     // the count date is on the page itself (the homepage used to keep it in a tooltip)
     assert.match(html, /(?:counted on GitHub|GitHub stars between them, as of) [A-Z][a-z]{2} \d{1,2}, \d{4}|counted on GitHub, [A-Z][a-z]{2} \d{1,2}, \d{4}|Count checked [A-Z][a-z]+ \d{1,2}, \d{4}/i);
@@ -55,5 +54,4 @@ test('the wording credits the stars to the tools on GitHub, with the date, and n
   }
   assert.match(homeStarsHtml(s), /GitHub stars<\/b> across the free AI tools listed on OpenOrbia\./);
   assert.doesNotMatch(homeStarsHtml(s), /solo makers|proof-sub/, 'the homepage has one star line (the second line was removed 2026-11-19 at the founder\'s request)');
-  assert.match(listStarsHtml(s), /Home to free AI tools with/);
 });

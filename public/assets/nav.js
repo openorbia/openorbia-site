@@ -24,7 +24,7 @@
   document.addEventListener('click', e => { if (!e.target.closest('.nav .mm')) closeAll(); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { const m = menus.find(x => x.classList.contains('open')); if (m) close(m, true); return; }
-    // the Launch List has its own search box: the shortcut goes there; elsewhere it is the header search (hidden on small screens)
+    // /tools/ has its own search box (#q): the shortcut goes there; elsewhere it is the header search (hidden on small screens)
     const q = [document.getElementById('q'), document.getElementById('nav-q')].find(x => x && x.offsetParent);
     if (!q) return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;

@@ -55,7 +55,7 @@ test('the widget page: facts from the tool data, links in a new tab, no script, 
     const html = renderWidget(a);
     assert.ok(!/<script/i.test(html), `${a}: no script at all`);
     assert.ok(html.includes('<meta name="robots" content="noindex">'));
-    assert.ok(html.includes(`<link rel="canonical" href="https://openorbia.com/launch-list/?for=${a}">`));
+    assert.ok(html.includes(`<link rel="canonical" href="https://openorbia.com/tools/?for=${a}">`));
     for (const t of embedTools(a)) {
       const f = Object.fromEntries(factRows(t.facts).map(r => [r.key, r.value]));
       assert.ok(html.includes(`<a href="https://openorbia.com/tool/${t.slug}/" target="_blank" rel="noopener">`), t.slug);
@@ -72,7 +72,7 @@ test('/embed/: the snippet for each audience with a plain link next to the ifram
   for (const a of AUDIENCES) {
     const s = snippet(a);
     assert.ok(s.startsWith(`<iframe src="https://openorbia.com/embed/${a}/" title="Free AI tools for `) && s.includes('loading="lazy"'));
-    assert.ok(s.includes(`<p><a href="https://openorbia.com/launch-list/?for=${a}">`), 'a real link for the host page, outside the iframe');
+    assert.ok(s.includes(`<p><a href="https://openorbia.com/tools/?for=${a}">`), 'a real link for the host page, outside the iframe');
     assert.ok(html.includes(`data-copy="${s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')}"`), `${a} copy button`);
   }
   assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/embed/">'));

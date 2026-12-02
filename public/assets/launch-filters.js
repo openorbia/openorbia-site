@@ -1,6 +1,6 @@
 // The Launch List filters and what goes in the address bar for them, as plain functions so the page and the tests share them.
 //
-//   /launch-list/?for=job&setup=browser&free=1     for = category (biz | job | sec) or a live audience (dev | research, see AUDIENCES in tools.js), setup = browser | desktop | selfhost,
+//   /tools/?for=job&setup=browser&free=1     for = category (biz | job | sec) or a live audience (dev | research, see AUDIENCES in tools.js), setup = browser | desktop | selfhost,
 //                                                  free: Runs free is ON by default (tools that need a paid service are
 //                                                  hidden); free = 0 shows them too, free = 1 (older links) is the default,
 //                                                  os = 1 (open source only), local = 1 (works with local AI), q = search text

@@ -7,12 +7,13 @@ import { parseFilters, filterQuery, matchesRow } from '../public/assets/launch-f
 import { headerHtml } from '../lib/header.js';
 import { footerHtml } from '../lib/footer.js';
 import { MARK } from '../lib/layout.js';
+import { renderToolsPage } from '../lib/tools-page.js';
 const AUD = { biz: '/collection/small-businesses/', job: '/collection/job-seekers/', sec: '/collection/security-teams/', dev: '/collection/developers/', research: '/collection/researchers-and-writers/', creators: '/collection/creators-and-marketers/' };   // the audience pages the menus link to (2026-12-01)
 
-const list = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
+const list = renderToolsPage();
 const shown = key => ROWS.filter(r => matchesRow(r, parseFilters(`?for=${key}`)));
 
-test('every tool tagged with an audience is on the Launch List, once per audience', () => {
+test('every tool tagged with an audience is listed, once per audience', () => {
   for (const [key, names] of Object.entries(ALSO_FOR)) {
     assert.ok(Object.hasOwn(AUDIENCES, key), key);
     assert.equal(new Set(names).size, names.length, `${key}: no duplicates`);
@@ -45,8 +46,8 @@ test('Launch Week still votes in the three categories only', () => {
   for (const r of ROWS) assert.ok(Object.hasOwn(CATEGORIES, r[3]), r[0]);
 });
 
-test('the Launch List tabs, the header and the footer offer exactly the live views', () => {
-  const tabs = [...list.matchAll(/<button class="tab" data-c="([^"]+)"/g)].map(m => m[1]);
+test('the /tools/ chips, the header and the footer offer exactly the live views', () => {
+  const tabs = [...list.matchAll(/<a class="tp-chip[^"]*" href="\/tools\/(?:\?for=([a-z]+))?"/g)].map(m => m[1] || 'all');
   assert.deepEqual(tabs, ['all', ...Object.keys(FOR_OPTIONS)]);
   for (const html of [headerHtml(MARK), footerHtml(2026)]) {
     for (const [key, label] of Object.entries(FOR_OPTIONS)) assert.ok(html.includes(`<a href="${AUD[key]}">${label.replace(/&/g, '&amp;')}</a>`), `${key}`);
@@ -60,6 +61,6 @@ test('the homepage "Or browse by who you are" cards are every live view, each wi
   assert.ok(home.includes(`<!-- audiences:start -->\n    ${homeAudiencesHtml()}\n    <!-- audiences:end -->`), 'run npm run build:home');
   for (const key of Object.keys(FOR_OPTIONS)) {
     assert.ok(AUDIENCE_BLURBS[key], `${key}: a blurb`);
-    assert.ok(homeAudiencesHtml().includes(`<a class="cat" href="/launch-list/?for=${key}"><span class="k">${shown(key).length} tools</span>`), key);
+    assert.ok(homeAudiencesHtml().includes(`<a class="cat" href="/tools/?for=${key}&amp;free=1"><span class="k">${shown(key).length} tools</span>`), key);
   }
 });

@@ -1178,11 +1178,11 @@ See what your AI coding agents did on your Mac, with each risky action explained
 ## Pages
 
 - [How we check tools](https://openorbia.com/how-we-check/): listing rules, what each fact means, how often tools are rechecked, and what the checks don't cover
-- [Launch List](https://openorbia.com/launch-list/): every listed tool, filterable by audience, setup, open source and local AI
+- [All tools](https://openorbia.com/tools/): every listed tool, filterable by audience, setup, open source and local AI
 - [Self-hosted AI tools](https://openorbia.com/collection/self-hosted/): tools you run on your own server or computer
 - [Free AI APIs](https://openorbia.com/free-ai-apis/): free tiers of AI model APIs, checked against each provider's own pages
 - [This week's launches](https://openorbia.com/launches/): Launch Week, new tools every Monday
-- [Launch List API](https://openorbia.com/developers/): every tool and its checked facts as read-only JSON, at https://openorbia.com/api/tools.json
+- [Tools API](https://openorbia.com/developers/): every tool and its checked facts as read-only JSON, at https://openorbia.com/api/tools.json
 
 ## Optional
 

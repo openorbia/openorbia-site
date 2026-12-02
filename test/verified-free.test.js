@@ -87,7 +87,7 @@ test('the counts chain: listed, then runs free, then Verified Free, and every mi
   assert.ok(c.verified <= c.runsFree && c.runsFree <= c.listed);
   assert.equal(c.verified, verifiedTools(NOW).length);
   const html = renderVerified(NOW);
-  assert.ok(html.includes(`The Launch List has ${c.listed} tools. ${c.runsFree} of them run free with no paid service required`));
+  assert.ok(html.includes(`OpenOrbia lists ${c.listed} tools. ${c.runsFree} of them run free with no paid service required`));
   const missing = TOOLS.filter(t => !verifiedFree(t, NOW).ok);
   assert.equal(missing.length, c.listed - c.verified);
   for (const t of missing) assert.ok(html.includes(`<a href="/tool/${t.slug}/">`) && missReasons(t, NOW).length, t.slug);

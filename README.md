@@ -4,7 +4,7 @@ Source for https://openorbia.com: a static site in `public/`, Cloudflare Pages F
 
 ## Pages and API
 - `/` homepage: waitlist form and the "This week's launches" section
-- `/launch-list/` the Launch List
+- `/tools/` all tools: the one directory, searched, filtered and sorted on the server (`lib/tools-page.js`). A tool launches on the homepage for one week of voting, then lives here for good. `/launch-list/` (the old Launch List) answers 301 to `/tools/` with the same query (`functions/launch-list/index.js`)
 - `/launches/` this week's leaderboard (a countdown before launch day) and `/launch/<slug>/` one page per launch
 - `/api/launches` (JSON for the homepage), `/api/vote` (upvotes), `/api/waitlist`
 - `/admin/` and `/api/admin/` the admin dashboard, for allowlisted admins only (see Admin dashboard below)
@@ -74,9 +74,9 @@ Where the winners come from: `/hall-of-fame/`, the homepage "Launch Week N winne
   `npx wrangler d1 execute openorbia-db --remote --command "SELECT COUNT(*) AS votes, SUM(v.created_at >= '2026-11-30T05:59') AS after_close FROM votes v JOIN launches l ON l.slug = v.launch_slug WHERE l.launch_week = 1"`
 
 ### Tool pages, filters and click counts
-- Every Launch List tool is a row in `public/assets/tools.js` (the Launch List page and the `/tool/<slug>/` pages both read it). `data/free-facts.json` holds the same facts plus how sure we are; a test keeps the two in step. The "docs" facts (`paidDeps`, `sources`, `task`, `level`) come from each tool's official README and docs. A tool with `paidDeps.level: "required"` gets the "Needs paid service" label and is hidden by the "Runs free" filter.
-- The Launch List filters live in the address bar, e.g. `/launch-list/?for=job&setup=browser&free=1`; the older `#job` style links still work.
-- Tool links on the Launch List and the tool pages are the tool's real address (so the tool gets a real link) and carry `data-tool="<slug>"`. When one is followed, `public/assets/click-beacon.js` sends `navigator.sendBeacon` to `POST /api/click {slug}`, which adds one to that tool's count for the day (table `clicks`: slug, Pacific day, count; no IP address, user agent, referrer or cookie; an unknown slug is a 404). `/go/<slug>` does the same count and then answers 302 to the repo: use it only in newsletters and email, where no script runs (`robots.txt` disallows it). The `clicks` table comes from `npm run db:migrate:remote`. Read the counts with:
+- Every listed tool is a row in `public/assets/tools.js` (`/tools/` and the `/tool/<slug>/` pages both read it). `data/free-facts.json` holds the same facts plus how sure we are; a test keeps the two in step. The "docs" facts (`paidDeps`, `sources`, `task`, `level`) come from each tool's official README and docs. A tool with `paidDeps.level: "required"` gets the "Needs paid service" label and is hidden by the "Runs free" filter.
+- The `/tools/` filters live in the address bar, e.g. `/tools/?for=job&setup=browser&free=1&sort=new`: every tool shows unless `free=1` (Runs free); `sort` is `verified`, `new` or `az`.
+- Tool links on `/tools/` and the tool pages are the tool's real address (so the tool gets a real link) and carry `data-tool="<slug>"`. When one is followed, `public/assets/click-beacon.js` sends `navigator.sendBeacon` to `POST /api/click {slug}`, which adds one to that tool's count for the day (table `clicks`: slug, Pacific day, count; no IP address, user agent, referrer or cookie; an unknown slug is a 404). `/go/<slug>` does the same count and then answers 302 to the repo: use it only in newsletters and email, where no script runs (`robots.txt` disallows it). The `clicks` table comes from `npm run db:migrate:remote`. Read the counts with:
   `npx wrangler d1 execute openorbia-db --remote --command "SELECT slug, SUM(count) AS clicks FROM clicks GROUP BY slug ORDER BY clicks DESC"`
 
 ### Weekly source check

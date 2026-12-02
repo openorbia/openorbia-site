@@ -81,7 +81,7 @@ test('the launch meta values derive from the same source, on server pages and in
   assert.ok(head.includes(`<meta name="openorbia-launch" content="${vw.launchMetaContent()}">`));
   assert.ok(head.includes(`<meta name="openorbia-launch-time" content="${vw.opensText()}">`));
   assert.ok(head.includes(`<meta name="openorbia-launch-zone" content="${vw.VOTING_ZONE}">`));
-  for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) {
+  for (const p of ['public/index.html', 'public/404.html']) {
     assert.ok(file(p).includes(head), `${p}: run npm run build:home`);
   }
   assert.ok(file('public/index.html').includes(`<p class="week-intro" data-week-intro>${weekIntroText()}</p>`), 'run npm run build:home');
@@ -115,7 +115,7 @@ test('no page code writes a time zone itself: only lib/voting-window.js words it
 });
 
 test('the static pages say a time zone only where build:home writes it from lib/voting-window.js', () => {
-  for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) {
+  for (const p of ['public/index.html', 'public/404.html']) {
     const generated = [launchLockHead(), weekIntroText()];
     let html = file(p);
     for (const g of generated) html = html.split(g).join('');

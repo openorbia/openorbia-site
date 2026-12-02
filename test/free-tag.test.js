@@ -3,8 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { freeTag, needsPaidService, accessLabel, accessLevel } from '../public/assets/facts.js';
-import { ROWS } from '../public/assets/tools.js';
-import { card } from '../public/assets/launch-list.js';
+import { ROWS, slugOf } from '../public/assets/tools.js';
+import { renderToolsPage } from '../lib/tools-page.js';
+
+const page = renderToolsPage();
+const card = row => page.split(`<h2><a href="/tool/${slugOf(row[0])}/">`)[1].split('</li>')[0];   // a /tools/ card (the Launch List card until 2026-12-02)
 
 test('each tool gets the tag for its access level, from its own facts: Free, Free with optional paid parts, or Needs paid service', () => {
   assert.equal(freeTag({ paidDeps: { level: 'required' } }), '');
@@ -28,8 +31,8 @@ test('the access level counts match the facts: 2 need a paid service, the rest a
   assert.equal(by('free') + by('optional') + by('paid'), ROWS.length);
 });
 
-test('the static Launch List carries the Free tag and its style', () => {
-  const html = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
-  assert.ok(html.includes('.tg.free{') && html.includes('class="tg free"') && html.includes('.tg.opt{') && html.includes('class="tg opt"'));
+test('/tools/ carries the Free tags, styled by the shared stylesheet', () => {
+  assert.ok(page.includes('class="tg free"') && page.includes('class="tg opt"'));
+  assert.ok(readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8').includes('.tg.opt{'));
   assert.ok(readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8').includes('.tg.free{'));
 });

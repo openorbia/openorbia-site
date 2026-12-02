@@ -11,6 +11,7 @@ import { renderHowWeCheck } from '../lib/how-we-check.js';
 import { renderTool } from '../lib/tool-pages.js';
 import { toolBySlug } from '../public/assets/tools.js';
 import { createDb, addLaunch } from './helpers/d1.js';
+import { renderToolsPage } from '../lib/tools-page.js';
 
 const root = new URL('../', import.meta.url);
 const AFTER = launchOpensAt('2026-11-23') + 2 * 24 * 3600 * 1000;
@@ -56,7 +57,7 @@ const pages = async () => {
   const launch = await (await launchResponse({ request: get('/launch/t/'), env, params: { slug: 't' }, now: AFTER })).text();
   const board = await (await leaderboardResponse({ request: get('/launches/'), env, now: AFTER })).text();
   const file = f => readFileSync(new URL(f, root), 'utf8');
-  return { '/': file('public/index.html'), '/launch-list/': file('public/launch-list/index.html'), '/launches/': board, '/launch/t/': launch, '/makers/': renderMakers(), '/how-we-check/': renderHowWeCheck(), '/tool/meetily/': renderTool(toolBySlug('meetily')) };
+  return { '/': file('public/index.html'), '/tools/': renderToolsPage(), '/launches/': board, '/launch/t/': launch, '/makers/': renderMakers(), '/how-we-check/': renderHowWeCheck(), '/tool/meetily/': renderTool(toolBySlug('meetily')) };
 };
 
 test('every indexable page has its own title, description and a canonical URL for itself', async () => {

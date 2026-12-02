@@ -812,4 +812,14 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0}
 .tp-chk{margin:0;color:#62e3a8;font-size:12.5px}
 .tp-none{color:#c9d2ee}
+.tp-sort{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;margin:6px auto 0;font-size:14px}
+.tp-sort-l{color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tp-sort a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none}
+.tp-sort a:hover,.tp-sort a.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.tp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px}
+.tp-foot a{display:inline-flex;align-items:center;min-height:32px;color:var(--blue-l);text-decoration:none}
+.tp-foot a:hover{text-decoration:underline}
+.tp-foot .claim{margin-left:auto;color:var(--muted)}
+.tp-foot .claim:hover{color:var(--ink)}
+@media (pointer:coarse){.tp-chip,.tp-sort a{min-height:40px}}
 @media (max-width:600px){.tp-search{flex-direction:column}.tp-search .btn{width:100%}}

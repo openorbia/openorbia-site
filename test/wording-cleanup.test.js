@@ -20,7 +20,7 @@ const ALREADY = "You're already subscribed.";
 
 const walk = dir => readdirSync(join(root, dir)).flatMap(n => { const p = `${dir}/${n}`; return statSync(join(root, p)).isDirectory() ? walk(p) : [p]; });
 // everything a visitor, a reader of an email or feed, or an AI assistant can read, plus README and the issue form
-const SITE_FILES = [...walk('lib'), ...walk('functions'), ...walk('public/assets'), 'public/index.html', 'public/launch-list/index.html',
+const SITE_FILES = [...walk('lib'), ...walk('functions'), ...walk('public/assets'), 'public/index.html',
   'public/404.html', 'public/llms.txt', 'public/llms-full.txt', 'scripts/build-home.mjs', 'README.md', '.github/ISSUE_TEMPLATE/submit-a-tool.yml']
   .filter(p => /\.(js|mjs|html|txt|md|yml)$/.test(p));
 
@@ -32,20 +32,19 @@ test('none of the old wording is left in the site: "free and open-source", "Join
   assert.deepEqual(hits, []);
 });
 
-test('the new line is in the hero, the head (meta, OG, structured data), the footer, the Launch List, the feeds, llms.txt and the email', () => {
+test('the new line is in the hero, the head (meta, OG, structured data), the footer, the feeds, llms.txt and the email', () => {
   const home = file('public/index.html');
   const head = home.slice(0, home.indexOf('</head>'));
   assert.equal(head.split(SHORT_SLOGAN).length - 1, 3, 'meta description, og:description and the Organization description');
   // the hero lede was rewritten 2026-12-01 (see homepage.test.js); the one-line slogan stays in the head, the footers and the feeds
-  for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) assert.ok(file(p).includes(`<p>${SLOGAN} Checked against their official docs.`), `${p} footer`);
-  assert.ok(file('public/launch-list/index.html').includes(`<meta property="og:description" content="${SHORT_SLOGAN}`));
+  for (const p of ['public/index.html', 'public/404.html']) assert.ok(file(p).includes(`<p>${SLOGAN} Checked against their official docs.`), `${p} footer`);
   for (const p of ['lib/feeds.js', 'lib/llms.js', 'lib/email.js', 'lib/makers.js', 'lib/faq.js', '.github/ISSUE_TEMPLATE/submit-a-tool.yml']) {
     assert.ok(file(p).includes('open source, or a real free plan with no trial and no card to sign up'), p);
   }
 });
 
 test('meta descriptions stay under 160 characters and still name the four categories', () => {
-  for (const p of ['public/index.html', 'public/launch-list/index.html']) {
+  for (const p of ['public/index.html']) {
     for (const m of file(p).matchAll(/<meta (?:name="description"|property="og:description") content="([^"]*)"/g)) assert.ok(m[1].length < 160, `${p}: ${m[1].length}`);
   }
   for (const c of MAIN_CATEGORIES) assert.ok(c.description.length < 160, `${c.slug}: ${c.description.length}`);
@@ -59,7 +58,6 @@ test('the signup: "Get Monday\'s launches", and the subscribed messages with and
   assert.ok(home.includes(`id="wl-ok" role="status">${OK}</p>`));
   assert.ok(home.includes(`id="wl-already" role="status">${ALREADY}</p>`));
   assert.ok(js.includes("btn.textContent=\"Get Monday's launches\";") && js.includes(`d.message||"${OK}"`));
-  assert.ok(file('public/launch-list/index.html').includes('<a class="btn pri" href="/#join">Get Monday\'s launches</a>'));
 });
 
 let db, env;

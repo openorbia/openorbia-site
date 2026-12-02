@@ -6,6 +6,7 @@ import { goResponse, recordClick, destination } from '../lib/go.js';
 import { MIGRATIONS } from '../lib/migrations.js';
 import { TOOLS, ROWS, slugOf, toolBySlug } from '../public/assets/tools.js';
 import { renderTool } from '../lib/tool-pages.js';
+import { renderToolsPage } from '../lib/tools-page.js';
 import { createDb } from './helpers/d1.js';
 
 const root = new URL('../', import.meta.url);
@@ -142,10 +143,10 @@ test('recordClick is a plain upsert that can be used on its own', async () => {
 // ---- /go/ is for email and newsletters ----
 
 test('/go/<slug> stays as the counted link for email and newsletters; the pages themselves link straight to the tool', () => {
-  const html = (file('public/launch-list/index.html') + file('public/assets/launch-list.js'));
+  const html = renderToolsPage();
   // the real address: the GitHub repo, or the website of a closed-source tool ("web:<host>", 2026-12-01)
-  assert.ok(html.includes('`https://github.com/${repo}`}" data-tool="${slugOf(name)}" target="_blank" rel="noopener">') && html.includes('esc(WEBSITES[slugOf(name)]'), 'the card link is the real address');
-  assert.ok(!html.includes('href="/go/'), 'no /go/ links on the Launch List');
+  for (const t of TOOLS.filter(t => t.github || t.website)) assert.ok(html.includes(`href="${t.github || t.website}" data-tool="${t.slug}" target="_blank" rel="noopener">`), `${t.slug}: the card link is the real address`);
+  assert.ok(!html.includes('href="/go/'), 'no /go/ links on /tools/');
   for (const row of ROWS) assert.ok(toolBySlug(slugOf(row[0])), `${row[0]} has a /go/ target for email`);
   for (const t of TOOLS) assert.ok(!renderTool(t).includes('/go/'), `${t.name}: no /go/ on the tool page`);
   assert.ok(file('public/robots.txt').includes('Disallow: /go/'), 'crawlers are asked to stay out of /go/');

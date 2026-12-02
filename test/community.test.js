@@ -22,7 +22,7 @@ test('Community is switched off while the repository is private', () => {
 
 test('while Community is off, no page links to the Discussions', () => {
   const pages = [footerHtml(2026), renderContact(), renderPrivacy(), ...TOOLS.map(t => renderTool(t))];
-  for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) pages.push(readFileSync(new URL('../' + p, import.meta.url), 'utf8'));
+  for (const p of ['public/index.html', 'public/404.html']) pages.push(readFileSync(new URL('../' + p, import.meta.url), 'utf8'));
   for (const html of pages) assert.ok(!html.includes(D), 'a link to the private Discussions');
   assert.ok(!renderContact().includes('>Community</a>') && !renderPrivacy().includes('<b>Community.</b>'));
 });

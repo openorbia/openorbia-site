@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const PAGES = ['/', '/launch-list/', '/tool/jan/', '/launches/', '/submit/', '/request/', '/contact/', '/privacy/', '/faq/', '/makers/', '/how-we-check/'];
+export const PAGES = ['/', '/tools/', '/tool/jan/', '/launches/', '/submit/', '/request/', '/contact/', '/privacy/', '/faq/', '/makers/', '/how-we-check/'];
 export const SCREENS = [
   { width: 320, height: 700, mobile: true },
   { width: 375, height: 812, mobile: true },

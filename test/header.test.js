@@ -13,7 +13,7 @@ import { toolBySlug, ROWS } from '../public/assets/tools.js';
 import { parseFilters, matchesRow } from '../public/assets/launch-filters.js';
 
 const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const STATIC = ['public/index.html', 'public/launch-list/index.html', 'public/404.html'];
+const STATIC = ['public/index.html', 'public/404.html'];
 const headerOf = html => html.slice(html.indexOf('<header class="wrap">'), html.indexOf('</header>') + '</header>'.length);
 const HEADER = headerHtml(MARK);
 
@@ -32,12 +32,12 @@ test('the static pages carry exactly the shared header, and the server-rendered 
 });
 
 test('the header styles are the same block in launch.css, on the homepage and on the Launch List', () => {
-  for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(file(f).includes(HEADER_CSS), f);
+  for (const f of ['public/assets/launch.css', 'public/index.html']) assert.ok(file(f).includes(HEADER_CSS), f);
 });
 
 test('without JavaScript nothing is lost: each menu name is a link, the search is a GET form to the Launch List, and Submit a tool stays a button', () => {
-  assert.deepEqual([...HEADER.matchAll(/<a class="mm-top" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]), [['/launch-list/', 'Tools'], ['/launches/', 'Launches'], ['/makers/', 'Makers']]);
-  assert.ok(HEADER.includes('<form class="nsearch" action="/launch-list/" method="get" role="search"><input id="nav-q" name="q" type="search"'));
+  assert.deepEqual([...HEADER.matchAll(/<a class="mm-top" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]), [['/tools/', 'Tools'], ['/launches/', 'Launches'], ['/makers/', 'Makers']]);
+  assert.ok(HEADER.includes('<form class="nsearch" action="/tools/" method="get" role="search"><input id="nav-q" name="q" type="search"'));
   assert.ok(HEADER.includes('<a class="btn ghost" href="/submit/">Submit a tool</a>'));
   // each arrow says which panel it opens and starts closed
   for (const id of ['tools', 'launches', 'makers']) assert.ok(HEADER.includes(`aria-expanded="false" aria-controls="mm-${id}"`) && HEADER.includes(`id="mm-${id}"`), id);
@@ -45,7 +45,7 @@ test('without JavaScript nothing is lost: each menu name is a link, the search i
 });
 
 test('every link in the menus goes to a real page, and every Launch List filter link shows tools', () => {
-  const pages = { '/tools/': 'functions/tools/index.js', '/about/': 'functions/about/index.js', '/collection/small-businesses/': 'functions/collection/[slug].js', '/collection/job-seekers/': 'functions/collection/[slug].js', '/collection/security-teams/': 'functions/collection/[slug].js', '/collection/developers/': 'functions/collection/[slug].js', '/collection/researchers-and-writers/': 'functions/collection/[slug].js', '/collection/creators-and-marketers/': 'functions/collection/[slug].js', '/collection/no-install/': 'functions/collection/[slug].js', '/collection/desktop-apps/': 'functions/collection/[slug].js', '/collection/local-ai/': 'functions/collection/[slug].js', '/launch-list/': 'public/launch-list/index.html', '/launches/': 'functions/launches/index.js', '/makers/': 'functions/makers/index.js',
+  const pages = { '/tools/': 'functions/tools/index.js', '/about/': 'functions/about/index.js', '/collection/small-businesses/': 'functions/collection/[slug].js', '/collection/job-seekers/': 'functions/collection/[slug].js', '/collection/security-teams/': 'functions/collection/[slug].js', '/collection/developers/': 'functions/collection/[slug].js', '/collection/researchers-and-writers/': 'functions/collection/[slug].js', '/collection/creators-and-marketers/': 'functions/collection/[slug].js', '/collection/no-install/': 'functions/collection/[slug].js', '/collection/desktop-apps/': 'functions/collection/[slug].js', '/collection/local-ai/': 'functions/collection/[slug].js', '/launches/': 'functions/launches/index.js', '/makers/': 'functions/makers/index.js',
     '/submit/': 'functions/submit/index.js', '/request/': 'functions/request/index.js', '/how-we-check/': 'functions/how-we-check/index.js', '/how-voting-works/': 'functions/how-voting-works/index.js',
     '/category/productivity/': 'functions/category/[slug].js', '/category/automation-and-ai/': 'functions/category/[slug].js', '/category/careers/': 'functions/category/[slug].js', '/category/security/': 'functions/category/[slug].js',
     '/collection/self-hosted/': 'functions/collection/[slug].js', '/will-it-run/': 'functions/will-it-run/index.js', '/compare/': 'functions/compare/index.js', '/free-ai-apis/': 'functions/free-ai-apis/index.js',
@@ -56,7 +56,7 @@ test('every link in the menus goes to a real page, and every Launch List filter 
   for (const h of hrefs) {
     const url = new URL(h, 'https://openorbia.com');
     assert.ok(pages[url.pathname] && existsSync(new URL(`../${pages[url.pathname]}`, import.meta.url)), `${h}: page exists`);
-    if (url.pathname === '/launch-list/') assert.ok(ROWS.filter(r => matchesRow(r, parseFilters(url.search))).length > 0, `${h}: shows tools`);
+    if (url.pathname === '/tools/') assert.ok(ROWS.filter(r => matchesRow(r, parseFilters(url.search))).length > 0, `${h}: shows tools`);
   }
   assert.ok(hrefs.length >= 12);
 });

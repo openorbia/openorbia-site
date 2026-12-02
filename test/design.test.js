@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { LOGOS } from '../public/assets/logos.js';
 import { TOOLS, ROWS } from '../public/assets/tools.js';
 import { renderTool } from '../lib/tool-pages.js';
+import { renderToolsPage } from '../lib/tools-page.js';
 
 const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const logoDir = new URL('../public/logos/', import.meta.url);
@@ -39,26 +40,27 @@ test('the founder\'s own tools and tools owned by a person never get a logo (a p
   for (const t of TOOLS.filter(x => x.founder)) assert.equal(t.logo, '', t.name);
 });
 
-// ---- the Launch List cards ----
+// ---- the /tools/ cards (the Launch List cards until 2026-12-02) ----
 
-test('Launch List cards: logo or letter tile, the name\'s link covers the card, the description is two lines, and the facts are short', () => {
-  const html = (file('public/launch-list/index.html') + file('public/assets/launch-list.js'));
-  assert.ok(html.includes(`import{LOGOS}from"${asset('logos.js').replace('/assets/', './')}"`));
-  assert.ok(html.includes('<div class="top">${logo(name,a,b)}<div><h2>'));
-  assert.ok(html.includes('.card h2 a::after{content:"";position:absolute;inset:0'), 'the whole card opens the tool page');
-  assert.ok(html.includes('.foot{position:relative;z-index:1;'), 'the GitHub and claim links still work on top of it');
-  assert.match(html, /\.card>p\{[^}]*-webkit-line-clamp:2/);
-  assert.ok(html.includes('<p>${esc(desc)}</p>${cardFactsHtml(facts)}'), 'the three fact rows and the trust marks, shared with the homepage');
-  // changed 2026-12-01 (outside review: "the catch is your key differentiator, but it's cut off"): up to two lines, full text on hover
-  assert.ok(html.includes('.cf-catch dd{color:#ffe7a3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'), 'the catch wraps to two lines on the card');
+test('/tools/ cards: logo or letter tile, the name links to the tool page, the description is clamped, and the links sit in a footer row', () => {
+  const html = renderToolsPage(), css = file('public/assets/launch.css');
+  for (const t of TOOLS) {
+    const c = html.split(`<a class="tp-go" href="/tool/${t.slug}/"`)[1].split('</li>')[0];
+    assert.ok(c.includes(t.logo ? `src="${t.logo}"` : 'logo-initial'), `${t.slug}: logo or letter tile`);
+    assert.ok(c.includes(`<h2><a href="/tool/${t.slug}/">`), `${t.slug}: the name opens the tool page`);
+    assert.ok(c.includes('<p class="tp-foot">') && c.includes(`<a class="cmp" href="/compare/?tools=${t.slug}">Compare</a>`), `${t.slug}: the footer row`);
+  }
+  assert.match(css, /\.tp-desc\{[^}]*-webkit-line-clamp:3/);
+  assert.match(css, /\.tp-foot\{[^}]*border-top:1px solid var\(--line\)/);
 });
 
-test('Launch List on phones: the filter chips are one row that scrolls sideways, and the count sits next to the search', () => {
-  const html = file('public/launch-list/index.html');
-  assert.ok(html.includes('<div class="fscroll">'));
-  assert.match(html, /@media \(max-width:560px\)\{\.bar\{position:static\}\.tabs,\.fscroll\{flex-wrap:nowrap;overflow-x:auto/);
-  assert.ok(html.indexOf('id="count"') < html.indexOf('<div class="fscroll">'));
+test('/tools/ on phones: the chips and sort links wrap, and the search stacks above its button', () => {
+  const css = file('public/assets/launch.css');
+  assert.match(css, /\.tp-chips\{display:flex;flex-wrap:wrap/);
+  assert.match(css, /\.tp-sort\{display:flex;flex-wrap:wrap/);
+  assert.ok(css.includes('@media (max-width:600px){.tp-search{flex-direction:column}'));
 });
+
 
 
 // ---- tool pages ----
@@ -101,7 +103,7 @@ test('CSS and scripts are re-checked on every visit, so a new page never gets an
 
 test('one button size, one field height and one large-panel radius across the site', () => {
   const css = file('public/assets/launch.css');
-  for (const f of ['public/index.html', 'public/launch-list/index.html']) assert.ok(file(f).includes('.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px'), `${f}: 48px buttons`);
+  for (const f of ['public/index.html']) assert.ok(file(f).includes('.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px'), `${f}: 48px buttons`);
   assert.ok(css.includes('.ff input[type=text],.ff input[type=url],.ff input[type=email],.ff select{height:48px;padding-block:0}'), 'text boxes and dropdowns match');
   for (const sel of ['.soon-panel', '.cta', '.mk-week']) assert.ok(css.includes(`${sel}{border:1px solid var(--line);border-radius:16px;`), sel);
   assert.ok(file('public/index.html').includes('.week{border:1px solid var(--line);border-radius:16px;'));
@@ -109,6 +111,6 @@ test('one button size, one field height and one large-panel radius across the si
   assert.deepEqual([...css.matchAll(/([.a-z-]+)\{[^}]*border-radius:(?:18|20)px/g)].map(m => m[1]), ['.vote-lg']);
 });
 
-test('touch screens: the Launch List filters are at least 40px tall', () => {
-  assert.ok(file('public/launch-list/index.html').includes('@media (pointer:coarse){.tab,.chip{min-height:40px}}'));
+test('touch screens: the /tools/ filter chips and sort links are at least 40px tall', () => {
+  assert.ok(file('public/assets/launch.css').includes('@media (pointer:coarse){.tp-chip,.tp-sort a{min-height:40px}}'));
 });

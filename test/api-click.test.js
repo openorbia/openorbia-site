@@ -9,6 +9,7 @@ import { isOurOrigin, requestIsOurs } from '../lib/origin.js';
 import { CLICK_LIMIT } from '../lib/ratelimit.js';
 import { layout } from '../lib/layout.js';
 import { renderTool } from '../lib/tool-pages.js';
+import { renderToolsPage } from '../lib/tools-page.js';
 import { renderLaunch } from '../lib/pages.js';
 import { TOOLS, toolHref } from '../public/assets/tools.js';
 import { createDb } from './helpers/d1.js';
@@ -66,7 +67,7 @@ test('an unknown slug is a 404 and counts nothing', async () => {
   for (const slug of ['nope', 'MEETILY', '../etc/passwd', 'a'.repeat(100), '', 'sample-business-tool', "x'; DROP TABLE clicks;--", 'meetily/', ' meetily']) {
     const res = await click({ slug });
     assert.equal(res.status, 404, JSON.stringify(slug));
-    assert.deepEqual(await res.json(), { ok: false, code: 'not_found', error: 'That tool is not on the Launch List.' });
+    assert.deepEqual(await res.json(), { ok: false, code: 'not_found', error: 'That tool is not listed on OpenOrbia.' });
   }
   assert.deepEqual(rows(), []);
 });
@@ -272,11 +273,14 @@ test('if sendBeacon is missing or refuses, a keepalive fetch carries the same JS
 
 // ---- the links themselves are real ----
 
-test('the Launch List and the tool pages link straight to the tool and carry data-tool; /go/ is not in any page', () => {
-  const list = (file('public/launch-list/index.html') + file('public/assets/launch-list.js'));
-  // a closed-source tool ("web:<host>") links to its website instead (2026-12-01)
-  assert.ok(list.includes('<a href="${isWebOnly(repo)?esc(WEBSITES[slugOf(name)]||' + "''" + '):`https://github.com/${repo}`}" data-tool="${slugOf(name)}" target="_blank" rel="noopener">${isWebOnly(repo)?' + "'Visit website':'View on GitHub'" + '} ↗</a>'));
-  assert.ok(list.includes(`<script src="${asset('click-beacon.js')}" defer></script>`), 'the Launch List loads the beacon script');
+test('/tools/ and the tool pages link straight to the tool and carry data-tool; /go/ is not in any page', () => {
+  const list = renderToolsPage();
+  // every card links to the real address: the GitHub repo, or the website of a closed-source tool ("web:<host>", 2026-12-01)
+  for (const t of TOOLS) {
+    const href = t.github || t.website;
+    if (href) assert.ok(list.includes(`<a href="${href}" data-tool="${t.slug}" target="_blank" rel="noopener">${t.github ? 'View on GitHub' : 'Visit website'} ↗</a>`), t.slug);
+  }
+  assert.ok(list.includes(`<script src="${asset('click-beacon.js')}" defer></script>`), '/tools/ loads the beacon script');
   assert.ok(!list.includes('/go/'));
   for (const t of TOOLS) {
     const page = renderTool(t);

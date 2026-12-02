@@ -14,7 +14,7 @@ const AUD = { biz: '/collection/small-businesses/', job: '/collection/job-seeker
 const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const LABELS = { biz: 'Small businesses', job: 'Job seekers', sec: 'Security teams' };
 const OLD = ['Small Business', 'Job Seekers', 'Cybersecurity &amp; SOC', 'Cybersecurity & SOC', 'A small business', 'A job seeker', 'A security team'];
-const PAGES = ['public/index.html', 'public/launch-list/index.html', 'public/404.html', '.github/ISSUE_TEMPLATE/submit-a-tool.yml'];
+const PAGES = ['public/index.html', 'public/404.html', '.github/ISSUE_TEMPLATE/submit-a-tool.yml'];
 
 test('the three audience labels are the same in every list of them', () => {
   assert.deepEqual(CATEGORIES, LABELS);

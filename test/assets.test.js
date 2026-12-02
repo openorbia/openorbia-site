@@ -9,7 +9,7 @@ import { renderSubmit, renderRequest } from '../lib/form-pages.js';
 const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const hash = text => createHash('sha256').update(text).digest('hex').slice(0, 10);
 const NAMES = readdirSync(new URL('../public/assets/', import.meta.url)).filter(f => /\.(css|js)$/.test(f)).sort();
-const STATIC = ['public/index.html', 'public/launch-list/index.html', 'public/404.html'];
+const STATIC = ['public/index.html', 'public/404.html'];
 const STALE = 'run npm run stamp';
 
 test('every CSS and JS file in public/assets/ has a version, and it matches the file as it is now', () => {
