@@ -35,7 +35,7 @@ test('/categories/: every category page with its topics, every audience and the 
   const html = await res.text();
   assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/categories/">'));
   for (const c of MAIN_CATEGORIES) assert.ok(html.includes(`href="${categoryHref(c)}"`), c.key);
-  for (const key of Object.keys(FOR_OPTIONS)) assert.ok(html.includes(`href="${AUD[key]}"`), key);
+  for (const key of Object.keys(FOR_OPTIONS)) assert.ok(html.includes(`href="/tools/?for=${key}&amp;free=1"`), key);
   for (const href of ['/collection/no-install/', '/collection/desktop-apps/', '/collection/self-hosted/', '/free-ai-apis/']) assert.ok(html.includes(`href="${href}"`), href);
   assert.ok(!html.includes('href="/categories/"><b>'), 'the page does not list itself');
   assert.match(html, / · \d+ tools?\./);
@@ -50,7 +50,7 @@ test('both pages: routes with security headers, slash redirects, in the sitemap,
     assert.ok(sitemapXml().includes(`<loc>https://openorbia.com${path}</loc>`), `${p}: sitemap`);
   }
   assert.ok(footerHtml(2026).includes('<a href="/about/">About OpenOrbia</a>'));
-  assert.ok(footerHtml(2026).includes('<a href="/categories/">All categories</a>'));
-  assert.ok(headerHtml(MARK).includes('<a href="/categories/">All categories</a>'));
+  // since 2026-12-02 the menus and footer point to /tools/, whose chips do the same job; /categories/ is still linked from About
+  assert.ok(footerHtml(2026).includes('<a href="/tools/">All tools</a>'));
   assert.ok(renderAbout().includes('href="/categories/"'));
 });

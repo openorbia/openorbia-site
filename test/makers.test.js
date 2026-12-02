@@ -40,13 +40,13 @@ test('/makers/ is a normal page: one h1, skip link, canonical, 200 HTML', async 
   assert.match(res.headers.get('content-type'), /text\/html/);
 });
 
-test('every page has the same nav (Tools, Launches, Makers, Submit a tool), and the homepage points to it too', () => {
+test('every page has the same nav (Tools, Launches, For makers, About, Submit a tool), and the homepage points to it too', () => {
   const file = f => readFileSync(new URL(f, root), 'utf8');
   const NAV = headerHtml(MARK);
   for (const [name, h] of Object.entries({ layout: layout({ title: 't', description: 'd', path: '/', body: '' }), notFound: renderNotFound(), home: file('public/index.html'), notFoundStatic: file('public/404.html') })) {
     assert.ok(h.includes(NAV), name + ': nav');
   }
-  assert.ok(NAV.includes('<a class="mm-top" href="/makers/">Makers</a>'), 'the nav names For makers');
+  assert.ok(NAV.includes('<a class="mm-top" href="/makers/">For makers</a>'), 'the nav names For makers');
   assert.ok(file('public/index.html').includes('<a href="/makers/">see how launching works</a>'));
 });
 

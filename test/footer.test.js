@@ -76,26 +76,23 @@ const headingsOf = html => html.split('<p class="sf-h">').slice(1).map(s => s.sl
   // a category heading is one link to its page: keep its text
   .map(h => { const m = /^<a href="[^"]+">([^<]*)<\/a>$/.exec(h); return m ? m[1] : h; });
 
-test("the footer site map: kinds of work, setup and OpenOrbia's pages, and no tool names", async () => {
-  const { CATEGORY_LINKS } = await import('../lib/footer.js');
+test("the footer site map: five columns (Tools, Launches, Makers, Guides, Company), shown in full, with no tool names", async () => {
   const { TOOLS } = await import('../public/assets/tools.js');
   const html = footerHtml(2026);
-  // changed 2026-11-29: the second row follows the header's menus (Tools, Launches, Makers), then Help
-  assert.deepEqual(headingsOf(html), ['Productivity', 'Automation &amp; AI', 'Careers', 'Security', 'Tools', 'Launches', 'Makers', 'Help']);
+  assert.deepEqual(headingsOf(html), ['Tools', 'Launches', 'Makers', 'Guides', 'Company']);
   assert.ok(!html.includes('href="/tool/'), 'no links to single tools');
   const map = mapOf(html);
   for (const t of TOOLS) assert.ok(!map.includes(`>${t.name.replace(/&/g, '&amp;')}<`), `${t.name} is not named`);
-  assert.ok(Object.values(CATEGORY_LINKS).flat().length >= 20, 'every kind of work the list covers');
+  assert.ok(!html.includes('<details'), 'nothing folded away');
+  assert.match(FOOTER_CSS, /\.sf-map\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 });
 
-test('every category in the footer is a Launch List search that finds tools that run free', async () => {
+test('the category topics (CATEGORY_LINKS, used by the category pages) are /tools/ searches that find tools', async () => {
   const { CATEGORY_LINKS } = await import('../lib/footer.js');
   const { ROWS } = await import('../public/assets/tools.js');
   const { parseFilters, matchesRow } = await import('../public/assets/launch-filters.js');
-  const html = footerHtml(2026);
   for (const [label, q] of Object.values(CATEGORY_LINKS).flat()) {
     const href = `/tools/?q=${encodeURIComponent(q).replace(/%20/g, '+')}`;
-    assert.ok(html.includes(`<a href="${href}">${label.replace(/&/g, '&amp;')}</a>`), `${label} is linked`);
     const hits = ROWS.filter(r => matchesRow(r, parseFilters(new URL(href, 'https://openorbia.com').search)));
     assert.ok(hits.length >= 1, `${label} (${q}) finds tools`);
   }
@@ -114,6 +111,7 @@ test('every other link in the footer site map goes to a real page, and the conta
   for (const [, href] of map.matchAll(/href="([^"]+)"/g)) {
     if (href.startsWith('mailto:')) { assert.equal(href, `mailto:${CONTACT_EMAIL}`); continue; }
     if (href === 'https://github.com/openorbia/openorbia-site/discussions') continue; // Community (test/community.test.js)
+    if (href === '/#join') continue;   // the newsletter form on the homepage
     const path = new URL(href, 'https://openorbia.com').pathname;
     assert.ok(pages[path] && existsSync(new URL(`../${pages[path]}`, import.meta.url)), href);
   }
@@ -126,14 +124,4 @@ test('every other link in the footer site map goes to a real page, and the conta
 test('the homepage has no hand-written facts strip: only the generated trust strip', () => {
   const home = file('public/index.html');
   assert.ok(!home.includes('facts-strip') && !home.includes('class="stats"') && !home.includes('stats:start'));
-});
-
-test('the footer is compact: one row of popular pages is always shown, and the full site map folds away behind "All site links"', () => {
-  const html = footerHtml(2026);
-  const quick = html.match(/<nav class="sf-quick" aria-label="Popular pages">(.*?)<\/nav>/s)[1];
-  const links = [...quick.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => m[1]);
-  assert.deepEqual(links, ['/category/productivity/', '/category/automation-and-ai/', '/category/careers/', '/category/security/', '/compare/', '/launches/', '/makers/', '/about/', '/faq/', '/#join']);
-  assert.match(html, /<details class="sf-more"><summary>All site links<\/summary>\s*<nav class="sf-map"/, 'the site map is inside the fold');
-  assert.ok(!html.includes('<details class="sf-more" open'), 'closed until opened');
-  assert.match(FOOTER_CSS, /\.sf-quick\{display:flex;flex-wrap:wrap/);
 });
