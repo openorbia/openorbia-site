@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "5d088b30",
+ "toolsHash": "48ff39f6",
  "entries": [
   {
    "date": "2026-10-30",
@@ -473,38 +473,50 @@
      "name": "ALR"
     },
     {
+     "slug": "uvs-background-remover",
+     "name": "UVs Background Remover"
+    },
+    {
+     "slug": "riffwise",
+     "name": "Riffwise"
+    },
+    {
      "slug": "resume-claim-guard",
      "name": "Resume Claim Guard"
     },
     {
      "slug": "hol-guard",
      "name": "HOL Guard"
+    },
+    {
+     "slug": "excellent-for-mac",
+     "name": "Excellent for Mac"
     }
    ],
    "removed": [],
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 58,
+    "tools": 61,
     "audiences": {
-     "biz": 25,
+     "biz": 27,
      "job": 16,
-     "sec": 17
+     "sec": 18
     },
     "card": {
-     "no": 54,
+     "no": 57,
      "yes": 2,
      "notConfirmed": 2
     },
     "paidService": {
-     "none": 16,
-     "optional": 39,
+     "none": 17,
+     "optional": 41,
      "required": 3,
      "notStated": 0
     },
-    "localAI": 44,
+    "localAI": 45,
     "openSource": 52,
-    "checkedWithin3Months": 58
+    "checkedWithin3Months": 61
    }
   }
  ]

@@ -19,6 +19,7 @@ if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITH
 
 const stars = {}, kept = [];
 for (const tool of TOOLS) {
+  if (!tool.github) continue;   // closed source ("web:<host>"): no GitHub stars to count
   try {
     const res = await fetch(`https://api.github.com/repos/${tool.repo}`, { headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

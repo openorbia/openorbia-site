@@ -52,6 +52,7 @@ let fetched = 0, skipped = 0;
 for (const [name, repo] of ROWS) {
   const slug = slugOf(name), owner = repo.split('/')[0];
   if (!refresh && have[slug]) { logos[slug] = `/logos/${have[slug]}`; continue; }
+  if (String(repo).startsWith('web:')) continue;   // closed source: only a logo already in public/logos/
   if (Object.hasOwn(REPO_ICONS, slug)) {
     const bytes = await repoIcon(name, repo, REPO_ICONS[slug]);
     if (!bytes) continue;
