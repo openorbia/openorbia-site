@@ -45,7 +45,6 @@ test('four menus, each short: one feature card and at most two columns of at mos
 
 test("the Launches menu is about launches only; audiences and setups are /tools/ chips, not menu items", () => {
   for (const [href] of [...NAV.ABOUT_LINKS, ...NAV.MAKER_LINKS]) assert.ok(!MENUS.launches.includes(`href="${href}"`), href);
-  for (const [href] of [...NAV.AUDIENCE_LINKS, ...NAV.SETUP_LINKS.filter(([h]) => !NAV.GUIDE_LINKS.some(([g]) => g === h))]) {
-    assert.ok(!Object.values(MENUS).join('').includes(`href="${href.replace(/&/g, '&amp;')}"`), `${href}: not in the menus`);
-  }
+  const all = Object.values(MENUS).join('');
+  assert.ok(!all.includes('href="/collection/') && !all.includes('?for=') && !all.includes('href="/categories/"'), 'no audience, setup or /categories/ links in the menus');
 });
