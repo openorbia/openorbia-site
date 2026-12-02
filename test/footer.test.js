@@ -27,7 +27,7 @@ test('the bottom bar has three parts: the copyright (no founder credit), Privacy
   const html = footerHtml(2026);
   const left = html.match(/<div class="sf-l">(.*?)<\/div>/s)[1];
   // changed 2026-11-30: the founder asked for "Founded by Khaja Syed" to come out of the footer (it stays on the About page)
-  assert.equal(left, '<span>© 2026 OpenOrbia. All rights reserved.</span>');
+  assert.equal(left, '<span>© 2026 OpenOrbia. All rights reserved. No ads. No paid placement. No affiliate links.</span>');
   assert.ok(!html.includes('Khaja') && !html.includes('founder') && !/linkedin\.com\/in\//.test(html), 'no personal credit or profile in the footer');
   const middle = html.match(/<nav class="sf-m" aria-label="Footer">(.*?)<\/nav>/s)[1];
   const links = [...middle.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
@@ -132,7 +132,7 @@ test('the footer is compact: one row of popular pages is always shown, and the f
   const html = footerHtml(2026);
   const quick = html.match(/<nav class="sf-quick" aria-label="Popular pages">(.*?)<\/nav>/s)[1];
   const links = [...quick.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => m[1]);
-  assert.deepEqual(links, ['/category/productivity/', '/category/automation-and-ai/', '/category/careers/', '/category/security/', '/compare/', '/launches/', '/makers/', '/faq/']);
+  assert.deepEqual(links, ['/category/productivity/', '/category/automation-and-ai/', '/category/careers/', '/category/security/', '/compare/', '/launches/', '/makers/', '/about/', '/faq/', '/#join']);
   assert.match(html, /<details class="sf-more"><summary>All site links<\/summary>\s*<nav class="sf-map"/, 'the site map is inside the fold');
   assert.ok(!html.includes('<details class="sf-more" open'), 'closed until opened');
   assert.match(FOOTER_CSS, /\.sf-quick\{display:flex;flex-wrap:wrap/);
