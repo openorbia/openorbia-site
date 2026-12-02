@@ -51,7 +51,5 @@ test('copy buttons share one hidden status line that says what happened', () => 
   assert.ok(js.includes("setAttribute('role', 'status')") && js.includes("announce('Copied to clipboard')") && js.includes("announce('Selected')"));
   assert.ok(js.includes("clipPath: 'inset(50%)'"), 'visually hidden, still read out');
   assert.ok(/if \(document\.querySelector\('\[data-copy\]'\)\)/.test(js), 'created once, before any click, only where there is a copy button');
-  // the homepage button uses the shared handler too
-  assert.ok(file('public/index.html').includes('<button class="copy" id="copyBtn" type="button" data-copy="launch@openorbia.com" data-copied="Copied">Copy</button>'));
   assert.ok(!file('public/assets/home.js').includes('clipboard'), 'no second copy handler on the homepage');
 });

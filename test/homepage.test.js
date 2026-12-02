@@ -61,9 +61,6 @@ test('each featured card has the task line, the Free, Card and Catch rows, the d
   assert.equal((home.match(/class="ft" data-tool-slug/g) || []).length, 5);
 });
 
-test('the three audience cards link to /tools/ filtered to the audience, with Runs free on so the count on the card matches', () => {
-  for (const c of ['biz', 'job', 'sec']) assert.ok(home.includes(`<a class="cat" href="/tools/?for=${c}&amp;free=1">`), c);
-});
 
 test('the six task links are filtered or search URLs that each return results', () => {
   // the task links in the page itself (the footer's site map has filter links of its own)
@@ -104,17 +101,17 @@ test('the hero: the same headline, the discovery lede, "Explore free AI tools" a
 
 // changed 2026-11-29 (founder): one box per audience, in order. Visitors first (this week, search, featured, first results,
 // categories), then the readers' signup, then the makers' box and how launching works, then Ask AI.
-test('the sections come in order: hero, search, featured tools, the trust strip, the launch column, categories, signup, for makers, Ask AI; none is empty', () => {
+test('six parts, in order: hero with search, featured tools, the launch column, categories, the trust strip, signup (2026-12-02); none is empty', () => {
   const at = s => { const i = home.indexOf(s); assert.ok(i > 0, s); return i; };
-  const order = [at('<section class="hero">'), at('<section class="hsearch"'), at('<section class="featured"'), at('<section class="trust"'), at('<section class="week" id="week"'), at('<section class="cats"'), at('<section class="join" id="join"'), at('<section class="mk" id="makers"'), at('<section class="askai"')];
+  const order = [at('<section class="hero">'), at('<section class="hsearch"'), at('<section class="featured"'), at('<section class="week" id="week"'), at('<section class="cats"'), at('<section class="trust"'), at('<section class="join" id="join"')];
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
   assert.equal(home.indexOf('<section', order[0] + 10), order[1], 'search comes right after the hero');
-  for (const gone of ['<section class="path"', '<section class="frs-sec"', '<section class="how"']) assert.ok(!home.includes(gone), `${gone} is gone (2026-11-30)`);
+  for (const gone of ['<section class="path"', '<section class="frs-sec"', '<section class="how"', '<section class="mk"', '<section class="askai"']) assert.ok(!home.includes(gone), `${gone} is gone (2026-11-30)`);
   // the trust strip: four numbers from the Launch List itself, in the page by npm run build:home
-  const trust = home.slice(order[3], home.indexOf('</section>', order[3]));
+  const trust = home.slice(order[5], home.indexOf('</section>', order[5]));
+  assert.ok(trust.includes('<h2 class="sec-h" id="trust-h">Why trust OpenOrbia</h2>'));
   assert.match(trust, /<ul class="trust-list">/);
   for (const label of ['free AI tools listed', 'run free, no paid service', 'paid placements, ever', 'newest docs check']) assert.ok(trust.includes(`<span>${label}</span>`), label);
-  assert.equal((home.match(/id="makers"/g) || []).length, 1, 'one #makers, so the signup link "below" lands on the makers box');
   for (const m of home.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)) assert.ok(m[1].replace(/<[^>]+>/g, '').trim().length > 20, 'a section has text');
 });
 
@@ -180,17 +177,15 @@ test('MAKERS_CONFIRMED and MAKERS_INVITED stay for the launch check, but the sit
   assert.ok(!home.includes('makers confirmed') && !home.includes('invited</p>'));
 });
 
-test('the "For makers" box sends the link to /submit/, sits after the signup, and claims only what the site does', () => {
-  const box = home.slice(home.indexOf('<section class="mk" id="makers"'), home.indexOf('</section>', home.indexOf('<section class="mk"')));
-  assert.ok(home.indexOf('<section class="join"') < home.indexOf('<section class="mk"') && home.indexOf('<section class="mk"') < home.indexOf('<section class="askai"'));
-  assert.ok(box.includes('<a href="/directories/">Launch everywhere →</a>'), 'one line to the paid service, after the free launch');
-  assert.match(box, /<form class="mk-form" action="\/submit\/" method="get">/);
-  assert.match(box, /name="url" type="url"/);
-  for (const href of ['/llms.txt', '/developers/#mcp', '/sitemap.xml', '/feeds/']) assert.ok(box.includes(`href="${href}"`), href);
-  assert.ok(!/\b\d[\d,]*\+?\s*(people|members|makers|community)\b/i.test(box), 'no community count that is not from data');
-  assert.ok(!/guarantee|rank #?1|backlink/i.test(box), 'no ranking promises');
+test('makers: the slim bar sends the link to /submit/, and the signup box has one line to the makers page', () => {
+  const bar = home.slice(home.indexOf('<section class="mkbar"'), home.indexOf('</section>', home.indexOf('<section class="mkbar"')));
+  assert.match(bar, /<form class="mk-form mkbar-form" action="\/submit\/" method="get">/);
+  assert.match(bar, /name="url" type="url"/);
+  const line = home.match(/<p class="join-mk">([\s\S]*?)<\/p>/)[1];
+  assert.ok(line.includes('<a href="/makers/">see how launching works</a>') && line.includes('<a href="/submit/">submit it</a>'));
+  assert.ok(!/guarantee|rank #?1|backlink/i.test(bar + line), 'no ranking promises');
   const tp = file('lib/tool-pages.js');
-  assert.ok(!/toolHref\(tool\)\)}"[^>]*rel="[^"]*nofollow/.test(tp), 'the tool page link to the maker stays followed, as the box says');
+  assert.ok(!/toolHref\(tool\)\)}"[^>]*rel="[^"]*nofollow/.test(tp), 'the tool page link to the maker stays followed');
   const js = file('public/assets/forms.js');
   assert.ok(js.includes("q.get('url')") && js.includes("form.dataset.kind === 'submit'"), '/submit/ fills the link from ?url=');
 });
@@ -215,7 +210,7 @@ test('phones: a two-line sale bar and a smaller wordmark, the featured tools swi
   const { HEADER_CSS } = { HEADER_CSS: readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8') };
   assert.ok(HEADER_CSS.includes('@media (max-width:640px){header .brand{font-size:28px;gap:9px}header .brand svg{width:44px;height:44px}.promo-tag{display:none}'));
   const phone = home.slice(home.indexOf('@media (max-width:640px){\n.feat{'));
-  for (const rule of ['.feat{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory', '.feat>.ft{flex:0 0 84%;scroll-snap-align:start}', '.cat-row-4{grid-template-columns:repeat(2,minmax(0,1fr))}', '.mk-found,.mk-ticks,.mk-where{display:none}', '.cat-subs a{white-space:normal;max-width:100%}']) assert.ok(phone.includes(rule), rule);
+  for (const rule of ['.feat{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory', '.feat>.ft{flex:0 0 84%;scroll-snap-align:start}', '.cat-row-4{grid-template-columns:repeat(2,minmax(0,1fr))}', '.cat-subs a{white-space:normal;max-width:100%}']) assert.ok(phone.includes(rule), rule);
   assert.ok(home.includes('@media (max-width:560px){.orbit-clock{display:none}}'), 'no floating clock over the text on phones');
   assert.ok(home.includes('.rail-next{display:flex;'), 'the countdown line is inline on phones');
 });

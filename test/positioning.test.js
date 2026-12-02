@@ -22,13 +22,13 @@ test('the homepage head, hero and /tools/ describe all four categories, not thre
   assert.match(hero, /what needs a paid API/, 'the hero does not claim every tool is free to run');
 });
 
-test('the homepage shows the four categories first, each linking to its page and its topics, and keeps the three audience cards after them', () => {
+test('the homepage shows the four categories, each linking to its page and its topics (no audience cards since 2026-12-02)', () => {
   const cats = home.slice(home.indexOf('<section class="cats"'), home.indexOf('</section>', home.indexOf('<section class="cats"')));
   assert.ok(cats.includes('Explore AI tools by category'));
   assert.ok(cats.includes(homeCategoriesHtml()), 'the cards are what build:home writes (npm run build:home)');
   for (const c of MAIN_CATEGORIES) assert.ok(cats.includes(`<a class="cat-link" href="/category/${c.slug}/">`), c.slug);
   assert.equal((cats.match(/<ul class="cat-subs"/g) || []).length, 4);
-  for (const c of ['biz', 'job', 'sec']) assert.ok(cats.indexOf(`href="/tools/?for=${c}&amp;free=1"`) > cats.indexOf('/category/security/'), `${c}: audiences come second`);
+  assert.ok(!cats.includes('?for='), 'no audience cards');
 });
 
 test('the Tools menu offers search, the four categories and the guides, and still fits a phone (full width under 820px)', () => {

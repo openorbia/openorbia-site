@@ -54,12 +54,7 @@ test('the /tools/ chips offer exactly the live views, and the header and the foo
   }
 });
 
-test('the homepage "Or browse by who you are" cards are every live view, each with a blurb and its run-free count', async () => {
-  const { homeAudiencesHtml, AUDIENCE_BLURBS } = await import('../lib/categories.js');
+test('the homepage has no audience cards since 2026-12-02: audiences are /tools/ chips and collection pages', () => {
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-  assert.ok(home.includes(`<!-- audiences:start -->\n    ${homeAudiencesHtml()}\n    <!-- audiences:end -->`), 'run npm run build:home');
-  for (const key of Object.keys(FOR_OPTIONS)) {
-    assert.ok(AUDIENCE_BLURBS[key], `${key}: a blurb`);
-    assert.ok(homeAudiencesHtml().includes(`<a class="cat" href="/tools/?for=${key}&amp;free=1"><span class="k">${shown(key).length} tools</span>`), key);
-  }
+  assert.ok(!home.includes('audiences:start') && !home.includes('class="cat-row cat-aud"'));
 });

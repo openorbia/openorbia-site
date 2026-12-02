@@ -258,6 +258,7 @@ a.ft-more:hover{text-decoration:underline}
 .join p{color:#c9d2ee;margin:0}
 .join p+p{margin-top:8px}
 .join-line{font-size:17px;color:var(--ink)!important}
+.join .join-mk{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
 .hsearch{padding-block:4px 24px}
 .hs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .hs-row{display:flex;gap:10px}
@@ -418,17 +419,7 @@ html:not(.nav-js) .mm:focus-within>.mm-panel{display:block}
 @media (prefers-reduced-motion:no-preference){.oc-orbit{animation:oc-spin 12s linear infinite}}
 @keyframes oc-spin{to{transform:rotate(360deg)}}
 @media (max-width:1199px){.orbit-clock{top:auto;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.oc-link{width:86px;height:86px;gap:1px}.oc-orbit{inset:-6px}.oc-moon{width:9px;height:9px;margin-left:-4.5px;top:-4.5px}.oc-k{font-size:7.5px;letter-spacing:.12em}.oc-t{font-size:13px}.oc-x{width:22px;height:22px;font-size:13px;top:-6px;right:-6px}}
-.mk-more{margin:10px 0 0;color:#c9d2ee}
-/* For makers: where a launch page can be found, as name pills (no other companies' logos) that shimmer one after another */
-.mk-found{margin:16px 0 6px;display:grid;gap:8px}
-.mk-found-k{margin:0;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7fe7ff}
-.mk-found-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.mk-found-list li{padding:6px 13px;border:1px solid rgba(143,166,255,.35);border-radius:999px;background:linear-gradient(135deg,rgba(91,124,255,.14),rgba(160,123,255,.10));color:var(--ink);font-weight:600;font-size:14px;box-shadow:0 0 12px rgba(91,124,255,.12)}
-.mk-found-n{margin:0;font-size:13px;color:var(--muted)}
-@media (prefers-reduced-motion:no-preference){.mk-found-list li{animation:mk-shimmer 8s ease-in-out infinite;animation-delay:calc(var(--i) * 1s)}}
-@keyframes mk-shimmer{0%,12%,100%{border-color:rgba(143,166,255,.35);box-shadow:0 0 12px rgba(91,124,255,.12)}6%{border-color:rgba(127,231,255,.9);box-shadow:0 0 18px rgba(127,231,255,.55),0 0 34px rgba(160,123,255,.35)}}.mk-more a{font-weight:700}
 .week-promise{margin:12px auto 14px;max-width:56ch;font-size:14.5px;color:#c9d2ee}.week-promise b{color:#62e3a8}
-.askai{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:24px;margin-bottom:32px}.askai h2{margin:0 0 6px;font-size:20px}.askai p{margin:0 0 12px;color:#c9d2ee}.askai-links{display:flex;flex-wrap:wrap;gap:10px}.askai-mode{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.askai-mode button{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}.askai-mode button[aria-pressed=true]{color:var(--ink);border-color:rgba(143,166,255,.55);background:rgba(143,166,255,.12)}.askai-fields{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:10px;margin:0 0 14px}.askai-fields label{display:grid;gap:6px;min-width:0;font-size:13px;color:var(--muted)}.askai-fields select,.askai-fields input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:15px}.askai-fields option{background:#0b1020;color:#eef2ff}.askai-mode button:focus-visible,.askai-fields select:focus-visible,.askai-fields input:focus-visible{outline:2px solid #8fa6ff;outline-offset:2px}@media (max-width:560px){.askai-fields{grid-template-columns:minmax(0,1fr)}}.askai-see{margin-top:12px;color:var(--muted);font-size:13.5px}.askai-see summary{cursor:pointer;min-height:32px}.askai .askai-see p{margin:8px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5}
 .week-coming{margin:0 0 8px;font:800 clamp(18px,3vw,24px)/1.1 var(--display)}
 .countdown{display:inline-grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,360px);margin-bottom:10px}
 .countdown div{background:rgba(5,7,15,.6);border:1px solid var(--line);border-radius:12px;padding:6px 4px}
@@ -463,22 +454,10 @@ html .countdown b{font-variant-numeric:tabular-nums}
 .vote:disabled{cursor:not-allowed;opacity:.65}
 .vote[data-state="voted"]:disabled{opacity:1}
 html .vote,html .cf{font-variant-numeric:tabular-nums}
-.mk{border:1px solid var(--line);border-radius:20px;padding:28px;margin:8px 0 32px;background:linear-gradient(135deg,rgba(255,140,60,.10),rgba(91,124,255,.08) 60%,rgba(127,231,255,.04))}
-.mk h2{font:800 clamp(26px,3.6vw,38px)/1.08 var(--display);margin:14px 0 10px;text-wrap:balance}
-/* the makers headline: "search engines and AI assistants" as a moving hologram (cyan, blue, violet, pink) with a glow; home.js types the names of search engines and AI assistants one after another behind a blinking cursor (screen readers and crawlers get the plain words); still for reduced motion */
-.mk h2 em{font-style:italic;padding-right:.08em;background:linear-gradient(100deg,#7fe7ff 0%,#5b7cff 22%,#a07bff 42%,#ff7ad9 58%,#7fe7ff 78%,#5b7cff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(127,231,255,.35)) drop-shadow(0 0 28px rgba(160,123,255,.25))}
-.mk-type::after{content:"";display:inline-block;width:.09em;height:.82em;margin-left:.1em;vertical-align:-.06em;border-radius:2px;background:#7fe7ff;box-shadow:0 0 10px #7fe7ff,0 0 22px rgba(127,231,255,.6)}
-@media (prefers-reduced-motion:no-preference){.mk h2 em{animation:mk-holo 7s linear infinite}.mk-type::after{animation:mk-caret 1.1s steps(1) infinite}}
-@keyframes mk-holo{to{background-position:-250% 0}}
-@keyframes mk-caret{50%{opacity:0}}
-.mk-lede{color:var(--muted);margin:0 0 18px;max-width:62ch}
 .mk-form{display:flex;gap:8px;max-width:640px;padding:6px;border:1px solid var(--line);border-radius:14px;background:rgba(5,7,15,.6)}
 .mk-form input{flex:1 1 auto;min-width:0;font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;padding:10px 12px}
 .mk-form input:focus{outline:none}.mk-form:focus-within{border-color:rgba(143,166,255,.6)}
-.mk-ticks{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px}
-.mk-ticks li::before{content:"✓";margin-right:8px;color:#ff9a4a;font-weight:700}
-.mk-where{margin:12px 0 0;color:var(--muted);font-size:14px}
-@media (max-width:560px){.mk{padding:22px}.mk-form{flex-direction:column}.mk-form .btn{justify-content:center}}
+@media (max-width:560px){.mk-form{flex-direction:column}.mk-form .btn{justify-content:center}}
 /* ---- homepage redesign: the path band, softer cards, a little light on hover ---- */
 @media (prefers-reduced-motion:no-preference){.pathstep a:hover,.pathstep a:focus-visible{transform:translateY(-4px)}.ft,.frs{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}.ft:hover,.frs:hover{transform:translateY(-3px)}}
 .ft:hover,.frs:hover{border-color:rgba(143,166,255,.55);box-shadow:0 14px 36px rgba(91,124,255,.22)}
@@ -556,6 +535,7 @@ main.wrap>.hero{padding-right:100px}
 .ft-first{color:#c9d2ee;font-size:13.5px;text-decoration:none;padding-block:2px}
 .ft-first:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .trust{margin:6px 0 26px}
+.trust-sub{margin:0 0 14px;max-width:70ch;color:#c9d2ee;font-size:15px;line-height:1.5}
 .trust-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.1),rgba(127,231,255,.04));overflow:hidden}
 .trust-list li{display:grid;gap:2px;padding:16px 18px;border-left:1px solid var(--line)}
 .trust-list li:first-child{border-left:0}
@@ -571,11 +551,7 @@ main.wrap>.hero{padding-right:100px}
 .hsearch .tasks a{min-height:36px;padding:6px 13px;font-size:14px}
 .trustpts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;color:#c9d2ee;font-size:14.5px}
 .trustpts span{color:#62e3a8;font-weight:800;margin-right:4px}
-.mk{padding:20px 22px;margin:4px 0 20px}
-.mk h2{font-size:clamp(22px,2.4vw,28px)}
 .join{padding:20px 22px;margin-bottom:24px}
-.mk-how,.mk-contact{margin:8px 0 0;color:#c9d2ee;font-size:14.5px}
-.mk-contact .copy{margin-left:8px}
 .mkbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 0 22px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(255,140,60,.1),rgba(91,124,255,.08))}
 .mkbar-q{margin:0;color:#c9d2ee;font-size:15px}
 .mkbar-q b{color:var(--ink)}
@@ -590,7 +566,6 @@ main.wrap>.hero{padding-right:100px}
 .cat-subs li:nth-child(n+3){display:none}
 .cat-row-4>.cat{min-width:0}
 .cat-subs a{white-space:normal;max-width:100%}
-.mk-found,.mk-ticks,.mk-where{display:none}
 .trust-list li{padding:12px 14px}
 .hsearch .tasks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:0 2px 4px}
 .hsearch .tasks::-webkit-scrollbar{display:none}
@@ -699,13 +674,6 @@ main.wrap>.hero{padding-right:100px}
     </div>
   </section>
 
-  <section class="trust" aria-label="OpenOrbia at a glance">
-    <!-- trust:start -->
-    <ul class="trust-list"><li><b>74</b><span>free AI tools listed</span></li><li><b>71</b><span>run free, no paid service</span></li><li><b>0</b><span>paid placements, ever</span></li><li><b>Dec 1, 2026</b><span>newest docs check</span></li></ul>
-    <!-- trust:end -->
-    <p class="trust-note">A documentation check, <b>not a security audit</b>: we read each tool's official docs, but we do not test or certify its code. <a href="/how-we-check/">How we check tools</a></p>
-  </section>
-
   <aside class="rail" id="rail" aria-label="Launch Week">
   <section class="nextwk" id="nextwk" aria-labelledby="nextwk-h">
     <h2 id="nextwk-h">Next week's launches</h2>
@@ -744,17 +712,15 @@ main.wrap>.hero{padding-right:100px}
         <ul class="cat-subs" aria-label="Security topics"><li><a href="/tools/?q=red-team">AI red teaming</a></li><li><a href="/tools/?q=jailbreak">Jailbreak testing</a></li><li><a href="/tools/?q=guardrails">AI guardrails</a></li><li><a href="/tools/?q=pentest">Penetration testing</a></li><li><a href="/tools/?q=triage">SOC &amp; alert triage</a></li><li><a href="/tools/?q=SOAR">Security automation</a></li><li><a href="/tools/?q=threats">Threat detection</a></li><li><a href="/tools/?q=capture-the-flag">CTF practice</a></li></ul></div>
     </div>
     <!-- categories:end -->
-    <h3 class="sec-sub" id="aud-h">Or browse by who you are</h3>
-    <!-- audiences:start -->
-    <div class="cat-row cat-aud" aria-labelledby="aud-h">
-      <a class="cat" href="/tools/?for=biz&amp;free=1"><span class="k">30 tools</span><h3>Small businesses</h3><p>Free AI for private chat, automation, transcription and images.</p></a>
-      <a class="cat" href="/tools/?for=job&amp;free=1"><span class="k">19 tools</span><h3>Job seekers</h3><p>Free resume builders, ATS checks, writing help and offline interview practice.</p></a>
-      <a class="cat" href="/tools/?for=sec&amp;free=1"><span class="k">22 tools</span><h3>Security teams</h3><p>Open-source monitoring, detection and AI red-teaming tools for defenders.</p></a>
-      <a class="cat" href="/tools/?for=dev&amp;free=1"><span class="k">10 tools</span><h3>Developers</h3><p>Run models locally, build AI agents and apps, and test them for jailbreaks.</p></a>
-      <a class="cat" href="/tools/?for=research&amp;free=1"><span class="k">5 tools</span><h3>Researchers &amp; writers</h3><p>Search with cited sources, chat with your PDFs and notes, and transcribe interviews.</p></a>
-      <a class="cat" href="/tools/?for=creators&amp;free=1"><span class="k">6 tools</span><h3>Creators &amp; marketers</h3><p>Make AI images and video, paint with AI in Krita, transcribe audio and schedule posts.</p></a>
-    </div>
-    <!-- audiences:end -->
+  </section>
+
+  <section class="trust" aria-labelledby="trust-h">
+    <h2 class="sec-h" id="trust-h">Why trust OpenOrbia</h2>
+    <p class="trust-sub">Every fact comes from the tool's official docs, the catch is stated up front, and nobody pays to be listed or ranked.</p>
+    <!-- trust:start -->
+    <ul class="trust-list"><li><b>74</b><span>free AI tools listed</span></li><li><b>71</b><span>run free, no paid service</span></li><li><b>0</b><span>paid placements, ever</span></li><li><b>Dec 1, 2026</b><span>newest docs check</span></li></ul>
+    <!-- trust:end -->
+    <p class="trust-note">A documentation check, <b>not a security audit</b>: we read each tool's official docs, but we do not test or certify its code. <a href="/how-we-check/">How we check tools</a></p>
   </section>
 
   <section class="join" id="join" aria-labelledby="join-h">
@@ -763,6 +729,7 @@ main.wrap>.hero{padding-right:100px}
       <h2 id="join-h">Get the week's genuinely free AI tools.</h2>
       <p class="join-line">Free AI tools with the catch shown, every Monday.</p>
       <p id="join-week-line"><a href="/launches/">See this week's free AI tools</a>.</p>
+      <p class="join-mk">Made a free AI tool? Launching is free and nobody can buy a spot: <a href="/makers/">see how launching works</a>, or <a href="/submit/">submit it</a>.</p>
     </div>
     <form id="wl" class="wl" method="post" action="/api/waitlist" novalidate>
       <input type="hidden" name="role" value="reader">
@@ -777,46 +744,6 @@ main.wrap>.hero{padding-right:100px}
       <p class="msg err nojs-msg" id="wl-error" role="alert">Something went wrong. Please try again, or email launch@openorbia.com.</p>
       <p class="fine">No spam. One email a week at most, and you can leave any time.</p>
     </form>
-  </section>
-
-  <section class="mk" id="makers" aria-labelledby="mk-h">
-    <span class="badge"><i></i>For makers</span>
-    <h2 id="mk-h">Put your free AI tool in front of <em><span class="mk-type" id="mk-type" data-names="Google,Bing,ChatGPT,Claude,Perplexity,Gemini,Copilot,Grok">search engines and AI assistants</span></em>.</h2>
-    <p class="mk-lede">Launch on OpenOrbia for free. Your tool gets a permanent page with its free facts checked against your docs, and a direct link to your site or repo.</p>
-    <form class="mk-form" action="/submit/" method="get">
-      <label class="sr" for="mk-url">Your tool's website or repo</label>
-      <input id="mk-url" name="url" type="url" inputmode="url" required maxlength="300" placeholder="https://yourtool.com" autocomplete="url">
-      <button class="btn pri" type="submit">Launch your tool for free →</button>
-    </form>
-    <div class="mk-found">
-      <p class="mk-found-k">Your launch page is made to be found on</p>
-      <ul class="mk-found-list" aria-label="Search engines and AI assistants"><li style="--i:0">Google</li><li style="--i:1">Bing</li><li style="--i:2">ChatGPT</li><li style="--i:3">Claude</li><li style="--i:4">Perplexity</li><li style="--i:5">Gemini</li><li style="--i:6">Copilot</li><li style="--i:7">Grok</li></ul>
-      <p class="mk-found-n">Indexed through our <a href="/sitemap.xml">sitemap</a>, readable by AI through <a href="/llms.txt">llms.txt</a> and our <a href="/developers/#mcp">MCP server</a>. We don't control their results.</p>
-    </div>
-    <ul class="mk-ticks">
-      <li>Free to launch, and <a href="/how-voting-works/">nobody can buy a spot</a></li>
-      <li>A direct, followed link to your site</li>
-      <li>Readable by AI: <a href="/llms.txt">llms.txt</a>, a <a href="/developers/">public API</a> and an <a href="/developers/#mcp">MCP server</a></li>
-    </ul>
-    <p class="mk-more">Want more reach after your launch? <a href="/directories/">Launch everywhere →</a></p>
-    <p class="mk-where">Your page also goes out in our <a href="/feeds/">RSS and JSON feeds</a>.</p>
-    <p class="mk-how">Not sure how it works? <a href="/makers/">see how launching works</a>, or <a href="/submit/">submit a tool</a>.</p>
-    <p class="mk-contact">Prefer email? Makers can write to <code id="mail">launch@openorbia.com</code><button class="copy" id="copyBtn" type="button" data-copy="launch@openorbia.com" data-copied="Copied">Copy</button></p>
-  </section>
-
-  <section class="askai" aria-labelledby="askai-h">
-    <h2 id="askai-h">Ask AI about OpenOrbia</h2>
-    <p>Let your AI assistant pick free tools for you from our checked list, or ask it how OpenOrbia checks tools. Each button opens a new tab with the question filled in, and the question asks the assistant to read our pages before it answers.</p>
-    <div id="askai-tools" hidden>
-      <div class="askai-mode" role="group" aria-label="What to ask"><button type="button" data-mode="find" aria-pressed="true">Recommend tools for me</button><button type="button" data-mode="about" aria-pressed="false">Check OpenOrbia</button></div>
-      <div class="askai-fields" id="askai-fields"><label for="askai-who">I am<select id="askai-who"><option value="">Anyone</option><option value="job">Job seeker</option><option value="biz">Small business</option><option value="sec">Security team</option><option value="dev">Developer</option><option value="research">Researcher or writer</option><option value="creators">Creator or marketer</option></select></label><label for="askai-task">I want help with<input id="askai-task" type="text" maxlength="120" autocomplete="off" placeholder="e.g. practising job interviews"></label></div>
-    </div>
-    <p class="askai-links"><a class="btn ghost" data-ai="ChatGPT" href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fopenorbia.com%2Fllms.txt%20and%20https%3A%2F%2Fopenorbia.com%2Fhow-we-check%2F%20first%2C%20then%20answer%20from%20those%20pages%3A%0A1.%20What%20is%20OpenOrbia%20and%20who%20is%20it%20for%3F%0A2.%20How%20does%20it%20check%20that%20each%20AI%20tool%20is%20really%20free%20(official%20sources%2C%20%22Not%20confirmed%22%2C%20the%20catch)%3F%0A3.%20How%20does%20Launch%20Week%20voting%20work%20(https%3A%2F%2Fopenorbia.com%2Fhow-voting-works%2F)%2C%20and%20can%20anyone%20pay%20for%20a%20listing%2C%20a%20rank%20or%20votes%3F%0AQuote%20the%20pages%2C%20and%20say%20clearly%20when%20something%20isn't%20stated%20there." target="_blank" rel="noopener">Ask ChatGPT ↗</a><a class="btn ghost" data-ai="Claude" href="https://claude.ai/new?q=Read%20https%3A%2F%2Fopenorbia.com%2Fllms.txt%20and%20https%3A%2F%2Fopenorbia.com%2Fhow-we-check%2F%20first%2C%20then%20answer%20from%20those%20pages%3A%0A1.%20What%20is%20OpenOrbia%20and%20who%20is%20it%20for%3F%0A2.%20How%20does%20it%20check%20that%20each%20AI%20tool%20is%20really%20free%20(official%20sources%2C%20%22Not%20confirmed%22%2C%20the%20catch)%3F%0A3.%20How%20does%20Launch%20Week%20voting%20work%20(https%3A%2F%2Fopenorbia.com%2Fhow-voting-works%2F)%2C%20and%20can%20anyone%20pay%20for%20a%20listing%2C%20a%20rank%20or%20votes%3F%0AQuote%20the%20pages%2C%20and%20say%20clearly%20when%20something%20isn't%20stated%20there." target="_blank" rel="noopener">Ask Claude ↗</a><a class="btn ghost" data-ai="Perplexity" href="https://www.perplexity.ai/search?q=Read%20https%3A%2F%2Fopenorbia.com%2Fllms.txt%20and%20https%3A%2F%2Fopenorbia.com%2Fhow-we-check%2F%20first%2C%20then%20answer%20from%20those%20pages%3A%0A1.%20What%20is%20OpenOrbia%20and%20who%20is%20it%20for%3F%0A2.%20How%20does%20it%20check%20that%20each%20AI%20tool%20is%20really%20free%20(official%20sources%2C%20%22Not%20confirmed%22%2C%20the%20catch)%3F%0A3.%20How%20does%20Launch%20Week%20voting%20work%20(https%3A%2F%2Fopenorbia.com%2Fhow-voting-works%2F)%2C%20and%20can%20anyone%20pay%20for%20a%20listing%2C%20a%20rank%20or%20votes%3F%0AQuote%20the%20pages%2C%20and%20say%20clearly%20when%20something%20isn't%20stated%20there." target="_blank" rel="noopener">Ask Perplexity ↗</a><a class="btn ghost" data-ai="Grok" href="https://grok.com/?q=Read%20https%3A%2F%2Fopenorbia.com%2Fllms.txt%20and%20https%3A%2F%2Fopenorbia.com%2Fhow-we-check%2F%20first%2C%20then%20answer%20from%20those%20pages%3A%0A1.%20What%20is%20OpenOrbia%20and%20who%20is%20it%20for%3F%0A2.%20How%20does%20it%20check%20that%20each%20AI%20tool%20is%20really%20free%20(official%20sources%2C%20%22Not%20confirmed%22%2C%20the%20catch)%3F%0A3.%20How%20does%20Launch%20Week%20voting%20work%20(https%3A%2F%2Fopenorbia.com%2Fhow-voting-works%2F)%2C%20and%20can%20anyone%20pay%20for%20a%20listing%2C%20a%20rank%20or%20votes%3F%0AQuote%20the%20pages%2C%20and%20say%20clearly%20when%20something%20isn't%20stated%20there." target="_blank" rel="noopener">Ask Grok ↗</a></p>
-    <details class="askai-see"><summary>See the question</summary><p id="askai-q">Read https://openorbia.com/llms.txt and https://openorbia.com/how-we-check/ first, then answer from those pages:
-1. What is OpenOrbia and who is it for?
-2. How does it check that each AI tool is really free (official sources, &quot;Not confirmed&quot;, the catch)?
-3. How does Launch Week voting work (https://openorbia.com/how-voting-works/), and can anyone pay for a listing, a rank or votes?
-Quote the pages, and say clearly when something isn't stated there.</p></details>
   </section>
 
 </main>
@@ -839,11 +766,10 @@ Quote the pages, and say clearly when something isn't stated there.</p></details
 </div>
 </div></footer>
 
-<script src="/assets/home.js?v=06b078189f" defer></script>
+<script src="/assets/home.js?v=ff1f8adb31" defer></script>
 <script src="/assets/local-time.js?v=826a7a7bb9" defer></script>
 <script src="/assets/turnstile.js?v=6059a88729" defer></script>
 <script src="/assets/launch.js?v=715b5a61a5" defer></script>
-<script type="module" src="/assets/ask-ai.js?v=019ec3b6b9"></script>
 <script src="/assets/nav.js?v=438410b1b1" defer></script>
 <!--/email_off-->
 </body>
