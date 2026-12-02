@@ -130,9 +130,9 @@ test('key dates come from lib/time.js: launch day, voting closes Sunday 11:59 PM
   assert.ok(!file('lib/launch-kit.js').includes('2026-11-'), 'no hard-coded dates');
 });
 
-test('the launch page links to its kit as "Maker kit"', () => {
+test('the launch page links to its kit as "For the maker: get your badge"', () => {
   const html = renderLaunch({ launch: { ...SAMPLE, votes: 0 }, now: AFTER });
-  assert.ok(html.includes('<a href="/launch/sample-business-tool/kit/">Maker kit</a>'));
+  assert.ok(html.includes('<a href="/launch/sample-business-tool/kit/">For the maker: get your badge</a>'));
 });
 
 test('the kit is not in the sitemap, and has its route and its own security-headers middleware', () => {

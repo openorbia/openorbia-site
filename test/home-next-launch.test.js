@@ -48,21 +48,14 @@ test('the floating orbit clock steps aside while the header pill is on screen', 
   assert.ok(script.includes('new IntersectionObserver'));
 });
 
-test('"Make your tool easier to find on" shows six self-hosted marks, named for screen readers, with no claim of partnership', () => {
-  const row = hero.match(/<a class="find-on" href="#makers">[\s\S]*?<\/a>/)?.[0];
-  assert.ok(row, 'the row is in the hero and links to the makers section, which explains how and says we do not control results');
-  assert.ok(row.includes('Make your tool easier to find on'));
-  const names = ['google', 'gemini', 'claude', 'chatgpt', 'perplexity', 'grok'];
-  assert.deepEqual([...row.matchAll(/<img src="([^"]+)"/g)].map(m => m[1]), names.map(n => `/assets/find-on/${n}.svg`));
-  for (const n of names) {
-    const svg = file(`public/assets/find-on/${n}.svg`);
-    assert.ok(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'), n);
-    assert.ok(!/<script|href=|xlink|https?:\/\/(?!www\.w3\.org\/2000\/svg)/i.test(svg), `${n}: no scripts or outside references`);
-  }
-  assert.ok(row.includes('aria-label="Google, Gemini, Claude, ChatGPT, Perplexity and Grok"'));
-  assert.ok(!/partner|official|endorse|featured|as seen/i.test(row));
+// Changed 2026-12-01 (website review): the makers' "Make your tool easier to find on" row left the visitors' hero; the makers section
+// below says the same ("Your launch page is made to be found on" with the same names), and its honest line stays
+test('the hero has no maker row; the makers section names where launch pages can be found, with no claim of partnership', () => {
+  assert.ok(!hero.includes('class="find-on"') && !hero.includes('Make your tool easier to find on'));
+  const mk = home.slice(home.indexOf('<section class="mk"'), home.indexOf('</section>', home.indexOf('<section class="mk"')));
+  assert.ok(mk.includes('Google') && mk.includes('ChatGPT') && mk.includes('Perplexity'));
+  assert.ok(!/partner|official|endorse|as seen/i.test(mk.replace(/officially|official docs/gi, '')));
   assert.ok(home.includes("We don't control their results."), 'the honest line in the makers section stays');
-  assert.ok(existsSync(new URL('../public/assets/find-on/google.svg', import.meta.url)));
 });
 
 // changed 2026-11-30 (founder): the sale code sits in a dashed box in the full-width sale bar, like the reference he gave
