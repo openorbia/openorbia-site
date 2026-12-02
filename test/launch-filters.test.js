@@ -59,8 +59,8 @@ test('the older #biz / #job / #sec links (they are in public posts) still work, 
 
 // ---- the filters ----
 
-test('Setup: every tool is in exactly one of No install / Desktop app / Self-host', () => {
-  assert.deepEqual(Object.values(SETUP_FILTERS), ['No install', 'Desktop app', 'Self-host']);
+test('Setup: every tool is in exactly one of No install / Desktop app / Self-hosted (the word the menus use)', () => {
+  assert.deepEqual(Object.values(SETUP_FILTERS), ['No install', 'Desktop app', 'Self-hosted']);
   assert.equal(setupKey({ setup: 'Browser, ready to use' }), 'browser');
   assert.equal(setupKey({ setup: 'Desktop app' }), 'desktop');
   assert.equal(setupKey({ setup: 'Install & self-host' }), 'selfhost');
