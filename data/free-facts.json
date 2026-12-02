@@ -1719,5 +1719,69 @@
     "confidence": "medium",
     "category": "sec",
     "lastChecked": "2026-11-30"
+  },
+  {
+    "repo": "web:uvstoolhub.com",
+    "name": "UVs Background Remover",
+    "freeTier": "Free, no account; JPG, PNG or WebP up to 20 MB and 12 MP",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (in your browser)",
+    "setup": "Browser, ready to use",
+    "catch": "The best-quality model is a ~192 MB first download; HEIC and AVIF need converting first; closed source",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "sources": [
+      "https://uvstoolhub.com/tools/background-remover/"
+    ],
+    "task": "Remove the background from a photo without uploading it anywhere",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "web:riffwise.app",
+    "name": "Riffwise",
+    "freeTier": "40 reply drafts a month, no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (AI provider not named)",
+    "setup": "Browser, ready to use",
+    "catch": "Needs a Riffwise account and desktop Chrome; the text you reply to is sent to its servers to write the draft",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, €5.99 a month, for 500 drafts a month"
+    },
+    "sources": [
+      "https://riffwise.app/"
+    ],
+    "task": "Draft a reply to a post on X, Threads or Bluesky in your own voice",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "web:excellent.so",
+    "name": "Excellent for Mac",
+    "freeTier": "Manual scans and findings history, no account; a year of agent logs kept",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Mac app for Apple silicon and macOS 14+ (a command-line version runs on Linux); blocking, background scans and alerts need Pro",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, $6 a month, for blocking, background scans and alerts"
+    },
+    "sources": [
+      "https://www.excellent.so/",
+      "https://www.excellent.so/pricing"
+    ],
+    "task": "Scan your AI coding agents' logs and get each risky action explained",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-01"
   }
 ]

@@ -6,14 +6,14 @@
 //                                                  os = 1 (open source only), local = 1 (works with local AI), q = search text
 // The older links ending in #biz / #job / #sec (they are in public posts) still work: a hash is read when there is no ?for=.
 
-import { FOR_OPTIONS, inAudience } from './tools.js?v=eefa86059d';
-import { needsPaidService } from './facts.js?v=2b8cc6864a';
+import { FOR_OPTIONS, inAudience } from './tools.js?v=aee70f3751';
+import { needsPaidService } from './facts.js?v=16f03c64e1';
 
 // The three ways to get started, in the words people use; the keys are what goes in the URL
 // The ways to order the list (sort= in the address): the default is the list's own order
 export const SORTS = { verified: 'Recently verified', new: 'Newest additions', az: 'A to Z' };
 
-export const SETUP_FILTERS = { browser: 'No install', desktop: 'Desktop app', selfhost: 'Self-host' };
+export const SETUP_FILTERS = { browser: 'No install', desktop: 'Desktop app', selfhost: 'Self-hosted' };   // 'Self-hosted' since 2026-12-01, the same word as the menus and /collection/self-hosted/
 const SETUP_KEY = { 'Browser, ready to use': 'browser', 'Desktop app': 'desktop', 'Install & self-host': 'selfhost' };
 // own keys only: "constructor" or "__proto__" in the data or in a URL must never match a table lookup
 const own = (table, key) => typeof key === 'string' && Object.hasOwn(table, key);

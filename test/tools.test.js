@@ -19,7 +19,7 @@ const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').repl
 
 test('there is one tool per Launch List row, each with its own URL-safe slug', () => {
   assert.equal(TOOLS.length, ROWS.length);
-  assert.equal(TOOLS.length, 71);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01
+  assert.equal(TOOLS.length, 74);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length);
   for (const t of TOOLS) assert.match(t.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, t.name);
   assert.equal(slugOf('Open WebUI'), 'open-webui');
@@ -37,7 +37,7 @@ test('every tool page has the full picture: name, description, category, license
     assert.ok(textOf(html).includes(CATEGORIES[t.category]), `${t.name}: category`);
     assert.ok(html.includes(`<span class="tg ${t.badge}">`) || html.includes('class="tg os"') || html.includes('class="tg fsh"'), `${t.name}: license badge`);
     assert.ok(textOf(html).includes(t.license), `${t.name}: license`);
-    assert.ok(html.includes(`href="${t.github}" data-tool="${t.slug}"`), `${t.name}: the tool link is the real repo address, marked for counting`);
+    assert.ok(html.includes(`href="${t.github || t.website}" data-tool="${t.slug}"`), `${t.name}: the tool link is the real repo address (or the website of a closed-source tool), marked for counting`);
     assert.ok(!html.includes('/go/'), `${t.name}: no /go/ links on the page`);
     assert.match(html, new RegExp(`<link rel="canonical" href="https://openorbia\\.com/tool/${t.slug}/">`), `${t.name}: canonical`);
     // the whole Free facts box
@@ -57,7 +57,8 @@ test('titles and descriptions are unique per page, in the "Is X free?" form, and
     const html = renderTool(t);
     const title = get(html, /<title>([^<]+)<\/title>/).replace(/&#39;/g, "'");
     const desc = get(html, /<meta name="description" content="([^"]+)"/).replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
-    assert.equal(title, `Is ${t.name} free? The catch and setup | OpenOrbia`);
+    assert.equal(title, toolTitle(t));   // "Is X free? The catch and setup", or "The catch" alone when the name is too long (2026-12-01)
+    assert.ok(title.startsWith(`Is ${t.name} free? The catch`));
     assert.ok(title.length <= 62, `${t.slug}: ${title.length} characters`);
     assert.equal(title, toolTitle(t));
     assert.ok(desc.length >= 60 && desc.length <= 160, `${t.name}: description length ${desc.length}`);
@@ -104,7 +105,7 @@ test('Alternatives follow the job, not the category: Jan suggests other local ch
   assert.equal(toolBySlug('twenty'), null);
   // changed 2026-12-01: Chime Scheduler (LinkedIn posts from your AI chat) joined, so Postiz now has one peer; a tool with no peer
   // still has none (Akii SEO is the only SEO tool)
-  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler'], 'the two social post schedulers suggest each other');
+  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler', 'riffwise'], 'the social posting tools suggest each other');
   assert.deepEqual(alternatives(toolBySlug('akii-seo')), [], 'a tool with no peer has no alternatives');
   assert.ok(alternatives(toolBySlug('grillkit')).every(a => TOPICS[a.slug].includes('interview')), 'interview tools suggest interview tools');
 });
@@ -138,7 +139,7 @@ test('/tool/<slug>/ answers 200 for a tool and a noindex 404 for anything else',
 test('every Launch List card name links to its tool page, and every link has a page', () => {
   const html = (file('public/launch-list/index.html') + file('public/assets/launch-list.js'));
   assert.ok(html.includes('<h2><a href="/tool/${slugOf(name)}/">${esc(name)}</a></h2>'));
-  assert.ok(html.includes(`import{ROWS as T,CATEGORIES as CAT,slugOf}from"${asset('tools.js').replace('/assets/', './')}"`));
+  assert.ok(html.includes(`import{ROWS as T,CATEGORIES as CAT,slugOf,isWebOnly,repoLabel,WEBSITES}from"${asset('tools.js').replace('/assets/', './')}"`));
   for (const row of ROWS) assert.ok(toolBySlug(slugOf(row[0])), `${row[0]} has a page`);
 });
 
@@ -175,10 +176,27 @@ test('launch page titles fit search results (about 60 characters, cut at a word)
   const l = { name: 'Agentic Security', tagline: 'Scan AI apps for jailbreaks and prompt injection', category: 'sec', launch_week: 1, license: 'Apache-2.0' };
   const t = launchTitle(l);
   assert.ok(t.length <= TITLE_MAX, t);
-  assert.ok(t.startsWith('Agentic Security: Scan AI apps for') && t.endsWith('…') && !/\s…$/.test(t), t);
+  // changed 2026-12-01: the brand stays, and the tagline is shortened at a word with no "…" and no dangling "for" or "with"
+  assert.equal(t, 'Agentic Security: Scan AI apps for jailbreaks | OpenOrbia');
+  assert.equal(launchTitle({ name: 'PyRIT', tagline: "Microsoft's open framework for red-teaming generative AI" }), "PyRIT: Microsoft's open framework | OpenOrbia");
   assert.equal(launchTitle({ name: 'Jan', tagline: 'Offline AI chat' }), 'Jan: Offline AI chat | OpenOrbia', 'short ones keep the brand');
   const d = launchDescription(l);
   assert.ok(d.length >= 50 && d.length <= 160, d);
   assert.ok(!d.includes('launching'), 'true before and after the week: no tense');
   assert.ok(d.includes('Scan AI apps for jailbreaks and prompt injection.') && d.includes('from OpenOrbia Launch Week 1') && d.includes('(Apache-2.0)'), d);
+});
+
+// Added 2026-12-01: tool pages carry a FAQPage answered only from the tool's own Free facts; an unconfirmed card is not answered
+test('tool pages have FAQ structured data built only from their own facts', async () => {
+  const { toolFaq, toolFaqJsonLd } = await import('../lib/tool-pages.js');
+  const ollama = toolFaq(toolBySlug('ollama'));
+  assert.deepEqual(ollama.map(([q]) => q), ['Is Ollama free?', 'Does Ollama need a credit card?', 'Does Ollama need a paid service?', 'Where does my data go with Ollama?']);
+  assert.ok(ollama[0][1].startsWith(toolBySlug('ollama').facts.freeTier) && ollama[0][1].includes(`The catch: ${toolBySlug('ollama').facts.catch}`));
+  assert.equal(ollama[2][1], 'No.');
+  assert.ok(!toolFaq(toolBySlug('reactive-resume')).some(([q]) => q.includes('credit card')), 'card not confirmed: not answered');
+  for (const t of TOOLS) {
+    const html = renderTool(t), ld = toolFaqJsonLd(t);
+    assert.ok(ld && ld['@type'] === 'FAQPage' && ld.mainEntity.length >= 2, t.slug);
+    assert.equal(html.split('<script type="application/ld+json">').length - 1, 2, `${t.slug}: breadcrumb and FAQ`);
+  }
 });

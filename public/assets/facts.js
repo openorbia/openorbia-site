@@ -75,7 +75,7 @@ export function cardRowsFull(facts) {
 // The rows, then the trust marks: "✓ Docs checked <date>" when the docs were checked, and "✓ Hands-on tested" only with testedBy
 // and testedOn. Both link to /how-we-check/.
 export function cardFactsHtml(facts, full = false) {
-  const rows = (full ? cardRowsFull(facts) : cardRows(facts)).map(([k, v]) => `<div class="cf-${k.toLowerCase()}"><dt>${k}</dt><dd>${escHtml(v)}</dd></div>`).join('');
+  const rows = (full ? cardRowsFull(facts) : cardRows(facts)).map(([k, v]) => `<div class="cf-${k.toLowerCase()}"><dt>${k}</dt><dd title="${escHtml(v)}">${escHtml(v)}</dd></div>`).join('');
   const checked = formatChecked(facts && facts.lastChecked);
   const marks = [
     checked ? `<a class="mark mark-docs" href="${HOW_WE_CHECK}"><span aria-hidden="true">✓</span> Docs checked ${checked}</a>` : '',

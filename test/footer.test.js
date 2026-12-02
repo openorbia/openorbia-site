@@ -23,15 +23,16 @@ test('the static pages carry exactly the shared footer, and the server-rendered 
   for (const [name, html] of Object.entries(server)) assert.equal(footerOf(html), footerHtml(new Date().getFullYear()), name);
 });
 
-test('the bottom bar has three parts: the copyright (no founder credit), Privacy / Security / Contact, and three icons', () => {
+test('the bottom bar has three parts: the copyright (no founder credit), Privacy / Terms / Refunds / Security / Contact, and three icons', () => {
   const html = footerHtml(2026);
   const left = html.match(/<div class="sf-l">(.*?)<\/div>/s)[1];
   // changed 2026-11-30: the founder asked for "Founded by Khaja Syed" to come out of the footer (it stays on the About page)
-  assert.equal(left, '<span>© 2026 OpenOrbia. All rights reserved.</span>');
+  assert.equal(left, '<span>© 2026 OpenOrbia. All rights reserved. No ads. No paid placement. No affiliate links.</span>');
   assert.ok(!html.includes('Khaja') && !html.includes('founder') && !/linkedin\.com\/in\//.test(html), 'no personal credit or profile in the footer');
   const middle = html.match(/<nav class="sf-m" aria-label="Footer">(.*?)<\/nav>/s)[1];
   const links = [...middle.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
-  assert.deepEqual(links, [['/privacy/', 'Privacy'], ['/security/', 'Security'], ['/contact/', 'Contact']]);
+  // Terms and Refunds added 2026-12-01: OpenOrbia sells a paid service on /directories/
+  assert.deepEqual(links, [['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/terms/#refunds', 'Refunds'], ['/security/', 'Security'], ['/contact/', 'Contact']]);
   // the links the OpenOrbia column already has are not repeated in the bottom bar
   for (const dup of ['/how-we-check/', '/how-voting-works/', '/makers/', '/request/']) assert.ok(!middle.includes(dup), dup);
   const right = html.match(/<div class="sf-r">(.*?)<\/div>/s)[1];
@@ -103,7 +104,7 @@ test('every category in the footer is a Launch List search that finds tools that
 test('every other link in the footer site map goes to a real page, and the contact email is in it', async () => {
   const { existsSync } = await import('node:fs');
   const { CONTACT_EMAIL } = await import('../lib/footer.js');
-  const pages = { '/launch-list/': 'public/launch-list/index.html', '/launches/': 'functions/launches/index.js', '/makers/': 'functions/makers/index.js', '/faq/': 'functions/faq/index.js',
+  const pages = { '/collection/small-businesses/': 'functions/collection/[slug].js', '/collection/job-seekers/': 'functions/collection/[slug].js', '/collection/security-teams/': 'functions/collection/[slug].js', '/collection/developers/': 'functions/collection/[slug].js', '/collection/researchers-and-writers/': 'functions/collection/[slug].js', '/collection/creators-and-marketers/': 'functions/collection/[slug].js', '/collection/no-install/': 'functions/collection/[slug].js', '/collection/desktop-apps/': 'functions/collection/[slug].js', '/collection/local-ai/': 'functions/collection/[slug].js', '/launch-list/': 'public/launch-list/index.html', '/launches/': 'functions/launches/index.js', '/makers/': 'functions/makers/index.js', '/faq/': 'functions/faq/index.js',
     '/submit/': 'functions/submit/index.js', '/request/': 'functions/request/index.js', '/how-we-check/': 'functions/how-we-check/index.js', '/how-voting-works/': 'functions/how-voting-works/index.js', '/contact/': 'functions/contact/index.js',
     '/collection/self-hosted/': 'functions/collection/[slug].js', '/free-ai-apis/': 'functions/free-ai-apis/index.js', '/compare/': 'functions/compare/index.js', '/feeds/': 'functions/feeds/index.js', '/tools/utm-builder/': 'functions/tools/utm-builder/index.js', '/developers/': 'functions/developers/index.js', '/will-it-run/': 'functions/will-it-run/index.js', '/wanted/': 'functions/wanted/index.js', '/embed/': 'functions/embed/index.js', '/stats/': 'functions/stats/index.js', '/verified-free/': 'functions/verified-free/index.js', '/free-ai-index/': 'functions/free-ai-index/index.js', '/directories/': 'functions/directories/index.js', '/about/': 'functions/about/index.js', '/categories/': 'functions/categories/index.js',
     '/hall-of-fame/': 'functions/hall-of-fame/index.js', '/category/productivity/': 'functions/category/[slug].js', '/category/automation-and-ai/': 'functions/category/[slug].js',
@@ -131,7 +132,7 @@ test('the footer is compact: one row of popular pages is always shown, and the f
   const html = footerHtml(2026);
   const quick = html.match(/<nav class="sf-quick" aria-label="Popular pages">(.*?)<\/nav>/s)[1];
   const links = [...quick.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => m[1]);
-  assert.deepEqual(links, ['/category/productivity/', '/category/automation-and-ai/', '/category/careers/', '/category/security/', '/compare/', '/launches/', '/makers/', '/faq/']);
+  assert.deepEqual(links, ['/category/productivity/', '/category/automation-and-ai/', '/category/careers/', '/category/security/', '/compare/', '/launches/', '/makers/', '/about/', '/faq/', '/#join']);
   assert.match(html, /<details class="sf-more"><summary>All site links<\/summary>\s*<nav class="sf-map"/, 'the site map is inside the fold');
   assert.ok(!html.includes('<details class="sf-more" open'), 'closed until opened');
   assert.match(FOOTER_CSS, /\.sf-quick\{display:flex;flex-wrap:wrap/);

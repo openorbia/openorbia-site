@@ -1803,7 +1803,8 @@
         "what": "Paid Claude Code plan or Anthropic API"
       },
       "lastChecked": "2026-11-30",
-      "duplicateNote": "Added to the Launch List on 2026-12-01 after its Launch Week 2 launch, so it stays listed after its week."
+      "duplicateNote": "Added to the Launch List on 2026-12-01 after its Launch Week 2 launch, so it stays listed after its week.",
+      "cardRequired": "yes"
     },
     {
       "slug": "resume-claim-guard",
@@ -1896,7 +1897,8 @@
       "paidDeps": {
         "level": "none",
         "what": "None"
-      }
+      },
+      "duplicateNote": "Added to the Launch List on 2026-12-01 after its Launch Week 2 launch, so it stays listed after its week."
     },
     {
       "video_url": null,
@@ -2001,7 +2003,8 @@
       "paidDeps": {
         "level": "optional",
         "what": "Pro, $6 a month, for protection, background scans and alerts"
-      }
+      },
+      "duplicateNote": "Added to the Launch List on 2026-12-01 after its Launch Week 2 launch, so it stays listed after its week."
     },
     {
       "video_url": null,
@@ -2051,7 +2054,8 @@
       "paidDeps": {
         "level": "none",
         "what": "None"
-      }
+      },
+      "duplicateNote": "Added to the Launch List on 2026-12-01 after its Launch Week 2 launch, so it stays listed after its week."
     },
     {
       "video_url": null,
@@ -2152,7 +2156,8 @@
         "level": "none",
         "what": "None"
       },
-      "duplicateNote": "Added to the Launch List on 2026-12-01 after its Launch Week 2 launch, so it stays listed after its week."
+      "duplicateNote": "Added to the Launch List on 2026-12-01 after its Launch Week 2 launch, so it stays listed after its week.",
+      "cardRequired": "no"
     },
     {
       "video_url": null,

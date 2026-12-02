@@ -23,7 +23,7 @@ test('a card shows three rows, Free, Card and Catch, and says "Not confirmed" fo
   assert.deepEqual(cardRows({ cardRequired: 'yes' }).map(r => r[1]), ['Not confirmed', 'Yes', 'Not confirmed']);
   assert.deepEqual(cardRows({ cardRequired: 'unknown' })[1], ['Card', 'Not confirmed']);
   assert.deepEqual(cardRows(null).map(r => r[1]), ['Not confirmed', 'Not confirmed', 'Not confirmed']);
-  assert.ok(cardFactsHtml({ freeTier: '<b>&"\'' }).includes('<dd>&lt;b&gt;&amp;&quot;&#39;</dd>'), 'escaped');
+  assert.ok(cardFactsHtml({ freeTier: '<b>&"\'' }).includes('<dd title="&lt;b&gt;&amp;&quot;&#39;">&lt;b&gt;&amp;&quot;&#39;</dd>'), 'escaped, in the text and in the hover title');
 });
 
 test('"Docs checked <date>" when the docs were checked, "Hands-on tested" only with testedBy and testedOn, both to /how-we-check/', () => {

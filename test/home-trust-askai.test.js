@@ -46,7 +46,7 @@ test('in another zone: the next opening (Mon 12:00 AM Central) and closing (Sun 
   const { el } = runLocal({ mine: 'Asia/Kolkata', now: WED });
   assert.equal(el.hidden, false);
   // Mon Nov 30 06:00 UTC and Mon Nov 30 05:59 UTC, read in India (UTC+5:30)
-  assert.equal(el.textContent, 'In your time zone: the next launches open Monday, 11:30 AM GMT+5:30, and voting closes Monday, 11:29 AM GMT+5:30.');
+  assert.equal(el.textContent, 'In your time zone: this week’s voting closes Monday, 11:29 AM GMT+5:30, and the next launches open one minute later.');
 });
 
 test('on the launch clock already: the line stays hidden (the Central times above say it)', () => {
@@ -59,9 +59,9 @@ test('never names a time that has passed: just after Monday 12:00 AM Central it 
   const justOpened = Date.parse('2026-11-30T06:30:00Z');   // Mon 12:30 AM Central
   const { el, formatted } = runLocal({ mine: 'Europe/London', now: justOpened });
   assert.equal(el.hidden, false);
-  assert.equal(formatted.length, 2);
+  assert.equal(formatted.length, 1);   // only the closing time; the next launches open "one minute later" (2026-12-01)
   for (const ms of formatted) assert.ok(ms > justOpened, new Date(ms).toISOString());
-  assert.deepEqual(formatted.map(ms => new Date(ms).toISOString()), ['2026-12-07T06:00:00.000Z', '2026-12-07T05:59:00.000Z']);
+  assert.deepEqual(formatted.map(ms => new Date(ms).toISOString()), ['2026-12-07T05:59:00.000Z']);
 });
 
 test('Ask AI: four assistants, each a new tab with the same question about openorbia.com filled in', () => {

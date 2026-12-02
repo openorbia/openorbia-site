@@ -106,9 +106,9 @@ test('Hall of Fame medals follow the shared rank: gold, silver, bronze, a tie ke
     .map(m => [m[4], [m[1], m[2], m[3], Boolean(m[5])]]));
   const gold = 'res-rank medal medal-gold', silver = 'res-rank medal medal-silver', bronze = 'res-rank medal medal-bronze';
   assert.deepEqual(rows, {
-    h: [gold, 'Rank 1', '1', true], i: [silver, 'Rank 2', '2', false], j: [bronze, 'Tied for rank 3', '=3', false], k: [bronze, 'Tied for rank 3', '=3', false],
-    a: [gold, 'Rank 1', '1', true], b: [silver, 'Tied for rank 2', '=2', false], c: [silver, 'Tied for rank 2', '=2', false],
-    e: [gold, 'Rank 1', '1', true], f: [silver, 'Tied for rank 2', '=2', false], g: [silver, 'Tied for rank 2', '=2', false],
+    h: [gold, 'Rank 1', '1', true], i: [silver, 'Rank 2', '2', false], j: [bronze, 'Tied for rank 3', '3 (tie)', false], k: [bronze, 'Tied for rank 3', '3 (tie)', false],
+    a: [gold, 'Rank 1', '1', true], b: [silver, 'Tied for rank 2', '2 (tie)', false], c: [silver, 'Tied for rank 2', '2 (tie)', false],
+    e: [gold, 'Rank 1', '1', true], f: [silver, 'Tied for rank 2', '2 (tie)', false], g: [silver, 'Tied for rank 2', '2 (tie)', false],
   });
   assert.equal(medalClass(4), 'res-rank', 'below 3rd: unchanged');
 });

@@ -28,7 +28,8 @@ test('the self-hosted page: 200, canonical, breadcrumb and ItemList JSON-LD, a l
   for (const t of collectionTools(selfHosted)) assert.ok(html.includes(`href="/tool/${t.slug}/"`), t.slug);
   assert.match(html, /<title>[^<]{20,65}<\/title>/);
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/collection/self-hosted/</loc>'));
-  assert.deepEqual(COLLECTION_PATHS, ['/collection/self-hosted/']);
+  // the setup and audience pages joined on 2026-12-01 (website review, item 7)
+  assert.deepEqual(COLLECTION_PATHS, ['/collection/self-hosted/', '/collection/no-install/', '/collection/desktop-apps/', '/collection/local-ai/', '/collection/small-businesses/', '/collection/job-seekers/', '/collection/security-teams/', '/collection/developers/', '/collection/researchers-and-writers/', '/collection/creators-and-marketers/']);
   assert.equal(collectionResponse({ params: { slug: 'nope' } }).status, 404);
   const r = canonicalRedirect(new Request('https://openorbia.com/collection/self-hosted'));
   assert.equal(r.status, 301);
@@ -55,4 +56,22 @@ test('the free AI APIs page: 200, canonical, says Not confirmed where the source
   assert.ok(html.includes('href="/tool/ollama/"') && html.includes('href="/collection/self-hosted/"'));
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/free-ai-apis/</loc>'));
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/free-ai-apis')).headers.get('location'), '/free-ai-apis/');
+});
+
+// Added 2026-12-01: every setup and audience page answers 200, fits search results, lists only tools that match it, and is in the sitemap
+test('the setup and audience pages: 200, a title and description that fit search results, only matching tools, all in the sitemap', async () => {
+  const { sitemapXml } = await import('../lib/seo.js');
+  const map = sitemapXml();
+  for (const c of COLLECTIONS) {
+    const res = collectionResponse({ params: { slug: c.slug } });
+    assert.equal(res.status, 200, c.slug);
+    const html = await res.text();
+    assert.ok(c.title.length <= 60 && c.description.length < 160, c.slug);
+    const tools = collectionTools(c);
+    assert.ok(tools.length > 0 && tools.every(c.match), c.slug);
+    for (const t of tools) assert.ok(html.includes(`/tool/${t.slug}/`), `${c.slug}: ${t.slug}`);
+    assert.ok(map.includes(`https://openorbia.com/collection/${c.slug}/`), `${c.slug} in the sitemap`);
+    assert.equal(html.includes('Self-hosted AI, briefly'), c.slug === 'self-hosted', `${c.slug}: the self-hosted questions only on that page`);
+    for (const o of COLLECTIONS) if (o !== c) assert.ok(html.includes(`<a href="/collection/${o.slug}/">`), `${c.slug} links to ${o.slug}`);
+  }
 });

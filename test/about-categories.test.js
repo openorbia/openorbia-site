@@ -11,6 +11,7 @@ import { canonicalRedirect } from '../lib/security-headers.js';
 import { headerHtml } from '../lib/header.js';
 import { footerHtml } from '../lib/footer.js';
 import { MARK } from '../lib/layout.js';
+const AUD = { biz: '/collection/small-businesses/', job: '/collection/job-seekers/', sec: '/collection/security-teams/', dev: '/collection/developers/', research: '/collection/researchers-and-writers/', creators: '/collection/creators-and-marketers/' };   // the audience pages the menus link to (2026-12-01)
 
 const route = p => existsSync(new URL(`../functions/${p}/index.js`, import.meta.url)) && existsSync(new URL(`../functions/${p}/_middleware.js`, import.meta.url));
 
@@ -34,8 +35,8 @@ test('/categories/: every category page with its topics, every audience and the 
   const html = await res.text();
   assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/categories/">'));
   for (const c of MAIN_CATEGORIES) assert.ok(html.includes(`href="${categoryHref(c)}"`), c.key);
-  for (const key of Object.keys(FOR_OPTIONS)) assert.ok(html.includes(`href="/launch-list/?for=${key}"`), key);
-  for (const href of ['/launch-list/?setup=browser', '/launch-list/?setup=desktop', '/collection/self-hosted/', '/free-ai-apis/']) assert.ok(html.includes(`href="${href}"`), href);
+  for (const key of Object.keys(FOR_OPTIONS)) assert.ok(html.includes(`href="${AUD[key]}"`), key);
+  for (const href of ['/collection/no-install/', '/collection/desktop-apps/', '/collection/self-hosted/', '/free-ai-apis/']) assert.ok(html.includes(`href="${href}"`), href);
   assert.ok(!html.includes('href="/categories/"><b>'), 'the page does not list itself');
   assert.match(html, / · \d+ tools?\./);
   assert.ok(html.includes('"ItemList"'));
