@@ -481,6 +481,48 @@
      "name": "Riffwise"
     },
     {
+     "slug": "resume-claim-guard",
+     "name": "Resume Claim Guard"
+    },
+    {
+     "slug": "hol-guard",
+     "name": "HOL Guard"
+    },
+    {
+     "slug": "excellent-for-mac",
+     "name": "Excellent for Mac"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 61,
+    "audiences": {
+     "biz": 27,
+     "job": 16,
+     "sec": 18
+    },
+    "card": {
+     "no": 57,
+     "yes": 2,
+     "notConfirmed": 2
+    },
+    "paidService": {
+     "none": 17,
+     "optional": 41,
+     "required": 3,
+     "notStated": 0
+    },
+    "localAI": 45,
+    "openSource": 52,
+    "checkedWithin3Months": 61
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "added": [
+    {
      "slug": "anarlog",
      "name": "Anarlog"
     },
@@ -495,10 +537,6 @@
     {
      "slug": "onyx",
      "name": "Onyx"
-    },
-    {
-     "slug": "resume-claim-guard",
-     "name": "Resume Claim Guard"
     },
     {
      "slug": "dossier",
@@ -519,14 +557,6 @@
     {
      "slug": "local-ai-interviewer",
      "name": "Local AI Interviewer"
-    },
-    {
-     "slug": "hol-guard",
-     "name": "HOL Guard"
-    },
-    {
-     "slug": "excellent-for-mac",
-     "name": "Excellent for Mac"
     },
     {
      "slug": "metis",
