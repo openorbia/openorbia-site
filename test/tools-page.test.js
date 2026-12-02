@@ -53,3 +53,12 @@ test('pricing and category filters: every tool has one status, the statuses add 
   assert.ok(sec.length > 0 && secFree.every(s => sec.includes(s)) && secFree.length <= sec.length);
   assert.equal(cards(renderToolsPage('?pricing=nonsense')).length, TOOLS.length, 'an unknown value is ignored');
 });
+
+// Added 2026-12-02 (site audit): finished Launch Weeks' results pages are in the sitemap, and long comparison titles fit 60 characters
+test('the sitemap lists finished weeks\' results pages, and every comparison title fits search results', async () => {
+  const { sitemapXml } = await import('../lib/seo.js');
+  assert.ok(sitemapXml([], [1, 2]).includes('<loc>https://openorbia.com/launches/week-1/results/</loc>'));
+  assert.ok(!sitemapXml([], []).includes('/results/'), 'no results page before a week has closed');
+  const { COMPARISONS, compareTitle } = await import('../lib/compare.js');
+  for (const c of COMPARISONS) assert.ok(compareTitle(c).length <= 60, compareTitle(c));
+});
