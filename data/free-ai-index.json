@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "48ff39f6",
+ "toolsHash": "7dfa2a40",
  "entries": [
   {
    "date": "2026-10-30",
@@ -481,8 +481,44 @@
      "name": "Riffwise"
     },
     {
+     "slug": "anarlog",
+     "name": "Anarlog"
+    },
+    {
+     "slug": "thunderai",
+     "name": "ThunderAI"
+    },
+    {
+     "slug": "local-deep-research",
+     "name": "Local Deep Research"
+    },
+    {
+     "slug": "onyx",
+     "name": "Onyx"
+    },
+    {
      "slug": "resume-claim-guard",
      "name": "Resume Claim Guard"
+    },
+    {
+     "slug": "dossier",
+     "name": "Dossier"
+    },
+    {
+     "slug": "stellenpilot",
+     "name": "Stellenpilot"
+    },
+    {
+     "slug": "resumeforge",
+     "name": "ResumeForge"
+    },
+    {
+     "slug": "applypack",
+     "name": "ApplyPack"
+    },
+    {
+     "slug": "local-ai-interviewer",
+     "name": "Local AI Interviewer"
     },
     {
      "slug": "hol-guard",
@@ -491,32 +527,48 @@
     {
      "slug": "excellent-for-mac",
      "name": "Excellent for Mac"
+    },
+    {
+     "slug": "metis",
+     "name": "Metis"
+    },
+    {
+     "slug": "cisco-mcp-scanner",
+     "name": "Cisco MCP Scanner"
+    },
+    {
+     "slug": "spikee",
+     "name": "Spikee"
+    },
+    {
+     "slug": "augustus",
+     "name": "Augustus"
     }
    ],
    "removed": [],
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 61,
+    "tools": 74,
     "audiences": {
-     "biz": 27,
-     "job": 16,
-     "sec": 18
+     "biz": 31,
+     "job": 21,
+     "sec": 22
     },
     "card": {
-     "no": 57,
+     "no": 70,
      "yes": 2,
      "notConfirmed": 2
     },
     "paidService": {
-     "none": 17,
-     "optional": 41,
+     "none": 23,
+     "optional": 48,
      "required": 3,
      "notStated": 0
     },
-    "localAI": 45,
-    "openSource": 52,
-    "checkedWithin3Months": 61
+    "localAI": 58,
+    "openSource": 65,
+    "checkedWithin3Months": 74
    }
   }
  ]

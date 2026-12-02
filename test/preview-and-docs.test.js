@@ -55,9 +55,10 @@ test('HexStrike AI: the new catch and paid dependencies, confidence medium, and 
 });
 
 test('only HexStrike AI (by the data), the founder own tool and a tool whose card is Not confirmed (Reactive Resume) are kept off the homepage, and anything that picks featured tools must use canFeature', () => {
-  assert.deepEqual(data.filter(e => e.featureOnHomepage === false).map(e => e.name), ['HexStrike AI']);
-  assert.deepEqual(TOOLS.filter(t => !canFeature(t)).map(t => t.name).sort(), ['HexStrike AI', 'Orkas', 'Reactive Resume', 'SOC Range']);
-  assert.equal(featuredCandidates().length, TOOLS.length - 4);   // HexStrike AI, SOC Range, Reactive Resume and Orkas (card Not confirmed)
+  // HexStrike AI, and the 13 Launch Week 3 additions until they have been through a launch (2026-12-01)
+  assert.deepEqual(data.filter(e => e.featureOnHomepage === false).map(e => e.name), ['HexStrike AI', 'Anarlog', 'ThunderAI', 'Local Deep Research', 'Onyx', 'Dossier', 'Stellenpilot', 'ResumeForge', 'ApplyPack', 'Local AI Interviewer', 'Metis', 'Cisco MCP Scanner', 'Spikee', 'Augustus']);
+  assert.deepEqual(TOOLS.filter(t => !canFeature(t)).map(t => t.name).sort(), ['Anarlog', 'ApplyPack', 'Augustus', 'Cisco MCP Scanner', 'Dossier', 'HexStrike AI', 'Local AI Interviewer', 'Local Deep Research', 'Metis', 'Onyx', 'Orkas', 'Reactive Resume', 'ResumeForge', 'SOC Range', 'Spikee', 'Stellenpilot', 'ThunderAI']);   // + the 13 Launch Week 3 additions (featureOnHomepage: false until launched, 2026-12-01)
+  assert.equal(featuredCandidates().length, TOOLS.length - 17);   // HexStrike AI, SOC Range, Reactive Resume, Orkas (card Not confirmed) and the 13 Launch Week 3 additions
   assert.ok(!featuredCandidates().some(t => t.slug === 'hexstrike-ai'));
   assert.ok(file('public/assets/tools.js').includes('export const canFeature'));
 });
@@ -84,7 +85,7 @@ test('docs-only pass: claims no official page states are gone from the catches a
 });
 
 test('docs-only pass: every row still has valid, sourced facts that match the data file', () => {
-  assert.equal(data.length, 61);   // 3 tools added 2026-11-19; 4 creator tools added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01
+  assert.equal(data.length, 74);   // 3 tools added 2026-11-19; 4 creator tools added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01
   for (const e of data) {
     assert.ok(e.sources.length >= 1 && e.sources.length <= 3 && e.sources.every(u => u.startsWith('https://')), `${e.name}: sources`);
     assert.ok(e.freeTier.length <= 80 && e.catch.length <= CATCH_MAX, `${e.name}: lengths`);

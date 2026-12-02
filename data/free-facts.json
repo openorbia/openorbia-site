@@ -1270,6 +1270,306 @@
     "lastChecked": "2026-11-29"
   },
   {
+    "repo": "fastrepl/anarlog",
+    "name": "Anarlog",
+    "freeTier": "Free desktop app (MIT community edition); hosted AI and sync are optional",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+    "setup": "Desktop app",
+    "catch": "On-device transcription needs an Apple Silicon Mac; summaries and chat need a local model server or an AI provider you set up",
+    "paidDeps": {
+      "level": "none",
+      "what": "None; summaries can use free local Ollama, your own API key, or optional hosted AI"
+    },
+    "sources": [
+      "https://github.com/fastrepl/anarlog#readme",
+      "https://docs.anarlog.so/models-and-providers"
+    ],
+    "task": "Record meetings, get transcripts and summarize action items with local AI",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "micz/ThunderAI",
+    "name": "ThunderAI",
+    "freeTier": "Free Thunderbird add-on (GPL-3.0); no API key needed with local Ollama",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+    "setup": "Desktop app",
+    "catch": "Email text goes to the AI provider you pick; Ollama needs OLLAMA_ORIGINS set; calendar and task actions need the ThunderAI Sparks add-on",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local); OpenAI, Gemini or Claude APIs need your own key"
+    },
+    "sources": [
+      "https://github.com/micz/ThunderAI#readme",
+      "https://addons.thunderbird.net/thunderbird/addon/thunderai/",
+      "https://micz.it/thunderbird-addon-thunderai/ollama-cors-information/"
+    ],
+    "task": "Draft replies to customer emails and summarize long threads with local AI",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "LearningCircuit/local-deep-research",
+    "name": "Local Deep Research",
+    "freeTier": "Free and open source when self-hosted (MIT); no search API key needed",
+    "cardRequired": "no",
+    "dataLocation": "Your server (search queries go to web search engines)",
+    "setup": "Install & self-host",
+    "catch": "Search queries go to internet search engines via SearXNG; needs a reasonably large local model; port 5000 is reachable on your network unless restricted",
+    "paidDeps": {
+      "level": "none",
+      "what": "None; local models via Ollama and the bundled SearXNG have no API costs"
+    },
+    "sources": [
+      "https://github.com/LearningCircuit/local-deep-research#readme"
+    ],
+    "task": "Research a question and get a written report using local AI and web search",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "onyx-dot-app/onyx",
+    "name": "Onyx",
+    "freeTier": "Free self-hosted Community Edition (MIT core); Enterprise features are paid",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Standard needs 4 vCPU, 10 GB RAM, 32 GB disk (Lite can't index documents); Enterprise features are paid; ports 80 and 3000 are reachable on your network",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama, vLLM or LiteLLM (free, self-hosted) or your own AI key; Enterprise is paid"
+    },
+    "sources": [
+      "https://github.com/onyx-dot-app/onyx#readme",
+      "https://github.com/onyx-dot-app/onyx/blob/main/LICENSE",
+      "https://docs.onyx.app/deployment/getting_started/resourcing"
+    ],
+    "task": "Ask questions about your company documents with self-hosted AI chat and agents",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "AienTech/dossier",
+    "name": "Dossier",
+    "freeTier": "Free and self-hosted (AGPL-3.0); no plans or tiers",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+    "setup": "Install & self-host",
+    "catch": "Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives what it writes from",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama or LM Studio (free, local), or your own OpenAI-compatible/Anthropic/Mistral key"
+    },
+    "sources": [
+      "https://github.com/AienTech/dossier#readme",
+      "https://github.com/AienTech/dossier/wiki/Choosing-an-AI-provider",
+      "https://github.com/AienTech/dossier/wiki/Privacy"
+    ],
+    "task": "Draft a tailored resume and cover letter for each job and track applications",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "srvskr1/stellenpilot",
+    "name": "Stellenpilot",
+    "freeTier": "Free and local (MIT), no account; built-in local AI model",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+    "setup": "Install & self-host",
+    "catch": "German job sources only, and LinkedIn is not included; some sources (Adzuna, TheirStack) need a free key",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (built-in local model); Claude or OpenAI keys are optional"
+    },
+    "sources": [
+      "https://github.com/srvskr1/stellenpilot#readme",
+      "https://github.com/srvskr1/stellenpilot/blob/main/docs/ai.md",
+      "https://github.com/srvskr1/stellenpilot/blob/main/docs/privacy.md"
+    ],
+    "task": "Find jobs in Germany and get a tailored CV and cover letter for the top match",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "magicapple123/ResumeForge",
+    "name": "ResumeForge",
+    "freeTier": "Free app (Apache-2.0), no account; matching and exports need no AI model",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+    "setup": "Desktop app",
+    "catch": "Installers are unsigned and not notarized; Chinese-first project with an English README; AI generation needs a model",
+    "paidDeps": {
+      "level": "none",
+      "what": "None; generation uses Ollama or LM Studio (free, local) or your own hosted key"
+    },
+    "sources": [
+      "https://github.com/magicapple123/ResumeForge#readme",
+      "https://github.com/magicapple123/ResumeForge#starting-the-app"
+    ],
+    "task": "Tailor your resume to a job and practice mock interviews on your own computer",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "applypack/applypack",
+    "name": "ApplyPack",
+    "freeTier": "Free (MIT); no accounts, no subscription, no telemetry",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+    "setup": "Install & self-host",
+    "catch": "By default a local model only scores postings; letters go to another engine unless Ollama is the only one or you tick it under “Used for”",
+    "paidDeps": {
+      "level": "none",
+      "what": "None: local Ollama or Gemini CLI free tier ($0); paid AI keys are optional"
+    },
+    "sources": [
+      "https://github.com/applypack/applypack#readme",
+      "https://github.com/applypack/applypack/blob/main/docs/ai-engines.md"
+    ],
+    "task": "Find live job postings, score your resume and draft cover letters",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "Yuvakunaal/local-ai-interviewer",
+    "name": "Local AI Interviewer",
+    "freeTier": "Free (MIT), no account and no API key; runs on local Ollama",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (Groq only if you switch it on)",
+    "setup": "Install & self-host",
+    "catch": "Young project (created Nov 2026, one maintainer); tech roles only; needs Chrome or Edge and about 8 GB RAM for the model",
+    "paidDeps": {
+      "level": "none",
+      "what": "None; Ollama with qwen3.5:4b runs locally (a free Groq key is optional)"
+    },
+    "sources": [
+      "https://github.com/Yuvakunaal/local-ai-interviewer#readme",
+      "https://github.com/Yuvakunaal/local-ai-interviewer#quick-start"
+    ],
+    "task": "Practice a mock interview for a tech role and get a scored report",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "arm/metis",
+    "name": "Metis",
+    "freeTier": "Free & open source (Apache-2.0); local models via Ollama need no paid API",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (code chunks go to a cloud AI if you use one)",
+    "setup": "Install & self-host",
+    "catch": "Needs Python with uv. OpenAI is the default LLM; free local use needs Ollama with a chat and an embedding model, such as llama3.1:8b",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or a cloud provider such as OpenAI (the default) with your key"
+    },
+    "sources": [
+      "https://github.com/arm/metis#features",
+      "https://github.com/arm/metis#2-set-up-llm-provider",
+      "https://github.com/arm/metis/blob/main/docs/providers/ollama.md"
+    ],
+    "task": "Review your own codebase for security issues with AI, using a local model",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "cisco-ai-defense/mcp-scanner",
+    "name": "Cisco MCP Scanner",
+    "freeTier": "Free & open source CLI (Apache-2.0); YARA scanning needs no API key",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (LLM analyzer sends text to the endpoint you set)",
+    "setup": "Install & self-host",
+    "catch": "Needs Python 3.13 via uv. The optional LLM analyzer sends tool, prompt and resource text to the endpoint you set; VirusTotal upload is off by default",
+    "paidDeps": {
+      "level": "optional",
+      "what": "None for YARA scans; Cisco AI Defense, cloud LLM and VirusTotal keys are optional"
+    },
+    "sources": [
+      "https://github.com/cisco-ai-defense/mcp-scanner#prerequisites"
+    ],
+    "task": "Scan the MCP servers on your computer for malicious or poisoned tools",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "ReversecLabs/spikee",
+    "name": "Spikee",
+    "freeTier": "Free & open source (Apache-2.0); basic judges run locally with no LLM",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (prompts go to the target you set)",
+    "setup": "Install & self-host",
+    "catch": "For systems you are authorized to test. You write a custom target module for your own app; LLM judges send responses to the provider you pick",
+    "paidDeps": {
+      "level": "optional",
+      "what": "None with local Ollama or llama.cpp and the canary/regex judges; cloud judges use your key"
+    },
+    "sources": [
+      "https://github.com/ReversecLabs/spikee#53-judging-attack-success"
+    ],
+    "task": "Test your own LLM app or guardrail against prompt-injection datasets",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "praetorian-inc/augustus",
+    "name": "Augustus",
+    "freeTier": "Free & open source (Apache-2.0); scans local Ollama models with no API key",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (prompts go to the target and judge you set)",
+    "setup": "Install & self-host",
+    "catch": "For systems you are authorized to test. Needs Go 1.27.0+; LLM-judge and multi-turn probes need a judge model; the lmrc probe uses offensive language",
+    "paidDeps": {
+      "level": "optional",
+      "what": "None for local Ollama targets; judge-based probes need a judge model (docs use OpenAI)"
+    },
+    "sources": [
+      "https://github.com/praetorian-inc/augustus#can-i-test-local-models-without-api-keys"
+    ],
+    "task": "Jailbreak-test a local AI model you run, with no API key",
+    "level": "basic",
+    "featureOnHomepage": false,
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-01"
+  },
+  {
     "repo": "Orkas-AI/Orkas",
     "name": "Orkas",
     "freeTier": "Free app (MIT), 500 starter credits; your own key or local model after",

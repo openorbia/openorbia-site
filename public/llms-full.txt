@@ -524,6 +524,82 @@ Chrome extension that drafts replies for X, Threads, Bluesky and Gmail.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://riffwise.app/
 
+### Anarlog
+
+Desktop app that records and transcribes your meetings without a bot joining the call, with AI summaries and chat. Formerly Hyprnote.
+
+- Page: https://openorbia.com/tool/anarlog/
+- Source code: https://github.com/fastrepl/anarlog
+- License: MIT core
+- Free tier: Free desktop app (MIT community edition); hosted AI and sync are optional
+- Card required: No
+- Your data: Runs on your computer (cloud AI only if you pick one)
+- Setup: Desktop app
+- Paid service: None
+- The catch: On-device transcription needs an Apple Silicon Mac; summaries and chat need a local model server or an AI provider you set up
+- Helps you: Record meetings, get transcripts and summarize action items with local AI
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/fastrepl/anarlog#readme, https://docs.anarlog.so/models-and-providers
+
+### ThunderAI
+
+Thunderbird add-on that drafts replies to and summarizes emails in your inbox with AI, including local Ollama models.
+
+- Page: https://openorbia.com/tool/thunderai/
+- Source code: https://github.com/micz/ThunderAI
+- License: GPL-3.0
+- Free tier: Free Thunderbird add-on (GPL-3.0); no API key needed with local Ollama
+- Card required: No
+- Your data: Runs on your computer (cloud AI only if you pick one)
+- Setup: Desktop app
+- Paid service: Optional: Ollama (free, local); OpenAI, Gemini or Claude APIs need your own key
+- The catch: Email text goes to the AI provider you pick; Ollama needs OLLAMA_ORIGINS set; calendar and task actions need the ThunderAI Sparks add-on
+- Helps you: Draft replies to customer emails and summarize long threads with local AI
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/micz/ThunderAI#readme, https://addons.thunderbird.net/thunderbird/addon/thunderai/, https://micz.it/thunderbird-addon-thunderai/ollama-cors-information/
+
+### Local Deep Research
+
+Self-hosted research assistant: search the web with a bundled SearXNG and get a written report from a local AI model.
+
+- Page: https://openorbia.com/tool/local-deep-research/
+- Source code: https://github.com/LearningCircuit/local-deep-research
+- License: MIT
+- Free tier: Free and open source when self-hosted (MIT); no search API key needed
+- Card required: No
+- Your data: Your server (search queries go to web search engines)
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Search queries go to internet search engines via SearXNG; needs a reasonably large local model; port 5000 is reachable on your network unless restricted
+- Helps you: Research a question and get a written report using local AI and web search
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/LearningCircuit/local-deep-research#readme
+
+### Onyx
+
+Self-hosted AI chat and agents that answer questions from your company documents.
+
+- Page: https://openorbia.com/tool/onyx/
+- Source code: https://github.com/onyx-dot-app/onyx
+- License: MIT core
+- Free tier: Free self-hosted Community Edition (MIT core); Enterprise features are paid
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Ollama, vLLM or LiteLLM (free, self-hosted) or your own AI key; Enterprise is paid
+- The catch: Standard needs 4 vCPU, 10 GB RAM, 32 GB disk (Lite can't index documents); Enterprise features are paid; ports 80 and 3000 are reachable on your network
+- Helps you: Ask questions about your company documents with self-hosted AI chat and agents
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/onyx-dot-app/onyx#readme, https://github.com/onyx-dot-app/onyx/blob/main/LICENSE, https://docs.onyx.app/deployment/getting_started/resourcing
+
 ## Job seekers
 
 ### career-ops
@@ -829,6 +905,101 @@ Prompt that keeps AI resume edits true to your facts.
 - Facts checked against the docs: Nov 30, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/korey2028-prog/resume-claim-guard#readme
+
+### Dossier
+
+Self-hosted job application assistant that drafts a tailored resume and cover letter for each job you paste and tracks your applications.
+
+- Page: https://openorbia.com/tool/dossier/
+- Source code: https://github.com/AienTech/dossier
+- License: AGPL-3.0
+- Free tier: Free and self-hosted (AGPL-3.0); no plans or tiers
+- Card required: No
+- Your data: Runs on your computer (cloud AI only if you pick one)
+- Setup: Install & self-host
+- Paid service: Optional: Ollama or LM Studio (free, local), or your own OpenAI-compatible/Anthropic/Mistral key
+- The catch: Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives what it writes from
+- Helps you: Draft a tailored resume and cover letter for each job and track applications
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/AienTech/dossier#readme, https://github.com/AienTech/dossier/wiki/Choosing-an-AI-provider, https://github.com/AienTech/dossier/wiki/Privacy
+
+### Stellenpilot
+
+Daily job search for Germany that scores each job 0–100 against your CV (resume) and writes a tailored CV and cover letter, with mock interview practice and an applications board.
+
+- Page: https://openorbia.com/tool/stellenpilot/
+- Source code: https://github.com/srvskr1/stellenpilot
+- License: MIT
+- Free tier: Free and local (MIT), no account; built-in local AI model
+- Card required: No
+- Your data: Runs on your computer (cloud AI only if you pick one)
+- Setup: Install & self-host
+- Paid service: None
+- The catch: German job sources only, and LinkedIn is not included; some sources (Adzuna, TheirStack) need a free key
+- Helps you: Find jobs in Germany and get a tailored CV and cover letter for the top match
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/srvskr1/stellenpilot#readme, https://github.com/srvskr1/stellenpilot/blob/main/docs/ai.md, https://github.com/srvskr1/stellenpilot/blob/main/docs/privacy.md
+
+### ResumeForge
+
+Local resume workbench: edit and export your resume, track job applications, practice mock interviews and generate tailored resumes with AI.
+
+- Page: https://openorbia.com/tool/resumeforge/
+- Source code: https://github.com/magicapple123/ResumeForge
+- License: Apache-2.0
+- Free tier: Free app (Apache-2.0), no account; matching and exports need no AI model
+- Card required: No
+- Your data: Runs on your computer (cloud AI only if you pick one)
+- Setup: Desktop app
+- Paid service: None
+- The catch: Installers are unsigned and not notarized; Chinese-first project with an English README; AI generation needs a model
+- Helps you: Tailor your resume to a job and practice mock interviews on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/magicapple123/ResumeForge#readme, https://github.com/magicapple123/ResumeForge#starting-the-app
+
+### ApplyPack
+
+Finds live job postings from public APIs and RSS, scores your resume, drafts cover letters, prepares interview questions and tracks your applications.
+
+- Page: https://openorbia.com/tool/applypack/
+- Source code: https://github.com/applypack/applypack
+- License: MIT
+- Free tier: Free (MIT); no accounts, no subscription, no telemetry
+- Card required: No
+- Your data: Runs on your computer (cloud AI only if you pick one)
+- Setup: Install & self-host
+- Paid service: None
+- The catch: By default a local model only scores postings; letters go to another engine unless Ollama is the only one or you tick it under “Used for”
+- Helps you: Find live job postings, score your resume and draft cover letters
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/applypack/applypack#readme, https://github.com/applypack/applypack/blob/main/docs/ai-engines.md
+
+### Local AI Interviewer
+
+Mock interviews for tech roles on a local Ollama model: spoken questions, follow-ups and a scored report quoting your answers; can use your resume.
+
+- Page: https://openorbia.com/tool/local-ai-interviewer/
+- Source code: https://github.com/Yuvakunaal/local-ai-interviewer
+- License: MIT
+- Free tier: Free (MIT), no account and no API key; runs on local Ollama
+- Card required: No
+- Your data: Runs on your computer (Groq only if you switch it on)
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Young project (created Nov 2026, one maintainer); tech roles only; needs Chrome or Edge and about 8 GB RAM for the model
+- Helps you: Practice a mock interview for a tech role and get a scored report
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Yuvakunaal/local-ai-interviewer#readme, https://github.com/Yuvakunaal/local-ai-interviewer#quick-start
 
 ## Security teams
 
@@ -1174,6 +1345,82 @@ See what your AI coding agents did on your Mac, with each risky action explained
 - Facts checked against the docs: Dec 1, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://www.excellent.so/, https://www.excellent.so/pricing
+
+### Metis
+
+AI security code review for your own codebase, from Arm's Product Security Team; can use local models through Ollama.
+
+- Page: https://openorbia.com/tool/metis/
+- Source code: https://github.com/arm/metis
+- License: Apache-2.0
+- Free tier: Free & open source (Apache-2.0); local models via Ollama need no paid API
+- Card required: No
+- Your data: Runs on your computer (code chunks go to a cloud AI if you use one)
+- Setup: Install & self-host
+- Paid service: Optional: Ollama (free, local) or a cloud provider such as OpenAI (the default) with your key
+- The catch: Needs Python with uv. OpenAI is the default LLM; free local use needs Ollama with a chat and an embedding model, such as llama3.1:8b
+- Helps you: Review your own codebase for security issues with AI, using a local model
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/arm/metis#features, https://github.com/arm/metis#2-set-up-llm-provider, https://github.com/arm/metis/blob/main/docs/providers/ollama.md
+
+### Cisco MCP Scanner
+
+Scans the MCP servers your AI apps use for threats such as malicious or poisoned tools, with a YARA analyzer that needs no key.
+
+- Page: https://openorbia.com/tool/cisco-mcp-scanner/
+- Source code: https://github.com/cisco-ai-defense/mcp-scanner
+- License: Apache-2.0
+- Free tier: Free & open source CLI (Apache-2.0); YARA scanning needs no API key
+- Card required: No
+- Your data: Runs on your computer (LLM analyzer sends text to the endpoint you set)
+- Setup: Install & self-host
+- Paid service: Optional: None for YARA scans; Cisco AI Defense, cloud LLM and VirusTotal keys are optional
+- The catch: Needs Python 3.13 via uv. The optional LLM analyzer sends tool, prompt and resource text to the endpoint you set; VirusTotal upload is off by default
+- Helps you: Scan the MCP servers on your computer for malicious or poisoned tools
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/cisco-ai-defense/mcp-scanner#prerequisites
+
+### Spikee
+
+Builds prompt-injection test datasets and runs them against your own LLM app or guardrails, for systems you are authorized to test.
+
+- Page: https://openorbia.com/tool/spikee/
+- Source code: https://github.com/ReversecLabs/spikee
+- License: Apache-2.0
+- Free tier: Free & open source (Apache-2.0); basic judges run locally with no LLM
+- Card required: No
+- Your data: Runs on your computer (prompts go to the target you set)
+- Setup: Install & self-host
+- Paid service: Optional: None with local Ollama or llama.cpp and the canary/regex judges; cloud judges use your key
+- The catch: For systems you are authorized to test. You write a custom target module for your own app; LLM judges send responses to the provider you pick
+- Helps you: Test your own LLM app or guardrail against prompt-injection datasets
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/ReversecLabs/spikee#53-judging-attack-success
+
+### Augustus
+
+A Go tool inspired by garak that jailbreak-tests LLMs, including local Ollama models, on systems you are authorized to test.
+
+- Page: https://openorbia.com/tool/augustus/
+- Source code: https://github.com/praetorian-inc/augustus
+- License: Apache-2.0
+- Free tier: Free & open source (Apache-2.0); scans local Ollama models with no API key
+- Card required: No
+- Your data: Runs on your computer (prompts go to the target and judge you set)
+- Setup: Install & self-host
+- Paid service: Optional: None for local Ollama targets; judge-based probes need a judge model (docs use OpenAI)
+- The catch: For systems you are authorized to test. Needs Go 1.27.0+; LLM-judge and multi-turn probes need a judge model; the lmrc probe uses offensive language
+- Helps you: Jailbreak-test a local AI model you run, with no API key
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 1, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/praetorian-inc/augustus#can-i-test-local-models-without-api-keys
 
 ## Pages
 
