@@ -7,7 +7,7 @@
 // The older links ending in #biz / #job / #sec (they are in public posts) still work: a hash is read when there is no ?for=.
 
 import { FOR_OPTIONS, inAudience } from './tools.js?v=a164ade710';
-import { needsPaidService } from './facts.js?v=2b8cc6864a';
+import { needsPaidService } from './facts.js?v=16f03c64e1';
 
 // The three ways to get started, in the words people use; the keys are what goes in the URL
 // The ways to order the list (sort= in the address): the default is the list's own order
