@@ -38,7 +38,7 @@ test('no empty sections or filler: a topic with no checked tools is left off the
     for (const label of emptyTopics(cat)) assert.ok(!renderCategory(cat).includes(`>${label}</h2>`), `${cat.key} / ${label}`);
     for (const t of categoryTopics(cat)) assert.ok(t.tools.length > 0, `${cat.key} / ${t.label}`);
     const html = renderCategory(cat);
-    for (const section of html.split('<section class="alts cat-topic"').slice(1)) assert.match(section.slice(0, section.indexOf('</section>')), /<li>/, `${cat.key}: no empty section`);
+    for (const section of html.split('<section class="alts cat-topic"').slice(1)) assert.match(section.slice(0, section.indexOf('</section>')), /<li class="tp-card">/, `${cat.key}: no empty section`);
     for (const [, slug] of html.matchAll(/href="\/tool\/([^/"]+)\/"/g)) assert.ok(slugs.has(slug), `${cat.key}: /tool/${slug}/`);
   }
 });
