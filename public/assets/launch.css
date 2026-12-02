@@ -848,3 +848,9 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tp-foot .claim:hover{color:var(--ink)}
 @media (pointer:coarse){.tp-chip,.tp-sort a{min-height:40px}}
 @media (max-width:600px){.tp-search{flex-direction:column}.tp-search .btn{width:100%}}
+/* /tools/ pricing status tags and the paid-only note (2026-12-02) */
+.tg.pr-free{color:#62e3a8;border-color:rgba(98,227,168,.5);background:rgba(98,227,168,.08);font-weight:700}
+.tg.pr-optional{color:#ffd166;border-color:rgba(255,209,102,.45);background:rgba(255,209,102,.07);font-weight:700}
+.tg.pr-paid-service{color:#ffb86b;border-color:rgba(255,184,107,.45)}
+.tg.pr-unconfirmed{color:var(--muted)}
+.tp-note{margin:4px auto 6px;max-width:760px;text-align:center;color:var(--muted);font-size:13px}

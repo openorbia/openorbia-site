@@ -1,7 +1,7 @@
 // The facts each comparison column shows, in one fixed order. One module for both places that use it: the /compare/<a>-vs-<b>/ pages
 // (lib/compare.js, on the server) and the pick-your-own table on /compare/ (compare-picker.js, in the browser). Each value is exactly
 // what the tool page shows; a missing one says "Not confirmed".
-import { factRows, paidSummary, accessLabel, accessTypeLabel } from './facts.js?v=b7073cee37';
+import { factRows, paidSummary, accessLabel, accessTypeLabel } from './facts.js?v=912d55c38a';
 
 export const NOT_CONFIRMED = 'Not confirmed';
 
