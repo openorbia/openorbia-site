@@ -23,7 +23,7 @@ test('the static pages carry exactly the shared footer, and the server-rendered 
   for (const [name, html] of Object.entries(server)) assert.equal(footerOf(html), footerHtml(new Date().getFullYear()), name);
 });
 
-test('the bottom bar has three parts: the copyright (no founder credit), Privacy / Security / Contact, and three icons', () => {
+test('the bottom bar has three parts: the copyright (no founder credit), Privacy / Terms / Refunds / Security / Contact, and three icons', () => {
   const html = footerHtml(2026);
   const left = html.match(/<div class="sf-l">(.*?)<\/div>/s)[1];
   // changed 2026-11-30: the founder asked for "Founded by Khaja Syed" to come out of the footer (it stays on the About page)
@@ -31,7 +31,8 @@ test('the bottom bar has three parts: the copyright (no founder credit), Privacy
   assert.ok(!html.includes('Khaja') && !html.includes('founder') && !/linkedin\.com\/in\//.test(html), 'no personal credit or profile in the footer');
   const middle = html.match(/<nav class="sf-m" aria-label="Footer">(.*?)<\/nav>/s)[1];
   const links = [...middle.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);
-  assert.deepEqual(links, [['/privacy/', 'Privacy'], ['/security/', 'Security'], ['/contact/', 'Contact']]);
+  // Terms and Refunds added 2026-12-01: OpenOrbia sells a paid service on /directories/
+  assert.deepEqual(links, [['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/terms/#refunds', 'Refunds'], ['/security/', 'Security'], ['/contact/', 'Contact']]);
   // the links the OpenOrbia column already has are not repeated in the bottom bar
   for (const dup of ['/how-we-check/', '/how-voting-works/', '/makers/', '/request/']) assert.ok(!middle.includes(dup), dup);
   const right = html.match(/<div class="sf-r">(.*?)<\/div>/s)[1];
