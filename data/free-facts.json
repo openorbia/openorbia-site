@@ -11,9 +11,10 @@
       "level": "none",
       "what": "None (built-in local model engine, or free Ollama)"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/Mintplex-Labs/anything-llm#readme",
-      "https://anythingllm.com",
+      "https://anythingllm.com/cloud",
       "https://docs.anythingllm.com/installation-desktop/system-requirements"
     ],
     "task": "Chat with your own documents and run AI agents on a private, local AI app",
@@ -62,6 +63,7 @@
       "level": "none",
       "what": "None"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/ollama/ollama#readme",
       "https://ollama.com/pricing",
@@ -80,15 +82,16 @@
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
-    "catch": "SSO, Git version control and Projects are not in the free Community Edition; they need a paid Business or Enterprise plan",
+    "catch": "SSO, Git version control and Projects are not in the free Community Edition; they need a paid plan",
     "paidDeps": {
       "level": "optional",
       "what": "None needed; AI steps can use paid OpenAI/Anthropic keys or open-source models"
     },
+    "accessType": "freemium",
     "sources": [
       "https://github.com/n8n-io/n8n#readme",
       "https://docs.n8n.io/deploy/host-n8n/community-edition-features",
-      "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
+      "https://n8n.io/pricing"
     ],
     "task": "Build automated workflows and AI agents that connect your apps",
     "level": "basic",
@@ -108,6 +111,7 @@
       "level": "none",
       "what": "None (free self-hosted core; AI steps are optional)"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/activepieces/activepieces#readme",
       "https://www.activepieces.com/pricing",
@@ -131,10 +135,11 @@
       "level": "optional",
       "what": "Ollama (free, local) or your own OpenAI/Anthropic key"
     },
+    "accessType": "freemium",
     "sources": [
       "https://github.com/open-webui/open-webui#readme",
       "https://github.com/open-webui/open-webui/blob/main/LICENSE",
-      "https://docs.openwebui.com/getting-started/quick-start/"
+      "https://docs.openwebui.com/enterprise"
     ],
     "task": "Chat with local or cloud AI models through a self-hosted web interface",
     "level": "basic",
@@ -154,6 +159,7 @@
       "level": "optional",
       "what": "Your own AI model keys, or local models; paid cloud plans not needed"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/langgenius/dify#readme",
       "https://github.com/langgenius/dify/blob/main/LICENSE",
@@ -177,6 +183,7 @@
       "level": "none",
       "what": "None; local Whisper/Parakeet and free Ollama (paid cloud AI is optional)"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/Zackriya-Solutions/meetily#readme",
       "https://meetily.ai/pricing",
@@ -221,6 +228,7 @@
       "level": "optional",
       "what": "Optional OpenAI key for AI features; paid Postiz Cloud not needed"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/gitroomhq/postiz-app#readme",
       "https://docs.postiz.com/self-host/providers/overview.md",
@@ -244,9 +252,11 @@
       "level": "optional",
       "what": "Ollama (free, local) or your own paid AI key; your own Google OAuth app"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/elie222/inbox-zero#readme",
-      "https://docs.getinboxzero.com/hosting/environment-variables"
+      "https://docs.getinboxzero.com/hosting/environment-variables",
+      "https://www.getinboxzero.com/pricing"
     ],
     "task": "Sort your Gmail or Outlook inbox and pre-draft replies with AI",
     "level": "basic",
@@ -266,6 +276,7 @@
       "level": "optional",
       "what": "Ollama (free, local) or an OpenAI key; needs paperless-ngx (free)"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/icereed/paperless-gpt#readme",
       "https://github.com/icereed/paperless-gpt/blob/main/docs/openai_compatible_providers.md",
@@ -289,6 +300,7 @@
       "level": "optional",
       "what": "Ollama (free local models) or your own OpenAI/Claude/Groq key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/ItzCrazyKns/Vane#readme",
       "https://github.com/ItzCrazyKns/Vane/blob/master/LICENSE"
@@ -311,10 +323,11 @@
       "level": "optional",
       "what": "Ollama (free) or your own OpenAI/Anthropic key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/LibreChat-AI/LibreChat#readme",
       "https://github.com/LibreChat-AI/LibreChat/blob/main/LICENSE",
-      "https://www.librechat.ai/docs"
+      "https://code.librechat.ai/pricing"
     ],
     "task": "Chat with many AI models in one self-hosted ChatGPT-style app",
     "level": "basic",
@@ -334,9 +347,11 @@
       "level": "optional",
       "what": "Ollama or vLLM (free, local) or your own paid AI model key"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/infiniflow/ragflow#readme",
-      "https://github.com/infiniflow/ragflow/blob/main/docs/guides/models/deploy_local_llm.mdx"
+      "https://github.com/infiniflow/ragflow/blob/main/docs/guides/models/deploy_local_llm.mdx",
+      "https://ragflow.io/"
     ],
     "task": "Build a searchable knowledge base from your documents and chat with it",
     "level": "basic",
@@ -356,9 +371,10 @@
       "level": "none",
       "what": "None"
     },
+    "accessType": "free",
     "sources": [
       "https://docs.jan.ai/desktop",
-      "https://docs.jan.ai/desktop/install/windows",
+      "https://jan.ai/",
       "https://docs.jan.ai/desktop/remote-models/openai"
     ],
     "task": "Chat with AI models that run privately on your own computer",
@@ -402,9 +418,11 @@
       "level": "optional",
       "what": "Free Gemini key, OpenRouter free models or local Ollama; paid AI CLI is optional"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/career-ops-hq/career-ops#readme",
-      "https://github.com/career-ops-hq/career-ops/blob/main/docs/RUNNING_ON_A_BUDGET.md"
+      "https://github.com/career-ops-hq/career-ops/blob/main/docs/RUNNING_ON_A_BUDGET.md",
+      "https://career-ops.org/"
     ],
     "task": "Score job listings against your CV and draft tailored applications",
     "level": "basic",
@@ -424,6 +442,7 @@
       "level": "optional",
       "what": "Ollama (free) or your own OpenAI/Anthropic/Gemini key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/srbhr/Resume-Matcher#readme",
       "https://resumematcher.fyi/"
@@ -474,6 +493,7 @@
       "level": "none",
       "what": "None (AI help is optional; Ollama or your own key)"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/reactive-resume/reactive-resume#readme",
       "https://docs.rxresu.me/getting-started",
@@ -497,6 +517,7 @@
       "level": "optional",
       "what": "Ollama (free, default) or your own cloud AI key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/Gsync/jobsync#readme",
       "https://jobsync.ca"
@@ -519,10 +540,11 @@
       "level": "optional",
       "what": "Ollama/LM Studio (free) or your own OpenAI/Claude key; hosted Cloud is paid"
     },
+    "accessType": "freemium",
     "sources": [
       "https://github.com/DaKheera47/job-ops#readme",
       "https://github.com/DaKheera47/job-ops/blob/main/LICENSE",
-      "https://jobops.dakheera47.com/docs/"
+      "https://jobops.app/"
     ],
     "task": "Find jobs, tailor your CV to each one and track applications",
     "level": "basic",
@@ -542,6 +564,7 @@
       "level": "optional",
       "what": "Free local models (Ollama, Whisper, Kokoro) or paid cloud voice/AI keys"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/ngoanpv/DeepInterview#readme",
       "https://github.com/ngoanpv/DeepInterview/blob/main/docs/LOCAL_MODELS.md"
@@ -564,6 +587,7 @@
       "level": "optional",
       "what": "Self-hosted/Ollama model (free) or your own OpenAI/Gemini key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/IvanIsCoding/ResuLLMe#readme",
       "https://github.com/IvanIsCoding/ResuLLMe/blob/main/src/pages/03_FAQ.py"
@@ -586,6 +610,7 @@
       "level": "required",
       "what": "Paid AI API key (DeepSeek default; OpenAI also supported)"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/AnalyticAce/myresumo#readme",
       "https://api-docs.deepseek.com/quick_start/pricing/",
@@ -609,6 +634,7 @@
       "level": "optional",
       "what": "Ollama or vLLM (free, local) or your own cloud model key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/Forkfield/grillkit#readme",
       "https://github.com/Forkfield/grillkit/blob/main/LICENSE"
@@ -631,6 +657,7 @@
       "level": "optional",
       "what": "Ollama (free) or your own Groq/OpenAI/Anthropic key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/J3rry320/interview-coach#readme",
       "https://www.codemedialabs.in/labs/interview-coach",
@@ -654,6 +681,7 @@
       "level": "optional",
       "what": "Local model (free) or your own Gemini/OpenAI/Anthropic key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/prPMDev/elevateli#readme",
       "https://github.com/prPMDev/elevateli/blob/main/LICENSE"
@@ -676,6 +704,7 @@
       "level": "optional",
       "what": "An MCP AI app; Airtable optional (local markdown file works)"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/mayank-glitch-cpu/JobSync-Service#readme",
       "https://github.com/Mayank-glitch-cpu/JobSync-Service/blob/main/LICENSE"
@@ -698,6 +727,7 @@
       "level": "optional",
       "what": "Free local model (text only) or your own Gemini/OpenAI key for voice"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/Samyak9109/Abhyas#readme",
       "https://github.com/Samyak9109/Abhyas/blob/main/LICENSE",
@@ -721,6 +751,7 @@
       "level": "required",
       "what": "Paid Claude Pro/Max/Team plan or Anthropic API credits"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/ai-job-search-dev/ai-job-search#readme",
       "https://claude.com/pricing"
@@ -743,6 +774,7 @@
       "level": "optional",
       "what": "Ollama (free, offline) or your own OpenAI/Anthropic/Gemini key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/saeedkolivand/ai-job-hunter-app#readme",
       "https://aijobhunter.app",
@@ -766,6 +798,7 @@
       "level": "optional",
       "what": "Local Hugging Face model (free) or a paid API like OpenAI"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/NVIDIA/garak#readme",
       "https://github.com/NVIDIA/garak/blob/main/LICENSE"
@@ -809,6 +842,7 @@
       "level": "optional",
       "what": "Your own LLM key or local Ollama; promptfoo Community plan is free"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/promptfoo/promptfoo#readme",
       "https://www.promptfoo.dev/docs/red-team/configuration/",
@@ -832,6 +866,7 @@
       "level": "optional",
       "what": "Ollama or HuggingFace (free), or your own OpenAI/Azure key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/microsoft/PyRIT#readme",
       "https://microsoft.github.io/PyRIT/1.1.0/",
@@ -855,6 +890,7 @@
       "level": "optional",
       "what": "None for core; Ollama (free) or your own AI key for agents"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/TracecatHQ/tracecat#readme",
       "https://www.tracecat.com/pricing",
@@ -878,9 +914,11 @@
       "level": "optional",
       "what": "Local model via Ollama (free) or your own AI API key"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/usestrix/strix#readme",
-      "https://github.com/usestrix/strix/blob/main/LICENSE"
+      "https://github.com/usestrix/strix/blob/main/LICENSE",
+      "https://www.strix.ai/pricing"
     ],
     "task": "Run AI agents that pentest your apps and code and report vulnerabilities",
     "level": "basic",
@@ -900,6 +938,7 @@
       "level": "optional",
       "what": "Main mode: a Claude Code or Codex CLI login; free option: legacy mode with local Ollama"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/GreyDGL/PentestGPT#readme",
       "https://github.com/GreyDGL/PentestGPT/blob/main/LICENSE.md"
@@ -922,9 +961,11 @@
       "level": "optional",
       "what": "Ollama or vLLM local model (free), or your own cloud AI key"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/vxcontrol/pentagi#readme",
-      "https://github.com/vxcontrol/pentagi/blob/main/EULA.md"
+      "https://github.com/vxcontrol/pentagi/blob/main/EULA.md",
+      "https://pentagi.com/enterprise/"
     ],
     "task": "Run automated, AI-driven penetration tests on systems you are authorized to test",
     "level": "basic",
@@ -944,6 +985,7 @@
       "level": "optional",
       "what": "Ollama/vLLM (free, local) or a paid OpenAI/NVIDIA/Anthropic key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/NVIDIA-NeMo/Guardrails#readme",
       "https://github.com/NVIDIA-NeMo/Guardrails/blob/develop/docs/telemetry.mdx",
@@ -967,6 +1009,7 @@
       "level": "optional",
       "what": "Local Ollama (free) or your own Anthropic/OpenAI key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/Vigil-SOC/vigil#readme",
       "https://vigilsoc.org/docs/bifrost/",
@@ -990,9 +1033,11 @@
       "level": "optional",
       "what": "Your own AI key (Anthropic/OpenAI/xAI) or local Ollama/vLLM via custom config"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/KeygraphHQ/shannon#readme",
-      "https://github.com/KeygraphHQ/shannon/blob/main/docs/ai-providers.md"
+      "https://github.com/KeygraphHQ/shannon/blob/main/docs/ai-providers.md",
+      "https://keygraph.io/pricing.html"
     ],
     "task": "Run an AI pentester that finds and proves web app security flaws",
     "level": "basic",
@@ -1012,6 +1057,7 @@
       "level": "none",
       "what": "None (open models and MIT-licensed evals)"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/meta-llama/PurpleLlama#readme",
       "https://github.com/meta-llama/PurpleLlama/blob/main/CybersecurityBenchmarks/README.md"
@@ -1025,7 +1071,7 @@
   {
     "repo": "beenuar/AiSOC",
     "name": "AiSOC",
-    "freeTier": "Open source and self-hostable (MIT); runs without an API key",
+    "freeTier": "Open source and self-hostable (AGPL-3.0); runs without an API key",
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
@@ -1034,6 +1080,7 @@
       "level": "none",
       "what": "None (ships with a free local model; hosted AI is optional)"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/beenuar/AiSOC#readme",
       "https://github.com/beenuar/AiSOC/blob/main/LICENSE"
@@ -1056,6 +1103,7 @@
       "level": "optional",
       "what": "An MCP AI app; optional commercial tools such as Binary Ninja, Shodan, Censys"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/0x4m4/hexstrike-ai#readme",
       "https://github.com/0x4m4/hexstrike-ai/blob/master/LICENSE"
@@ -1079,6 +1127,7 @@
       "level": "none",
       "what": "None; the optional AI Copilot uses free local Ollama"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/Khaja-syed-786/soc-range#readme",
       "https://github.com/Khaja-syed-786/soc-range/blob/main/docs/ai-copilot.md"
@@ -1101,6 +1150,7 @@
       "level": "optional",
       "what": "Ollama or vLLM (free), or Claude/OpenRouter/Codex; voice needs paid OpenAI key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/berylliumsec/nebula#readme",
       "https://github.com/berylliumsec/nebula/blob/main/docs/NEBULA3.md",
@@ -1124,6 +1174,7 @@
       "level": "optional",
       "what": "None with free local models through Ollama; cloud providers such as OpenAI bill per use"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/lfnovo/open-notebook#readme",
       "https://github.com/lfnovo/open-notebook/blob/main/docs/0-START-HERE/quick-start-local.md",
@@ -1147,6 +1198,7 @@
       "level": "optional",
       "what": "None with local models through Ollama; cloud models such as OpenAI need your own paid key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/langflow-ai/langflow#readme",
       "https://docs.langflow.org/bundles-ollama",
@@ -1170,6 +1222,7 @@
       "level": "optional",
       "what": "None for the built-in mock or a local model; scanning a paid API bills per prompt"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/msoedov/agentic_security#readme",
       "https://github.com/msoedov/agentic_security/blob/main/docs/cli.md"
@@ -1192,9 +1245,11 @@
       "level": "none",
       "what": "None for local models; paid API nodes and Comfy Cloud are optional"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/Comfy-Org/ComfyUI#readme",
-      "https://docs.comfy.org/installation/desktop/windows"
+      "https://docs.comfy.org/installation/desktop/windows",
+      "https://www.comfy.org/pricing"
     ],
     "task": "Make images and video from text prompts with models on your own computer",
     "level": "basic",
@@ -1214,9 +1269,11 @@
       "level": "none",
       "what": "None"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/invoke-ai/InvokeAI#readme",
-      "https://invoke.ai/start-here/system-requirements"
+      "https://invoke.ai/start-here/system-requirements",
+      "https://invoke.ai"
     ],
     "task": "Generate and edit images on a canvas with models on your own computer",
     "level": "basic",
@@ -1236,6 +1293,7 @@
       "level": "none",
       "what": "None with the local server; the optional online service sells tokens after a few free ones"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/Acly/krita-ai-diffusion#readme",
       "https://docs.interstice.cloud/installation",
@@ -1259,6 +1317,7 @@
       "level": "none",
       "what": "None; the OpenAI Whisper API is an optional backend with your own key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/chidiwilliams/buzz#readme",
       "https://github.com/chidiwilliams/buzz/blob/main/docs/docs/index.md"
@@ -1281,9 +1340,11 @@
       "level": "none",
       "what": "None; summaries can use free local Ollama, your own API key, or optional hosted AI"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/fastrepl/anarlog#readme",
-      "https://docs.anarlog.so/models-and-providers"
+      "https://docs.anarlog.so/models-and-providers",
+      "https://anarlog.so/"
     ],
     "task": "Record meetings, get transcripts and summarize action items with local AI",
     "level": "basic",
@@ -1304,6 +1365,7 @@
       "level": "optional",
       "what": "Ollama (free, local); OpenAI, Gemini or Claude APIs need your own key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/micz/ThunderAI#readme",
       "https://addons.thunderbird.net/thunderbird/addon/thunderai/",
@@ -1328,6 +1390,7 @@
       "level": "none",
       "what": "None; local models via Ollama and the bundled SearXNG have no API costs"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/LearningCircuit/local-deep-research#readme"
     ],
@@ -1350,9 +1413,10 @@
       "level": "optional",
       "what": "Ollama, vLLM or LiteLLM (free, self-hosted) or your own AI key; Enterprise is paid"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/onyx-dot-app/onyx#readme",
-      "https://github.com/onyx-dot-app/onyx/blob/main/LICENSE",
+      "https://onyx.app/pricing",
       "https://docs.onyx.app/deployment/getting_started/resourcing"
     ],
     "task": "Ask questions about your company documents with self-hosted AI chat and agents",
@@ -1374,6 +1438,7 @@
       "level": "optional",
       "what": "Ollama or LM Studio (free, local), or your own OpenAI-compatible/Anthropic/Mistral key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/AienTech/dossier#readme",
       "https://github.com/AienTech/dossier/wiki/Choosing-an-AI-provider",
@@ -1398,6 +1463,7 @@
       "level": "none",
       "what": "None (built-in local model); Claude or OpenAI keys are optional"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/srvskr1/stellenpilot#readme",
       "https://github.com/srvskr1/stellenpilot/blob/main/docs/ai.md",
@@ -1422,6 +1488,7 @@
       "level": "none",
       "what": "None; generation uses Ollama or LM Studio (free, local) or your own hosted key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/magicapple123/ResumeForge#readme",
       "https://github.com/magicapple123/ResumeForge#starting-the-app"
@@ -1445,6 +1512,7 @@
       "level": "none",
       "what": "None: local Ollama or Gemini CLI free tier ($0); paid AI keys are optional"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/applypack/applypack#readme",
       "https://github.com/applypack/applypack/blob/main/docs/ai-engines.md"
@@ -1468,6 +1536,7 @@
       "level": "none",
       "what": "None; Ollama with qwen3.5:4b runs locally (a free Groq key is optional)"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/Yuvakunaal/local-ai-interviewer#readme",
       "https://github.com/Yuvakunaal/local-ai-interviewer#quick-start"
@@ -1491,6 +1560,7 @@
       "level": "optional",
       "what": "Ollama (free, local) or a cloud provider such as OpenAI (the default) with your key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/arm/metis#features",
       "https://github.com/arm/metis#2-set-up-llm-provider",
@@ -1515,6 +1585,7 @@
       "level": "optional",
       "what": "None for YARA scans; Cisco AI Defense, cloud LLM and VirusTotal keys are optional"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/cisco-ai-defense/mcp-scanner#prerequisites"
     ],
@@ -1537,6 +1608,7 @@
       "level": "optional",
       "what": "None with local Ollama or llama.cpp and the canary/regex judges; cloud judges use your key"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/ReversecLabs/spikee#53-judging-attack-success"
     ],
@@ -1559,6 +1631,7 @@
       "level": "optional",
       "what": "None for local Ollama targets; judge-based probes need a judge model (docs use OpenAI)"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/praetorian-inc/augustus#can-i-test-local-models-without-api-keys"
     ],
@@ -1581,8 +1654,10 @@
       "level": "optional",
       "what": "Your own AI key, a free local model, or Orkas credits"
     },
+    "accessType": "open-core",
     "sources": [
-      "https://github.com/Orkas-AI/Orkas#readme"
+      "https://github.com/Orkas-AI/Orkas#readme",
+      "https://orkas.ai/pricing/"
     ],
     "task": "Have a team of AI agents research and draft a document on your own computer",
     "level": "basic",
@@ -1602,9 +1677,11 @@
       "level": "optional",
       "what": "A cloud AI key for Sidekick; local Ollama is free"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/Loggableim/lastbrowser#readme",
-      "https://lastbrowser.com"
+      "https://lastbrowser.com",
+      "https://lastbrowser.com/enterprise/"
     ],
     "task": "Ask about a web page with a local Ollama model, in a browser sidebar",
     "level": "basic",
@@ -1624,9 +1701,11 @@
       "level": "optional",
       "what": "ChatGPT Plus or higher, only if you use ChatGPT"
     },
+    "accessType": "freemium",
     "sources": [
       "https://github.com/wednesday-solutions/chime-scheduler#readme",
-      "https://schedule.getchime.co/"
+      "https://schedule.getchime.co/",
+      "https://schedule.getchime.co/pricing"
     ],
     "task": "Write a LinkedIn post in your AI chat and schedule it to publish later",
     "level": "basic",
@@ -1646,6 +1725,7 @@
       "level": "required",
       "what": "Paid Claude Code plan or Anthropic API"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer#readme",
       "https://claude.com/pricing"
@@ -1668,6 +1748,7 @@
       "level": "none",
       "what": "None"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/dilneiss/alr#readme"
     ],
@@ -1689,6 +1770,7 @@
       "level": "none",
       "what": "None"
     },
+    "accessType": "free",
     "sources": [
       "https://github.com/korey2028-prog/resume-claim-guard#readme"
     ],
@@ -1710,6 +1792,7 @@
       "level": "none",
       "what": "None"
     },
+    "accessType": "open-core",
     "sources": [
       "https://github.com/hashgraph-online/hol-guard#readme",
       "https://github.com/hashgraph-online/hol-guard/blob/main/docs/guard/local-vs-cloud.md"
@@ -1732,6 +1815,7 @@
       "level": "none",
       "what": "None"
     },
+    "accessType": "not-confirmed",
     "sources": [
       "https://uvstoolhub.com/tools/background-remover/"
     ],
@@ -1753,6 +1837,7 @@
       "level": "optional",
       "what": "Pro, €5.99 a month, for 500 drafts a month"
     },
+    "accessType": "not-confirmed",
     "sources": [
       "https://riffwise.app/"
     ],
@@ -1774,6 +1859,7 @@
       "level": "optional",
       "what": "Pro, $6 a month, for blocking, background scans and alerts"
     },
+    "accessType": "freemium",
     "sources": [
       "https://www.excellent.so/",
       "https://www.excellent.so/pricing"

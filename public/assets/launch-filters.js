@@ -6,8 +6,8 @@
 //                                                  os = 1 (open source only), local = 1 (works with local AI), q = search text
 // The older links ending in #biz / #job / #sec (they are in public posts) still work: a hash is read when there is no ?for=.
 
-import { FOR_OPTIONS, inAudience } from './tools.js?v=aee70f3751';
-import { needsPaidService } from './facts.js?v=16f03c64e1';
+import { FOR_OPTIONS, inAudience } from './tools.js?v=045a6386e9';
+import { needsPaidService } from './facts.js?v=b7073cee37';
 
 // The three ways to get started, in the words people use; the keys are what goes in the URL
 // The ways to order the list (sort= in the address): the default is the list's own order

@@ -367,6 +367,7 @@ img.logo{background:#fff}
 /* /tool/<slug>/ and /how-we-check/ */
 .tg.loc{color:var(--cyan);border-color:rgba(127,231,255,.35)}
 .tg.paid{color:#ffb86b;border-color:rgba(255,184,107,.4)}
+.tg.at{color:var(--blue-l);border-color:rgba(127,231,255,.25)}
 .tg.fnd{color:#ffb3d1;border-color:rgba(255,179,209,.35)}
 .tg.chk{color:#62e3a8;border-color:rgba(98,227,168,.45);background:rgba(98,227,168,.08);text-decoration:none}
 .tg.chk:hover{border-color:#62e3a8}

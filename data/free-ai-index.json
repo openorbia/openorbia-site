@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "7dfa2a40",
+ "toolsHash": "ce33c491",
  "entries": [
   {
    "date": "2026-10-30",
@@ -576,7 +576,35 @@
     }
    ],
    "removed": [],
-   "changed": [],
+   "changed": [
+    {
+     "slug": "n8n",
+     "name": "n8n",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "SSO, Git version control and Projects are not in the free Community Edition; they need a paid Business or Enterprise plan",
+       "to": "SSO, Git version control and Projects are not in the free Community Edition; they need a paid plan"
+      }
+     ]
+    },
+    {
+     "slug": "aisoc",
+     "name": "AiSOC",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Open source and self-hostable (MIT); runs without an API key",
+       "to": "Open source and self-hostable (AGPL-3.0); runs without an API key"
+      },
+      {
+       "field": "license",
+       "from": "MIT",
+       "to": "AGPL-3.0"
+      }
+     ]
+    }
+   ],
    "rechecked": 0,
    "counts": {
     "tools": 74,

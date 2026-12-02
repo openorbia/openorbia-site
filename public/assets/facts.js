@@ -118,6 +118,26 @@ export const freeTag = facts => {
   if (level === 'optional') return `<span class="tg opt">${OPTIONAL_PAID_LABEL}</span>`;
   return `<span class="tg free">${FREE_LABEL}</span>`;
 };
+// ---- what the maker sells ("accessType"), read from the tool's official pricing page, README or docs ----
+// Separate from paidDeps above: paidDeps is what the tool needs that costs money (often someone else's AI key); accessType is
+// whether the same maker sells paid plans. Never inferred: when the official pages don't say clearly, it is "not-confirmed".
+//   free          -> everything useful is free; the maker sells no paid tier
+//   freemium      -> a usable free plan, plus paid tiers or a paid cloud from the same maker (not open source)
+//   open-core     -> open source, with paid cloud, enterprise or Pro plans from the same maker
+//   not-confirmed -> the official pages don't say clearly
+export const ACCESS_TYPES = ['free', 'freemium', 'open-core', 'not-confirmed'];
+export const ACCESS_TYPE_LABELS = { free: 'Free', freemium: 'Free plan + paid tiers', 'open-core': 'Open source + paid plans', 'not-confirmed': 'Not confirmed' };
+export const accessType = facts => {
+  const v = facts && typeof facts === 'object' ? facts.accessType : '';
+  return ACCESS_TYPES.includes(v) ? v : '';
+};
+export const accessTypeLabel = facts => ACCESS_TYPE_LABELS[accessType(facts)] || '';
+// The small "Plans" tag on /tools/ cards; nothing for a tool without a checked accessType
+export const accessTypeTag = facts => {
+  const v = accessType(facts);
+  return v ? `<span class="tg at at-${v}" title="What the maker sells, from its official pricing page">Plans: ${ACCESS_TYPE_LABELS[v]}</span>` : '';
+};
+
 export const needsPaidService = facts => !!facts && typeof facts === 'object' && !!facts.paidDeps && facts.paidDeps.level === 'required';
 
 // -> '' (nothing known) or "None", "Optional: Ollama (free) or your own OpenAI key", "Required: Paid Claude plan or API credits"
