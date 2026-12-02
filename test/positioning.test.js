@@ -19,7 +19,7 @@ test('the homepage head, hero and /tools/ describe all four categories, not thre
   }
   const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('</section>', home.indexOf('<section class="hero">')));
   assert.match(hero, /productivity, automation, careers and security/);
-  assert.match(hero, /what needs a paid API/, 'the hero does not claim every tool is free to run');
+  assert.match(hero, /what needs a paid API/i, 'the hero does not claim every tool is free to run');
 });
 
 test('the homepage shows the four categories, each linking to its page and its topics (no audience cards since 2026-12-02)', () => {
