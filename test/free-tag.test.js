@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { freeTag, needsPaidService, accessLabel, accessLevel } from '../public/assets/facts.js';
+import { freeTag, needsPaidService, accessLabel, accessLevel , pricingStatus } from '../public/assets/facts.js';
 import { ROWS, slugOf } from '../public/assets/tools.js';
 import { renderToolsPage } from '../lib/tools-page.js';
 
@@ -19,8 +19,10 @@ test('each tool gets the tag for its access level, from its own facts: Free, Fre
   for (const row of ROWS) {
     const html = card(row), facts = row[8];
     const level = accessLevel(facts);
-    assert.equal(html.includes('class="tg free"'), level !== 'paid' && level !== 'optional', row[0]);
-    assert.equal(html.includes('class="tg opt"'), level === 'optional', row[0]);
+    // changed 2026-12-02: the card's tag is the one pricing status (pricingStatus: accessType and paidDeps together)
+    const status = pricingStatus(facts);
+    assert.equal(html.includes('class="tg free"'), status === 'free', row[0]);
+    assert.equal(html.includes('class="tg opt"'), status === 'optional', row[0]);
     assert.ok(!(html.includes('class="tg free"') && html.includes('class="tg paid"')), row[0]);
   }
 });

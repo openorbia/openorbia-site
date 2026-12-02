@@ -47,7 +47,7 @@ test('Launch Week still votes in the three categories only', () => {
 });
 
 test('the /tools/ chips, the header and the footer offer exactly the live views', () => {
-  const tabs = [...list.matchAll(/<a class="tp-chip[^"]*" href="\/tools\/(?:\?for=([a-z]+))?"/g)].map(m => m[1] || 'all');
+  const tabs = [...list.slice(list.indexOf('aria-label="Filter the tools">')).matchAll(/<a class="tp-chip[^"]*" href="\/tools\/(?:\?for=([a-z]+))?"/g)].map(m => m[1] || 'all');
   assert.deepEqual(tabs, ['all', ...Object.keys(FOR_OPTIONS)]);
   for (const html of [headerHtml(MARK), footerHtml(2026)]) {
     for (const [key, label] of Object.entries(FOR_OPTIONS)) assert.ok(html.includes(`<a href="${AUD[key]}">${label.replace(/&/g, '&amp;')}</a>`), `${key}`);

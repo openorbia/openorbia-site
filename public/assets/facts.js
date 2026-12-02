@@ -125,6 +125,26 @@ export const freeTag = facts => {
 //   freemium      -> a usable free plan, plus paid tiers or a paid cloud from the same maker (not open source)
 //   open-core     -> open source, with paid cloud, enterprise or Pro plans from the same maker
 //   not-confirmed -> the official pages don't say clearly
+// ---- one pricing status per tool (2026-12-02): what a visitor most needs to know, from accessType and paidDeps together ----
+//   free          free to use: nothing from the maker costs money and no paid service is required
+//   optional      free, with optional paid features: a free plan with paid tiers, or open source with paid plans
+//   paid-service  free itself, but only works with a paid service (for example a paid AI plan)
+//   unconfirmed   the official docs don't say clearly; never read as paid
+// There is no "paid only": OpenOrbia doesn't list paid-only tools (its listing rule). A tool with no checked accessType falls back to
+// paidDeps alone.
+export const PRICING = { free: 'Free to use', optional: 'Free, optional paid features', 'paid-service': NEEDS_PAID_LABEL, unconfirmed: 'Pricing not confirmed' };
+export function pricingStatus(facts) {
+  const f = facts && typeof facts === 'object' ? facts : {};
+  if (needsPaidService(f)) return 'paid-service';
+  const at = f.accessType;
+  if (at === 'not-confirmed') return 'unconfirmed';
+  if (at === 'freemium' || at === 'open-core') return 'optional';
+  return 'free';
+}
+// reuses the site's existing tag colours: free (green), opt (yellow), paid (orange)
+const PRICING_CLASS = { free: 'free', optional: 'opt', 'paid-service': 'paid', unconfirmed: 'pr-unconfirmed' };
+export const pricingTag = facts => { const s = pricingStatus(facts); return `<span class="tg ${PRICING_CLASS[s]}">${PRICING[s]}</span>`; };
+
 export const ACCESS_TYPES = ['free', 'freemium', 'open-core', 'not-confirmed'];
 export const ACCESS_TYPE_LABELS = { free: 'Free', freemium: 'Free plan + paid tiers', 'open-core': 'Open source + paid plans', 'not-confirmed': 'Not confirmed' };
 export const accessType = facts => {

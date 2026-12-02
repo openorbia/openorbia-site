@@ -168,7 +168,7 @@ test('/tools/: the count is every listed tool, and each tool that needs a paid s
   const { html, rows } = listRows();
   const paid = rows.filter(r => needsPaidService(r[8])).length;
   assert.ok(paid >= 1 && rows.length - paid >= 1);
-  assert.ok(html.includes(`<p class="tp-eyebrow">${rows.length} free AI tools`));
+  assert.ok(html.includes(`<p class="tp-eyebrow">${rows.length} AI tools · free to use, free plans or open source`));
   assert.equal((html.match(/<span class="tg paid">Needs paid service<\/span>/g) || []).length, paid);
 });
 

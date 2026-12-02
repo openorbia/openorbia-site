@@ -13,7 +13,7 @@ const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 test('/tools/ counts from the data: every listed tool, then the ones that run free, and each paid-service tool labeled', () => {
   const free = TOOLS.filter(t => !needsPaidService(t.facts)).length, paid = TOOLS.length - free;
   const count = html => Number(html.match(/<h2 id="tp-h" class="tp-count">(\d+) tools?/)[1]);
-  assert.ok(renderToolsPage().includes(`<p class="tp-eyebrow">${TOOLS.length} free AI tools`));
+  assert.ok(renderToolsPage().includes(`<p class="tp-eyebrow">${TOOLS.length} AI tools · free to use, free plans or open source`));
   assert.equal(count(renderToolsPage()), TOOLS.length);
   assert.equal(count(renderToolsPage('?free=1')), free);
   assert.equal((renderToolsPage().match(/<span class="tg paid">Needs paid service<\/span>/g) || []).length, paid);

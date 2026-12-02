@@ -14,7 +14,7 @@ test('/tools/ lists every tool by default, paid-service ones labeled, with one b
   const html = await res.text();
   assert.equal(cards(html).length, TOOLS.length);
   assert.ok(html.includes('<form class="tp-search" action="/tools/" method="get" role="search">'));
-  assert.ok(html.includes('<h1>Find your free <em>AI tool</em></h1>'));
+  assert.ok(html.includes('<h1>Find your <em>AI tool</em></h1>'));
   for (const t of TOOLS.filter(t => needsPaidService(t.facts))) assert.ok(html.slice(html.indexOf(`href="/tool/${t.slug}/"`)).split('</li>')[0].includes('Needs paid service'), t.slug);
   assert.ok(sitemapXml().includes('https://openorbia.com/tools/'));
   assert.ok(!html.includes('noindex'), 'the plain page is indexable');
@@ -37,4 +37,19 @@ test('search words and filters are escaped', () => {
   assert.ok(!html.includes('<script>alert(1)</script>') && html.includes('&lt;script&gt;'));
   assert.equal(TOOLS_PATH, '/tools/');
   assert.equal(ROWS.length, TOOLS.length);
+});
+
+// Added 2026-12-02: one pricing status per tool, a pricing filter and a category filter; paid-only tools are never listed
+test('pricing and category filters: every tool has one status, the statuses add up, and filters combine', async () => {
+  const { PRICING, pricingStatus } = await import('../public/assets/facts.js');
+  const counts = {};
+  for (const t of TOOLS) { const s = pricingStatus(t.facts); assert.ok(Object.hasOwn(PRICING, s), t.slug); counts[s] = (counts[s] || 0) + 1; }
+  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), TOOLS.length);
+  for (const [s, n] of Object.entries(counts)) assert.equal(cards(renderToolsPage(`?pricing=${s}`)).length, n, s);
+  for (const t of TOOLS.filter(t => needsPaidService(t.facts))) assert.equal(pricingStatus(t.facts), 'paid-service', t.slug);
+  assert.ok(!Object.values(PRICING).some(l => /paid only/i.test(l)), 'no paid-only status: those tools are not listed');
+  assert.ok(renderToolsPage().includes('Paid-only tools are not listed'));
+  const sec = cards(renderToolsPage('?cat=security')), secFree = cards(renderToolsPage('?cat=security&pricing=free'));
+  assert.ok(sec.length > 0 && secFree.every(s => sec.includes(s)) && secFree.length <= sec.length);
+  assert.equal(cards(renderToolsPage('?pricing=nonsense')).length, TOOLS.length, 'an unknown value is ignored');
 });
