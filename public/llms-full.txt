@@ -28,7 +28,7 @@ Chat with your business documents in an AI app. Desktop or server; works with lo
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/Mintplex-Labs/anything-llm#readme, https://anythingllm.com, https://docs.anythingllm.com/installation-desktop/system-requirements
+- Official sources: https://github.com/Mintplex-Labs/anything-llm#readme, https://anythingllm.com/cloud, https://docs.anythingllm.com/installation-desktop/system-requirements
 
 ### Ollama
 
@@ -61,12 +61,12 @@ Automate business tasks with AI agents across 400+ apps.
 - Your data: Your server
 - Setup: Install & self-host
 - Paid service: Optional: None needed; AI steps can use paid OpenAI/Anthropic keys or open-source models
-- The catch: SSO, Git version control and Projects are not in the free Community Edition; they need a paid Business or Enterprise plan
+- The catch: SSO, Git version control and Projects are not in the free Community Edition; they need a paid plan
 - Helps you: Build automated workflows and AI agents that connect your apps
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/n8n-io/n8n#readme, https://docs.n8n.io/deploy/host-n8n/community-edition-features, https://github.com/n8n-io/n8n/blob/master/LICENSE.md
+- Official sources: https://github.com/n8n-io/n8n#readme, https://docs.n8n.io/deploy/host-n8n/community-edition-features, https://n8n.io/pricing
 
 ### Activepieces
 
@@ -104,7 +104,7 @@ Self-hosted chat interface for local or cloud AI models. Works with Ollama.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/open-webui/open-webui#readme, https://github.com/open-webui/open-webui/blob/main/LICENSE, https://docs.openwebui.com/getting-started/quick-start/
+- Official sources: https://github.com/open-webui/open-webui#readme, https://github.com/open-webui/open-webui/blob/main/LICENSE, https://docs.openwebui.com/enterprise
 
 ### Dify
 
@@ -180,7 +180,7 @@ AI email assistant that sorts your inbox and drafts replies.
 - Local AI: Not listed
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/elie222/inbox-zero#readme, https://docs.getinboxzero.com/hosting/environment-variables
+- Official sources: https://github.com/elie222/inbox-zero#readme, https://docs.getinboxzero.com/hosting/environment-variables, https://www.getinboxzero.com/pricing
 
 ### paperless-gpt
 
@@ -237,7 +237,7 @@ Self-hosted chat app for many AI models, with user accounts.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/LibreChat-AI/LibreChat#readme, https://github.com/LibreChat-AI/LibreChat/blob/main/LICENSE, https://www.librechat.ai/docs
+- Official sources: https://github.com/LibreChat-AI/LibreChat#readme, https://github.com/LibreChat-AI/LibreChat/blob/main/LICENSE, https://code.librechat.ai/pricing
 
 ### RAGFlow
 
@@ -256,7 +256,7 @@ Ask questions across large piles of PDFs, contracts and manuals.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/infiniflow/ragflow#readme, https://github.com/infiniflow/ragflow/blob/main/docs/guides/models/deploy_local_llm.mdx
+- Official sources: https://github.com/infiniflow/ragflow#readme, https://github.com/infiniflow/ragflow/blob/main/docs/guides/models/deploy_local_llm.mdx, https://ragflow.io/
 
 ### Jan
 
@@ -275,7 +275,7 @@ Offline desktop app for chatting with local AI models
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://docs.jan.ai/desktop, https://docs.jan.ai/desktop/install/windows, https://docs.jan.ai/desktop/remote-models/openai
+- Official sources: https://docs.jan.ai/desktop, https://jan.ai/, https://docs.jan.ai/desktop/remote-models/openai
 
 ### Open Notebook
 
@@ -332,7 +332,7 @@ Make AI images and video on your own computer with a node-based editor.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 29, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/Comfy-Org/ComfyUI#readme, https://docs.comfy.org/installation/desktop/windows
+- Official sources: https://github.com/Comfy-Org/ComfyUI#readme, https://docs.comfy.org/installation/desktop/windows, https://www.comfy.org/pricing
 
 ### InvokeAI
 
@@ -351,7 +351,7 @@ Create and edit AI images on a canvas, in a local web app on your own computer.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 29, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/invoke-ai/InvokeAI#readme, https://invoke.ai/start-here/system-requirements
+- Official sources: https://github.com/invoke-ai/InvokeAI#readme, https://invoke.ai/start-here/system-requirements, https://invoke.ai
 
 ### Krita AI Diffusion
 
@@ -408,7 +408,7 @@ Desktop app where a team of AI agents does your tasks.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 30, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/Orkas-AI/Orkas#readme
+- Official sources: https://github.com/Orkas-AI/Orkas#readme, https://orkas.ai/pricing/
 
 ### LastBrowser
 
@@ -427,7 +427,7 @@ Open-source Windows browser with an optional AI chat sidebar.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 30, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/Loggableim/lastbrowser#readme, https://lastbrowser.com
+- Official sources: https://github.com/Loggableim/lastbrowser#readme, https://lastbrowser.com, https://lastbrowser.com/enterprise/
 
 ### Chime Scheduler
 
@@ -446,7 +446,7 @@ Schedule LinkedIn posts from your AI chat.
 - Local AI: Not listed
 - Facts checked against the docs: Nov 30, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/wednesday-solutions/chime-scheduler#readme, https://schedule.getchime.co/
+- Official sources: https://github.com/wednesday-solutions/chime-scheduler#readme, https://schedule.getchime.co/, https://schedule.getchime.co/pricing
 
 ### Akii SEO
 
@@ -541,7 +541,7 @@ Desktop app that records and transcribes your meetings without a bot joining the
 - Local AI: Works with local AI
 - Facts checked against the docs: Dec 1, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/fastrepl/anarlog#readme, https://docs.anarlog.so/models-and-providers
+- Official sources: https://github.com/fastrepl/anarlog#readme, https://docs.anarlog.so/models-and-providers, https://anarlog.so/
 
 ### ThunderAI
 
@@ -598,7 +598,7 @@ Self-hosted AI chat and agents that answer questions from your company documents
 - Local AI: Works with local AI
 - Facts checked against the docs: Dec 1, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/onyx-dot-app/onyx#readme, https://github.com/onyx-dot-app/onyx/blob/main/LICENSE, https://docs.onyx.app/deployment/getting_started/resourcing
+- Official sources: https://github.com/onyx-dot-app/onyx#readme, https://onyx.app/pricing, https://docs.onyx.app/deployment/getting_started/resourcing
 
 ## Job seekers
 
@@ -619,7 +619,7 @@ AI agent that scans job boards, scores your fit, tailors your CV and letters, an
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/career-ops-hq/career-ops#readme, https://github.com/career-ops-hq/career-ops/blob/main/docs/RUNNING_ON_A_BUDGET.md
+- Official sources: https://github.com/career-ops-hq/career-ops#readme, https://github.com/career-ops-hq/career-ops/blob/main/docs/RUNNING_ON_A_BUDGET.md, https://career-ops.org/
 
 ### Resume Matcher
 
@@ -695,7 +695,7 @@ Self-hosted job search pipeline: find jobs, AI-score them 0–100, tailor your r
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/DaKheera47/job-ops#readme, https://github.com/DaKheera47/job-ops/blob/main/LICENSE, https://jobops.dakheera47.com/docs/
+- Official sources: https://github.com/DaKheera47/job-ops#readme, https://github.com/DaKheera47/job-ops/blob/main/LICENSE, https://jobops.app/
 
 ### DeepInterview
 
@@ -1096,7 +1096,7 @@ AI agents that find and confirm vulnerabilities in your apps.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/usestrix/strix#readme, https://github.com/usestrix/strix/blob/main/LICENSE
+- Official sources: https://github.com/usestrix/strix#readme, https://github.com/usestrix/strix/blob/main/LICENSE, https://www.strix.ai/pricing
 
 ### PentestGPT
 
@@ -1134,7 +1134,7 @@ Self-hosted multi-agent system for automated pentests on systems you are authori
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/vxcontrol/pentagi#readme, https://github.com/vxcontrol/pentagi/blob/main/EULA.md
+- Official sources: https://github.com/vxcontrol/pentagi#readme, https://github.com/vxcontrol/pentagi/blob/main/EULA.md, https://pentagi.com/enterprise/
 
 ### NeMo Guardrails
 
@@ -1191,7 +1191,7 @@ AI agent that pentests web apps and APIs.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/KeygraphHQ/shannon#readme, https://github.com/KeygraphHQ/shannon/blob/main/docs/ai-providers.md
+- Official sources: https://github.com/KeygraphHQ/shannon#readme, https://github.com/KeygraphHQ/shannon/blob/main/docs/ai-providers.md, https://keygraph.io/pricing.html
 
 ### PurpleLlama
 
@@ -1218,8 +1218,8 @@ Self-hosted AI SOC: alert merging, AI triage and MITRE ATT&CK investigations.
 
 - Page: https://openorbia.com/tool/aisoc/
 - Source code: https://github.com/beenuar/AiSOC
-- License: MIT
-- Free tier: Open source and self-hostable (MIT); runs without an API key
+- License: AGPL-3.0
+- Free tier: Open source and self-hostable (AGPL-3.0); runs without an API key
 - Card required: No
 - Your data: Your server
 - Setup: Install & self-host

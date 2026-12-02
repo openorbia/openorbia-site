@@ -43,7 +43,7 @@ test('the stale catches follow the docs: Meetily ships Linux installers, Inbox Z
   assert.deepEqual(meetily.sources, ['https://github.com/Zackriya-Solutions/meetily#readme', 'https://meetily.ai/pricing', 'https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0']);
   const inbox = by('elie222/inbox-zero');
   assert.ok(inbox.catch.startsWith('Self-hosting needs your own Google OAuth app (Microsoft is optional)'));
-  assert.deepEqual(inbox.sources, ['https://github.com/elie222/inbox-zero#readme', 'https://docs.getinboxzero.com/hosting/environment-variables']);
+  assert.deepEqual(inbox.sources, ['https://github.com/elie222/inbox-zero#readme', 'https://docs.getinboxzero.com/hosting/environment-variables', 'https://www.getinboxzero.com/pricing']);   // pricing page added 2026-12-02 for accessType
   assert.ok(!/32B/.test(by('career-ops-hq/career-ops').catch));
   // and the Launch List rows carry the same text
   for (const repo of ['Zackriya-Solutions/meetily', 'elie222/inbox-zero', 'career-ops-hq/career-ops'])
