@@ -875,7 +875,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tp-orb{display:none}
 @media (min-width:1280px){
   .tp-hero{position:relative}
-  .tp-orb{display:block;--s:150px;position:absolute;top:44px;left:calc(100% + 8px);width:var(--s);height:var(--s);perspective:700px;pointer-events:none}
+  .tp-orb{display:block;--s:140px;overflow:hidden;position:absolute;top:44px;left:calc(100% + 4px);width:var(--s);height:var(--s);perspective:700px;pointer-events:none}
 }
 @media (min-width:1500px){.tp-orb{--s:200px;left:calc(100% + 16px)}}
 .tp-orb-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-18deg) rotateZ(-14deg)}
@@ -885,7 +885,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tp-globe b{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(180,155,255,.4);transform:rotateX(90deg) translateZ(var(--h,0px)) scale(var(--sc,1))}
 .tp-globe b:nth-of-type(2){--h:calc(var(--s) * .18);--sc:.866}
 .tp-globe b:nth-of-type(3){--h:calc(var(--s) * -.18);--sc:.866}
-.tp-halo{position:absolute;inset:-6%;border-radius:50%;border:1.5px dashed rgba(255,216,77,.4);transform:rotateX(74deg);animation:tpHalo 12s linear infinite}
+.tp-halo{position:absolute;inset:2%;border-radius:50%;border:1.5px dashed rgba(255,216,77,.4);transform:rotateX(74deg);animation:tpHalo 12s linear infinite}
 .tp-sat{position:absolute;top:50%;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd84d 50%,rgba(0,0,0,.3));box-shadow:0 0 14px #ffd84d;animation:tpSat 7s linear infinite}
 @keyframes tpTurn{to{transform:rotateY(360deg)}}
 @keyframes tpHalo{to{transform:rotateX(74deg) rotateZ(360deg)}}
