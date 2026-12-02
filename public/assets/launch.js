@@ -81,7 +81,7 @@
   // podium only for a tie group that fits inside places 1 to 3), and the podium is rebuilt ----
   const board = document.querySelector('ol.lboard');
   const rowVotes = r => { const n = r.querySelector('[data-count]'); return n ? Number(n.textContent.replace(/D/g, '')) || 0 : 0; };
-  const rankText = ({ rank, tied }) => `${tied ? '=' : ''}${rank}`;
+  const rankText = ({ rank, tied }) => `${rank}${tied ? ' (tie)' : ''}`;   // the same as lib/results.js
   function rebuildPodium(rows, info) {
     const list = document.querySelector('.podium-steps');
     if (!list) return;
