@@ -85,8 +85,9 @@ test('the hero: the same headline, the discovery lede, "Explore free AI tools" a
   // the founder's headline stays; changed 2026-11-19 (platform positioning): the lede names every kind of task, not three
   // audiences, and says what is free and what is not
   assert.ok(home.includes('<h1>Where free AI tools <em>take off</em>.</h1>'));
-  // changed 2026-12-01 (outside audit): the hero says it is a place to find AI tools that are actually free, then what you get
-  assert.ok(home.includes('<p class="lede"><b class="lede-lead">Find AI tools that are actually free.</b> Discover AI tools that are open source or have a real free plan, for productivity, automation, careers and security. See what you get for free, what needs a paid API, and what each tool needs before you install or sign up.</p>'));
+  // changed 2026-12-01 (outside audit): the hero says it is a place to find AI tools that are actually free, then what you get;
+  // shortened 2026-12-02 (founder): one line, then three checked pills for what every tool shows
+  assert.ok(home.includes('<p class="lede"><b class="lede-lead">Find AI tools that are <span class="grad">actually free</span>.</b> Open source or a real free plan, for productivity, automation, careers and security.<span class="lede-ticks"><span>What’s free</span><span>What needs a paid API</span><span>The catch, up front</span></span></p>'));
   const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('</section>', home.indexOf('<section class="hero">')));
   assert.deepEqual([...hero.matchAll(/<a class="btn (pri|ghost)" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2], m[3]]),
     [['pri', '/tools/', 'Explore free AI tools'], ['ghost', '/how-we-check/', 'How we verify tools']]);
