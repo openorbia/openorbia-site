@@ -71,7 +71,7 @@ test('"Find my free setup" is the name visitors see everywhere; the URL and the 
     const visible = h.split('\n').filter(line => !line.trim().startsWith('//')).join('\n');
     assert.ok(!/Find me a free tool/i.test(visible), `${name}: old name`);
   }
-  assert.ok(pages.header.includes('<b>Find my free setup</b>'));
+  assert.ok(pages.header.includes('<a href="/request/">Find my free setup</a>'));
   assert.ok(pages.footer.includes('<a href="/request/">Find my free setup</a>'));
   assert.ok(pages.request.includes('<title>Find my free setup: ask for a free AI tool | OpenOrbia</title>') && pages.request.includes('Find my <em>free setup</em>.'));
   assert.ok(pages.request.includes('action="/api/request"') && pages.request.includes('<link rel="canonical" href="https://openorbia.com/request/">'));

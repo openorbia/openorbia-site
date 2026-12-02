@@ -36,11 +36,11 @@ test('the header styles are the same block in launch.css, on the homepage and on
 });
 
 test('without JavaScript nothing is lost: each menu name is a link, the search is a GET form to the Launch List, and Submit a tool stays a button', () => {
-  assert.deepEqual([...HEADER.matchAll(/<a class="mm-top" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]), [['/tools/', 'Tools'], ['/launches/', 'Launches'], ['/makers/', 'Makers']]);
+  assert.deepEqual([...HEADER.matchAll(/<a class="mm-top" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2]]), [['/tools/', 'Tools'], ['/launches/', 'Launches'], ['/makers/', 'For makers'], ['/about/', 'About']]);
   assert.ok(HEADER.includes('<form class="nsearch" action="/tools/" method="get" role="search"><input id="nav-q" name="q" type="search"'));
   assert.ok(HEADER.includes('<a class="btn ghost" href="/submit/">Submit a tool</a>'));
   // each arrow says which panel it opens and starts closed
-  for (const id of ['tools', 'launches', 'makers']) assert.ok(HEADER.includes(`aria-expanded="false" aria-controls="mm-${id}"`) && HEADER.includes(`id="mm-${id}"`), id);
+  for (const id of ['tools', 'launches', 'makers', 'about']) assert.ok(HEADER.includes(`aria-expanded="false" aria-controls="mm-${id}"`) && HEADER.includes(`id="mm-${id}"`), id);
   assert.match(HEADER_CSS, /html:not\(\.nav-js\) \.mm:focus-within>\.mm-panel\{display:block\}/, 'keyboard users without the script still open a menu');
 });
 
@@ -51,7 +51,7 @@ test('every link in the menus goes to a real page, and every Launch List filter 
     '/collection/self-hosted/': 'functions/collection/[slug].js', '/will-it-run/': 'functions/will-it-run/index.js', '/compare/': 'functions/compare/index.js', '/free-ai-apis/': 'functions/free-ai-apis/index.js',
     '/hall-of-fame/': 'functions/hall-of-fame/index.js', '/free-ai-index/': 'functions/free-ai-index/index.js', '/stats/': 'functions/stats/index.js', '/developers/': 'functions/developers/index.js',
     '/feeds/': 'functions/feeds/index.js', '/verified-free/': 'functions/verified-free/index.js', '/embed/': 'functions/embed/index.js', '/tools/utm-builder/': 'functions/tools/utm-builder/index.js',
-    '/wanted/': 'functions/wanted/index.js', '/categories/': 'functions/categories/index.js', '/directories/': 'functions/directories/index.js' };
+    '/wanted/': 'functions/wanted/index.js', '/faq/': 'functions/faq/index.js', '/categories/': 'functions/categories/index.js', '/directories/': 'functions/directories/index.js' };
   const hrefs = [...new Set([...Object.values(MENUS).join('').matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&')))];
   for (const h of hrefs) {
     const url = new URL(h, 'https://openorbia.com');

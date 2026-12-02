@@ -10,13 +10,9 @@ const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const NEW = "We reply with a free setup from tools we've checked against their docs.";
 const STATIC = ['public/index.html', 'public/404.html'];
 
-test('the Find my free setup line reads the new copy in the header menu, the static pages and /contact/', () => {
-  assert.ok(MENUS.tools.includes(`Tell us the task. ${NEW}`));
-  for (const page of STATIC) {
-    const html = file(page);
-    assert.ok(html.includes(`Tell us the task. ${NEW}`), page);
-    assert.ok(!html.includes('a free setup we have checked'), page);
-  }
+test('the Find my free setup line reads the new copy on /contact/, no page keeps the old one, and the Tools menu links it', () => {
+  assert.ok(MENUS.tools.includes('<a href="/request/">Find my free setup</a>'), 'the Tools menu links it (its feature card is Search all tools since 2026-12-02)');
+  for (const page of STATIC) assert.ok(!file(page).includes('a free setup we have checked'), page);
   const contact = renderContact();
   assert.ok(contact.includes("we reply with a free setup from tools we've checked against their docs."));
   assert.ok(!contact.includes('a free setup we have checked'));

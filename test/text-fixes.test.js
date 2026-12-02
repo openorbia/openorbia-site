@@ -7,6 +7,7 @@ import { CATEGORIES, toolBySlug } from '../public/assets/tools.js';
 import { CATEGORIES as LAUNCH_CATEGORIES } from '../lib/launch-data.js';
 import { CATEGORIES as FORM_CATEGORIES, AUDIENCES } from '../lib/forms.js';
 import { MENUS } from '../lib/header.js';
+import { AUDIENCE_LINKS } from '../lib/nav-links.js';
 import { esc } from '../lib/html.js';
 import { staticFooter } from '../scripts/build-home.mjs';
 const AUD = { biz: '/collection/small-businesses/', job: '/collection/job-seekers/', sec: '/collection/security-teams/', dev: '/collection/developers/', research: '/collection/researchers-and-writers/', creators: '/collection/creators-and-marketers/' };   // the audience pages the menus link to (2026-12-01)
@@ -29,7 +30,7 @@ test('no page, menu, footer or form uses an old audience label, and the ?for= li
   for (const [name, text] of [...PAGES.map(p => [p, file(p)]), ['header menu', MENUS.tools], ['footer', staticFooter()]]) {
     for (const old of OLD) assert.ok(!text.includes(old), `${name}: ${old}`);
   }
-  for (const k of Object.keys(LABELS)) assert.ok(MENUS.tools.includes(`href="${AUD[k]}">${esc(LABELS[k])}</a>`), k);
+  for (const k of Object.keys(LABELS)) assert.ok(AUDIENCE_LINKS.some(([h, l]) => h === AUD[k] && l === esc(LABELS[k])), k);
 });
 
 test('Meetily\'s first result and Reactive Resume\'s free tier follow their docs', () => {

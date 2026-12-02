@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { renderToolsPage } from '../lib/tools-page.js';
-import { MENUS } from '../lib/header.js';
+import { MENUS, HEADER_CSS } from '../lib/header.js';
 import { MAIN_CATEGORIES, homeCategoriesHtml } from '../lib/categories.js';
 
 const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
@@ -31,15 +31,12 @@ test('the homepage shows the four categories first, each linking to its page and
   for (const c of ['biz', 'job', 'sec']) assert.ok(cats.indexOf(`href="/tools/?for=${c}&amp;free=1"`) > cats.indexOf('/category/security/'), `${c}: audiences come second`);
 });
 
-test('the Tools menu offers category, audience and setup, plus all tools, and still fits a phone (full width under 820px)', () => {
+test('the Tools menu offers search, the four categories and the guides, and still fits a phone (full width under 820px)', () => {
   const heads = [...MENUS.tools.matchAll(/<p class="mm-h">([^<]+)<\/p>/g)].map(m => m[1]);
-  assert.deepEqual(heads, ['By category', 'By audience', 'By setup']);
+  assert.deepEqual(heads, ['Categories', 'Guides']);
   for (const c of MAIN_CATEGORIES) assert.ok(MENUS.tools.includes(`href="/category/${c.slug}/"`), c.slug);
-  for (const h of ['/collection/small-businesses/', '/collection/job-seekers/', '/collection/security-teams/', '/collection/no-install/', '/collection/desktop-apps/', '/collection/self-hosted/', '/collection/local-ai/', '/tools/?os=1', '/tools/']) {
-    assert.ok(MENUS.tools.includes(`href="${h.replace(/&/g, '&amp;')}"`), `${h} kept`);
-  }
-  assert.ok(MENUS.tools.includes('<b>Find my free setup</b>'), 'Find my free setup stays at the top');
-  assert.match(file('lib/header.js'), /@media \(max-width:820px\)\{[^']*#mm-tools\{left:0;right:0;width:auto/);
+  for (const h of ['/tools/', '/compare/', '/free-ai-apis/', '/will-it-run/', '/request/']) assert.ok(MENUS.tools.includes(`href="${h}"`), `${h} kept`);
+  assert.match(HEADER_CSS, /@media \(max-width:820px\)\{\.mm\{position:static\}\.mm-panel\{left:0;right:0;width:auto;top:100%\}\}/);
 });
 
 test('/tools/ links to the four category pages and keeps its audience chips', () => {
