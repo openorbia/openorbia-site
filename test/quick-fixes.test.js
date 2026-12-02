@@ -8,12 +8,12 @@ import { HEADER_CSS } from '../lib/header.js';
 
 const root = new URL('../', import.meta.url);
 const file = f => readFileSync(new URL(f, root), 'utf8');
-const STATIC = ['public/index.html', 'public/launch-list/index.html', 'public/404.html'];
+const STATIC = ['public/index.html', 'public/404.html'];
 const PAGES = [...STATIC.map(f => [f, file(f)]), ['layout()', layout({ title: 'T', description: 'D', path: '/x/', body: '<p>Write to <a href="mailto:hello@openorbia.com">hello@openorbia.com</a></p>' })]];
 const pngSize = f => { const b = readFileSync(new URL(f, root)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
 
-test('the Launch List filter bar can shrink to a phone screen (its grid column no longer grows to fit every tab)', () => {
-  assert.match(file('public/launch-list/index.html'), /\.bar\{[^}]*display:grid;grid-template-columns:minmax\(0,1fr\)/);
+test('the /tools/ chips can shrink to a phone screen (they wrap instead of growing to fit every chip)', () => {
+  assert.match(file('public/assets/launch.css'), /\.tp-chips\{display:flex;flex-wrap:wrap/);
   const wf = file('.github/workflows/deploy.yml');
   assert.ok(wf.includes('node scripts/check-width.mjs "$PREVIEW_URL"'), 'every preview is checked at 375px');
   assert.ok(!JSON.parse(file('package.json')).devDependencies?.playwright && !JSON.parse(file('package.json')).dependencies?.playwright, 'Playwright stays out of package.json');

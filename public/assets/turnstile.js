@@ -11,9 +11,13 @@
   const API = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=openorbiaTurnstileReady';
   let started = false;
 
+  // A box inside a hidden [data-check-later] part of a form (the rest of /submit/ before its link is looked up) waits: the page script
+  // calls this again once that part is shown.
   window.openorbiaTurnstileReady = () => {
+    if (!window.turnstile) return;
     for (const el of boxes) {
-      if (el.dataset.rendered) continue;
+      const later = el.closest('[data-check-later]');
+      if (el.dataset.rendered || (later && later.hidden)) continue;
       el.dataset.rendered = '1';
       const options = { sitekey: el.dataset.sitekey };
       if (el.dataset.theme) options.theme = el.dataset.theme;

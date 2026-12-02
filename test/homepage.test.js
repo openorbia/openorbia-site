@@ -61,15 +61,15 @@ test('each featured card has the task line, the Free, Card and Catch rows, the d
   assert.equal((home.match(/class="ft" data-tool-slug/g) || []).length, 5);
 });
 
-test('the three audience cards link to the filtered Launch List', () => {
-  for (const c of ['biz', 'job', 'sec']) assert.ok(home.includes(`<a class="cat" href="/launch-list/?for=${c}">`), c);
+test('the three audience cards link to /tools/ filtered to the audience, with Runs free on so the count on the card matches', () => {
+  for (const c of ['biz', 'job', 'sec']) assert.ok(home.includes(`<a class="cat" href="/tools/?for=${c}&amp;free=1">`), c);
 });
 
 test('the six task links are filtered or search URLs that each return results', () => {
   // the task links in the page itself (the footer's site map has filter links of its own)
   // (the category cards have topic links of their own, checked in test/categories.test.js)
   const tasks = home.slice(home.indexOf('<ul class="tasks"'), home.indexOf('</ul>', home.indexOf('<ul class="tasks"')));
-  const links = [...tasks.matchAll(/<li><a href="(\/launch-list\/\?[^"]+)">([^<]+)<\/a><\/li>/g)].map(m => [m[1].replace(/&amp;/g, '&'), m[2]]);
+  const links = [...tasks.matchAll(/<li><a href="(\/tools\/\?[^"]+)">([^<]+)<\/a><\/li>/g)].map(m => [m[1].replace(/&amp;/g, '&'), m[2]]);
   assert.deepEqual(links.map(l => l[1]), ['Transcribe meetings', 'Tailor a resume', 'Chat with documents', 'Automate small-business tasks', 'Triage security alerts', 'Test AI for vulnerabilities']);
   for (const [href, label] of links) {
     const state = parseFilters(new URL(href, 'https://openorbia.com').search);
@@ -92,7 +92,7 @@ test('the hero: the same headline, the discovery lede, "Explore free AI tools" a
   assert.ok(home.includes('<p class="lede"><b class="lede-lead">Find AI tools that are actually free.</b> Discover AI tools that are open source or have a real free plan, for productivity, automation, careers and security. See what you get for free, what needs a paid API, and what each tool needs before you install or sign up.</p>'));
   const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('</section>', home.indexOf('<section class="hero">')));
   assert.deepEqual([...hero.matchAll(/<a class="btn (pri|ghost)" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2], m[3]]),
-    [['pri', '/launch-list/', 'Explore free AI tools'], ['ghost', '/how-we-check/', 'How we verify tools']]);
+    [['pri', '/tools/', 'Explore free AI tools'], ['ghost', '/how-we-check/', 'How we verify tools']]);
   assert.ok(hero.includes('<a class="hero-setup" href="/request/">Not sure? Find my free setup →</a>'), 'the setup helper stays, as a link');
   assert.ok(!hero.includes('Get launch updates') && !hero.includes('href="#join"'), 'the launch-updates link is out of the hero');
   assert.match(home, /<section class="join" id="join"/, 'the waitlist section stays');
@@ -136,7 +136,7 @@ test('the static week block describes the weekly launches (no stale countdown); 
 });
 
 test('the homepage links to Find me a free tool, Submit a tool and the Launch List, and has no horizontal-overflow traps', () => {
-  assert.ok(home.includes('href="/request/"') && home.includes('href="/submit/"') && home.includes('href="/launch-list/"'));
+  assert.ok(home.includes('href="/request/"') && home.includes('href="/submit/"') && home.includes('href="/tools/"'));
   assert.ok(!/min-width:\s*\d{3,}px/.test(home), 'no fixed minimum widths');
   assert.match(home, /\.feat\{display:grid;grid-template-columns:repeat\(auto-fill,minmax\(min\(100%,290px\),1fr\)\)/);
 });

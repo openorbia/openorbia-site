@@ -22,7 +22,7 @@ test('/privacy/ is a normal page: 200 HTML, its own title and canonical, a route
   for (const f of ['functions/privacy/index.js', 'functions/privacy/_middleware.js']) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
   assert.ok(STATIC_PATHS.includes('/privacy/'));
   assert.ok(footerHtml(2026).includes('<a href="/privacy/">Privacy</a>'));
-  for (const f of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) assert.ok(file(f).includes('<a href="/privacy/">Privacy</a>'), f);
+  for (const f of ['public/index.html', 'public/404.html']) assert.ok(file(f).includes('<a href="/privacy/">Privacy</a>'), f);
 });
 
 test('the privacy text says what the waitlist keeps, and the schema keeps exactly that', () => {
@@ -63,7 +63,7 @@ test('it says how to have data deleted and when it was last updated (the review 
 test('"Find my free setup" is the name visitors see everywhere; the URL and the API stay /request/ and /api/request', () => {
   const pages = {
     header: headerHtml(MARK), footer: footerHtml(2026), request: renderRequest({ siteKey: 'k' }),
-    home: file('public/index.html'), list: file('public/launch-list/index.html'), notFound: file('public/404.html'),
+    home: file('public/index.html'), notFound: file('public/404.html'),
     forms: file('lib/forms.js'),
   };
   for (const [name, h] of Object.entries(pages)) {
@@ -117,9 +117,9 @@ test('"How long we keep it" matches the code: no automatic deletion of signups, 
   assert.ok(text.includes('Rate-limit codes expire when their time window ends and are then cleared out.'));
 });
 
-test('Last updated is Nov 5, 2026', () => {
-  assert.equal(LAST_UPDATED, '2026-11-05');
-  assert.ok(text.includes('Last updated November 5, 2026.'));
+test('Last updated is Dec 2, 2026 (the paste-a-link submit form)', () => {
+  assert.equal(LAST_UPDATED, '2026-12-02');
+  assert.ok(text.includes('Last updated December 2, 2026.'));
 });
 
 // ---- added 2026-11-04 (privacy-security-pages): who runs it, the change note, the cookie line ----

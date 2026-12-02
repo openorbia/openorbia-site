@@ -226,7 +226,7 @@ test('nothing scheduled yet, before launch day: the Launch Week 1 intro', async 
   const steps = [...html.matchAll(/<li><span class="n">0(\d)<\/span><b>([^<]+)<\/b><\/li>/g)].map(m => `${m[1]} ${m[2].replace('&#39;', "'")}`);
   assert.deepEqual(steps, ['1 Makers launch free AI tools', '2 The community upvotes', "3 The week's top tools get featured"]);
   assert.ok(!text.includes('makers confirmed'), 'no makers line (removed 2026-11-19)');
-  assert.match(html, /<a class="btn ghost" href="\/launch-list\/">Browse the Launch List<\/a>/);
+  assert.match(html, /<a class="btn ghost" href="\/tools\/">Browse all tools<\/a>/);
   assert.match(html, /<a class="btn pri" href="\/#join">Launch your tool<\/a>/);
   assert.match(html, /<title>Launch Week 1 \| OpenOrbia<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/openorbia\.com\/launches\/">/);
@@ -252,7 +252,7 @@ test('past the opening time with nothing scheduled: no countdown, an honest mess
   assert.ok(!text.includes('Coming Monday'));
   assert.ok(!html.includes('data-countdown'));
   assert.ok(text.includes('How it works') && !text.includes('makers confirmed'), 'no makers line (removed 2026-11-19)');
-  assert.ok(html.includes('href="/launch-list/"') && html.includes('href="/#join"'));
+  assert.ok(html.includes('href="/tools/"') && html.includes('href="/#join"'));
 });
 
 test('once launches exist, /launches/ keeps its normal behaviour instead of the intro', async () => {

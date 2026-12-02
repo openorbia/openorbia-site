@@ -11,7 +11,7 @@ import { renderSubmit, renderRequest } from '../lib/form-pages.js';
 import { toolBySlug } from '../public/assets/tools.js';
 
 const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
-const STATIC = ['public/index.html', 'public/launch-list/index.html', 'public/404.html'];
+const STATIC = ['public/index.html', 'public/404.html'];
 const footerOf = html => html.slice(html.indexOf('<footer>'), html.indexOf('</footer>') + '</footer>'.length);
 
 test('the static pages carry exactly the shared footer, and the server-rendered pages use it with the real year', () => {
@@ -55,7 +55,7 @@ test('the social icons are inline 22px SVGs with an aria-label, rel="me noopener
 });
 
 test('the footer styles are the same block everywhere: muted links, brighter on hover, stacked and centred on phones', () => {
-  for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(file(f).includes(FOOTER_CSS), `${f}: footer css`);
+  for (const f of ['public/assets/launch.css', 'public/index.html']) assert.ok(file(f).includes(FOOTER_CSS), `${f}: footer css`);
   assert.match(FOOTER_CSS, /\.sf a\{color:var\(--muted\);text-decoration:none;transition:color \.15s\}/);
   // changed 2026-11-19: brighter hover and keyboard focus, underlined text links, brand-blue icons, a visible focus ring
   assert.match(FOOTER_CSS, /\.sf a:hover,\.sf a:focus-visible\{color:var\(--ink\)\}/);
@@ -65,7 +65,7 @@ test('the footer styles are the same block everywhere: muted links, brighter on 
   assert.match(FOOTER_CSS, /\.sf svg\{width:22px;height:22px;fill:currentColor/);
   assert.match(FOOTER_CSS, /@media \(max-width:820px\)\{\.sf\{grid-template-columns:minmax\(0,1fr\);justify-items:center;text-align:center\}/);
   // the old two-span footer rule is gone
-  for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(!file(f).includes('footer .wrap{display:flex'), f);
+  for (const f of ['public/assets/launch.css', 'public/index.html']) assert.ok(!file(f).includes('footer .wrap{display:flex'), f);
 });
 
 // ---- the site map above the bottom row ----
@@ -94,7 +94,7 @@ test('every category in the footer is a Launch List search that finds tools that
   const { parseFilters, matchesRow } = await import('../public/assets/launch-filters.js');
   const html = footerHtml(2026);
   for (const [label, q] of Object.values(CATEGORY_LINKS).flat()) {
-    const href = `/launch-list/?q=${encodeURIComponent(q).replace(/%20/g, '+')}`;
+    const href = `/tools/?q=${encodeURIComponent(q).replace(/%20/g, '+')}`;
     assert.ok(html.includes(`<a href="${href}">${label.replace(/&/g, '&amp;')}</a>`), `${label} is linked`);
     const hits = ROWS.filter(r => matchesRow(r, parseFilters(new URL(href, 'https://openorbia.com').search)));
     assert.ok(hits.length >= 1, `${label} (${q}) finds tools`);
@@ -104,7 +104,7 @@ test('every category in the footer is a Launch List search that finds tools that
 test('every other link in the footer site map goes to a real page, and the contact email is in it', async () => {
   const { existsSync } = await import('node:fs');
   const { CONTACT_EMAIL } = await import('../lib/footer.js');
-  const pages = { '/collection/small-businesses/': 'functions/collection/[slug].js', '/collection/job-seekers/': 'functions/collection/[slug].js', '/collection/security-teams/': 'functions/collection/[slug].js', '/collection/developers/': 'functions/collection/[slug].js', '/collection/researchers-and-writers/': 'functions/collection/[slug].js', '/collection/creators-and-marketers/': 'functions/collection/[slug].js', '/collection/no-install/': 'functions/collection/[slug].js', '/collection/desktop-apps/': 'functions/collection/[slug].js', '/collection/local-ai/': 'functions/collection/[slug].js', '/launch-list/': 'public/launch-list/index.html', '/launches/': 'functions/launches/index.js', '/makers/': 'functions/makers/index.js', '/faq/': 'functions/faq/index.js',
+  const pages = { '/tools/': 'functions/tools/index.js', '/collection/small-businesses/': 'functions/collection/[slug].js', '/collection/job-seekers/': 'functions/collection/[slug].js', '/collection/security-teams/': 'functions/collection/[slug].js', '/collection/developers/': 'functions/collection/[slug].js', '/collection/researchers-and-writers/': 'functions/collection/[slug].js', '/collection/creators-and-marketers/': 'functions/collection/[slug].js', '/collection/no-install/': 'functions/collection/[slug].js', '/collection/desktop-apps/': 'functions/collection/[slug].js', '/collection/local-ai/': 'functions/collection/[slug].js', '/launches/': 'functions/launches/index.js', '/makers/': 'functions/makers/index.js', '/faq/': 'functions/faq/index.js',
     '/submit/': 'functions/submit/index.js', '/request/': 'functions/request/index.js', '/how-we-check/': 'functions/how-we-check/index.js', '/how-voting-works/': 'functions/how-voting-works/index.js', '/contact/': 'functions/contact/index.js',
     '/collection/self-hosted/': 'functions/collection/[slug].js', '/free-ai-apis/': 'functions/free-ai-apis/index.js', '/compare/': 'functions/compare/index.js', '/feeds/': 'functions/feeds/index.js', '/tools/utm-builder/': 'functions/tools/utm-builder/index.js', '/developers/': 'functions/developers/index.js', '/will-it-run/': 'functions/will-it-run/index.js', '/wanted/': 'functions/wanted/index.js', '/embed/': 'functions/embed/index.js', '/stats/': 'functions/stats/index.js', '/verified-free/': 'functions/verified-free/index.js', '/free-ai-index/': 'functions/free-ai-index/index.js', '/directories/': 'functions/directories/index.js', '/about/': 'functions/about/index.js', '/categories/': 'functions/categories/index.js',
     '/hall-of-fame/': 'functions/hall-of-fame/index.js', '/category/productivity/': 'functions/category/[slug].js', '/category/automation-and-ai/': 'functions/category/[slug].js',

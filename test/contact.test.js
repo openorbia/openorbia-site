@@ -69,7 +69,7 @@ test('the footer: "Contact" in the bottom bar and "Contact us" in the OpenOrbia 
   const f = footerHtml(2026);
   assert.ok(f.includes('<a href="/contact/">Contact</a></nav>'));
   assert.ok(f.includes('<a href="/contact/">Contact us</a>'));
-  for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) {
+  for (const p of ['public/index.html', 'public/404.html']) {
     const h = file(p);
     assert.ok(h.includes('<a href="/contact/">Contact</a></nav>') && h.includes('<a href="/contact/">Contact us</a>'), p);
   }

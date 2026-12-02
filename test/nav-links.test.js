@@ -13,7 +13,7 @@ const sameLink = ([h1, l1]) => ([h2, l2]) => h1 === h2 && l1 === l2;
 test('every link in a header menu is also in the footer, with the same words', () => {
   for (const [href, label] of linksOf(Object.values(MENUS).join(''))) {
     if (label.endsWith('→')) continue;   // the Tools menu's bottom links ("All tools →", "How we check tools →") repeat links listed elsewhere
-    if (['/launch-list/', '/launches/', '/makers/'].includes(href) && /^(Tools|Launches|Makers)$/.test(label)) continue;   // the menu names
+    if (['/tools/', '/launches/', '/makers/'].includes(href) && /^(Tools|Launches|Makers)$/.test(label)) continue;   // the menu names
     if (href === '/request/' || href === '/submit/') continue;   // the menus' feature cards: Find my free setup and Submit a tool are in the footer under their own names
     assert.ok(footerLinks.some(sameLink([href, label])), `${label} (${href}) is in the footer`);
   }

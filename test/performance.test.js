@@ -11,9 +11,9 @@ import { renderSubmit, renderRequest } from '../lib/form-pages.js';
 
 const root = new URL('../', import.meta.url);
 const file = f => readFileSync(new URL(f, root), 'utf8');
-const STYLESHEETS = ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html'];
+const STYLESHEETS = ['public/assets/launch.css', 'public/index.html'];
 const PAGES = {
-  home: file('public/index.html'), list: file('public/launch-list/index.html'), notFound: file('public/404.html'),
+  home: file('public/index.html'), notFound: file('public/404.html'),
   layout: layout({ title: 't', description: 'd', path: '/', body: '' }),
   submit: layout({ title: 't', description: 'd', path: '/submit/', body: renderSubmit({ siteKey: '1x00000000000000000000AA' }) }),
   request: layout({ title: 't', description: 'd', path: '/request/', body: renderRequest({ siteKey: '1x00000000000000000000AA' }) }),

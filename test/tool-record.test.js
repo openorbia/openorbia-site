@@ -23,8 +23,8 @@ test('status: checked, card not confirmed, or re-check due once the 3 months are
 
 test('history: newest first, from the first version on, each changed fact from -> to', () => {
   assert.deepEqual(toolHistory('old', HIST).map(h => h.text), [
-    'Card required changed from “no” to “yes”', 'Setup changed from “A” to “B”', 'On the Launch List when this record starts']);
-  assert.deepEqual(toolHistory('new', HIST).map(h => [h.date, h.text]), [['2026-11-20', 'Added to the Launch List']]);
+    'Card required changed from “no” to “yes”', 'Setup changed from “A” to “B”', 'Listed when this record starts']);
+  assert.deepEqual(toolHistory('new', HIST).map(h => [h.date, h.text]), [['2026-11-20', 'Added to the list']]);
   assert.deepEqual(toolHistory('nobody', HIST), []);
 });
 
@@ -44,4 +44,19 @@ test('every tool page has one check record, escaped, linking the Free AI Index c
   }
   const evil = recordSection(tool('e'), NOW, { entries: [{ date: '2026-11-20', added: [], removed: [], changed: [{ slug: 'e', fields: [{ field: 'catch', from: '<script>', to: 'x' }] }] }] });
   assert.ok(!evil.includes('<script>') && evil.includes('&lt;script&gt;'));
+});
+
+// Added 2026-12-01: free-plan change alerts, one Atom feed per tool at /feeds/changes-<slug>.xml, linked from every check record
+test('every tool has a change-alerts feed: valid Atom, one entry per change with its own id, linked from its check record', async () => {
+  const { changesFeed, changesResponse } = await import('../lib/change-feed.js');
+  const feed = changesFeed(tool('old'), toolHistory('old', HIST));
+  assert.ok(feed.startsWith('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'));
+  const ids = [...feed.matchAll(/<entry>[\s\S]*?<id>([^<]+)<\/id>/g)].map(m => m[1]);
+  assert.equal(ids.length, 3); assert.equal(new Set(ids).size, 3, 'each change its own id');
+  assert.ok(feed.includes('<title>old: Card required changed from “no” to “yes”</title>'));
+  const res = changesResponse('changes-ollama.xml');
+  assert.equal(res.status, 200); assert.match(res.headers.get('content-type'), /application\/atom\+xml/);
+  assert.equal(changesResponse('changes-no-such-tool.xml').status, 404);
+  assert.equal(changesResponse('tools.xml'), null, 'other feeds are left to lib/feeds.js');
+  for (const t of TOOLS) assert.ok(renderTool(t).includes(`<a href="/feeds/changes-${t.slug}.xml">Get alerts when this tool's listing changes</a>`), t.slug);
 });

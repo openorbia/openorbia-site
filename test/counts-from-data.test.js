@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { TOOLS } from '../public/assets/tools.js';
 import { MAIN_CATEGORIES, categoryTools, categoryStats, homeCategoriesHtml } from '../lib/categories.js';
 import { starStats, homeStarsHtml } from '../lib/stars.js';
+import { renderToolsPage } from '../lib/tools-page.js';
 
 const file = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const stars = JSON.parse(file('data/stars.json'));
@@ -52,8 +53,8 @@ test('adding a tool to the data changes the hero count and the stars with no oth
   assert.equal(after.tools, before.tools + 1);
   assert.equal(after.total, before.total + 250000);
   assert.ok(homeStarsHtml(after).includes(`<b>${after.label} GitHub stars</b>`));
-  const listFree = Number(file('public/launch-list/index.html').match(/<h1>(\d+) AI tools that run free,/)[1]);
-  assert.equal(before.free, listFree, 'the "run free" count is the Launch List headline number');
+  const listFree = Number(renderToolsPage('?free=1').match(/<h2 id="tp-h" class="tp-count">(\d+) tools/)[1]);
+  assert.equal(before.free, listFree, 'the "run free" count is the number /tools/ shows with Runs free on');
   assert.notEqual(homeStarsHtml(after), homeStarsHtml(before));
 });
 

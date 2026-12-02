@@ -51,7 +51,7 @@ test('every tool on the Launch List gets all three rows and a docs-checked date,
 test('the homepage search goes to the Launch List with the same filters, above the featured tools', () => {
   const s = home.slice(home.indexOf('<section class="hsearch"'), home.indexOf('<section class="featured"'));
   assert.ok(s.length > 0 && home.indexOf('<section class="hsearch"') < home.indexOf('<section class="featured"'));
-  assert.ok(s.includes('<form class="hs" action="/launch-list/" method="get" role="search">'));
+  assert.ok(s.includes('<form class="hs" action="/tools/" method="get" role="search">'));
   assert.match(s, /<input id="hs-q" name="q" type="search"[^>]*aria-label="Search free AI tools"/);
   const opts = name => { const a = s.indexOf(`<select name="${name}">`); return [...s.slice(a, s.indexOf('</select>', a)).matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)].map(m => [m[1], m[2]]); };
   assert.deepEqual(opts('for').slice(1), Object.entries(CATEGORIES));

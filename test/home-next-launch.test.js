@@ -42,10 +42,9 @@ test('the hero clips the planet rings at the screen edge, so the page never scro
   assert.ok(wide.includes('.hero-sky,.hero-pad{left:50%;right:auto;width:100vw;margin-left:-50vw}') && wide.includes('.hero-sky b{right:calc(50vw - 520px)}') && wide.includes('.hero-pad .floor{right:calc(50vw - 520px)}'));
 });
 
-test('the floating orbit clock steps aside while the header pill is on screen', () => {
-  assert.ok(script.includes("document.getElementById('nl-pill')"));
-  assert.ok(script.includes('orbit.hidden=hidden||!live||cardInView'));
-  assert.ok(script.includes('new IntersectionObserver'));
+// changed 2026-12-01 (founder): the floating orbit clock is gone; the header pill and the launches rail show the next launch
+test('there is no floating orbit clock', () => {
+  assert.ok(!home.includes('id="orbit-clock"') && !file('public/assets/local-time.js').includes("getElementById('orbit-clock')"));
 });
 
 // Changed 2026-12-01 (website review): the makers' "Make your tool easier to find on" row left the visitors' hero; the makers section
@@ -62,7 +61,7 @@ test('the hero has no maker row; the makers section names where launch pages can
 test('the promo code is a button in a dashed box, with its copy icon', async () => {
   const css = HEADER_CSS.find(r => r.startsWith('.promo-code{'));
   assert.match(css, /border:1\.5px dashed/);
-  for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/assets/launch.css']) assert.ok(file(p).includes(css), p);
+  for (const p of ['public/index.html', 'public/assets/launch.css']) assert.ok(file(p).includes(css), p);
   const { saleBarHtml } = await import('../lib/promo.js');   // the sale bar is off on the pages (2026-12-01) but its markup and styles are kept
   assert.match(saleBarHtml(), /<button type="button" class="promo-code" id="promo-copy" aria-label="Copy the code [A-Z0-9]+">/);
 });
@@ -83,7 +82,7 @@ test('the makers headline types search and AI assistant names, while screen read
 test('the Next launch countdown stays in the header row, beside Submit a tool (at the right end of the full-width header), and is never pinned over the top banner', () => {
   const rule = '.nl-pill{position:fixed';
   assert.ok(!HEADER_CSS_TEXT.includes(rule), 'lib/header.js');
-  for (const f of ['public/assets/launch.css', 'public/index.html', 'public/launch-list/index.html']) assert.ok(!readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes(rule), f);
+  for (const f of ['public/assets/launch.css', 'public/index.html']) assert.ok(!readFileSync(new URL(`../${f}`, import.meta.url), 'utf8').includes(rule), f);
 });
 
 test("on wide screens the Next launch time is plain text inside the Next week's launches block, above this week's launches (the header box and the floating clock step aside); narrow screens keep the header pill", () => {

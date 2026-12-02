@@ -32,7 +32,7 @@ test('public/404.html exists: without it Cloudflare Pages answers every unknown 
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.ok(html.includes(`href="${asset('launch.css')}"`));
   assert.ok(!html.includes('rel="canonical"'), 'a 404 page has no canonical URL');
-  for (const link of ['href="/"', 'href="/launches/"', 'href="/launch-list/"']) assert.ok(html.includes(link), link);
+  for (const link of ['href="/"', 'href="/launches/"', 'href="/tools/"']) assert.ok(html.includes(link), link);
 });
 
 test('the sample images live in test/fixtures/launches/ instead', () => {

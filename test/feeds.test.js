@@ -43,7 +43,7 @@ test('the Atom feed is well formed, self-linked with only the filters it underst
   const xml = await res.text();
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'));
   assert.ok(xml.includes('<link rel="self" type="application/atom+xml" href="https://openorbia.com/feeds/tools.xml?for=sec"/>'));
-  assert.ok(xml.includes('<title>OpenOrbia Launch List: Security teams</title>'));
+  assert.ok(xml.includes('<title>OpenOrbia free AI tools: Security teams</title>'));
   assert.ok(!xml.includes('<x>') && !xml.includes('junk'));
   assert.equal((xml.match(/<entry>/g) || []).length, toolItems('?for=sec').length);
   assert.equal((xml.match(/<entry>/g) || []).length, (xml.match(/<\/entry>/g) || []).length);
@@ -57,7 +57,7 @@ test('the JSON feed is JSON Feed 1.1 with the same items as the Atom feed', asyn
   const f = JSON.parse(await res.text());
   assert.equal(f.version, 'https://jsonfeed.org/version/1.1');
   assert.equal(f.feed_url, 'https://openorbia.com/feeds/tools.json?local=1');
-  assert.equal(f.home_page_url, 'https://openorbia.com/launch-list/?local=1');
+  assert.equal(f.home_page_url, 'https://openorbia.com/tools/?local=1&free=1', 'the page with the same tools: the feed runs free by default, /tools/ only with free=1');
   assert.deepEqual(f.items.map(i => i.url), toolItems('?local=1').map(i => i.url));
   assert.ok(f.items.every(i => i.id && i.title && i.content_text && i.date_modified));
 });
@@ -98,7 +98,7 @@ test('the /feeds/ page links every example feed, is in the sitemap and the foote
   assert.ok(html.includes('<a href="/feeds/">RSS feeds</a>'), 'footer link');
   const page = layout({ title: 't', description: 'd', path: '/faq/', body: '' });
   assert.ok(page.includes('<link rel="alternate" type="application/atom+xml" title="OpenOrbia Launch Week" href="/feeds/launches.xml">'));
-  assert.ok(page.includes('<link rel="alternate" type="application/atom+xml" title="OpenOrbia Launch List" href="/feeds/tools.xml">'));
+  assert.ok(page.includes('<link rel="alternate" type="application/atom+xml" title="OpenOrbia free AI tools" href="/feeds/tools.xml">'));
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/feeds')).headers.get('location'), '/feeds/');
   assert.equal(canonicalRedirect(new Request('https://openorbia.com/feeds/tools.xml')), null, 'feed files are never redirected');
 });

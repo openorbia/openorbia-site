@@ -473,6 +473,14 @@
      "name": "ALR"
     },
     {
+     "slug": "uvs-background-remover",
+     "name": "UVs Background Remover"
+    },
+    {
+     "slug": "riffwise",
+     "name": "Riffwise"
+    },
+    {
      "slug": "anarlog",
      "name": "Anarlog"
     },
@@ -517,6 +525,10 @@
      "name": "HOL Guard"
     },
     {
+     "slug": "excellent-for-mac",
+     "name": "Excellent for Mac"
+    },
+    {
      "slug": "metis",
      "name": "Metis"
     },
@@ -531,48 +543,6 @@
     {
      "slug": "augustus",
      "name": "Augustus"
-    }
-   ],
-   "removed": [],
-   "changed": [],
-   "rechecked": 0,
-   "counts": {
-    "tools": 71,
-    "audiences": {
-     "biz": 29,
-     "job": 21,
-     "sec": 21
-    },
-    "card": {
-     "no": 67,
-     "yes": 2,
-     "notConfirmed": 2
-    },
-    "paidService": {
-     "none": 22,
-     "optional": 46,
-     "required": 3,
-     "notStated": 0
-    },
-    "localAI": 57,
-    "openSource": 65,
-    "checkedWithin3Months": 71
-   }
-  },
-  {
-   "date": "2026-12-02",
-   "added": [
-    {
-     "slug": "uvs-background-remover",
-     "name": "UVs Background Remover"
-    },
-    {
-     "slug": "riffwise",
-     "name": "Riffwise"
-    },
-    {
-     "slug": "excellent-for-mac",
-     "name": "Excellent for Mac"
     }
    ],
    "removed": [],

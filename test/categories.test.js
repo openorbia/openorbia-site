@@ -62,10 +62,10 @@ test('a tool that needs a paid service is labeled on the category page, and the 
   assert.match(renderCategory(MAIN_CATEGORIES[2]), /1 tool needs a paid service|\d+ tools need a paid service/);
 });
 
-test('the topic links keep the existing Launch List searches, so the old filtered listings stay linked', () => {
+test('the topic links keep the existing searches, now on /tools/, so the old filtered listings stay linked', () => {
   const html = renderCategory(MAIN_CATEGORIES[3]);
-  assert.ok(html.includes('href="/launch-list/?q=red-team"'));
-  assert.ok(html.includes('href="/launch-list/?for=sec"'));
+  assert.ok(html.includes('href="/tools/?q=red-team"'));
+  assert.ok(html.includes('href="/tools/?for=sec"'));
 });
 
 test('structured data: BreadcrumbList and an ItemList of the tools on the page, valid JSON, no ratings or prices', () => {
@@ -95,7 +95,7 @@ test('a tool page links to the categories it is listed in and marks up its bread
   const html = renderTool(toolBySlug('n8n'));
   for (const c of categoriesForTool(toolBySlug('n8n'))) assert.ok(html.includes(`href="/category/${c.slug}/"`), c.slug);
   assert.deepEqual(types(ld(html)[0]), ['BreadcrumbList']);
-  assert.deepEqual(toolJsonLd(toolBySlug('n8n')).itemListElement.map(i => i.name), ['Launch List', 'Small businesses', 'n8n']);
+  assert.deepEqual(toolJsonLd(toolBySlug('n8n')).itemListElement.map(i => i.name), ['All tools', 'Small businesses', 'n8n']);
   assert.deepEqual(TOOLS.filter(t => !categoriesForTool(t).length).map(t => t.slug), [], 'every tool is on at least one category page');
 });
 
