@@ -196,6 +196,29 @@ test('submit: the paste-a-link form needs only the link, the three taps, name an
   assert.match((await res.json()).message, /isn't approved yet: we check every tool against its official docs/);
 });
 
+test('submit: on a database the migration has not reached yet (no free_kind, description, image_url), the submission is still saved', async () => {
+  const { db, env, rows } = setup();
+  for (const c of ['free_kind', 'description', 'image_url']) db.sql(`ALTER TABLE submissions DROP COLUMN ${c}`);
+  const { fetchImpl } = stubFetch();
+  const res = await handleSubmit({ request: post('/api/submit', submission({ free_kind: 'free_plan', free_tier: '100 notes a month' })), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).ok, true);
+  const [r] = rows('submissions');
+  assert.equal(r.tool_name, 'Orbit Notes');
+  assert.equal(r.free_tier, 'A real free plan: 100 notes a month', 'the open source / free plan answer is kept');
+  assert.ok(!('free_kind' in r));
+  const [r2] = (await handleSubmit({ request: post('/api/submit', submission({ free_tier: '' }), { ip: '9.9.9.9' }), env, now: NOW, fetchImpl }), rows('submissions').slice(1));
+  assert.equal(r2.free_tier, 'Open source');
+});
+
+test('submit: any other database error is not swallowed by the fallback', async () => {
+  const { db, env } = setup();
+  db.sql('DROP TABLE submissions');
+  const { fetchImpl } = stubFetch();
+  const res = await handleSubmit({ request: post('/api/submit', submission()), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 500);
+});
+
 test('submit: optional fields still have limits and allowed values', async () => {
   await rejects(SUBMIT, submission({ category: 'games' }), 'category', /Choose a category, or leave it empty/);
   await rejects(SUBMIT, submission({ setup: 'cloud' }), 'setup', /Choose how it is set up, or leave it empty/);
