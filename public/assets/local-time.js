@@ -27,20 +27,8 @@ try{
     // the header's Next launch pill (nav.js) counts down on every page; the orbit clock steps aside while that pill is on screen
     const card=document.getElementById('nl-pill');
     const cardOn=!!card;
-    // #orbit-clock: the countdown in a small orbiting circle at the bottom right, every second ("2d 03:12:45"), only while the header's
-    // Next launch pill is off screen (on phones the pill is hidden, so the orbit shows). A visitor can hide it for the rest of the visit (session storage; blocked storage just means it shows again
-    // next page load).
-    const orbit=document.getElementById('orbit-clock'),clockTime=document.getElementById('oc-time');
-    if(orbit&&clockTime&&opens){
-      let hidden=false,cardInView=cardOn,live=false;try{hidden=sessionStorage.getItem('openorbia-clock-hidden')==='1';}catch(e){}
-      const show=()=>{orbit.hidden=hidden||!live||cardInView;};
-      const step=()=>{const ms=opens-Date.now();if(ms<=0){live=false;show();return false;}const s=Math.floor(ms/1e3),d=Math.floor(s/86400),hms=two(Math.floor(s%86400/3600))+':'+two(Math.floor(s%3600/60))+':'+two(s%60);
-        clockTime.textContent=d?d+'d '+hms:hms;return true;};
-      if(!hidden&&step()){live=true;show();const t=setInterval(()=>{if(!step())clearInterval(t);},1e3);
-        if(cardOn&&typeof IntersectionObserver==='function')new IntersectionObserver(es=>{for(const e of es)cardInView=e.isIntersecting;show();}).observe(card);
-        else{cardInView=false;show();}
-        const x=document.getElementById('oc-x');if(x)x.addEventListener('click',()=>{hidden=true;show();clearInterval(t);try{sessionStorage.setItem('openorbia-clock-hidden','1');}catch(e){}});}
-    }
+    // (#orbit-clock, the floating countdown at the bottom right, was removed on 2026-12-01 at the founder's request: the header
+    // pill and the launches rail already show the next launch)
     const mine=Intl.DateTimeFormat().resolvedOptions().timeZone;
     if(el&&mine&&mine!==zone){
       const closes=nextHour('Sun',23,59);
