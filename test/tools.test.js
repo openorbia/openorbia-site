@@ -185,3 +185,18 @@ test('launch page titles fit search results (about 60 characters, cut at a word)
   assert.ok(!d.includes('launching'), 'true before and after the week: no tense');
   assert.ok(d.includes('Scan AI apps for jailbreaks and prompt injection.') && d.includes('from OpenOrbia Launch Week 1') && d.includes('(Apache-2.0)'), d);
 });
+
+// Added 2026-12-01: tool pages carry a FAQPage answered only from the tool's own Free facts; an unconfirmed card is not answered
+test('tool pages have FAQ structured data built only from their own facts', async () => {
+  const { toolFaq, toolFaqJsonLd } = await import('../lib/tool-pages.js');
+  const ollama = toolFaq(toolBySlug('ollama'));
+  assert.deepEqual(ollama.map(([q]) => q), ['Is Ollama free?', 'Does Ollama need a credit card?', 'Does Ollama need a paid service?', 'Where does my data go with Ollama?']);
+  assert.ok(ollama[0][1].startsWith(toolBySlug('ollama').facts.freeTier) && ollama[0][1].includes(`The catch: ${toolBySlug('ollama').facts.catch}`));
+  assert.equal(ollama[2][1], 'No.');
+  assert.ok(!toolFaq(toolBySlug('reactive-resume')).some(([q]) => q.includes('credit card')), 'card not confirmed: not answered');
+  for (const t of TOOLS) {
+    const html = renderTool(t), ld = toolFaqJsonLd(t);
+    assert.ok(ld && ld['@type'] === 'FAQPage' && ld.mainEntity.length >= 2, t.slug);
+    assert.equal(html.split('<script type="application/ld+json">').length - 1, 2, `${t.slug}: breadcrumb and FAQ`);
+  }
+});
