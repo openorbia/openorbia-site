@@ -2,8 +2,8 @@
 // Only the facts already on each tool are used (tools.js, compare-rows.js); nothing is scored, nothing is sent anywhere. The ticked
 // tools go in the address (?tools=a,b) so a comparison can be shared. A file of its own: the Content Security Policy forbids inline scripts.
 import { toolBySlug } from './tools.js?v=a164ade710';
-import { compareRows } from './compare-rows.js?v=e611d842cd';
-import { formatChecked } from './facts.js?v=2b8cc6864a';
+import { compareRows } from './compare-rows.js?v=bba9c0975e';
+import { formatChecked } from './facts.js?v=16f03c64e1';
 import { launchAction } from './launch-action.js?v=e8e49bd3cf';
 
 const MAX = 4;
