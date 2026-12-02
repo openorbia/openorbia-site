@@ -50,10 +50,8 @@ test('the homepage newsletter promises the weekly list of genuinely free tools',
   assert.ok(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').includes("<h2 id=\"join-h\">Get the week's genuinely free AI tools.</h2>"));
 });
 
-test('Submit and Categories say what an outside audit asked for: the optional service is separate, and category counts overlap', async () => {
+test('Submit says what an outside audit asked for: the optional service is separate (the /categories/ page is a redirect since 2026-12-02)', async () => {
   assert.ok(renderSubmit().includes('Launching is always free. Our separate, optional <a href="/directories/">directory submission service</a> does not affect your listing, launch eligibility, ranking or votes.'));
-  const { renderCategories } = await import('../lib/categories-index.js');
-  assert.ok(renderCategories().includes('<p class="cat-note">Some tools fit more than one category, so the counts on this page add up to more than the number of tools.</p>'));
 });
 
 test('How we check shows the five checks as a numbered flow and the three levels as cards', () => {

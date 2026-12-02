@@ -1,9 +1,11 @@
-// /about/ (lib/about.js) and /categories/ (lib/categories-index.js): the two hub pages search engines use for sitelinks
+// /about/ (lib/about.js), /guides/ (lib/guides.js), and /categories/, which redirects to /tools/ since 2026-12-02
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { aboutResponse, renderAbout } from '../lib/about.js';
-import { categoriesResponse, renderCategories } from '../lib/categories-index.js';
+import { categoriesRedirect } from '../functions/categories/index.js';
+import { renderGuides, GUIDES } from '../lib/guides.js';
+import { ALTERNATIVES, alternativeHref } from '../lib/alternatives.js';
 import { MAIN_CATEGORIES, categoryHref } from '../lib/categories.js';
 import { FOR_OPTIONS, TOOLS } from '../public/assets/tools.js';
 import { sitemapXml } from '../lib/seo.js';
@@ -29,28 +31,40 @@ test('/about/: 200, canonical, the promise, the founder, the contact addresses a
   assert.ok(!html.includes('name="robots" content="noindex"'));
 });
 
-test('/categories/: every category page with its topics, every audience and the setups, with counts', async () => {
-  const res = categoriesResponse();
-  assert.equal(res.status, 200);
-  const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/categories/">'));
-  for (const c of MAIN_CATEGORIES) assert.ok(html.includes(`href="${categoryHref(c)}"`), c.key);
-  for (const key of Object.keys(FOR_OPTIONS)) assert.ok(html.includes(`href="/tools/?for=${key}&amp;free=1"`), key);
-  for (const href of ['/collection/no-install/', '/collection/desktop-apps/', '/collection/self-hosted/', '/free-ai-apis/']) assert.ok(html.includes(`href="${href}"`), href);
-  assert.ok(!html.includes('href="/categories/"><b>'), 'the page does not list itself');
-  assert.match(html, / · \d+ tools?\./);
-  assert.ok(html.includes('"ItemList"'));
-  assert.ok(renderCategories() === html);
+test('/categories/ redirects to /tools/ for good, keeping the filters, and is no longer in the sitemap or linked', () => {
+  for (const u of ['https://openorbia.com/categories/', 'https://openorbia.com/categories']) {
+    const res = categoriesRedirect(new Request(u));
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), '/tools/');
+  }
+  assert.equal(categoriesRedirect(new Request('https://openorbia.com/categories/?for=job&q=resume')).headers.get('location'), '/tools/?for=job&q=resume');
+  assert.ok(!sitemapXml().includes('/categories/'));
+  for (const html of [renderAbout(), headerHtml(MARK), footerHtml(2026)]) assert.ok(!html.includes('href="/categories/"'));
 });
 
-test('both pages: routes with security headers, slash redirects, in the sitemap, linked from every page', () => {
-  for (const [p, path] of [['about', '/about/'], ['categories', '/categories/']]) {
+test('/guides/: every guide, every free-alternatives page and comparisons, as cards', () => {
+  const html = renderGuides();
+  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/guides/">'));
+  for (const g of GUIDES) assert.ok(html.includes(`<a class="hub-card" href="${g.href}">`), g.href);
+  for (const a of ALTERNATIVES) assert.ok(html.includes(`href="${alternativeHref(a)}"`), a.slug);
+  assert.ok(html.includes('href="/compare/"'));
+  assert.ok(html.includes('"CollectionPage"') && html.includes('"BreadcrumbList"'));
+});
+
+test('About and Guides: routes with security headers, slash redirects, in the sitemap, linked from the footer', () => {
+  for (const [p, path] of [['about', '/about/'], ['guides', '/guides/']]) {
     assert.ok(route(p), `${p}: function and middleware`);
     assert.equal(canonicalRedirect(new Request(`https://openorbia.com/${p}`)).headers.get('location'), path);
     assert.ok(sitemapXml().includes(`<loc>https://openorbia.com${path}</loc>`), `${p}: sitemap`);
   }
   assert.ok(footerHtml(2026).includes('<a href="/about/">About OpenOrbia</a>'));
-  // since 2026-12-02 the menus and footer point to /tools/, whose chips do the same job; /categories/ is still linked from About
-  assert.ok(footerHtml(2026).includes('<a href="/tools/">All tools</a>'));
-  assert.ok(renderAbout().includes('href="/categories/"'));
+  assert.ok(footerHtml(2026).includes('<a href="/guides/">All guides</a>'));
+  assert.ok(headerHtml(MARK).includes('<a href="/guides/">All guides</a>'));
+});
+
+test('About has a Trust section linking every trust page', async () => {
+  const { TRUST_PAGES } = await import('../lib/about.js');
+  const html = renderAbout();
+  assert.ok(html.includes('<h2 id="trust-h">Trust and transparency</h2>'));
+  for (const t of TRUST_PAGES) assert.ok(html.includes(`<a class="hub-card" href="${t.href}">`), t.href);
 });

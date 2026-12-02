@@ -90,12 +90,13 @@ test('without a database the Launch Week feed is still a valid, empty feed; unkn
   }
 });
 
-test('the /feeds/ page links every example feed, is in the sitemap and the footer, and every page points feed readers to the feeds', async () => {
+test('the /feeds/ page links every example feed, is in the sitemap and the developer hub, and every page points feed readers to the feeds', async () => {
   const html = await feedsPageResponse().text();
   assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/feeds/">'));
   for (const [, name, q] of FEED_EXAMPLES) for (const kind of ['xml', 'json']) assert.ok(html.includes(`href="/feeds/${name}.${kind}${q.replace(/&/g, '&amp;')}"`), `${name}.${kind}${q}`);
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/feeds/</loc>'));
-  assert.ok(html.includes('<a href="/feeds/">RSS feeds</a>'), 'footer link');
+  const { renderDevelopers } = await import('../lib/developers.js');   // linked from the developer hub since 2026-12-02 (not the footer)
+  assert.ok(renderDevelopers().includes('<a class="hub-card" href="/feeds/">'), 'developer hub link');
   const page = layout({ title: 't', description: 'd', path: '/faq/', body: '' });
   assert.ok(page.includes('<link rel="alternate" type="application/atom+xml" title="OpenOrbia Launch Week" href="/feeds/launches.xml">'));
   assert.ok(page.includes('<link rel="alternate" type="application/atom+xml" title="OpenOrbia free AI tools" href="/feeds/tools.xml">'));

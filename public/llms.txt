@@ -98,6 +98,7 @@
 - [All tools](https://openorbia.com/tools/): every listed tool, filterable by audience, setup, open source and local AI
 - [Self-hosted AI tools](https://openorbia.com/collection/self-hosted/): tools you run on your own server or computer
 - [Free AI APIs](https://openorbia.com/free-ai-apis/): free tiers of AI model APIs, checked against each provider's own pages
+- [Guides](https://openorbia.com/guides/): comparisons, free AI APIs, local AI memory needs and free alternatives to paid tools, in one place
 - [This week's launches](https://openorbia.com/launches/): Launch Week, new tools every Monday
 - [Tools API](https://openorbia.com/developers/): every tool and its checked facts as read-only JSON, at https://openorbia.com/api/tools.json
 
