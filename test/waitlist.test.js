@@ -122,7 +122,7 @@ test('the homepage head has valid JSON-LD: OpenOrbia as an Organization (logo, f
 });
 
 test('every page has a skip link to a main that can take focus', async () => {
-  for (const f of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) {
+  for (const f of ['public/index.html', 'public/404.html']) {
     const html = readFileSync(new URL(f, root), 'utf8');
     assert.ok(html.includes('<a class="skip" href="#main">Skip to content</a>'), f);
     assert.match(html, /<main [^>]*id="main" tabindex="-1"/, f);

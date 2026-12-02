@@ -37,7 +37,7 @@ test('the footer links Security to /security/ in the same tab, on every page', (
   const f = footerHtml(2026);
   assert.ok(f.includes('<a href="/security/">Security</a>'));
   assert.ok(!f.includes('security/policy'), 'not the GitHub policy page any more');
-  for (const p of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) assert.ok(file(p).includes('<a href="/security/">Security</a>'), p);
+  for (const p of ['public/index.html', 'public/404.html']) assert.ok(file(p).includes('<a href="/security/">Security</a>'), p);
 });
 
 test('SECURITY.md and /security/ say the same things: every sentence on the page is in SECURITY.md, word for word', () => {

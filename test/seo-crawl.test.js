@@ -49,31 +49,30 @@ test('public/_headers sends noindex for the static files on pages.dev, using the
   assert.doesNotMatch(t, /^\/\*\n(?:  .*\n)*  X-Robots-Tag/m, 'never noindex for every host');
 });
 
-test('the Launch List HTML carries the default tool cards, with a link to every tool page, as build:home writes them', async () => {
-  const { defaultCardsHtml, defaultRows } = await import('../public/assets/launch-list.js');
-  const html = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
-  assert.ok(html.includes(`<!-- cards:start -->${defaultCardsHtml()}<!-- cards:end -->`), 'run npm run build:home after changing the Launch List');
-  assert.ok(html.includes(`<span class="count" id="count">${defaultRows().length} TOOLS</span>`));
+test('/tools/ carries every tool card in its HTML (rendered on the server), with one crawlable link per tool page', async () => {
+  const { renderToolsPage } = await import('../lib/tools-page.js');
+  const { TOOLS } = await import('../public/assets/tools.js');
+  const html = renderToolsPage();
   const linked = new Set([...html.matchAll(/href="\/tool\/([a-z0-9-]+)\/"/g)].map(m => m[1]));
-  assert.equal(linked.size, defaultRows().length, 'one crawlable link per tool in the default view');
+  assert.equal(linked.size, TOOLS.length, 'one crawlable link per listed tool');
 });
 
-test('the Launch List carries CollectionPage + ItemList structured data for every default tool, as build:home writes it', async () => {
-  const { listJsonLd } = await import('../scripts/build-home.mjs');
-  const { defaultRows } = await import('../public/assets/launch-list.js');
-  const html = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
-  const start = '<!-- list-jsonld:start -->\n<script type="application/ld+json">', end = '</script>\n<!-- list-jsonld:end -->';
-  const from = html.indexOf(start), to = html.indexOf(end);
-  const m = from >= 0 && to > from && [null, html.slice(from + start.length, to)];
-  assert.ok(m, 'run npm run build:home');
+test('/tools/ carries CollectionPage + ItemList structured data for every tool, in the order of the cards; filtered views carry none', async () => {
+  const { renderToolsPage, toolsJsonLd } = await import('../lib/tools-page.js');
+  const { TOOLS } = await import('../public/assets/tools.js');
+  const html = renderToolsPage();
+  const m = html.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema.org","@type":"CollectionPage"[^<]*)<\/script>/);
+  assert.ok(m);
   const ld = JSON.parse(m[1]);
-  assert.deepEqual(ld, listJsonLd());
-  assert.equal(ld.mainEntity.numberOfItems, defaultRows().length);
-  assert.ok(ld.mainEntity.itemListElement.every(i => /^https:\/\/openorbia\.com\/tool\/[a-z0-9-]+\/$/.test(i.url)));
+  assert.deepEqual(ld, toolsJsonLd());
+  assert.equal(ld.url, 'https://openorbia.com/tools/');
+  assert.equal(ld.mainEntity.numberOfItems, TOOLS.length);
+  assert.deepEqual(ld.mainEntity.itemListElement.map(i => i.url), [...html.matchAll(/<h2><a href="(\/tool\/[a-z0-9-]+\/)">/g)].map(x => `https://openorbia.com${x[1]}`));
+  assert.ok(!renderToolsPage('?for=job').includes('"@type":"CollectionPage"'));
 });
 
-test('the Launch List meta description stays within the length search results show', () => {
-  const html = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
-  const d = html.match(/<meta name="description" content="([^"]*)">/)[1];
+test('the /tools/ meta description stays within the length search results show', async () => {
+  const { renderToolsPage } = await import('../lib/tools-page.js');
+  const d = renderToolsPage().match(/<meta name="description" content="([^"]*)">/)[1];
   assert.ok(d.length <= 160, `${d.length} characters`);
 });

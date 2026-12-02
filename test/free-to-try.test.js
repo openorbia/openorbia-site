@@ -28,7 +28,7 @@ test('the page: 200, canonical, explains the rule and links back to the free lis
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/free-to-try/">'));
-  assert.ok(html.includes('href="/launch-list/"') && html.includes('href="/launches/"'));
+  assert.ok(html.includes('href="/tools/"') && html.includes('href="/launches/"'));
   assert.ok(html.includes('not in the weekly launches or the voting'));
   assert.match(html, /<title>[^<]{20,70}<\/title>/);
   const inSitemap = sitemapXml().includes('<loc>https://openorbia.com/free-to-try/</loc>');

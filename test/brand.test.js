@@ -99,7 +99,7 @@ test('/makers/ shows both badges with copy-paste Markdown and HTML that link to 
 
 // ---- headings use the wordmark's font treatment ----
 
-const PAGES = { home: 'public/index.html', list: 'public/launch-list/index.html', css: 'public/assets/launch.css' };
+const PAGES = { home: 'public/index.html', css: 'public/assets/launch.css' };
 const rulesOf = text => text.split('\n').map(l => l.trim()).filter(l => /^[^{@]+\{.*\}$/.test(l));
 const GRAD = 'linear-gradient(90deg,var(--blue-l),var(--blue) 45%,var(--violet))';
 // The heading rules use the font shorthand (which resets font-variant-ligatures) and are more specific than a bare h1, so the rule that
@@ -161,7 +161,7 @@ test('every h1 uses Sora 800, with the wordmark gradient on highlighted words', 
       }
     }
   }
-  assert.equal(seen, 13, 'h1 and h1 em rules: home 2, Launch List 2, shared stylesheet 9 (7 on main plus the How we check heading)');
+  assert.equal(seen, 11, 'h1 and h1 em rules: home 2, shared stylesheet 9 (7 on main plus the How we check heading); the Launch List page and its 2 retired 2026-12-02');
 });
 
 test('ligatures are off on headings and the wordmark, and the "ff" workaround is gone', () => {
@@ -185,13 +185,13 @@ test('the homepage headline is plain "take off" in Sora: the Bricolage-only spac
 
 // changed 2026-11-05: the fonts are served from openorbia.com (lib/fonts.js, test/performance.test.js), no longer from Google Fonts
 test('every page gets Sora (no rule uses 600), Bricolage 800, IBM Plex Sans and JetBrains Mono from openorbia.com, with font-display:swap', () => {
-  const pages = { home: file('public/index.html'), list: file('public/launch-list/index.html'), notFound: file('public/404.html'), layout: layout({ title: 't', description: 'd', path: '/', body: '' }) };
+  const pages = { home: file('public/index.html'), notFound: file('public/404.html'), layout: layout({ title: 't', description: 'd', path: '/', body: '' }) };
   for (const [name, html] of Object.entries(pages)) {
     // no stylesheet or preconnect to another site (test/performance.test.js checks that nothing at all comes from Google)
     assert.ok(!/<link rel="(stylesheet|preconnect)" href="https:/.test(html), `${name}: no external stylesheet or preconnect`);
     assert.ok(html.includes('<link rel="preload" href="/assets/fonts/sora-v17-latin.woff2" as="font" type="font/woff2" crossorigin>'), `${name}: Sora preloaded`);
   }
-  for (const css of [file('public/assets/launch.css'), pages.home, pages.list]) {
+  for (const css of [file('public/assets/launch.css'), pages.home]) {
     for (const family of ['Sora', 'IBM Plex Sans', 'JetBrains Mono', 'Bricolage Grotesque']) assert.match(css, new RegExp(`@font-face\\{font-family:"${family}";[^}]*font-display:swap;src:url\\(/assets/fonts/`), family);
     for (const rule of rulesOf(css)) if (rule.includes('var(--display)')) assert.ok(!/font:600 /.test(rule), `no Sora 600: ${rule.slice(0, 60)}`);
   }

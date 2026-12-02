@@ -5,22 +5,20 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { TOOLS } from '../public/assets/tools.js';
-import { listChecked, withListChecked } from '../scripts/build-home.mjs';
+import { renderToolsPage } from '../lib/tools-page.js';
+import { formatChecked } from '../public/assets/facts.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/free-facts.json', import.meta.url), 'utf8'));
 const RECHECKED = '2026-11-14';
 const by = repo => data.find(e => e.repo === repo);
 
-test('the Launch List note gives the month of the oldest check, written by build:home from the data', () => {
-  const list = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
-  assert.equal(withListChecked(list), list, 'run npm run build:home');
-  assert.equal(listChecked(), 'November 2026');
-  assert.ok(list.includes('Listed by OpenOrbia from public GitHub repositories, checked November 2026.'));
-  assert.equal(listChecked([{ facts: { lastChecked: '2026-11-14' } }, { facts: { lastChecked: '2026-09-02' } }]), 'September 2026', 'the oldest row decides');
-  assert.throws(() => withListChecked('<p></p>'), /expected one/);
+// the Launch List's "checked <Month Year>" note retired with the page (2026-12-02); each /tools/ card shows its own check date
+test('every card on /tools/ shows the day its docs were checked, from the data', () => {
+  const html = renderToolsPage();
+  for (const t of TOOLS) assert.ok(html.split(`<a href="/tool/${t.slug}/">`)[1].split('</li>')[0].includes(`Docs checked ${formatChecked(t.facts.lastChecked)}`), t.slug);
 });
 
-test('every row was checked on or after the Nov 14 re-check, in the data file and on the Launch List', () => {
+test('every row was checked on or after the Nov 14 re-check, in the data file and on the list', () => {
   assert.equal(data.length, 61);   // Twenty removed (#30); 3 tools added 2026-11-19, checked that day; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01
   for (const e of data) assert.ok(e.lastChecked >= RECHECKED, e.name);
   for (const t of TOOLS) assert.ok(t.facts.lastChecked >= RECHECKED, t.name);

@@ -45,7 +45,7 @@ test('it is a normal page: 200 HTML, canonical, linked from the footer of every 
   // in the footer's OpenOrbia column, on the server-rendered pages and in each static page's copy
   const { footerHtml } = await import('../lib/footer.js');
   assert.ok(footerHtml(2026).includes('<a href="/how-voting-works/">How voting works</a>'), 'lib/footer.js');
-  for (const f of ['public/index.html', 'public/launch-list/index.html', 'public/404.html']) assert.ok(file(f).includes('<a href="/how-voting-works/">How voting works</a>'), f);
+  for (const f of ['public/index.html', 'public/404.html']) assert.ok(file(f).includes('<a href="/how-voting-works/">How voting works</a>'), f);
 });
 
 test('the page claims only what the site does: results appear when voting closes, removals are announced in the newsletter, #1 is on the results page', () => {

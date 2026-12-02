@@ -43,11 +43,11 @@ test('counts and diffs: card, paid service, re-check window, added, removed, cha
   for (const e of ENTRIES) for (const ch of e.changed) for (const f of ch.fields) assert.ok(Object.hasOwn(TRACKED, f.field));
 });
 
-test('/free-ai-index/: today\'s numbers from the Launch List, the version, both downloads, and what a change means', () => {
+test('/free-ai-index/: today\'s numbers from the list, the version, both downloads, and what a change means', () => {
   const html = renderIndex(NOV_29);
   const c = indexCounts(TOOLS, NOV_29);
   assert.ok(html.includes(`Version ${VERSION}`));
-  assert.ok(html.includes(`<dt>Tools on the Launch List</dt><dd><b>${c.tools}</b>`));
+  assert.ok(html.includes(`<dt>Tools listed</dt><dd><b>${c.tools}</b>`));
   assert.ok(html.includes(`<dt>No card needed</dt><dd><b>${c.card.no}</b>`));
   assert.ok(html.includes(`<dt>Need a paid service</dt><dd><b>${c.paidService.required}</b>`));
   assert.ok(html.includes(`<dt>Work with local AI</dt><dd><b>${c.localAI}</b>`));

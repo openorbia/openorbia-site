@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { asset } from '../lib/asset-versions.js';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { renderToolsPage, toolsState, toolsMatching, claimHref } from '../lib/tools-page.js';
+import { ADDED } from '../public/assets/added.js';
 import { parseFilters, filterQuery, matchesRow, emptyFilters, setupKey, SETUP_FILTERS } from '../public/assets/launch-filters.js';
 import { needsPaidService, paidSummary, NEEDS_PAID_LABEL, PAID_LEVELS } from '../public/assets/facts.js';
 import { ROWS, TOOLS } from '../public/assets/tools.js';
@@ -123,18 +125,29 @@ test('the data file has the docs facts for every listed tool, with sources', () 
   }
 });
 
-// ---- the Launch List page ----
+// ---- /tools/ (the Launch List page until 2026-12-02, now a 301 to /tools/) ----
 
-test('the Launch List page has the Setup and Runs free controls, keeps the filters in the URL, and shows the label', () => {
-  const html = (file('public/launch-list/index.html') + file('public/assets/launch-list.js'));
-  for (const [key, label] of Object.entries(SETUP_FILTERS)) assert.ok(html.includes(`<button class="chip" data-setup="${key}" aria-pressed="false">${label}</button>`), label);
-  assert.ok(html.includes('<button class="chip" data-f="free" aria-pressed="true">Runs free</button>'), 'Runs free starts on');
-  assert.ok(html.includes('<div class="chips" role="group" aria-label="Setup">'));
-  assert.ok(html.includes(`from"${asset('launch-filters.js').replace('/assets/', './')}"`) && html.includes('parseFilters(location.search,location.hash)'), 'the state starts from the URL');
-  assert.ok(html.includes('history.replaceState(null,"",location.pathname+filterQuery(st))'), 'and is written back to it');
-  assert.ok(html.includes('matchesRow(t,st)'));
-  assert.ok(html.includes('needsPaidService(facts)?`<span class="tg paid">${NEEDS_PAID_LABEL}</span>`'), 'the label on the card');
-  assert.ok(file('public/assets/launch.css').includes('.tg.paid{') && html.includes('.tg.paid{'));
+test('/tools/ has the Setup and Runs free chips, keeps the filters in the URL, and shows the label', () => {
+  const html = renderToolsPage('?for=job&q=resume');
+  for (const [key, label] of Object.entries(SETUP_FILTERS)) assert.ok(html.includes(`<a class="tp-chip" href="/tools/?setup=${key}&amp;q=resume">${label}</a>`), label);
+  assert.ok(renderToolsPage().includes('<a class="tp-chip" href="/tools/?free=1">Runs free</a>'), 'Runs free starts off on /tools/');
+  assert.ok(renderToolsPage('?free=1').includes('<a class="tp-chip on" href="/tools/?free=1" aria-current="true">Runs free</a>'));
+  assert.ok(html.includes('<input type="hidden" name="for" value="job">'), 'a new search keeps the chips that are on');
+  assert.deepEqual(toolsMatching(toolsState('?for=job&q=resume')).map(t => t.slug), ROWS.filter(r => matchesRow(r, { ...parseFilters('?for=job&q=resume'), free: false })).map(r => slugOf(r[0])));
+  assert.ok(renderToolsPage().includes('<span class="tg paid">Needs paid service</span>'), 'the label on the card');
+  assert.ok(file('public/assets/launch.css').includes('.tg.paid{'));
+});
+
+test('/launch-list/ answers 301 to /tools/ with the same query, for any method, with or without the slash', async () => {
+  const { onRequest } = await import('../functions/launch-list/index.js');
+  for (const [from, to] of [['/launch-list/', '/tools/'], ['/launch-list', '/tools/'], ['/launch-list/?for=job&q=resume', '/tools/?for=job&q=resume'], ['/launch-list/?for=sec&setup=selfhost&free=0&sort=new', '/tools/?for=sec&setup=selfhost&free=0&sort=new']]) {
+    const res = onRequest({ request: new Request(`https://openorbia.com${from}`) });
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get('location'), to, from);
+  }
+  assert.equal(onRequest({ request: new Request('https://openorbia.com/launch-list/?q=x', { method: 'HEAD' }) }).status, 301);
+  assert.ok(existsSync(new URL('../functions/launch-list/_middleware.js', import.meta.url)), 'with the security headers');
+  assert.ok(!existsSync(new URL('../public/launch-list/index.html', import.meta.url)) && !existsSync(new URL('../public/assets/launch-list.js', import.meta.url)), 'the old page and its script are gone');
 });
 
 // ---- the tool pages ----
@@ -151,8 +164,8 @@ test('tool pages: the label only where a paid service is required, and "Paid par
     assert.ok(text.includes(`<dt>Paid service</dt><dd>${paidSummary(f)}</dd>`), `${t.name}: paid service`);
     assert.ok(text.includes(f.task), `${t.name}: task`);
     for (const url of f.sources) assert.ok(html.includes(`href="${url}"`), `${t.name}: source ${url}`);
-    assert.ok(html.includes('href="/launch-list/?for='), `${t.name}: category links use ?for=`);
-    assert.ok(!html.includes('/launch-list/#'), `${t.name}: no old #category links`);
+    assert.ok(html.includes('href="/tools/?for='), `${t.name}: category links use ?for=`);
+    assert.ok(!html.includes('/launch-list/'), `${t.name}: no link to the retired Launch List`);
   }
 });
 
@@ -185,18 +198,26 @@ test('sortRows: recently verified first, newest additions first, A to Z; ties an
   assert.deepEqual(rows.map(r => r[0]), ['Bravo', 'alpha', 'Charlie', 'Delta'], 'the input is not changed');
 });
 
-test('the Launch List page has the sort control, the compare link on every card, and added.js matches the Free AI Index', async () => {
-  const page = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
-  assert.match(page, /<select id="sort" aria-label="Sort tools"><option value="">Default order<\/option><option value="verified">Recently verified<\/option><option value="new">Newest additions<\/option><option value="az">A to Z<\/option><\/select>/);
-  const { card } = await import('../public/assets/launch-list.js');
-  for (const r of ROWS) assert.ok(card(r).includes(`<a class="cmp" href="/compare/?tools=${slugOf(r[0])}">Compare</a>`), r[0]);
+test('/tools/ has the sort links (they work without a script and keep the filters), the compare and claim links on every card, and added.js matches the Free AI Index', async () => {
+  const html = renderToolsPage('?for=job');
+  assert.ok(html.includes('<nav class="tp-sort" aria-label="Sort the tools"><span class="tp-sort-l">Sort</span><a href="/tools/?for=job" class="on" aria-current="true">Default order</a><a href="/tools/?for=job&amp;sort=verified">Recently verified</a><a href="/tools/?for=job&amp;sort=new">Newest additions</a><a href="/tools/?for=job&amp;sort=az">A to Z</a></nav>'));
+  assert.ok(renderToolsPage('?sort=az').includes('<a href="/tools/?sort=az" class="on" aria-current="true">A to Z</a>'));
+  assert.ok(renderToolsPage('?sort=new&q=resume').includes('<input type="hidden" name="sort" value="new">'), 'a new search keeps the order');
+  for (const k of Object.keys(SORTS)) assert.deepEqual(toolsMatching(toolsState(`?sort=${k}`)).map(t => t.slug), sortRows(ROWS, k, ADDED, slugOf).map(r => slugOf(r[0])), k);
+  const cards = renderToolsPage();
+  for (const t of TOOLS) {
+    const c = cards.split(`<h2><a href="/tool/${t.slug}/">`)[1].split('</li>')[0];
+    assert.ok(c.includes(`<a class="cmp" href="/compare/?tools=${t.slug}">Compare</a>`), `${t.slug}: compare`);
+    assert.equal(c.includes(`<a class="claim" href="${claimHref(t).replace(/&/g, '&amp;')}">Claim listing</a>`), !t.founder, `${t.slug}: claim`);
+  }
   const { addedModule } = await import('../scripts/build-home.mjs');
   assert.equal(readFileSync(new URL('../public/assets/added.js', import.meta.url), 'utf8'), addedModule(), 'run npm run build:home after npm run build:index');
-  const { ADDED } = await import('../public/assets/added.js');
   for (const r of ROWS) assert.match(ADDED[slugOf(r[0])] || '', /^\d{4}-\d{2}-\d{2}$/, `${r[0]} has a date it joined the list`);
 });
 
-test('the Launch List script imports every name it uses in the browser (these tests do not run the page code)', () => {
-  const js = file('public/assets/launch-list.js');
-  for (const name of ['sortRows', 'ADDED', 'parseFilters', 'filterQuery', 'matchesRow']) assert.ok(new RegExp(String.raw`import\{[^}]*\b` + name + String.raw`\b[^}]*\}from`).test(js), `${name} is imported`);
+test('Claim listing is an email to launch@ naming the tool and where it lives: GitHub, or the website of a closed-source tool', () => {
+  const gh = TOOLS.find(t => t.github), web = TOOLS.find(t => !t.github);
+  assert.equal(claimHref(gh), 'mailto:launch@openorbia.com?subject=' + encodeURIComponent('Claim listing: ' + gh.name) + '&body=' + encodeURIComponent(`Hi OpenOrbia, I maintain ${gh.name} (https://github.com/${gh.repo}) and would like to claim the listing.`));
+  assert.ok(web && decodeURIComponent(claimHref(web)).includes(`(${web.website || web.repo.slice(4)})`), 'a web: tool names its website, never a GitHub address');
+  assert.ok(!decodeURIComponent(claimHref(web)).includes('github.com'));
 });

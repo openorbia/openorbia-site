@@ -9,6 +9,7 @@ import { renderHowWeCheck, howWeCheckResponse } from '../lib/how-we-check.js';
 import { renderMakers } from '../lib/makers.js';
 import { layout } from '../lib/layout.js';
 import { renderNotFound } from '../lib/pages.js';
+import { renderToolsPage } from '../lib/tools-page.js';
 
 const root = new URL('../', import.meta.url);
 const file = f => readFileSync(new URL(f, root), 'utf8');
@@ -136,10 +137,9 @@ test('/tool/<slug>/ answers 200 for a tool and a noindex 404 for anything else',
   }
 });
 
-test('every Launch List card name links to its tool page, and every link has a page', () => {
-  const html = (file('public/launch-list/index.html') + file('public/assets/launch-list.js'));
-  assert.ok(html.includes('<h2><a href="/tool/${slugOf(name)}/">${esc(name)}</a></h2>'));
-  assert.ok(html.includes(`import{ROWS as T,CATEGORIES as CAT,slugOf,isWebOnly,repoLabel,WEBSITES}from"${asset('tools.js').replace('/assets/', './')}"`));
+test('every /tools/ card name links to its tool page, and every link has a page', () => {
+  const html = renderToolsPage();
+  for (const t of TOOLS) assert.ok(html.includes(`<h2><a href="/tool/${t.slug}/">${t.name.replace(/&/g, '&amp;')}</a></h2>`), t.slug);
   for (const row of ROWS) assert.ok(toolBySlug(slugOf(row[0])), `${row[0]} has a page`);
 });
 
@@ -159,12 +159,12 @@ test('/how-we-check/ explains the rules, every fact, the recheck cycle, "Not con
   assert.equal(howWeCheckResponse().status, 200);
 });
 
-test('/how-we-check/ is linked from every footer, the Launch List and /makers/', () => {
+test('/how-we-check/ is linked from every footer, /tools/ and /makers/', () => {
   const link = '<a href="/how-we-check/">How we check tools</a>';
   assert.ok(layout({ title: 't', description: 'd', path: '/', body: '' }).includes(link), 'server-rendered footer');
   assert.ok(renderNotFound().includes(link));
-  for (const f of ['public/index.html', 'public/404.html', 'public/launch-list/index.html']) assert.ok(file(f).includes(link), f);
-  assert.ok(file('public/launch-list/index.html').includes('No trials, no paywalls. ' + link), 'in the Launch List intro');
+  for (const f of ['public/index.html', 'public/404.html']) assert.ok(file(f).includes(link), f);
+  assert.ok(renderToolsPage().includes('and the catch. ' + link), 'in the /tools/ intro');
   assert.ok(renderMakers().includes('<a href="/how-we-check/">How we check tools</a> explains'), '/makers/');
   assert.ok(renderMakers().includes(link), '/makers/ footer');
 });

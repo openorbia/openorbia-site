@@ -21,7 +21,7 @@ test('the launch instant is 12:00 AM Central on Monday, Nov 23, 2026 (06:00 UTC)
 });
 
 test('every page carries the curtain in <head>, before any other script and without defer, so it never shows unlocked first', () => {
-  const pages = { home: file('public/index.html'), list: file('public/launch-list/index.html'), notFound: file('public/404.html'),
+  const pages = { home: file('public/index.html'), notFound: file('public/404.html'),
     layout: layout({ title: 't', description: 'd', path: '/', body: '' }), tool: renderTool(toolBySlug('ollama')) };
   for (const [name, html] of Object.entries(pages)) {
     const head = html.slice(0, html.indexOf('</head>'));
@@ -33,7 +33,7 @@ test('every page carries the curtain in <head>, before any other script and with
 
 test('before launch: locked everywhere except the pages makers need, which get the countdown bar', () => {
   const before = OPENS - 1000;
-  for (const path of ['/', '/index.html', '/launch-list/', '/launches/', '/category/careers/', '/faq/', '/request/', '/how-voting-works/', '/launch/some-tool/', '/nope/']) {
+  for (const path of ['/', '/index.html', '/tools/', '/launches/', '/category/careers/', '/faq/', '/request/', '/how-voting-works/', '/launch/some-tool/', '/nope/']) {
     assert.ok(LOCK.shouldLock(path, before, OPENS), `${path} locked`);
     assert.ok(!LOCK.shouldBar(path, before, OPENS), `${path} no bar`);
   }
@@ -45,7 +45,7 @@ test('before launch: locked everywhere except the pages makers need, which get t
 
 test('at launch time and after, nothing is locked and there is no bar; a missing or broken date never locks', () => {
   for (const now of [OPENS, OPENS + 1, OPENS + 86400000]) {
-    for (const path of ['/', '/launch-list/', '/tool/ollama/']) {
+    for (const path of ['/', '/tools/', '/tool/ollama/']) {
       assert.ok(!LOCK.shouldLock(path, now, OPENS) && !LOCK.shouldBar(path, now, OPENS), `${path} at ${now - OPENS}ms`);
     }
   }

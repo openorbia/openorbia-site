@@ -2,6 +2,7 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ROWS } from '../public/assets/tools.js';
+import { renderToolsPage } from '../lib/tools-page.js';
 import { DatabaseSync } from 'node:sqlite';
 import { launchResponse } from '../lib/pages.js';
 import { validateLaunches, toSql } from '../lib/launch-data.js';
@@ -108,13 +109,10 @@ test('migration adds facts to an older launches table, once', () => {
   assert.equal(sqlite.prepare(m.applied).get().n, 1);
 });
 
-const listRows = () => {
-  const html = readFileSync(new URL('public/launch-list/index.html', root), 'utf8') + readFileSync(new URL('public/assets/launch-list.js', root), 'utf8');   // the page and its script
-  return { html, rows: ROWS };
-};
+const listRows = () => ({ html: renderToolsPage(), rows: ROWS });   // /tools/ (the Launch List until 2026-12-02) and the rows it lists
 const factsFile = JSON.parse(readFileSync(new URL('data/free-facts.json', root), 'utf8'));
 
-test('Launch List: every row has valid Free facts (allowed values only, no testedBy)', () => {
+test('the list: every row has valid Free facts (allowed values only, no testedBy)', () => {
   const { rows } = listRows();
   assert.equal(rows.length, 61);   // Twenty removed 2026-11-11; Open Notebook, Langflow, Agentic Security added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01
   const allowed = ['freeTier', 'cardRequired', 'dataLocation', 'setup', 'catch', 'lastChecked', 'paidDeps', 'sources', 'task', 'level', 'featureOnHomepage', 'firstResult'];
@@ -138,7 +136,7 @@ test('Launch List: every row has valid Free facts (allowed values only, no teste
   }
 });
 
-test('Launch List: rows carry exactly the facts in the data file, matched by repo, and confidence stays in the data', () => {
+test('the list: rows carry exactly the facts in the data file, matched by repo, and confidence stays in the data', () => {
   const { html, rows } = listRows();
   const byRepo = new Map(factsFile.map(x => [x.repo.toLowerCase(), x]));
   for (const r of rows) {
@@ -166,36 +164,31 @@ test('Launch List: rows carry exactly the facts in the data file, matched by rep
   assert.ok(!/yourspeakreps/i.test(html) && !/yourspeakreps/i.test(JSON.stringify(factsFile)), 'yourspeakreps (no open license) is nowhere');
 });
 
-test('Launch List: the counts in the title, meta, headline and og:title are the tools that run free, and the rest are named as needing a paid service', () => {
+test('/tools/: the count is every listed tool, and each tool that needs a paid service is labeled', () => {
   const { html, rows } = listRows();
   const paid = rows.filter(r => needsPaidService(r[8])).length;
-  const n = rows.length - paid;
-  assert.ok(paid >= 1 && n >= 1);
-  assert.match(html, new RegExp(`<title>Launch List: ${n} AI tools that run free \\| OpenOrbia</title>`));
-  assert.match(html, new RegExp(`<meta name="description" content="${n} free AI tools that run without a paid service`));
-  assert.match(html, new RegExp(`<meta property="og:title" content="The OpenOrbia Launch List: ${n} AI tools that run free"`));
-  assert.match(html, new RegExp(`<h1>${n} AI tools that run free,`));
-  assert.match(html, new RegExp(`${paid} more tools? needs? a paid service to run, so (?:they are|it is) hidden until you turn off Runs free`));
-  const stated = [...html.matchAll(/(\d+) (?:free (?:and open-source )?AI tools|AI tools that run free|AI tools you can use free)/g)].map(m => Number(m[1]));
-  assert.ok(stated.length >= 4 && stated.every(x => x === n), `every stated count is ${n}: ${stated}`);
+  assert.ok(paid >= 1 && rows.length - paid >= 1);
+  assert.ok(html.includes(`<p class="tp-eyebrow">${rows.length} free AI tools`));
+  assert.equal((html.match(/<span class="tg paid">Needs paid service<\/span>/g) || []).length, paid);
 });
 
-test('Launch List: the cards show the facts, with Card required and the catch where known', () => {
-  const { html } = listRows();
-  assert.match(html, /\$\{cardFactsHtml\(facts\)\}/);
+test('the list: the cards show the facts, with Card required and the catch where known', () => {
+  const { html, rows: listed } = listRows();
+  // a card says "No card" where the docs say no card is needed; the full Free facts are on each tool page
+  assert.equal((html.match(/<span class="tg">No card<\/span>/g) || []).length, listed.filter(r => r[8].cardRequired === 'no').length);
   const rows = factRows({ freeTier: 'x', cardRequired: 'yes', catch: 'Needs a paid plan' });
   assert.deepEqual(rows.map(r => r.label), ['Free tier', 'Card required', 'The catch']);
   assert.equal(rows[1].value, 'Yes');
 });
 
-test('Launch List: the local-AI tag and filter chip say "Works with local AI", never "Runs locally"', () => {
-  const html = (readFileSync(new URL('public/launch-list/index.html', root), 'utf8') + readFileSync(new URL('public/assets/launch-list.js', root), 'utf8'));
+test('/tools/: the local-AI tag and filter chip say "Works with local AI", never "Runs locally"', () => {
+  const html = renderToolsPage();
   assert.ok(!/>Runs locally</i.test(html), 'no tag or chip says Runs locally (a fact like "runs locally with Docker" is fine)');
-  assert.match(html, /data-f="loc"[^>]*>Works with local AI</);
+  assert.match(html, /<a class="tp-chip" href="\/tools\/\?local=1">Works with local AI</);
   assert.match(html, /<span class="tg[^"]*">Works with local AI<\/span>/);
 });
 
-test('cardRequired "unknown" is valid: "Not confirmed yet" on launch pages, "Not confirmed" on the Launch List', async () => {
+test('cardRequired "unknown" is valid: "Not confirmed yet" on launch pages, "Not confirmed" in the list', async () => {
   assert.deepEqual(errs({ freeTier: 'x', cardRequired: 'unknown' }), []);
   assert.deepEqual(errs({ freeTier: 'x', cardRequired: 'Unknown' }), [], 'case is normalized like yes/no');
   const html = await render({ freeTier: 'Free', cardRequired: 'unknown' });
@@ -207,7 +200,7 @@ test('cardRequired "unknown" is valid: "Not confirmed yet" on launch pages, "Not
   assert.deepEqual([...unknown], ['Orkas', 'Reactive Resume']);
 });
 
-test('Launch List: AI Job Hunter is a Job Seekers row with the exact facts, also in the data file', () => {
+test('the list: AI Job Hunter is a Job Seekers row with the exact facts, also in the data file', () => {
   const { rows } = listRows();
   const r = rows.find(x => x[1] === 'saeedkolivand/ai-job-hunter-app');
   assert.ok(r, 'row exists');

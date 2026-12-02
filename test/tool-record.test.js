@@ -23,8 +23,8 @@ test('status: checked, card not confirmed, or re-check due once the 3 months are
 
 test('history: newest first, from the first version on, each changed fact from -> to', () => {
   assert.deepEqual(toolHistory('old', HIST).map(h => h.text), [
-    'Card required changed from “no” to “yes”', 'Setup changed from “A” to “B”', 'On the Launch List when this record starts']);
-  assert.deepEqual(toolHistory('new', HIST).map(h => [h.date, h.text]), [['2026-11-20', 'Added to the Launch List']]);
+    'Card required changed from “no” to “yes”', 'Setup changed from “A” to “B”', 'Listed when this record starts']);
+  assert.deepEqual(toolHistory('new', HIST).map(h => [h.date, h.text]), [['2026-11-20', 'Added to the list']]);
   assert.deepEqual(toolHistory('nobody', HIST), []);
 });
 
