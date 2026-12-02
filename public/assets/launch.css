@@ -879,17 +879,21 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 }
 @media (min-width:1500px){.tp-orb{--s:200px;left:calc(100% + 16px)}}
 .tp-orb-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-18deg) rotateZ(-14deg)}
-.tp-core{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(127,231,255,.7) 35%,rgba(91,124,255,.35) 65%,transparent 72%);box-shadow:0 0 50px 12px rgba(91,124,255,.45),0 0 110px 30px rgba(122,77,255,.25)}
-.tp-globe{position:absolute;inset:14%;transform-style:preserve-3d;animation:tpTurn 18s linear infinite}
-.tp-globe i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(127,231,255,.55);box-shadow:0 0 8px rgba(127,231,255,.25);transform:rotateY(calc(var(--k) * 30deg))}
-.tp-globe b{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(180,155,255,.4);transform:rotateX(90deg) translateZ(var(--h,0px)) scale(var(--sc,1))}
-.tp-globe b:nth-of-type(2){--h:calc(var(--s) * .18);--sc:.866}
-.tp-globe b:nth-of-type(3){--h:calc(var(--s) * -.18);--sc:.866}
-.tp-halo{position:absolute;inset:2%;border-radius:50%;border:1.5px dashed rgba(255,216,77,.4);transform:rotateX(74deg);animation:tpHalo 12s linear infinite}
-.tp-sat{position:absolute;top:50%;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd84d 50%,rgba(0,0,0,.3));box-shadow:0 0 14px #ffd84d;animation:tpSat 7s linear infinite}
-@keyframes tpTurn{to{transform:rotateY(360deg)}}
-@keyframes tpHalo{to{transform:rotateX(74deg) rotateZ(360deg)}}
-@keyframes tpSat{from{transform:rotateZ(0) translateX(112%) rotateZ(0)}to{transform:rotateZ(360deg) translateX(112%) rotateZ(-360deg)}}
-@media (prefers-reduced-motion:reduce){.tp-field::before,.tp-field::after,.tp-globe,.tp-halo,.tp-sat{animation:none}.tp-field::after{opacity:0}.tp-card{transition:none}}
+.tp-planet{position:absolute;inset:27%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 28%,#eef2ff 0,#9fb3ff 14%,#5b7cff 44%,#4a33c9 74%,#1d1766 100%);box-shadow:0 0 30px rgba(91,124,255,.5),0 0 70px rgba(122,77,255,.22),inset -7px -9px 18px rgba(8,6,40,.6),inset 3px 4px 10px rgba(255,255,255,.18)}
+.tp-orbit{position:absolute;inset:6%;border-radius:50%;border:1.5px solid rgba(127,231,255,.5);box-shadow:0 0 8px rgba(127,231,255,.2);transform:rotateX(70deg);transform-style:preserve-3d;--m:#7fe7ff;--d:8s}
+.tp-orbit2{inset:-2%;border:1.5px dashed rgba(255,216,77,.4);box-shadow:none;transform:rotateX(66deg) rotateZ(30deg);--m:#ffd84d;--d:13s}
+.tp-spin,.tp-face{position:absolute;inset:0;transform-style:preserve-3d}
+.tp-face{inset:auto;top:0;left:50%;width:0;height:0}
+.tp-moon{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--m) 45%,rgba(0,0,0,.35) 100%);box-shadow:0 0 10px var(--m);transform:rotateX(-70deg)}
+.tp-orbit2 .tp-moon{transform:rotateZ(-30deg) rotateX(-66deg)}
+@media (prefers-reduced-motion:no-preference){.tp-spin{animation:tpSpin var(--d) linear infinite}.tp-face{animation:tpSpin var(--d) linear infinite reverse}}
+@keyframes tpSpin{to{transform:rotateZ(360deg)}}
+/* the grid floor under the search bar, like the homepage launch pad: fades toward the horizon, still for reduced motion */
+.tp-hero{position:relative;isolation:isolate}
+.tp-floor{position:absolute;left:0;right:0;bottom:0;height:230px;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(127,231,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(127,231,255,.4) 1px,transparent 1px);--g:36px;background-size:var(--g) var(--g);background-position:50% 0;transform:perspective(420px) rotateX(55deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(ellipse 70% 100% at 50% 100%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse 70% 100% at 50% 100%,#000 25%,transparent 72%);opacity:.5}
+@media (max-width:600px){.tp-floor{height:150px;--g:26px;opacity:.35}}
+@media (prefers-reduced-motion:no-preference){.tp-floor{animation:tpFloor 2.4s linear infinite}}
+@keyframes tpFloor{to{background-position:50% var(--g)}}
+@media (prefers-reduced-motion:reduce){.tp-field::before,.tp-field::after{animation:none}.tp-field::after{opacity:0}.tp-card{transition:none}}
 @media (hover:none),(pointer:coarse){.tp-card{transform:none}.tp-card::after{display:none}}
 .tp-card[hidden]{display:none}
