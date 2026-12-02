@@ -205,7 +205,9 @@ test('Launch Week lives in a right-hand rail on wide screens: next week, then th
   const css = home.split(String.fromCharCode(10)).filter(l => l.startsWith('@media (width>=1240px){') || l.startsWith('main.wrap>') || l.startsWith('.rail ') || l.startsWith('.wrap{max-width:none')).join(' ');
   for (const rule of ['main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px', 'main.wrap>.rail{grid-column:2;grid-row:1/span 12;position:sticky', '.wrap{max-width:none;padding-left:clamp(24px,3vw,72px);padding-right:clamp(24px,3vw,72px)}', '.hero-sky b,.hero-pad .floor{right:calc(clamp(24px,3vw,72px) + 392px)}']) assert.ok(home.includes(rule), rule);
   assert.ok(css.length > 0);
-  assert.ok(!home.includes('main.wrap>.hero,'), 'the hero stays in the main column, so the orbit rings cannot reach past the window edge');
+  // changed 2026-12-01 (search-first homepage): the hero spans the page on wide screens; its overflow is clipped, so the orbit
+  // rings still cannot push the page wider than the window
+  assert.ok(home.includes('.hero{overflow-x:clip;overflow-clip-margin:16px}'), 'the hero clips the orbit rings');
   assert.ok(!/max-width:1[0-9]{3}px\}/.test(home.slice(home.indexOf('@media (width>=1240px){'), home.indexOf('@media (width>=1240px){') + 400)), 'on wide screens the page is not held to a fixed-width column');
   assert.ok(home.includes('main.wrap>.hero{padding-right:100px}'), 'and keeps 100px clear on its right, so the rings stay out of the rail');
   assert.ok(!home.includes('.pstep'), 'the path band does not reuse the podium class');
