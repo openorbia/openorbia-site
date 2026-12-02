@@ -117,9 +117,9 @@ test('"How long we keep it" matches the code: no automatic deletion of signups, 
   assert.ok(text.includes('Rate-limit codes expire when their time window ends and are then cleared out.'));
 });
 
-test('Last updated is Nov 5, 2026', () => {
-  assert.equal(LAST_UPDATED, '2026-11-05');
-  assert.ok(text.includes('Last updated November 5, 2026.'));
+test('Last updated is Dec 2, 2026 (the paste-a-link submit form)', () => {
+  assert.equal(LAST_UPDATED, '2026-12-02');
+  assert.ok(text.includes('Last updated December 2, 2026.'));
 });
 
 // ---- added 2026-11-04 (privacy-security-pages): who runs it, the change note, the cookie line ----

@@ -72,16 +72,19 @@ CREATE TABLE IF NOT EXISTS submissions (
   url           TEXT NOT NULL,               -- repo or site, https
   maker_name    TEXT NOT NULL,
   email         TEXT NOT NULL,
-  category      TEXT NOT NULL,               -- biz | job | sec | other
+  category      TEXT NOT NULL,               -- biz | job | sec | other, or '' (optional since the paste-a-link form)
   license       TEXT NOT NULL,
   free_tier     TEXT NOT NULL,               -- what is free
   card_required TEXT NOT NULL,               -- yes | no | unknown
-  setup         TEXT NOT NULL,               -- browser | desktop | selfhost | other
+  setup         TEXT NOT NULL,               -- browser | desktop | selfhost | other, or ''
   paid_level    TEXT NOT NULL,               -- none | optional | required
   paid_deps     TEXT NOT NULL DEFAULT '',
   assets_link   TEXT NOT NULL DEFAULT '',
   status        TEXT NOT NULL DEFAULT 'new',
-  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  free_kind     TEXT NOT NULL DEFAULT '',    -- open_source | free_plan ('' on rows from before the paste-a-link form)
+  description   TEXT NOT NULL DEFAULT '',    -- one line, as the maker left it (often filled in from their page; not checked)
+  image_url     TEXT NOT NULL DEFAULT ''     -- https link to a logo or image the maker kept (from their page; not checked)
 );
 
 -- "Find me a free tool" questions from /request/ (POST /api/request). email is optional; publish_ok is 1 only when the visitor agreed that the

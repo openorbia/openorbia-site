@@ -29,7 +29,8 @@ function stubFetch({ turnstile = 'ok' } = {}) {
 
 const submission = (over = {}) => ({
   tool_name: 'Orbit Notes', url: 'https://github.com/example/orbit-notes', maker_name: 'Sam Maker', email: 'Sam@Example.com', category: 'biz',
-  license: 'MIT', free_tier: 'Everything is free when self-hosted', card_required: 'no', setup: 'selfhost', paid_level: 'none', paid_deps: '', assets_link: '', turnstile: 'good', ...over,
+  license: 'MIT', free_tier: 'Everything is free when self-hosted', card_required: 'no', setup: 'selfhost', paid_level: 'none', paid_deps: '', assets_link: '',
+  free_kind: 'open_source', description: 'Private notes with a local AI', image_url: '', turnstile: 'good', ...over,
 });
 const question = (over = {}) => ({ task: 'Transcribe my team meetings', audience: 'biz', no_install: true, no_card: true, runs_locally: false, email: '', publish_ok: 'yes', turnstile: 'good', ...over });
 
@@ -175,11 +176,56 @@ async function rejects(f, body, field, pattern) {
 }
 const [SUBMIT, REQUEST] = FORMS;
 
-test('submit: every required field is required, with a message that names it', async () => {
+test('submit: every required field is required, with a message that names it (the link, the three quick taps, name and email)', async () => {
   for (const [field, pattern] of [['tool_name', /Tool name is required/], ['url', /repo or website is required/], ['maker_name', /Your name is required/], ['email', /Your email is required/],
-    ['license', /License is required/], ['free_tier', /What's free is required/], ['category', /Choose a category/], ['card_required', /Choose whether a card/], ['setup', /Choose how it is set up/], ['paid_level', /Choose whether it needs a paid service/]]) {
+    ['free_kind', /Choose whether it is open source or has a real free plan/], ['card_required', /Choose whether a card/], ['paid_level', /Choose whether it needs a paid service/]]) {
     await rejects(SUBMIT, submission({ [field]: '' }), field, pattern);
   }
+  await rejects(SUBMIT, submission({ free_kind: 'trial' }), 'free_kind', /Choose whether/);
+  await rejects(SUBMIT, submission({ free_kind: undefined }), 'free_kind', /Choose whether/);
+});
+
+test('submit: the paste-a-link form needs only the link, the three taps, name and email; the rest may be left empty', async () => {
+  const { env, rows } = setup();
+  const { fetchImpl } = stubFetch();
+  const quick = { tool_name: 'Orbit Notes', url: 'https://orbit.example.com', maker_name: 'Sam Maker', email: 'sam@example.com', free_kind: 'free_plan', card_required: 'unknown', paid_level: 'none', turnstile: 'good' };
+  const res = await handleSubmit({ request: post('/api/submit', quick), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 200);
+  const [r] = rows('submissions');
+  assert.deepEqual([r.free_kind, r.card_required, r.paid_level, r.category, r.setup, r.license, r.free_tier, r.description, r.image_url, r.assets_link], ['free_plan', 'unknown', 'none', '', '', '', '', '', '', '']);
+  assert.match((await res.json()).message, /isn't approved yet: we check every tool against its official docs/);
+});
+
+test('submit: on a database the migration has not reached yet (no free_kind, description, image_url), the submission is still saved', async () => {
+  const { db, env, rows } = setup();
+  for (const c of ['free_kind', 'description', 'image_url']) db.sql(`ALTER TABLE submissions DROP COLUMN ${c}`);
+  const { fetchImpl } = stubFetch();
+  const res = await handleSubmit({ request: post('/api/submit', submission({ free_kind: 'free_plan', free_tier: '100 notes a month' })), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).ok, true);
+  const [r] = rows('submissions');
+  assert.equal(r.tool_name, 'Orbit Notes');
+  assert.equal(r.free_tier, 'A real free plan: 100 notes a month', 'the open source / free plan answer is kept');
+  assert.ok(!('free_kind' in r));
+  const [r2] = (await handleSubmit({ request: post('/api/submit', submission({ free_tier: '' }), { ip: '9.9.9.9' }), env, now: NOW, fetchImpl }), rows('submissions').slice(1));
+  assert.equal(r2.free_tier, 'Open source');
+});
+
+test('submit: any other database error is not swallowed by the fallback', async () => {
+  const { db, env } = setup();
+  db.sql('DROP TABLE submissions');
+  const { fetchImpl } = stubFetch();
+  const res = await handleSubmit({ request: post('/api/submit', submission()), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 500);
+});
+
+test('submit: optional fields still have limits and allowed values', async () => {
+  await rejects(SUBMIT, submission({ category: 'games' }), 'category', /Choose a category, or leave it empty/);
+  await rejects(SUBMIT, submission({ setup: 'cloud' }), 'setup', /Choose how it is set up, or leave it empty/);
+  await rejects(SUBMIT, submission({ description: 'x'.repeat(161) }), 'description', /160 characters or fewer \(it is 161\)/);
+  await rejects(SUBMIT, submission({ license: 'x'.repeat(61) }), 'license', /60 characters/);
+  await rejects(SUBMIT, submission({ image_url: 'http://orbit.example.com/logo.png' }), 'image_url', /https/);
+  await rejects(SUBMIT, submission({ image_url: 'data:image/png;base64,AAAA' }), 'image_url', /https/);
 });
 
 test('submit: links must be https, the email must look right, lengths are limited, and paid tools must name the paid service', async () => {
@@ -201,6 +247,7 @@ test('submit: the saved row is cleaned: email lower-cased, links normalised, con
   assert.equal(r.tool_name, 'Orbit Notes');
   assert.equal(r.email, 'sam@example.com');
   assert.deepEqual([r.category, r.card_required, r.setup, r.paid_level, r.paid_deps, r.assets_link], ['biz', 'no', 'selfhost', 'optional', 'An AI key', 'https://example.com/assets']);
+  assert.deepEqual([r.free_kind, r.description, r.image_url], ['open_source', 'Private notes with a local AI', '']);
   assert.ok(!('turnstile' in r) && !('company' in r));
 });
 
@@ -293,7 +340,7 @@ test('verifyTurnstile: ok, failed and unavailable', async () => {
 
 test('/submit/ has every field the maker form needs, the Turnstile widget, the GitHub alternative, and field limits', () => {
   const html = renderSubmit({ siteKey: 'site-key-123' });
-  for (const name of ['tool_name', 'url', 'maker_name', 'email', 'category', 'license', 'free_tier', 'card_required', 'setup', 'paid_level', 'paid_deps', 'assets_link', 'company']) {
+  for (const name of ['tool_name', 'url', 'maker_name', 'email', 'category', 'license', 'free_tier', 'card_required', 'setup', 'paid_level', 'paid_deps', 'assets_link', 'company', 'free_kind', 'description', 'image_url']) {
     assert.ok(html.includes(`name="${name}"`), name);
   }
   assert.ok(html.includes('class="cf-turnstile" data-sitekey="site-key-123"'));
