@@ -54,7 +54,7 @@ test('each featured card has the task line, the Free, Card and Catch rows, the d
     const one = card.slice(0, card.indexOf('</article>'));
     const amp = s => s.replace(/&/g, '&amp;').replace(/'/g, '&#39;');
     const card3 = { yes: 'Yes', no: 'No', unknown: 'Not confirmed' }[e.cardRequired];
-    for (const text of [amp(e.task), `<dt>Free</dt><dd>${amp(e.freeTier)}</dd>`, `<dt>Card</dt><dd>${card3}</dd>`, `<dt>Catch</dt><dd>${amp(e.catch)}</dd>`]) assert.ok(one.includes(text), `${tool.name}: ${text}`);
+    for (const text of [amp(e.task), `<dt>Free</dt><dd title="${amp(e.freeTier)}">${amp(e.freeTier)}</dd>`, `<dt>Card</dt><dd title="${card3}">${card3}</dd>`, `<dt>Catch</dt><dd title="${amp(e.catch)}">${amp(e.catch)}</dd>`]) assert.ok(one.includes(text), `${tool.name}: ${text}`);
     assert.ok(one.includes('<a class="mark mark-docs" href="/how-we-check/"><span aria-hidden="true">✓</span> Docs checked '), `${tool.name}: docs checked`);
     assert.equal((one.match(new RegExp(`href="/tool/${tool.slug}/"`, 'g')) || []).length, 2, 'name and "See the facts" both link to the tool page');
   }

@@ -49,7 +49,8 @@ test('Launch List cards: logo or letter tile, the name\'s link covers the card, 
   assert.ok(html.includes('.foot{position:relative;z-index:1;'), 'the GitHub and claim links still work on top of it');
   assert.match(html, /\.card>p\{[^}]*-webkit-line-clamp:2/);
   assert.ok(html.includes('<p>${esc(desc)}</p>${cardFactsHtml(facts)}'), 'the three fact rows and the trust marks, shared with the homepage');
-  assert.ok(html.includes('.cf-catch dd{color:#ffe7a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'), 'the catch is one line on the card');
+  // changed 2026-12-01 (outside review: "the catch is your key differentiator, but it's cut off"): up to two lines, full text on hover
+  assert.ok(html.includes('.cf-catch dd{color:#ffe7a3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'), 'the catch wraps to two lines on the card');
 });
 
 test('Launch List on phones: the filter chips are one row that scrolls sideways, and the count sits next to the search', () => {

@@ -176,7 +176,9 @@ test('launch page titles fit search results (about 60 characters, cut at a word)
   const l = { name: 'Agentic Security', tagline: 'Scan AI apps for jailbreaks and prompt injection', category: 'sec', launch_week: 1, license: 'Apache-2.0' };
   const t = launchTitle(l);
   assert.ok(t.length <= TITLE_MAX, t);
-  assert.ok(t.startsWith('Agentic Security: Scan AI apps for') && t.endsWith('…') && !/\s…$/.test(t), t);
+  // changed 2026-12-01: the brand stays, and the tagline is shortened at a word with no "…" and no dangling "for" or "with"
+  assert.equal(t, 'Agentic Security: Scan AI apps for jailbreaks | OpenOrbia');
+  assert.equal(launchTitle({ name: 'PyRIT', tagline: "Microsoft's open framework for red-teaming generative AI" }), "PyRIT: Microsoft's open framework | OpenOrbia");
   assert.equal(launchTitle({ name: 'Jan', tagline: 'Offline AI chat' }), 'Jan: Offline AI chat | OpenOrbia', 'short ones keep the brand');
   const d = launchDescription(l);
   assert.ok(d.length >= 50 && d.length <= 160, d);

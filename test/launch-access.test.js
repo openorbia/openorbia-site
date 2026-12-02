@@ -33,10 +33,10 @@ test('the Get it action is the tool\'s real link, labelled by where it leads and
   assert.equal(by('krita-ai-diffusion').label, 'Get the app on GitHub ↗');
 });
 
-test('every tool page has a Before you launch strip from its own facts and a compare link', () => {
+test('every tool page has a Quick facts strip from its own facts and a compare link', () => {
   for (const t of TOOLS) {
     const html = renderTool(t);
-    assert.ok(html.includes('id="bl-h">Before you launch<'), t.slug);
+    assert.ok(html.includes('id="bl-h">Quick facts<'), t.slug);
     const strip = beforeYouLaunch(t);
     for (const k of ['Access', 'Card required', 'Your data', 'Setup', 'Docs checked']) assert.ok(strip.includes(`<dt>${k}</dt>`), `${t.slug}: ${k}`);
     assert.ok(strip.includes(`href="/compare/?tools=${t.slug}"`), t.slug);
