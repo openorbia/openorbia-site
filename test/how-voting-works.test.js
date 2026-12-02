@@ -52,7 +52,7 @@ test('the page claims only what the site does: results appear when voting closes
   for (const s of [
     "Final results appear on the results page when voting closes, and we share them in Monday's newsletter.",
     "If we ever remove votes, we'll say how many and why in that week's newsletter.",
-    "The top launch in each category is shown as #1 on that week's results page. There's no prize or paid placement.",
+    "Launch Week ranks each audience on its own: small businesses, job seekers and security teams. The top launch for each audience is shown as #1 on that week's results page. There's no prize or paid placement.",
   ]) assert.ok(text.includes(s), s);
   for (const gone of ['posted on Monday with the next launches', 'the results page says how many and why', '#1 of the week', 'badge']) assert.ok(!text.includes(gone), gone);
   assert.ok(text.includes('hello@openorbia.com'));
