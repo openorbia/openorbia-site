@@ -1,0 +1,31 @@
+// /tools/ futuristic touches: the lit search bar, the tilting cards, the holographic orb (lib/tools-page.js, public/assets/tools-fx.js)
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { renderToolsPage } from '../lib/tools-page.js';
+
+const file = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const css = file('public/assets/launch.css');
+const js = file('public/assets/tools-fx.js');
+
+test('the page has the lit search field, a live status line, a decorative orb and the script', () => {
+  const html = renderToolsPage();
+  assert.ok(html.includes('<div class="tp-field"><input id="q" name="q" type="search"'));
+  assert.ok(html.includes('<p class="tp-live" id="tp-live" role="status" aria-live="polite"></p>'));
+  assert.match(html, /<div class="tp-orb" aria-hidden="true">/);
+  assert.match(html, /<script type="module" src="\/assets\/tools-fx\.js\?v=[0-9a-f]+"><\/script>/);
+  assert.ok(html.includes('<form class="tp-search" action="/tools/" method="get" role="search">'), 'the form still submits to the server');
+});
+
+test('the script has no network code and writes text only; the tilt is mouse-only and off for reduced motion', () => {
+  const code = js.split('\n').filter(l => !l.trim().startsWith('/*') && !l.trim().startsWith('*')).join('\n');
+  assert.doesNotMatch(code, /\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|innerHTML|outerHTML|insertAdjacentHTML|\beval\s*\(|localStorage|document\.cookie/);
+  assert.ok(js.includes("prefers-reduced-motion:no-preference") && js.includes("(hover:hover) and (pointer:fine)") && js.includes("e.pointerType !== 'mouse'"));
+});
+
+test('motion stops for reduced motion, touch gets no tilt, the orb shows only on wide screens, and hidden cards really hide', () => {
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.tp-field::before,\.tp-field::after,\.tp-globe,\.tp-halo,\.tp-sat\{animation:none\}/);
+  assert.match(css, /@media \(hover:none\),\(pointer:coarse\)\{\.tp-card\{transform:none\}/);
+  assert.match(css, /\.tp-orb\{display:none\}\n@media \(min-width:1280px\)\{/);
+  assert.ok(css.includes('.tp-card[hidden]{display:none}'));
+});
