@@ -204,8 +204,8 @@ test('once launch day has opened the leaderboard is ranked by votes, ties by nam
   assert.deepEqual([...html.matchAll(/<span class="lrow-text"><b>([^<]+)<\/b>/g)].map(m => m[1]), ['Zeta Tool', 'Mid Tool', 'Alpha Tool', 'Late Tool']);
   assert.deepEqual([...html.matchAll(/data-count>(\d+)</g)].map(m => m[1]), ['3', '2', '1', '1']);
   // changed 2026-11-06: equal upvotes share a rank, as on the results page (Alpha and Late both have 1: both are 3rd)
-  // changed 2026-11-23: the shared rank reads "=3", and a tie that spills past 3rd place (two launches for one place) gets no medal
-  assert.deepEqual([...html.matchAll(/class="rank" aria-label="([^"]+)">([^<]+)</g)].map(m => `${m[1]}|${m[2]}`), ['Rank 1|1', 'Rank 2|2', 'Tied for rank 3|=3', 'Tied for rank 3|=3']);
+  // changed 2026-11-23: the shared rank reads "3 (tie)", and a tie that spills past 3rd place (two launches for one place) gets no medal
+  assert.deepEqual([...html.matchAll(/class="rank" aria-label="([^"]+)">([^<]+)</g)].map(m => `${m[1]}|${m[2]}`), ['Rank 1|1', 'Rank 2|2', 'Tied for rank 3|3 (tie)', 'Tied for rank 3|3 (tie)']);
   assert.equal([...html.matchAll(/class="lrow top top-\d"/g)].length, 2);
   assert.match(html, /class="lrow top top-1"/);
   assert.match(html, /class="lrow top top-2"/);

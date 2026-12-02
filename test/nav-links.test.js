@@ -39,7 +39,7 @@ test('the four category headings in the footer link to the same category pages a
 
 test('Desktop app is a setup filter in both places', () => {
   assert.ok(NAV.SETUP_LINKS.some(([, l]) => l === 'Desktop app'));
-  assert.ok(footer.includes('<a href="/launch-list/?setup=desktop">Desktop app</a>'));
+  assert.ok(footer.includes('<a href="/collection/desktop-apps/">Desktop app</a>'));
 });
 
 test("the header's Launches menu is about launches only; the open-data links stay in the footer", () => {

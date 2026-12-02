@@ -7,6 +7,7 @@ import { parseFilters, filterQuery, matchesRow } from '../public/assets/launch-f
 import { headerHtml } from '../lib/header.js';
 import { footerHtml } from '../lib/footer.js';
 import { MARK } from '../lib/layout.js';
+const AUD = { biz: '/collection/small-businesses/', job: '/collection/job-seekers/', sec: '/collection/security-teams/', dev: '/collection/developers/', research: '/collection/researchers-and-writers/', creators: '/collection/creators-and-marketers/' };   // the audience pages the menus link to (2026-12-01)
 
 const list = readFileSync(new URL('../public/launch-list/index.html', import.meta.url), 'utf8');
 const shown = key => ROWS.filter(r => matchesRow(r, parseFilters(`?for=${key}`)));
@@ -48,7 +49,7 @@ test('the Launch List tabs, the header and the footer offer exactly the live vie
   const tabs = [...list.matchAll(/<button class="tab" data-c="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(tabs, ['all', ...Object.keys(FOR_OPTIONS)]);
   for (const html of [headerHtml(MARK), footerHtml(2026)]) {
-    for (const [key, label] of Object.entries(FOR_OPTIONS)) assert.ok(html.includes(`<a href="/launch-list/?for=${key}">${label.replace(/&/g, '&amp;')}</a>`), `${key}`);
+    for (const [key, label] of Object.entries(FOR_OPTIONS)) assert.ok(html.includes(`<a href="${AUD[key]}">${label.replace(/&/g, '&amp;')}</a>`), `${key}`);
     for (const key of Object.keys(AUDIENCES)) if (!Object.hasOwn(LIVE_AUDIENCES, key)) assert.ok(!html.includes(`?for=${key}"`), `${key} is hidden`);
   }
 });

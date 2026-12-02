@@ -18,7 +18,7 @@ test('the podium shows the upvoted top three in rank order; equal upvotes share 
   assert.deepEqual([1, 2, 3].map(podiumHeading), ['In the lead', 'Top two so far', 'Top three so far']);
   assert.ok(html.startsWith('<section class="podium" aria-labelledby="podium-h"><h2 id="podium-h" class="podium-h">Top three so far</h2><ol class="podium-steps">'));
   assert.ok(html.includes('<span class="pvotes">5 upvotes</span>') && html.includes('<span class="pblock" aria-hidden="true"><span class="pnum">1</span></span>'));
-  assert.ok(html.includes('<span class="pnum">=2</span>'), 'a shared rank reads =2');
+  assert.ok(html.includes('<span class="pnum">2 (tie)</span>'), 'a shared rank reads "2 (tie)"');
   assert.ok(podiumHtml([L('a', 1)], rankInfo([L('a', 1)])).includes('<span class="pvotes">1 upvote</span>'), 'singular');
   assert.equal(podiumHtml([L('a', 0), L('b', 0)], rankInfo([L('a', 0), L('b', 0)])), '', 'no upvotes yet: no podium');
   const three = [L('a', 2), L('b', 1), L('c', 1), L('d', 1)];
@@ -94,12 +94,12 @@ test('after an upvote, rows move to their new place, ranks and medal colors foll
   await vote('jan', 3);
   // equal upvotes ordered by name, case-insensitive (the server's ORDER BY votes DESC, name COLLATE NOCASE)
   assert.deepEqual(board.children.map(r => `${r.parts['.rank'].textContent} ${r.slug} ${r.parts['[data-count]'].textContent}`),
-    ['=1 jan 3', '=1 pentagi 3', '=3 activepieces 2', '=3 agentic 2', '5 n8n 0']);
+    ['1 (tie) jan 3', '1 (tie) pentagi 3', '3 (tie) activepieces 2', '3 (tie) agentic 2', '5 n8n 0']);
   assert.deepEqual(board.children.map(r => [...r.cls].filter(c => c.startsWith('top-')).join()), ['top-1', 'top-1', '', '', ''], 'two tied for 3rd do not fit inside places 1 to 3: no bronze (rankInfo)');
   assert.equal(board.children[0].parts['.rank'].attrs['aria-label'], 'Tied for rank 1');
   assert.equal(board.children[4].parts['.rank'].attrs['aria-label'], 'Rank 5');
   assert.deepEqual(podium.children.map(li => li.className), ['pstep place-1 p-1', 'pstep place-2 p-1']);
   assert.deepEqual(podium.children.map(li => li.children[0].href), ['/launch/jan/', '/launch/pentagi/']);
-  assert.equal(podium.children[0].children[1].children[0].textContent, '=1');
+  assert.equal(podium.children[0].children[1].children[0].textContent, '1 (tie)');
   assert.equal(podium.children[0].children[0].children[2].textContent, '3 upvotes');
 });
