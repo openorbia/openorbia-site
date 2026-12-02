@@ -879,13 +879,13 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 }
 @media (min-width:1500px){.tp-orb{--s:200px;left:calc(100% + 16px)}}
 .tp-orb-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-18deg) rotateZ(-14deg)}
-.tp-planet{position:absolute;inset:27%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 28%,#eef2ff 0,#9fb3ff 14%,#5b7cff 44%,#4a33c9 74%,#1d1766 100%);box-shadow:0 0 30px rgba(91,124,255,.5),0 0 70px rgba(122,77,255,.22),inset -7px -9px 18px rgba(8,6,40,.6),inset 3px 4px 10px rgba(255,255,255,.18)}
-.tp-orbit{position:absolute;inset:6%;border-radius:50%;border:1.5px solid rgba(127,231,255,.5);box-shadow:0 0 8px rgba(127,231,255,.2);transform:rotateX(70deg);transform-style:preserve-3d;--m:#7fe7ff;--d:8s}
-.tp-orbit2{inset:-2%;border:1.5px dashed rgba(255,216,77,.4);box-shadow:none;transform:rotateX(66deg) rotateZ(30deg);--m:#ffd84d;--d:13s}
+.tp-planet{position:absolute;inset:31%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 28%,#eef2ff 0,#9fb3ff 14%,#5b7cff 44%,#4a33c9 74%,#1d1766 100%);box-shadow:0 0 30px rgba(91,124,255,.5),0 0 70px rgba(122,77,255,.22),inset -7px -9px 18px rgba(8,6,40,.6),inset 3px 4px 10px rgba(255,255,255,.18)}
+.tp-orbit{position:absolute;inset:18%;border-radius:50%;border:1.5px solid rgba(127,231,255,.5);box-shadow:0 0 8px rgba(127,231,255,.2);transform:rotateX(70deg);transform-style:preserve-3d;--m:#7fe7ff;--d:8s}
+.tp-orbit2{inset:12%;border:1.5px dashed rgba(255,216,77,.4);box-shadow:none;transform:rotateX(66deg) rotateZ(30deg);--m:#ffd84d;--d:13s}
 .tp-spin,.tp-face{position:absolute;inset:0;transform-style:preserve-3d}
 .tp-spin{transform:rotateZ(calc(var(--o,0) * 360deg))}
 .tp-face{inset:auto;top:0;left:50%;width:0;height:0;transform:rotateZ(calc(var(--o,0) * -360deg))}
-.tp-moon{position:absolute;display:block;width:calc(var(--s) * .2);height:calc(var(--s) * .2);margin:calc(var(--s) * -.1) 0 0 calc(var(--s) * -.1);border-radius:50%;object-fit:cover;background:#0b0f24;box-shadow:0 0 0 1.5px var(--m),0 0 10px var(--m);transform:rotateX(-70deg)}
+.tp-moon{position:absolute;display:block;width:calc(var(--s) * .17);height:calc(var(--s) * .17);margin:calc(var(--s) * -.085) 0 0 calc(var(--s) * -.085);border-radius:50%;object-fit:cover;background:#0b0f24;box-shadow:0 0 0 1.5px var(--m),0 0 10px var(--m);transform:rotateX(-70deg)}
 .tp-orbit2 .tp-moon{transform:rotateZ(-30deg) rotateX(-66deg)}
 @media (prefers-reduced-motion:no-preference){.tp-spin{transform:none;animation:tpSpin var(--d) linear calc(var(--d) * var(--o,0) * -1) infinite}.tp-face{transform:none;animation:tpSpin var(--d) linear calc(var(--d) * var(--o,0) * -1) infinite reverse}}
 @keyframes tpSpin{to{transform:rotateZ(360deg)}}

@@ -46,3 +46,9 @@ test('the moons are the six most-starred tools on GitHub (their own count, data/
   for (const t of tools) assert.ok(html.includes(`<img class="tp-moon" src="${t.logo}"`), t.slug);
   assert.equal(new Set(tools.map(t => t.slug)).size, 6);
 });
+
+test('the moons never leave the orb box: the outer ring plus a moon fits inside it (it was clipped at the edge before)', () => {
+  const inset = Number(css.match(/\.tp-orbit2\{inset:(\d+)%/)[1]) / 100;
+  const moon = Number(css.match(/\.tp-moon\{[^}]*width:calc\(var\(--s\) \* (\.\d+)\)/)[1]);
+  assert.ok(0.5 - inset + moon / 2 <= 0.5, `ring radius ${0.5 - inset} + moon radius ${moon / 2} must be at most 0.5`);
+});
