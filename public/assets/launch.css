@@ -878,23 +878,30 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tp-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(127,231,255,.16),transparent 60%)}
 .tp-card.tilting{box-shadow:0 18px 50px rgba(91,124,255,.22),0 0 0 1px rgba(127,231,255,.28)}
 .tp-card.tilting::after{opacity:1}
+/* the moons roll through open space around the hero, like a real orbit: no planet, no ring, no box. Each logo travels an ellipse made of two
+   sine-eased slides a quarter turn apart (across, and toward and away from you); toward you it is bigger and brighter, away it is small and dim,
+   and it passes behind the text. Wide screens only; reduced motion keeps them still at their places on the ellipse. */
 .tp-orb{display:none}
-@media (min-width:1280px){
-  .tp-hero{position:relative}
-  .tp-orb{display:block;--s:140px;overflow:hidden;position:absolute;top:44px;left:calc(100% + 4px);width:var(--s);height:var(--s);perspective:700px;pointer-events:none}
+@media (min-width:1100px){
+  @supports (width:calc(sin(1deg) * 1px)){
+    .tp-hero{position:relative}
+    .tp-orb{display:block;position:absolute;z-index:-1;left:50%;top:0;width:96vw;height:260px;margin-left:-48vw;overflow:clip;pointer-events:none}
+  }
 }
-@media (min-width:1500px){.tp-orb{--s:200px;left:calc(100% + 16px)}}
-.tp-orb-scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-18deg) rotateZ(-14deg)}
-.tp-planet{position:absolute;inset:31%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 28%,#eef2ff 0,#9fb3ff 14%,#5b7cff 44%,#4a33c9 74%,#1d1766 100%);box-shadow:0 0 30px rgba(91,124,255,.5),0 0 70px rgba(122,77,255,.22),inset -7px -9px 18px rgba(8,6,40,.6),inset 3px 4px 10px rgba(255,255,255,.18)}
-.tp-orbit{position:absolute;inset:18%;border-radius:50%;border:1.5px solid rgba(127,231,255,.5);box-shadow:0 0 8px rgba(127,231,255,.2);transform:rotateX(70deg);transform-style:preserve-3d;--m:#7fe7ff;--d:8s}
-.tp-orbit2{inset:12%;border:1.5px dashed rgba(255,216,77,.4);box-shadow:none;transform:rotateX(66deg) rotateZ(30deg);--m:#ffd84d;--d:13s}
-.tp-spin,.tp-face{position:absolute;inset:0;transform-style:preserve-3d}
-.tp-spin{transform:rotateZ(calc(var(--o,0) * 360deg))}
-.tp-face{inset:auto;top:0;left:50%;width:0;height:0;transform:rotateZ(calc(var(--o,0) * -360deg))}
-.tp-moon{position:absolute;display:block;width:calc(var(--s) * .17);height:calc(var(--s) * .17);margin:calc(var(--s) * -.085) 0 0 calc(var(--s) * -.085);border-radius:50%;object-fit:cover;background:#0b0f24;box-shadow:0 0 0 1.5px var(--m),0 0 10px var(--m);transform:rotateX(-70deg)}
-.tp-orbit2 .tp-moon{transform:rotateZ(-30deg) rotateX(-66deg)}
-@media (prefers-reduced-motion:no-preference){.tp-spin{transform:none;animation:tpSpin var(--d) linear calc(var(--d) * var(--o,0) * -1) infinite}.tp-face{transform:none;animation:tpSpin var(--d) linear calc(var(--d) * var(--o,0) * -1) infinite reverse}}
-@keyframes tpSpin{to{transform:rotateZ(360deg)}}
+.tp-sat,.tp-sy{position:absolute;left:50%;top:50%;width:0;height:0}
+.tp-sat{--rx:40;--ry:105;--t:34s;transform:translateX(calc(var(--rx) * 1vw * sin(var(--p) * 360deg)))}
+.tp-sat.tp-r2{--rx:27;--ry:62;--t:23s}
+.tp-sy{transform:translateY(calc(var(--ry) * 1px * cos(var(--p) * 360deg) * -1))}
+.tp-moon{position:absolute;display:block;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;object-fit:cover;background:#0b0f24;box-shadow:0 0 0 1.5px var(--m,#7fe7ff),0 0 14px var(--m,#7fe7ff);transform:scale(calc(.9 + .25 * cos(var(--p) * 360deg)));opacity:calc(.78 + .22 * cos(var(--p) * 360deg))}
+.tp-r2 .tp-moon{--m:#ffd84d;width:44px;height:44px;margin:-22px 0 0 -22px}
+@media (prefers-reduced-motion:no-preference){
+  .tp-sat{transform:none;animation:tpAcross calc(var(--t) / 2) cubic-bezier(.37,0,.63,1) calc(var(--t) * var(--p) * -1 - var(--t) / 4) infinite alternate}
+  .tp-sy{transform:none;animation:tpDepth calc(var(--t) / 2) cubic-bezier(.37,0,.63,1) calc(var(--t) * var(--p) * -1) infinite alternate}
+  .tp-moon{transform:none;opacity:1;animation:tpNear calc(var(--t) / 2) cubic-bezier(.37,0,.63,1) calc(var(--t) * var(--p) * -1) infinite alternate}
+}
+@keyframes tpAcross{from{transform:translateX(calc(var(--rx) * -1vw))}to{transform:translateX(calc(var(--rx) * 1vw))}}
+@keyframes tpDepth{from{transform:translateY(calc(var(--ry) * -1px))}to{transform:translateY(calc(var(--ry) * 1px))}}
+@keyframes tpNear{from{transform:scale(.65);opacity:.4}to{transform:scale(1.15);opacity:1}}
 /* the grid floor under the search bar, like the homepage launch pad: fades toward the horizon, still for reduced motion */
 .tp-hero{position:relative;isolation:isolate}
 .tp-floor{position:absolute;left:0;right:0;bottom:0;height:230px;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(127,231,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(127,231,255,.4) 1px,transparent 1px);--g:36px;background-size:var(--g) var(--g);background-position:50% 0;transform:perspective(420px) rotateX(55deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(ellipse 70% 100% at 50% 100%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse 70% 100% at 50% 100%,#000 25%,transparent 72%);opacity:.5}
