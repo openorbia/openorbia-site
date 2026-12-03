@@ -24,7 +24,7 @@ const PAGES = ['public/index.html', 'public/404.html'];
 export const hashOf = text => createHash('sha256').update(text).digest('hex').slice(0, 10);
 const names = readdirSync(assets).filter(f => /\.(css|js)$/.test(f)).sort();
 // "./tools.js" or "./tools.js?v=0123456789" inside a module
-const IMPORT_RE = /(from\s*["'])\.\/([a-z0-9-]+\.js)(?:\?v=[0-9a-f]+)?(["'])/g;
+const IMPORT_RE = /((?:from\s*|import\()["'])\.\/([a-z0-9-]+\.js)(?:\?v=[0-9a-f]+)?(["'])/g;
 // "/assets/launch.css" or "/assets/launch.css?v=0123456789" in a page
 const LINK_RE = /(["'])\/assets\/([a-z0-9-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(["'])/g;
 
