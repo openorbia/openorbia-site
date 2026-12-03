@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "06d75582",
+ "toolsHash": "2de806b2",
  "entries": [
   {
    "date": "2026-10-30",
@@ -655,6 +655,18 @@
     {
      "slug": "kokoro",
      "name": "Kokoro"
+    },
+    {
+     "slug": "piper",
+     "name": "Piper"
+    },
+    {
+     "slug": "ace-step",
+     "name": "ACE-Step"
+    },
+    {
+     "slug": "wan-2-2",
+     "name": "Wan 2.2"
     }
    ],
    "removed": [],
@@ -717,26 +729,26 @@
    ],
    "rechecked": 0,
    "counts": {
-    "tools": 80,
+    "tools": 83,
     "audiences": {
-     "biz": 37,
+     "biz": 40,
      "job": 21,
      "sec": 22
     },
     "card": {
-     "no": 76,
+     "no": 79,
      "yes": 2,
      "notConfirmed": 2
     },
     "paidService": {
-     "none": 29,
+     "none": 32,
      "optional": 48,
      "required": 3,
      "notStated": 0
     },
-    "localAI": 64,
-    "openSource": 71,
-    "checkedWithin3Months": 80
+    "localAI": 67,
+    "openSource": 74,
+    "checkedWithin3Months": 83
    }
   }
  ]
