@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { readPage, analyze, report } from '../scripts/audit-live.mjs';
+import { readPage, analyze, report, getWithRetry } from '../scripts/audit-live.mjs';
 
 const wf = f => readFileSync(new URL(`../.github/workflows/${f}`, import.meta.url), 'utf8');
 const job = (y, name) => { const i = y.indexOf(`\n  ${name}:`); const rest = y.slice(i + 1); const n = rest.slice(1).search(/\n  [a-z-]+:/); return n < 0 ? rest : rest.slice(0, n + 1); };
@@ -51,4 +51,21 @@ test('the weekly data refresh only opens a pull request: scheduled and by hand, 
   assert.ok(y.includes('git diff --quiet') && y.includes('No change this week.'), 'nothing is opened when nothing changed');
   assert.doesNotMatch(y, /gh pr merge|--auto|CLOUDFLARE|pages deploy|git push origin main|git push --force/);
   pinned(y);
+});
+
+test('the live audit retries a dropped connection or a 5xx twice, but never a real 404', async () => {
+  const wait = async () => {};
+  let n = 0;
+  const flaky = async () => { n++; if (n < 3) throw new Error('reset'); return { status: 200 }; };
+  assert.equal((await getWithRetry('u', {}, { fetchImpl: flaky, wait })).status, 200);
+  assert.equal(n, 3);
+  n = 0;
+  assert.equal((await getWithRetry('u', {}, { fetchImpl: async () => { n++; return { status: 404 }; }, wait })).status, 404);
+  assert.equal(n, 1, 'a 404 is an answer');
+  n = 0;
+  await assert.rejects(getWithRetry('u', {}, { fetchImpl: async () => { n++; throw new Error('down'); }, wait }), /down/);
+  assert.equal(n, 3, 'it gives up after three tries and the failure is reported');
+  n = 0;
+  assert.equal((await getWithRetry('u', {}, { fetchImpl: async () => { n++; return { status: 503 }; }, wait })).status, 503);
+  assert.equal(n, 3);
 });
