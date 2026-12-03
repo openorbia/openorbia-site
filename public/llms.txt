@@ -99,6 +99,12 @@
 - [Self-hosted AI tools](https://openorbia.com/collection/self-hosted/): tools you run on your own server or computer
 - [Free AI APIs](https://openorbia.com/free-ai-apis/): free tiers of AI model APIs, checked against each provider's own pages
 - [Guides](https://openorbia.com/guides/): comparisons, free AI APIs, local AI memory needs and free alternatives to paid tools, in one place
+- [Free AI resume builders](https://openorbia.com/best/free-ai-resume-builders/): 10 free tools for writing and tailoring a resume, side by side with the catch
+- [Free AI red-teaming and LLM testing tools](https://openorbia.com/best/free-ai-red-teaming-tools/): 5 free tools for testing AI apps for jailbreaks and other weaknesses, side by side with the catch
+- [Private AI chat assistants](https://openorbia.com/best/private-ai-chat-assistants/): 5 free tools for chatting with AI models in an app you control, side by side with the catch
+- [Free workflow automation software](https://openorbia.com/best/free-workflow-automation-software/): 3 free tools for automating tasks between your apps, side by side with the catch
+- [Free AI interview practice tools](https://openorbia.com/best/free-ai-interview-practice-tools/): 4 free tools for practicing for job interviews, side by side with the catch
+- [Free AI agent platforms](https://openorbia.com/best/free-ai-agent-platforms/): 5 free tools for building AI agents and apps, side by side with the catch
 - [This week's launches](https://openorbia.com/launches/): Launch Week, new tools every Monday
 - [Tools API](https://openorbia.com/developers/): every tool and its checked facts as read-only JSON, at https://openorbia.com/api/tools.json
 
