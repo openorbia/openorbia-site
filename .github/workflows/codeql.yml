@@ -19,6 +19,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
+      actions: read            # a private repository needs this for the scan to report its status (without it the job fails at the end with "Resource not accessible by integration")
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

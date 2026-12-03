@@ -1,0 +1,64 @@
+# Weekly data refresh: counts the GitHub stars of the listed tools again and rebuilds the pages that show them (the homepage line,
+# llms.txt, the footers), then opens a pull request with the difference. It never merges and never deploys: a person reads the pull
+# request, merges it, and starts the production deploy by hand. Only public GitHub repository data is read (scripts/fetch-stars.mjs).
+# Scheduled runs only happen from the default branch (main).
+#
+# Two things to know: (1) the repository setting "Allow GitHub Actions to create and approve pull requests" (Settings > Actions >
+# General) must be on, or the last step fails and says so; (2) a pull request opened with the workflow's own token does not start the
+# CI checks by itself, so this workflow runs the tests before it opens the pull request, and closing and reopening the pull request
+# starts CI when you want the usual checks.
+name: Weekly data refresh
+
+on:
+  schedule:
+    - cron: '0 17 * * 1' # Mondays 17:00 UTC, after the source check and the tool check
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh the star counts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Count the stars again and rebuild the pages that show them
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm run fetch:stars
+          npm run build:home
+          npm run stamp
+      - name: Run the tests
+        run: npm test
+      - name: Open a pull request when something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if git diff --quiet; then
+            echo "No change this week."
+            exit 0
+          fi
+          branch="data-refresh-$(date -u +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "Refresh the GitHub star counts"
+          git push origin "$branch"
+          gh pr create --title "Weekly data refresh $(date -u +%F): GitHub star counts" --body "Counted again by scripts/fetch-stars.mjs from public GitHub repository data, with the homepage line, llms.txt and the footers rebuilt. The tests passed in the workflow before this pull request was opened. Read the diff, then merge; a production deploy is started by hand afterwards."
