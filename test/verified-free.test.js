@@ -101,3 +101,12 @@ test('a tool page that misses says why, and a verified tool page shows only the 
     if (!ok) assert.equal(verifiedMissLine(t).startsWith('<p class="tool-note verified-miss">Not <a href="/verified-free/">OpenOrbia Verified Free</a> today. '), true, t.slug);
   }
 });
+
+test('the page says who runs the label, that the founder sells a separate service, and that the three counts are nested', () => {
+  const text = renderVerified(NOW).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.ok(text.includes('Who runs this label'));
+  assert.ok(text.includes('not independent of the site'));
+  assert.ok(text.includes('directory-submission service'));
+  assert.ok(text.includes('never changes a listing, a launch, a rank, a vote or whether a tool meets this standard'));
+  assert.ok(text.includes('three different counts'));
+});
