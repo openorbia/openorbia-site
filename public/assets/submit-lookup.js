@@ -15,6 +15,7 @@
   const url = form.elements.url, btn = $('lookup-btn'), msg = $('lookup-msg'), card = $('lookup-card'), skip = $('lookup-skip'), skipBtn = $('lookup-skip-btn');
   if (!url || !btn || !msg || !card || !skip || !skipBtn) return;
   const label = btn.textContent;
+  const gate = $('paid-gate'), why = $('paid-why'), mail = $('paid-mail'), mailBtn = $('paid-btn'), override = $('paid-override'), price = $('lc-price');
 
   rest.hidden = true;
   btn.hidden = false;
@@ -28,6 +29,30 @@
     // the spam check waits while the form is hidden (public/assets/turnstile.js); render it now if Turnstile is already loaded
     try { if (window.turnstile && window.openorbiaTurnstileReady) window.openorbiaTurnstileReady(); } catch { /* it renders on first use */ }
   };
+  // what the page says about price: a guess, always shown as one. A page that looks paid is pointed to launch@openorbia.com first.
+  const quote = list => (Array.isArray(list) ? list.filter(x => typeof x === 'string' && x).slice(0, 3).map(x => '"' + x + '"').join(', ') : '');
+  const priceNote = (p, link) => {
+    const v = p && typeof p === 'object' ? p.verdict : '';
+    const found = quote(p && p.evidence);
+    if (price) price.hidden = true;
+    if (gate) gate.hidden = true;
+    let text = '';
+    if (v === 'free') text = found ? 'Looks free to use. Your page says ' + found + '.' : 'Looks free to use.';
+    else if (v === 'free_and_paid') text = 'Looks like it has a free part and paid plans' + (found ? ' (' + found + ')' : '') + '. Say exactly what is free in the form, and its limits.';
+    else if (v === 'unclear') text = 'We could not tell from your page whether it is free. Answer the questions below and link your pricing page.';
+    if (text && price) { price.textContent = text + ' We still check it against your docs.'; price.hidden = false; }
+    if (v === 'paid' && gate && why) {
+      why.textContent = 'Your page mentions ' + (found || 'paid plans') + ' and we found no free plan or open-source version.';
+      const href = 'mailto:launch@openorbia.com?subject=' + encodeURIComponent('Free plan for ' + (link || 'my tool')) + '&body=' + encodeURIComponent('Link to my tool: ' + (link || '') + '\n\nHere is its free plan or open-source version:\n');
+      if (mail) mail.href = href;
+      if (mailBtn) mailBtn.href = href;
+      gate.hidden = false;
+      return true;
+    }
+    return false;
+  };
+  if (override) override.addEventListener('click', () => { if (gate) gate.hidden = true; show(); const n = form.elements.tool_name; if (n) n.focus(); });
+
   skipBtn.addEventListener('click', () => { show(); const n = form.elements.tool_name; if (n) n.focus(); });
 
   // only into a field that is still empty, cut to the field's own maxlength, as a plain value
@@ -89,7 +114,9 @@
         preview(d);
         fill('tool_name', d.name); fill('description', d.description); fill('license', d.license);
         if (typeof d.image === 'string' && /^https:\/\//.test(d.image)) fill('image_url', d.image);
-        say('Filled in from your link. Check each field, answer the three quick questions, and send.', 'ok');
+        const paid = priceNote(d.pricing, link);
+        say(paid ? 'We read your page.' : 'Filled in from your link. Check each field, answer the three quick questions, and send.', 'ok');
+        if (paid) { busy = false; btn.disabled = false; btn.textContent = label; skip.hidden = true; return; }
       } else {
         card.hidden = true;
         say(`${d.error || 'We could not read that link.'} The form is open below.`, 'err');
