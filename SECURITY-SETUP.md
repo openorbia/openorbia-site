@@ -34,14 +34,14 @@ Settings → Rules → Rulesets → New branch ruleset, target **main**, enforce
 - [ ] Require status checks to pass: **Tests**, **Secret scan**, **Analyze JavaScript**; also "Require branches to be up to date"
 - [ ] Bypass list: leave empty (or add only yourself, for emergencies)
 
-Result: no person or agent can push to main directly, and every change runs the tests, the secret scan and CodeQL first.
+Result: no person or agent can push to main directly, and every change runs the tests and the secret scan first.
 
 ## 5. GitHub security features (free on public repos)
 Settings → Advanced Security (or "Code security"):
 - [ ] Private vulnerability reporting: **Enable** (only reachable once the repository is public; until then SECURITY.md and security.txt point to email only)
 - [ ] Dependabot alerts: **Enable**; Dependabot security updates: **Enable**
 - [ ] Secret scanning: **Enable**; Push protection: **Enable** (blocks a push that contains a known key format)
-- [ ] Code scanning: leave as is; the CodeQL workflow in this repo runs it
+- [ ] Code scanning: not available on a private repository without GitHub Advanced Security, so there is no CodeQL workflow; the tests and the secret scan are the automated checks
 
 Settings → Actions → General:
 - [ ] Workflow permissions: **Read repository contents** (the workflows ask for more only where needed)

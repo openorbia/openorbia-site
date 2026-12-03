@@ -1,7 +1,7 @@
-// The automation added 2026-12-03: CodeQL permissions, the live check after a deploy (scripts/audit-live.mjs), and the weekly data refresh PR
+// The automation added 2026-12-03: the live check after a deploy (scripts/audit-live.mjs), and the weekly data refresh PR
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { readPage, analyze, report } from '../scripts/audit-live.mjs';
 
 const wf = f => readFileSync(new URL(`../.github/workflows/${f}`, import.meta.url), 'utf8');
@@ -10,10 +10,8 @@ const pinned = y => { for (const [, ref] of y.matchAll(/uses: [^@\s]+@(\S+)/g)) 
 
 const page = (over = {}) => ({ url: 'https://openorbia.com/a/', status: 200, title: 'A | OpenOrbia', desc: 'About a thing.', canonical: 'https://openorbia.com/a/', h1: 1, og: true, noAlt: 0, links: [], imgs: [], ...over });
 
-test('CodeQL can report its status on a private repository (actions: read), and still only writes security events', () => {
-  const y = wf('codeql.yml');
-  assert.match(job(y, 'analyze'), /permissions:\n\s+contents: read\n\s+security-events: write\n\s+actions: read/);
-  assert.match(y, /^permissions:\n  contents: read$/m);
+test('there is no CodeQL workflow: code scanning is not available on this private repository, so it could only fail', () => {
+  assert.ok(!existsSync(new URL('../.github/workflows/codeql.yml', import.meta.url)));
 });
 
 test('the audit reads a page like a person would, and fails on the problems that matter but only notes the rest', () => {

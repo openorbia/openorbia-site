@@ -45,8 +45,8 @@ whole platform (P1).
   (title, description, canonical, robots, Open Graph, Twitter card), `public/robots.txt`, Organization + WebSite JSON-LD on the
   homepage, FAQPage JSON-LD on `/faq/`, noindex on the 404 pages. `test/seo.test.js` checks unique titles, descriptions and
   canonicals.
-- **CI:** `.github/workflows/ci.yml` runs `npm test`, `seed:check`, `launch:check` and Gitleaks on every pull request. CodeQL
-  runs too. Pull requests get a preview deployment on pages.dev; production deploys need the founder's approval in GitHub.
+- **CI:** `.github/workflows/ci.yml` runs `npm test`, `seed:check`, `launch:check` and Gitleaks on every pull request.
+  Pull requests get a preview deployment on pages.dev; a merge to main deploys production automatically.
 
 ## 2. Routes and indexing intent
 
