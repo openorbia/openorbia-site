@@ -35,7 +35,7 @@ test('none of the old wording is left in the site: "free and open-source", "Join
 test('the new line is in the hero, the head (meta, OG, structured data), the footer, the feeds, llms.txt and the email', () => {
   const home = file('public/index.html');
   const head = home.slice(0, home.indexOf('</head>'));
-  assert.equal(head.split(SHORT_SLOGAN).length - 1, 3, 'meta description, og:description and the Organization description');
+  assert.equal(head.split(SHORT_SLOGAN).length - 1, 4, 'meta description, og:description, twitter:description and the Organization description');
   // the hero lede was rewritten 2026-12-01 (see homepage.test.js); the one-line slogan stays in the head, the footers and the feeds
   for (const p of ['public/index.html', 'public/404.html']) assert.ok(file(p).includes(`<p>${SLOGAN} Checked against their official docs.`), `${p} footer`);
   for (const p of ['lib/feeds.js', 'lib/llms.js', 'lib/email.js', 'lib/makers.js', 'lib/faq.js', '.github/ISSUE_TEMPLATE/submit-a-tool.yml']) {
