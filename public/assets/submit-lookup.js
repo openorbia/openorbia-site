@@ -70,7 +70,11 @@
   let busy = false;
   const run = async () => {
     if (busy) return;
-    const link = url.value.trim();
+    let link = url.value.trim();
+    // a bare domain (yourtool.com) gets https://, and http:// is upgraded to https:// (the lookup only reads over https)
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(link)) link = `https://${link}`;
+    else if (/^http:\/\/\S+$/i.test(link)) link = link.replace(/^http:\/\//i, 'https://');
+    if (link !== url.value.trim()) url.value = link;
     if (!/^https:\/\/\S+$/i.test(link)) {
       say(/^http:\/\//i.test(link) ? 'Use the https:// address of your repository or website.' : 'Paste a full link that starts with https://', 'err');
       url.focus();

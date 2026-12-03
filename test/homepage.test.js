@@ -181,7 +181,7 @@ test('MAKERS_CONFIRMED and MAKERS_INVITED stay for the launch check, but the sit
 test('makers: the slim bar sends the link to /submit/, and the signup box has one line to the makers page', () => {
   const bar = home.slice(home.indexOf('<section class="mkbar"'), home.indexOf('</section>', home.indexOf('<section class="mkbar"')));
   assert.match(bar, /<form class="mk-form mkbar-form" action="\/submit\/" method="get">/);
-  assert.match(bar, /name="url" type="url"/);
+  assert.match(bar, /name="url" type="text" inputmode="url"/);
   const line = home.match(/<p class="join-mk">([\s\S]*?)<\/p>/)[1];
   assert.ok(line.includes('<a href="/makers/">see how launching works</a>') && line.includes('<a href="/submit/">submit it</a>'));
   assert.ok(!/guarantee|rank #?1|backlink/i.test(bar + line), 'no ranking promises');
@@ -221,7 +221,7 @@ test('a slim "Made a free AI tool?" bar sits between the search and the featured
   assert.ok(start > home.indexOf('<section class="hsearch"') && start < home.indexOf('<section class="featured"'));
   const bar = home.slice(start, home.indexOf('</section>', start));
   assert.match(bar, /<form class="mk-form mkbar-form" action="\/submit\/" method="get">/);
-  assert.match(bar, /name="url" type="url"/);
+  assert.match(bar, /name="url" type="text" inputmode="url"/);
   assert.ok(bar.includes('Made a free AI tool?') && bar.includes('Launch it free'));
   assert.ok(!/guarantee|rank #?1|backlink|sponsor|advert/i.test(bar));
   assert.equal((home.match(/id="mkbar-url"/g) || []).length, 1);
