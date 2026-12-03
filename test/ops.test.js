@@ -47,7 +47,7 @@ test('CLAUDE.md states every rule adopted for this repository', () => {
     "nothing employer-related": "Never use another account, or an employer's systems, credentials or data",
     "never read secrets": "Never read secret values",
     "branches and PRs only": "Work on a branch, one per task, and open a pull request. Never commit or push to `main`",
-    "production deploys only with approval": "Production deploys only with the founder's approval: ask before approving each one, every time",
+    "a merge deploys, so merging needs approval": "A merge to `main` deploys to production automatically (the founder's decision, 2026-12-03), so merging is the approval: ask before every merge",
     "npm run stamp after public/assets changes": "After any change in `public/assets/`, run `npm run stamp`",
     "no inline scripts": "No inline scripts",
     "commands copied from official docs, section cited": "copied verbatim from the tool's official docs, with the doc section cited",

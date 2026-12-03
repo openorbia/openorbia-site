@@ -15,7 +15,7 @@ that are due", "show what needs my approval", "continue"), act as the lead in `o
 - Never read secret values.
 - Never send messages, publish, deploy, merge, purchase or change settings without the founder's explicit instruction.
 - Work on a branch, one per task, and open a pull request. Never commit or push to `main`.
-- Production deploys only with the founder's approval: ask before approving each one, every time.
+- A merge to `main` deploys to production automatically (the founder's decision, 2026-12-03), so merging is the approval: ask before every merge, and never merge a pull request whose CI (Tests, Preview, Secret scan) is not green.
 - After any change in `public/assets/`, run `npm run stamp` (see `README.md`, Deploy).
 - No inline scripts: page scripts go in `public/assets/`, because the Content Security Policy forbids inline scripts.
 - Every command on a page or in a guide is copied verbatim from the tool's official docs, with the doc section cited. When

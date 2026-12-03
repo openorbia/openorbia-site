@@ -2,17 +2,21 @@
 #
 #   Pull request from a branch in this repo -> preview at pr-<number>.openorbia.pages.dev (the preview database, test Turnstile keys,
 #                                              no email). Pull requests from forks never get the Cloudflare token, so they never deploy.
-#   Run workflow (workflow_dispatch) on main -> production. By hand only: a merge or a push to main never deploys. The production environment has
-#                                              no required reviewer (not available on this private repository's plan, as far
-#                                              as we know), so the gate is that Khaja starts the run himself: Actions -> Deploy -> Run workflow, branch main
-#                                              (README.md, "Deploy to production"). Tests run first in the same job.
+#   Push to main (a merged pull request) -> production, automatically (the founder's decision, 2026-12-03). Merging is therefore the approval:
+#                                              main only changes through a pull request, and nothing is merged without the founder's say-so.
+#                                              Run workflow (workflow_dispatch) on main still works, to redeploy by hand. The production
+#                                              environment has no required reviewer (not available on this private repository's plan).
+#                                              (README.md, "Deploy to production".) Tests run first in the same job.
 #
-# Tests run first in the same job, so nothing deploys that fails them. Database migrations and seeding stay manual on purpose.
+# Tests run first in the same job, so nothing deploys that fails them, and the Verify job reads the live site afterwards and opens an issue
+# when it fails. Database migrations and seeding stay manual on purpose.
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN (limited to Cloudflare Pages on the OpenOrbia account) and CLOUDFLARE_ACCOUNT_ID.
 name: Deploy
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -70,7 +74,7 @@ jobs:
 
   production:
     name: Production
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -94,7 +98,7 @@ jobs:
         run: npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy --project-name openorbia --branch main
 
   # After a production deploy: read-only checks of the live site. They never change anything; when one fails they open an issue so it
-  # is seen. The deploy itself stays by hand: this only looks at the result. Some edge servers still serve the old pages for a minute or
+  # is seen. This only looks at the result. Some edge servers still serve the old pages for a minute or
   # two, so the checks wait and try again before they fail.
   verify:
     name: Verify the live site
