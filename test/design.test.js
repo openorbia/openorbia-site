@@ -104,6 +104,14 @@ test('CSS and scripts are re-checked on every visit, so a new page never gets an
   assert.match(headers, /^\/assets\/\*\n {2}Cache-Control: public, max-age=0, must-revalidate$/m);
 });
 
+test('fonts are cached for a year because their file names carry the version, and the long rule replaces the short one instead of joining it', () => {
+  const headers = file('public/_headers');
+  assert.match(headers, /^\/assets\/fonts\/\*\n {2}! Cache-Control\n {2}Cache-Control: public, max-age=31536000, immutable$/m);
+  assert.ok(headers.indexOf('/assets/*') < headers.indexOf('/assets/fonts/*'), 'the specific rule comes after the general one');
+  for (const f of readdirSync(new URL('../public/assets/fonts/', import.meta.url)).filter(n => n.endsWith('.woff2')))
+    assert.match(f, /-v\d+-/, `${f} has a version in its name, so it is safe to cache for a year`);
+});
+
 test('one button size, one field height and one large-panel radius across the site', () => {
   const css = file('public/assets/launch.css');
   for (const f of ['public/index.html']) assert.ok(file(f).includes('.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px'), `${f}: 48px buttons`);
