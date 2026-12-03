@@ -11,7 +11,7 @@ Source for https://openorbia.com: a static site in `public/`, Cloudflare Pages F
 
 ## Deploy
 The site is deployed with wrangler (direct upload); the Cloudflare project is not connected to Git. GitHub Actions runs it (`.github/workflows/`):
-- Every pull request: tests, `seed:check`, a secret scan (Gitleaks) and CodeQL; a pull request from a branch in this repo also deploys a preview to `pr-<number>.openorbia.pages.dev`.
+- Every pull request: tests, `seed:check`, a secret scan (Gitleaks); a pull request from a branch in this repo also deploys a preview to `pr-<number>.openorbia.pages.dev`.
 - A merge to main **deploys to production automatically** (since 2026-12-03, the founder's decision), after the tests: merging is the approval. See "Deploy to production" below.
 - Database migrations and seeding stay manual (below). One-time GitHub and Cloudflare settings are in `SECURITY-SETUP.md`; how to report a problem is in `SECURITY.md`.
 
