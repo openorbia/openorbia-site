@@ -1,6 +1,7 @@
 // /best/<job>/ (lib/best.js): "free tools for a job" pages, built only from tools.js facts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { BEST, BEST_PATHS, bestIsValid, bestResponse, bestAnswer, bestDescription, bestChecked, bestListing, renderBest } from '../lib/best.js';
 import { altRows } from '../lib/alternatives.js';
 import { renderTool } from '../lib/tool-pages.js';
@@ -93,4 +94,14 @@ test('pages added from Search Console: the self-hosted page keeps only Install &
     assert.ok(!/\b1 of \d+ (work|need)\b/.test(a), `${p.slug}: "1 of N" takes a singular verb: ${a}`);
     assert.ok(!/\b[2-9] of \d+ (works|needs)\b/.test(a), `${p.slug}: plural count takes a plural verb`);
   }
+});
+
+test('the /best/ table labels every cell for the phone card layout, and the tool name is a row header with its own style', () => {
+  const html = renderBest(BEST[0]);
+  assert.match(html, /<table class="dir-table best-table">/);
+  const rows = html.split('<tr>').slice(2);
+  assert.equal(rows.length, BEST[0].tools.length);
+  for (const r of rows) for (const label of ['Free tier', 'Card', 'Your data', 'The catch', 'Checked']) assert.ok(r.includes(`data-label="${label}"`), label);
+  const css = readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('.best-table tbody th{') && css.includes('.best-table td::before{content:attr(data-label)'));
 });
