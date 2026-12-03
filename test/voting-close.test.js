@@ -145,7 +145,7 @@ test('the results page lists the final ranks per category once voting is over', 
   addVotes('zeta', 4); addVotes('alpha', 4); addVotes('omega', 1); addVotes('hire', 2); addVotes('next-week', 9);
   const res = await page(await resultsResponse({ env, params: { week: 'week-1' }, now: launchClosesAt('2026-11-23') + 1000 }));
   assert.equal(res.status, 200);
-  assert.ok(res.html.includes('<title>Launch Week 1 final results | OpenOrbia</title>'));
+  assert.ok(res.html.includes('<title>Launch Week 1 final results, ranked | OpenOrbia</title>'));
   assert.ok(!res.html.includes('noindex'));
   const rows = [...res.html.matchAll(/res-rank" aria-label="(?:Tied for rank|Rank) (\d+)">\d+( \(tie\))?<\/span>.*?<b>([^<]+)<\/b>.*?(\d+) upvotes?/g)].map(m => `${m[1]}${m[2] || ''} ${m[3]} ${m[4]}`);
   assert.deepEqual(rows, ['1 (tie) Alpha 4', '1 (tie) Zeta 4', '3 Omega 1', '1 Hire 2'], 'ties share rank 1 (shown "1 (tie)") ordered by name, then rank 3; other categories and weeks do not mix in');
