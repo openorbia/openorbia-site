@@ -83,3 +83,14 @@ test('wired in: sitemap with lastmod, trailing-slash redirect, guides hub, tool 
   assert.equal(BEST_PATHS.length, BEST.length);
   for (const t of BEST[0].tools) assert.ok(bestListing(t).some(p => p === BEST[0]));
 });
+
+test('pages added from Search Console: the self-hosted page keeps only Install & self-host tools, and counts read as English', () => {
+  const sh = BEST.find(p => p.slug === 'free-self-hosted-ai-platforms');
+  assert.ok(sh && sh.tools.length >= 3 && sh.tools.every(t => t.facts.setup === 'Install & self-host'));
+  for (const slug of ['free-ai-job-search-tools', 'free-soc-tools']) assert.ok(BEST.some(p => p.slug === slug), slug);
+  for (const p of BEST) {
+    const a = bestAnswer(p);
+    assert.ok(!/\b1 of \d+ (work|need)\b/.test(a), `${p.slug}: "1 of N" takes a singular verb: ${a}`);
+    assert.ok(!/\b[2-9] of \d+ (works|needs)\b/.test(a), `${p.slug}: plural count takes a plural verb`);
+  }
+});

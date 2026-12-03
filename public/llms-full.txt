@@ -1435,6 +1435,9 @@ A Go tool inspired by garak that jailbreak-tests LLMs, including local Ollama mo
 - [Free workflow automation software](https://openorbia.com/best/free-workflow-automation-software/): 3 free tools for automating tasks between your apps, side by side with the catch
 - [Free AI interview practice tools](https://openorbia.com/best/free-ai-interview-practice-tools/): 4 free tools for practicing for job interviews, side by side with the catch
 - [Free AI agent platforms](https://openorbia.com/best/free-ai-agent-platforms/): 5 free tools for building AI agents and apps, side by side with the catch
+- [Free self-hosted AI platforms](https://openorbia.com/best/free-self-hosted-ai-platforms/): 8 free tools for running AI chat, agents and workflows on your own server, side by side with the catch
+- [Free AI job search tools](https://openorbia.com/best/free-ai-job-search-tools/): 5 free tools for finding and tracking job openings, side by side with the catch
+- [Free SOC and alert triage tools](https://openorbia.com/best/free-soc-tools/): 3 free tools for running a security operations center and triaging alerts, side by side with the catch
 - [This week's launches](https://openorbia.com/launches/): Launch Week, new tools every Monday
 - [Tools API](https://openorbia.com/developers/): every tool and its checked facts as read-only JSON, at https://openorbia.com/api/tools.json
 
