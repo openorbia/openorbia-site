@@ -30,6 +30,8 @@ test('the self-hosted page: 200, canonical, breadcrumb and ItemList JSON-LD, a l
   assert.ok(sitemapXml().includes('<loc>https://openorbia.com/collection/self-hosted/</loc>'));
   // the setup and audience pages joined on 2026-12-01 (website review, item 7)
   assert.deepEqual(COLLECTION_PATHS, ['/collection/self-hosted/', '/collection/no-install/', '/collection/desktop-apps/', '/collection/local-ai/', '/collection/small-businesses/', '/collection/job-seekers/', '/collection/security-teams/', '/collection/developers/', '/collection/researchers-and-writers/', '/collection/creators-and-marketers/']);
+  assert.ok(html.includes('href="/best/free-self-hosted-ai-platforms/"'), 'links to the side-by-side /best/ page');
+  assert.ok(!(await collectionResponse({ params: { slug: 'local-ai' } }).text()).includes('/best/free-self-hosted-ai-platforms/'), 'only the self-hosted page carries it');
   assert.equal(collectionResponse({ params: { slug: 'nope' } }).status, 404);
   const r = canonicalRedirect(new Request('https://openorbia.com/collection/self-hosted'));
   assert.equal(r.status, 301);
