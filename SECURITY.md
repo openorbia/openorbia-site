@@ -11,7 +11,7 @@ Please report security issues privately, not in a public issue:
 Include what you found, where (URL or file), and how to reproduce it. We aim to reply within 7 days.
 
 ## Scope
-- In scope: openorbia.com, its preview deployments on openorbia.pages.dev, and the code in our GitHub repository.
+- In scope: openorbia.com, its preview deployments on openorbia.pages.dev, and the API at openorbia.com/api/.
 - Out of scope: the third-party tools we list (report those to their makers), and denial-of-service or spam testing against the live site.
 
 ## What we protect

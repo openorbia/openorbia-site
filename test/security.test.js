@@ -56,6 +56,8 @@ test('the wording: a small, independent site; reports by email to hello@openorbi
     assert.ok(t.includes('hello@openorbia.com') && !t.includes('launch@openorbia.com'));
     assert.ok(t.includes('Email hello@openorbia.com with "Security" in the subject.'));
     assert.ok(!t.includes('private vulnerability reporting') && !t.includes('security/advisories'), 'no link into the private repository');
+    // changed 2026-12-03: the repository is private, so the scope names the site, its previews and the API, not "our GitHub repository"
+    assert.ok(!/GitHub repository/.test(t) && t.includes('the API at openorbia.com/api/'), 'scope does not point to the private repository');
   }
   assert.equal(CONTACT_EMAIL, 'hello@openorbia.com');
   assert.ok(html.includes('<a href="mailto:hello@openorbia.com">hello@openorbia.com</a>'));
