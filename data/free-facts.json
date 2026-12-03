@@ -2009,5 +2009,73 @@
     "confidence": "medium",
     "category": "biz",
     "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "OHF-Voice/piper1-gpl",
+    "name": "Piper",
+    "freeTier": "Free open-source engine (GPL-3.0); voices are downloaded separately",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Each voice has its own license and some bar commercial use; the engine’s maintainers are looking for more help",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/OHF-Voice/piper1-gpl#readme",
+      "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md"
+    ],
+    "task": "Turn text into spoken audio on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "ACE-Music/ACE-Step-1.5",
+    "name": "ACE-Step",
+    "freeTier": "Free open-source music model (MIT) to run on your own computer",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs a GPU: 6 GB or less runs the smaller model with offloading; the larger XL models need 12 GB (with offload) or 20 GB",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/ace-step/ACE-Step-1.5#readme",
+      "https://raw.githubusercontent.com/ace-step/ACE-Step-1.5/main/LICENSE"
+    ],
+    "task": "Make music from a text description on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "Wan-Video/Wan2.2",
+    "name": "Wan 2.2",
+    "freeTier": "Free open-weight video models (Apache-2.0) to run on your own computer",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The 5B model needs at least 24 GB of video memory (an RTX 4090) and the larger 14B models at least 80 GB; optional prompt extension needs a Dashscope API key",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Wan-Video/Wan2.2#readme"
+    ],
+    "task": "Make short AI videos from text or an image on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
   }
 ]

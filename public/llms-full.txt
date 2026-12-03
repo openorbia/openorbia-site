@@ -714,6 +714,63 @@ A small open text-to-speech model (82 million parameters) to run on your own com
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/hexgrad/kokoro#readme, https://huggingface.co/hexgrad/Kokoro-82M
 
+### Piper
+
+Fast text-to-speech that runs on your own computer. Turns text into spoken audio.
+
+- Page: https://openorbia.com/tool/piper/
+- Source code: https://github.com/OHF-Voice/piper1-gpl
+- License: GPL-3.0
+- Free tier: Free open-source engine (GPL-3.0); voices are downloaded separately
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Each voice has its own license and some bar commercial use; the engine’s maintainers are looking for more help
+- Helps you: Turn text into spoken audio on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/OHF-Voice/piper1-gpl#readme, https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md
+
+### ACE-Step
+
+Open music model: describe a song and it writes the music, on your own computer.
+
+- Page: https://openorbia.com/tool/ace-step/
+- Source code: https://github.com/ACE-Music/ACE-Step-1.5
+- License: MIT
+- Free tier: Free open-source music model (MIT) to run on your own computer
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Needs a GPU: 6 GB or less runs the smaller model with offloading; the larger XL models need 12 GB (with offload) or 20 GB
+- Helps you: Make music from a text description on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/ace-step/ACE-Step-1.5#readme, https://raw.githubusercontent.com/ace-step/ACE-Step-1.5/main/LICENSE
+
+### Wan 2.2
+
+Open video models that turn text or an image into a short video on your own GPU.
+
+- Page: https://openorbia.com/tool/wan-2-2/
+- Source code: https://github.com/Wan-Video/Wan2.2
+- License: Apache-2.0
+- Free tier: Free open-weight video models (Apache-2.0) to run on your own computer
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: The 5B model needs at least 24 GB of video memory (an RTX 4090) and the larger 14B models at least 80 GB; optional prompt extension needs a Dashscope API key
+- Helps you: Make short AI videos from text or an image on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Wan-Video/Wan2.2#readme
+
 ## Job seekers
 
 ### career-ops
