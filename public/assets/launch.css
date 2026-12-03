@@ -878,30 +878,6 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tp-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(127,231,255,.16),transparent 60%)}
 .tp-card.tilting{box-shadow:0 18px 50px rgba(91,124,255,.22),0 0 0 1px rgba(127,231,255,.28)}
 .tp-card.tilting::after{opacity:1}
-/* the moons roll through open space around the hero, like a real orbit: no planet, no ring, no box. Each logo travels an ellipse made of two
-   sine-eased slides a quarter turn apart (across, and toward and away from you); toward you it is bigger and brighter, away it is small and dim,
-   and it passes behind the text. Wide screens only; reduced motion keeps them still at their places on the ellipse. */
-.tp-orb{display:none}
-@media (min-width:1100px){
-  @supports (width:calc(sin(1deg) * 1px)){
-    .tp-hero{position:relative}
-    .tp-orb{display:block;position:absolute;z-index:-1;left:50%;top:0;width:96vw;height:260px;margin-left:-48vw;overflow:clip;pointer-events:none}
-  }
-}
-.tp-sat,.tp-sy{position:absolute;left:50%;top:50%;width:0;height:0}
-.tp-sat{--rx:40;--ry:105;--t:34s;transform:translateX(calc(var(--rx) * 1vw * sin(var(--p) * 360deg)))}
-.tp-sat.tp-r2{--rx:27;--ry:62;--t:23s}
-.tp-sy{transform:translateY(calc(var(--ry) * 1px * cos(var(--p) * 360deg) * -1))}
-.tp-moon{position:absolute;display:block;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;object-fit:cover;background:#0b0f24;box-shadow:0 0 0 1.5px var(--m,#7fe7ff),0 0 14px var(--m,#7fe7ff);transform:scale(calc(.9 + .25 * cos(var(--p) * 360deg)));opacity:calc(.78 + .22 * cos(var(--p) * 360deg))}
-.tp-r2 .tp-moon{--m:#ffd84d;width:44px;height:44px;margin:-22px 0 0 -22px}
-@media (prefers-reduced-motion:no-preference){
-  .tp-sat{transform:none;animation:tpAcross calc(var(--t) / 2) cubic-bezier(.37,0,.63,1) calc(var(--t) * var(--p) * -1 - var(--t) / 4) infinite alternate}
-  .tp-sy{transform:none;animation:tpDepth calc(var(--t) / 2) cubic-bezier(.37,0,.63,1) calc(var(--t) * var(--p) * -1) infinite alternate}
-  .tp-moon{transform:none;opacity:1;animation:tpNear calc(var(--t) / 2) cubic-bezier(.37,0,.63,1) calc(var(--t) * var(--p) * -1) infinite alternate}
-}
-@keyframes tpAcross{from{transform:translateX(calc(var(--rx) * -1vw))}to{transform:translateX(calc(var(--rx) * 1vw))}}
-@keyframes tpDepth{from{transform:translateY(calc(var(--ry) * -1px))}to{transform:translateY(calc(var(--ry) * 1px))}}
-@keyframes tpNear{from{transform:scale(.65);opacity:.4}to{transform:scale(1.15);opacity:1}}
 /* the grid floor under the search bar, like the homepage launch pad: fades toward the horizon, still for reduced motion */
 .tp-hero{position:relative;isolation:isolate}
 .tp-floor{position:absolute;left:0;right:0;bottom:0;height:230px;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(127,231,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(127,231,255,.4) 1px,transparent 1px);--g:36px;background-size:var(--g) var(--g);background-position:50% 0;transform:perspective(420px) rotateX(55deg);transform-origin:50% 100%;-webkit-mask-image:radial-gradient(ellipse 70% 100% at 50% 100%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse 70% 100% at 50% 100%,#000 25%,transparent 72%);opacity:.5}

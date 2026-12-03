@@ -9,9 +9,9 @@ import { MAIN_CATEGORIES } from '../lib/categories.js';
 
 const html = renderAbout();
 
-test('the hero is centred with the grid floor and the orb, and the h1 is unchanged', () => {
+test('the hero is centred with the grid floor, no orbiting logos, and the h1 is unchanged', () => {
   assert.ok(html.includes('<section class="tp-hero about-hero" aria-labelledby="about-h">'));
-  assert.ok(html.includes('<div class="tp-floor" aria-hidden="true"></div>') && html.includes('<div class="tp-orb" aria-hidden="true">'));
+  assert.ok(html.includes('<div class="tp-floor" aria-hidden="true"></div>') && !html.includes('tp-orb') && !html.includes('tp-moon'));
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.ok(html.includes('About <em>OpenOrbia</em>.'));
 });
