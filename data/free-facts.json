@@ -1869,5 +1869,145 @@
     "confidence": "medium",
     "category": "sec",
     "lastChecked": "2026-12-01"
+  },
+  {
+    "repo": "google-deepmind/gemma",
+    "name": "Gemma 4",
+    "freeTier": "Free open-weight models (Apache 2.0) to download and run yourself",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The 31B model needs a large GPU or plenty of RAM; smaller hardware needs a smaller or quantized version",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://huggingface.co/google/gemma-4-31B-it",
+      "https://ai.google.dev/gemma/docs/gemma_4_license",
+      "https://ollama.com/library/gemma4"
+    ],
+    "task": "Run Google’s open Gemma 4 language model on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "openai/gpt-oss",
+    "name": "gpt-oss",
+    "freeTier": "Free open-weight models (Apache 2.0): gpt-oss-20b and gpt-oss-120b",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "gpt-oss-20b needs about 16 GB of memory; gpt-oss-120b needs a single 80 GB GPU",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/openai/gpt-oss#readme",
+      "https://ollama.com/library/gpt-oss"
+    ],
+    "task": "Run OpenAI’s open-weight reasoning models on your own computer",
+    "level": "basic",
+    "confidence": "high",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "QwenLM/Qwen3-Coder",
+    "name": "Qwen3 Coder",
+    "freeTier": "Free open-weight models (Apache 2.0) to download and run yourself",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The 30B and 35B models need a large GPU or plenty of RAM; the GitHub repositories show no licence tag, so the licence is on each model card",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "https://ollama.com/library/qwen3-coder"
+    ],
+    "task": "Run Alibaba’s open Qwen language and coding models on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "deepseek-ai/DeepSeek-V3",
+    "name": "DeepSeek V3.2",
+    "freeTier": "Free open-weight model (MIT) to download and run yourself",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "About 685 billion parameters: running it needs a multi-GPU server; DeepSeek’s hosted API is paid",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "https://github.com/deepseek-ai/DeepSeek-V3"
+    ],
+    "task": "Run DeepSeek’s open reasoning model on your own servers",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "openai/whisper",
+    "name": "Whisper",
+    "freeTier": "Free open-source speech-to-text (MIT) to run on your own computer",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs Python and ffmpeg; larger models need more GPU memory (the README lists VRAM per size)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/openai/whisper#readme",
+      "https://github.com/openai/whisper/blob/main/LICENSE"
+    ],
+    "task": "Turn speech in audio files into text on your own computer",
+    "level": "basic",
+    "confidence": "high",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "hexgrad/kokoro",
+    "name": "Kokoro",
+    "freeTier": "Free open-weight text-to-speech (Apache 2.0) to run on your own computer",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs Python and espeak-ng; the GitHub repository’s last update was August 2025",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/hexgrad/kokoro#readme",
+      "https://huggingface.co/hexgrad/Kokoro-82M"
+    ],
+    "task": "Turn text into spoken audio on your own computer with a small free voice model",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-03"
   }
 ]

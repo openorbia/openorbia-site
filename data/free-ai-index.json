@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "e013262f",
+ "toolsHash": "06d75582",
  "entries": [
   {
    "date": "2026-10-30",
@@ -631,7 +631,32 @@
   },
   {
    "date": "2026-12-03",
-   "added": [],
+   "added": [
+    {
+     "slug": "gemma-4",
+     "name": "Gemma 4"
+    },
+    {
+     "slug": "gpt-oss",
+     "name": "gpt-oss"
+    },
+    {
+     "slug": "qwen3-coder",
+     "name": "Qwen3 Coder"
+    },
+    {
+     "slug": "deepseek-v3-2",
+     "name": "DeepSeek V3.2"
+    },
+    {
+     "slug": "whisper",
+     "name": "Whisper"
+    },
+    {
+     "slug": "kokoro",
+     "name": "Kokoro"
+    }
+   ],
    "removed": [],
    "changed": [
     {
@@ -692,26 +717,26 @@
    ],
    "rechecked": 0,
    "counts": {
-    "tools": 74,
+    "tools": 80,
     "audiences": {
-     "biz": 31,
+     "biz": 37,
      "job": 21,
      "sec": 22
     },
     "card": {
-     "no": 70,
+     "no": 76,
      "yes": 2,
      "notConfirmed": 2
     },
     "paidService": {
-     "none": 23,
+     "none": 29,
      "optional": 48,
      "required": 3,
      "notStated": 0
     },
-    "localAI": 58,
-    "openSource": 65,
-    "checkedWithin3Months": 74
+    "localAI": 64,
+    "openSource": 71,
+    "checkedWithin3Months": 80
    }
   }
  ]
