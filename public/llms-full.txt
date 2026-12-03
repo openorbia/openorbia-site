@@ -600,6 +600,120 @@ Self-hosted AI chat and agents that answer questions from your company documents
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/onyx-dot-app/onyx#readme, https://onyx.app/pricing, https://docs.onyx.app/deployment/getting_started/resourcing
 
+### Gemma 4
+
+Google DeepMind’s open Gemma 4 language models to download and run on your own computer.
+
+- Page: https://openorbia.com/tool/gemma-4/
+- Source code: https://github.com/google-deepmind/gemma
+- License: Apache-2.0
+- Free tier: Free open-weight models (Apache 2.0) to download and run yourself
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: The 31B model needs a large GPU or plenty of RAM; smaller hardware needs a smaller or quantized version
+- Helps you: Run Google’s open Gemma 4 language model on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://huggingface.co/google/gemma-4-31B-it, https://ai.google.dev/gemma/docs/gemma_4_license, https://ollama.com/library/gemma4
+
+### gpt-oss
+
+OpenAI’s open-weight reasoning models, gpt-oss-20b and gpt-oss-120b, to run on your own computer.
+
+- Page: https://openorbia.com/tool/gpt-oss/
+- Source code: https://github.com/openai/gpt-oss
+- License: Apache-2.0
+- Free tier: Free open-weight models (Apache 2.0): gpt-oss-20b and gpt-oss-120b
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: gpt-oss-20b needs about 16 GB of memory; gpt-oss-120b needs a single 80 GB GPU
+- Helps you: Run OpenAI’s open-weight reasoning models on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/openai/gpt-oss#readme, https://ollama.com/library/gpt-oss
+
+### Qwen3 Coder
+
+Alibaba Cloud’s open Qwen language and coding models (Qwen3.6, Qwen3 Coder) to run on your own computer.
+
+- Page: https://openorbia.com/tool/qwen3-coder/
+- Source code: https://github.com/QwenLM/Qwen3-Coder
+- License: Apache-2.0
+- Free tier: Free open-weight models (Apache 2.0) to download and run yourself
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: The 30B and 35B models need a large GPU or plenty of RAM; the GitHub repositories show no licence tag, so the licence is on each model card
+- Helps you: Run Alibaba’s open Qwen language and coding models on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://huggingface.co/Qwen/Qwen3.6-35B-A3B, https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct, https://ollama.com/library/qwen3-coder
+
+### DeepSeek V3.2
+
+DeepSeek’s open reasoning model, for your own servers.
+
+- Page: https://openorbia.com/tool/deepseek-v3-2/
+- Source code: https://github.com/deepseek-ai/DeepSeek-V3
+- License: MIT
+- Free tier: Free open-weight model (MIT) to download and run yourself
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: None
+- The catch: About 685 billion parameters: running it needs a multi-GPU server; DeepSeek’s hosted API is paid
+- Helps you: Run DeepSeek’s open reasoning model on your own servers
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://huggingface.co/deepseek-ai/DeepSeek-V3.2, https://github.com/deepseek-ai/DeepSeek-V3
+
+### Whisper
+
+OpenAI’s open-source speech-to-text, run on your own computer. Turns audio into text offline.
+
+- Page: https://openorbia.com/tool/whisper/
+- Source code: https://github.com/openai/whisper
+- License: MIT
+- Free tier: Free open-source speech-to-text (MIT) to run on your own computer
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Needs Python and ffmpeg; larger models need more GPU memory (the README lists VRAM per size)
+- Helps you: Turn speech in audio files into text on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/openai/whisper#readme, https://github.com/openai/whisper/blob/main/LICENSE
+
+### Kokoro
+
+A small open text-to-speech model (82 million parameters) to run on your own computer.
+
+- Page: https://openorbia.com/tool/kokoro/
+- Source code: https://github.com/hexgrad/kokoro
+- License: Apache-2.0
+- Free tier: Free open-weight text-to-speech (Apache 2.0) to run on your own computer
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Needs Python and espeak-ng; the GitHub repository’s last update was August 2025
+- Helps you: Turn text into spoken audio on your own computer with a small free voice model
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 3, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/hexgrad/kokoro#readme, https://huggingface.co/hexgrad/Kokoro-82M
+
 ## Job seekers
 
 ### career-ops
