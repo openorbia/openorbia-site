@@ -55,6 +55,18 @@ export const report = (base, count, targets, { fail, note }) => [
   note.length ? `\n## ${note.length} note(s)\n\n${note.slice(0, 40).map(f => `- ${f}`).join('\n')}${note.length > 40 ? `\n- and ${note.length - 40} more` : ''}` : '', '',
 ].join('\n');
 
+// A request that fails on the network or answers 5xx is tried up to twice more, a second and a half apart: one dropped connection
+// among hundreds of requests is not a broken page (it opened a false alarm on 2026-12-03). A real 404 is answered at once, never retried.
+export async function getWithRetry(url, init, { fetchImpl = fetch, wait = ms => new Promise(r => setTimeout(r, ms)), tries = 3 } = {}) {
+  for (let n = 1; ; n++) {
+    try {
+      const r = await fetchImpl(url, init);
+      if (r.status < 500 || n >= tries) return r;
+    } catch (e) { if (n >= tries) throw e; }
+    await wait(1500);
+  }
+}
+
 const pool = async (items, n, fn) => { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) await fn(items[i++]); })); };
 
 async function main() {
@@ -69,14 +81,14 @@ async function main() {
   await pool(urls, BATCH, async u => {
     const target = u.replace(/^https?:\/\/[^/]+/, base);
     let r;
-    try { r = await fetch(target, { headers, redirect: 'manual' }); } catch { pages.push(readPage(u, 'unreachable')); return; }
+    try { r = await getWithRetry(target, { headers, redirect: 'manual' }); } catch { pages.push(readPage(u, 'unreachable')); return; }
     const p = readPage(u, r.status, r.status === 200 ? await r.text() : '');
     pages.push(p);
     for (const h of [...p.links, ...p.imgs]) (from.get(h) || from.set(h, u).get(h));
   });
   const broken = [];
   await pool([...from.keys()], 10, async path => {
-    try { const r = await fetch(base + path, { method: 'HEAD', headers, redirect: 'manual' }); if (r.status >= 300) broken.push([path, r.status, from.get(path)]); } catch { broken.push([path, 'unreachable', from.get(path)]); }
+    try { const r = await getWithRetry(base + path, { method: 'HEAD', headers, redirect: 'manual' }); if (r.status >= 300) broken.push([path, r.status, from.get(path)]); } catch { broken.push([path, 'unreachable', from.get(path)]); }
   });
   const result = analyze(pages, broken);
   const md = report(base, pages.length, from.size, result);
