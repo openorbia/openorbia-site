@@ -470,6 +470,12 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .lc-facts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
 .lc-facts li{font:500 12px var(--mono);letter-spacing:.03em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;overflow-wrap:anywhere}
 .lc-note{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.lc-price{margin:2px 0 0;font-size:14px;color:var(--ink)}
+.lc-price[hidden],.paid-gate[hidden]{display:none}
+.paid-gate{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:14px;background:var(--surface)}
+.paid-gate h2{margin:0;font:700 18px/1.25 var(--display)}
+.paid-gate p{margin:0;overflow-wrap:anywhere}
+.paid-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .lookup-skip{margin:0}
 .linkish{font:inherit;font-size:14.5px;color:var(--blue-l);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .after-link{display:grid;gap:18px}
