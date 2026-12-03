@@ -23,5 +23,5 @@ Include what you found, where (URL or file), and how to reproduce it. We aim to 
 - The MCP server at /mcp is read-only: it can't vote, submit, email or change data. It is rate limited, refuses browser
   requests from other sites (it checks the Origin header), and keeps nothing but the rate-limit hash.
 
-## Contact details for tools
+## Machine-readable contact details
 Our contact details are also in machine-readable form at https://openorbia.com/.well-known/security.txt.

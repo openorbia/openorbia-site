@@ -81,7 +81,7 @@ test('the search also matches the plain-language task line', () => {
   assert.ok(!ROWS.some(r => matchesRow(r, { ...parseFilters(''), q: 'zzzz-no-such-task' })));
 });
 
-test('the hero: the same headline, the discovery lede, "Explore free AI tools" and "How we verify tools" (Find my free setup stays as a link); the signup stays further down', () => {
+test('the hero: the same headline, the discovery lede, "Explore free AI tools" and "How we check tools" (Find my free setup stays as a link); the signup stays further down', () => {
   // the founder's headline stays; changed 2026-11-19 (platform positioning): the lede names every kind of task, not three
   // audiences, and says what is free and what is not
   assert.ok(home.includes('<h1>Where free AI tools <em>take off</em>.</h1>'));
@@ -90,7 +90,7 @@ test('the hero: the same headline, the discovery lede, "Explore free AI tools" a
   assert.ok(home.includes('<p class="lede"><b class="lede-lead">Find AI tools that are <span class="grad">actually free</span>.</b> Open source or a real free plan, for productivity, automation, careers and security.<span class="lede-ticks"><span>What’s free</span><span>What needs a paid API</span><span>The catch, up front</span></span></p>'));
   const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('</section>', home.indexOf('<section class="hero">')));
   assert.deepEqual([...hero.matchAll(/<a class="btn (pri|ghost)" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2], m[3]]),
-    [['pri', '/tools/', 'Explore free AI tools'], ['ghost', '/how-we-check/', 'How we verify tools']]);
+    [['pri', '/tools/', 'Explore free AI tools'], ['ghost', '/how-we-check/', 'How we check tools']]);
   assert.ok(hero.includes('<a class="hero-setup" href="/request/">Not sure? Find my free setup →</a>'), 'the setup helper stays, as a link');
   assert.ok(!hero.includes('Get launch updates') && !hero.includes('href="#join"'), 'the launch-updates link is out of the hero');
   assert.match(home, /<section class="join" id="join"/, 'the waitlist section stays');

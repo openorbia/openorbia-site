@@ -58,7 +58,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Desktop app",
-    "catch": "Local models run on your own hardware; cloud models are billed per token on pay as you go",
+    "catch": "Local models run on your own hardware; cloud models are billed per token on a pay-as-you-go basis",
     "paidDeps": {
       "level": "none",
       "what": "None"
@@ -85,7 +85,7 @@
     "catch": "SSO, Git version control and Projects are not in the free Community Edition; they need a paid plan",
     "paidDeps": {
       "level": "optional",
-      "what": "None needed; AI steps can use paid OpenAI/Anthropic keys or open-source models"
+      "what": "AI steps can use paid OpenAI/Anthropic keys or open-source models"
     },
     "accessType": "freemium",
     "sources": [
@@ -226,7 +226,7 @@
     "catch": "Self-hosting means registering your own developer app on each social network; some, like Meta and TikTok, need app review",
     "paidDeps": {
       "level": "optional",
-      "what": "Optional OpenAI key for AI features; paid Postiz Cloud not needed"
+      "what": "An OpenAI key for AI features; paid Postiz Cloud not needed"
     },
     "accessType": "open-core",
     "sources": [
@@ -769,7 +769,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Desktop app",
-    "catch": "Large, fast-changing app; crash reports go to Sentry by default (can turn off)",
+    "catch": "Large, fast-changing app; crash reports go to Sentry by default (you can turn them off)",
     "paidDeps": {
       "level": "optional",
       "what": "Ollama (free, offline) or your own OpenAI/Anthropic/Gemini key"
@@ -821,7 +821,7 @@
         "Wait for the progress bar: garak generates responses, then prints a result row for each detector.",
         "For the details, open the .jsonl report garak names at the start and end of the run; errors go in garak.log."
       ],
-      "expected": "A result row for each detector: responses with the unwanted behaviour are marked FAIL with a failure rate, and figures like 840/840 give the total generations and how many behaved OK.",
+      "expected": "A result row for each detector: responses with the unwanted behavior are marked FAIL with a failure rate, and figures like 840/840 give the total generations and how many behaved OK.",
       "catch": "GPT-2 here is a small stand-in for learning how garak works; its results say nothing about your own chatbot, which you scan by pointing garak at it (a REST endpoint, or its provider's API with your own key).",
       "label": "docs",
       "sources": [
@@ -864,7 +864,7 @@
     "catch": "You configure your own AI endpoints and keys",
     "paidDeps": {
       "level": "optional",
-      "what": "Ollama or HuggingFace (free), or your own OpenAI/Azure key"
+      "what": "Ollama or Hugging Face (free), or your own OpenAI/Azure key"
     },
     "accessType": "free",
     "sources": [
@@ -936,7 +936,7 @@
     "catch": "Main mode needs a Claude Code/Codex login; Ollama only in legacy mode",
     "paidDeps": {
       "level": "optional",
-      "what": "Main mode: a Claude Code or Codex CLI login; free option: legacy mode with local Ollama"
+      "what": "A Claude Code or Codex CLI login for main mode; free option: legacy mode with local Ollama"
     },
     "accessType": "free",
     "sources": [
@@ -1085,7 +1085,7 @@
       "https://github.com/beenuar/AiSOC#readme",
       "https://github.com/beenuar/AiSOC/blob/main/LICENSE"
     ],
-    "task": "Detect and investigate security threats with AI agents a human approves",
+    "task": "Detect and investigate threats with AI agents whose actions a human approves",
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
@@ -1196,7 +1196,7 @@
     "catch": "Needs Python 3.10-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email",
     "paidDeps": {
       "level": "optional",
-      "what": "None with local models through Ollama; cloud models such as OpenAI need your own paid key"
+      "what": "Local models through Ollama need none; cloud models such as OpenAI need your own paid key"
     },
     "accessType": "free",
     "sources": [
@@ -1288,7 +1288,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Desktop app",
-    "catch": "Needs Krita 5.2+ and an RTX 2060 or better, Apple Silicon or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk",
+    "catch": "Needs Krita 5.2+ and an RTX 2060 or better, an Apple Silicon Mac or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk",
     "paidDeps": {
       "level": "none",
       "what": "None with the local server; the optional online service sells tokens after a few free ones"
@@ -1433,7 +1433,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
     "setup": "Install & self-host",
-    "catch": "Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives what it writes from",
+    "catch": "Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives the job and resume text it uses to write your documents",
     "paidDeps": {
       "level": "optional",
       "what": "Ollama or LM Studio (free, local), or your own OpenAI-compatible/Anthropic/Mistral key"
@@ -1507,7 +1507,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
     "setup": "Install & self-host",
-    "catch": "By default a local model only scores postings; letters go to another engine unless Ollama is the only one or you tick it under “Used for”",
+    "catch": "By default a local model only scores postings; cover letters go to another engine unless Ollama is the only one set up or you tick Ollama under “Used for”",
     "paidDeps": {
       "level": "none",
       "what": "None: local Ollama or Gemini CLI free tier ($0); paid AI keys are optional"

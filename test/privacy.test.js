@@ -113,7 +113,7 @@ test('"How long we keep it" matches the code: no automatic deletion of signups, 
   // votes: salted with the launch week; rate limits: deleted once their window has passed
   assert.ok(file('lib/vote.js').includes('export const voterHash = (secret, week, v) => hmacHex(secret, `vote\\n${week}'), 'the vote code is salted with the launch week');
   assert.ok(file('lib/ratelimit.js').includes("DELETE FROM rate_limits WHERE expires_at < ?"));
-  assert.ok(text.includes("Vote codes are made fresh for each launch week and kept with that launch's votes."));
+  assert.ok(text.includes("Vote codes are made fresh for each Launch Week and kept with that launch's votes."));
   assert.ok(text.includes('Rate-limit codes expire when their time window ends and are then cleared out.'));
 });
 

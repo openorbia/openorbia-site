@@ -39,10 +39,10 @@ test('/makers/ gives the Week 1 dates, what happens after submitting, the maker 
   const t = text(renderMakers(Date.parse('2026-12-01T18:00:00Z')));
   for (const s of [
     // changed 2026-11-19: Week 1 assets are due Saturday, Nov 21 (FIRST_LAUNCH_WEEK.assetsDue); the Nov 18 lineup date is left out
-    'Next launch week for new makers Monday, Dec 14, 2026 Assets due Monday, Dec 7: logo, screenshots, description and your story Lineup announced Wednesday, Dec 9', 'Voting Monday 12:00 AM to Sunday 11:59 PM Central',
+    'Next Launch Week for new makers Monday, Dec 14, 2026 Assets due Monday, Dec 7: logo, screenshots, description and your story Lineup announced Wednesday, Dec 9', 'Voting Monday 12:00 AM to Sunday 11:59 PM Central',
     'After you submit', 'We reply within 2 days with a decision or any questions.',
     'Your maker kit', 'ready-to-post text for X and LinkedIn', 'You get it as soon as your launch page is set up from your assets, before launch day',
-    "Launch-week makers in security and AI are featured in Khaja's Cyber Chronicle newsletter.",
+    "Launch Week makers in security and AI are featured in Khaja's Cyber Chronicle newsletter.",
     'No paid queue-skipping, no premium spots: every launch gets the same treatment.',
   ]) assert.ok(t.includes(s), s);
 });

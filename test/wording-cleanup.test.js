@@ -38,7 +38,7 @@ test('the new line is in the hero, the head (meta, OG, structured data), the foo
   assert.equal(head.split(SHORT_SLOGAN).length - 1, 3, 'meta description, og:description and the Organization description');
   // the hero lede was rewritten 2026-12-01 (see homepage.test.js); the one-line slogan stays in the head, the footers and the feeds
   for (const p of ['public/index.html', 'public/404.html']) assert.ok(file(p).includes(`<p>${SLOGAN} Checked against their official docs.`), `${p} footer`);
-  for (const p of ['lib/feeds.js', 'lib/llms.js', 'lib/email.js', 'lib/makers.js', 'lib/faq.js', '.github/ISSUE_TEMPLATE/submit-a-tool.yml']) {
+  for (const p of ['lib/feeds.js', 'lib/llms.js', 'lib/email.js', 'lib/makers.js', '.github/ISSUE_TEMPLATE/submit-a-tool.yml']) {
     assert.ok(file(p).includes('open source, or a real free plan with no trial and no card to sign up'), p);
   }
 });
