@@ -60,3 +60,18 @@ test('every tool has a change-alerts feed: valid Atom, one entry per change with
   assert.equal(changesResponse('tools.xml'), null, 'other feeds are left to lib/feeds.js');
   for (const t of TOOLS) assert.ok(renderTool(t).includes(`<a href="/feeds/changes-${t.slug}.xml">Get alerts when this tool's listing changes</a>`), t.slug);
 });
+
+test('one site-wide change feed: valid Atom, newest first, unique ids, capped at 100, served at /feeds/changes.xml', async () => {
+  const { allChangesFeed, changesResponse } = await import('../lib/change-feed.js');
+  const feed = allChangesFeed([tool('old'), tool('new')], slug => (slug === 'old' ? toolHistory('old', HIST) : []));
+  assert.ok(feed.startsWith('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'));
+  const ids = [...feed.matchAll(/<entry>[\s\S]*?<id>([^<]+)<\/id>/g)].map(m => m[1]);
+  assert.ok(ids.length > 0);
+  assert.equal(new Set(ids).size, ids.length, 'each change its own id');
+  const dates = [...feed.matchAll(/<entry>[\s\S]*?<updated>([^<]+)<\/updated>/g)].map(m => m[1]);
+  assert.deepEqual(dates, [...dates].sort().reverse(), 'newest first');
+  const many = allChangesFeed(TOOLS, () => Array.from({ length: 3 }, (_, n) => ({ date: '2026-12-0' + (n + 1), field: 'f' + n, text: 'changed' })));
+  assert.equal([...many.matchAll(/<entry>/g)].length, 100);
+  const res = changesResponse('changes.xml');
+  assert.equal(res.status, 200); assert.match(res.headers.get('content-type'), /application\/atom\+xml/);
+});
