@@ -205,11 +205,11 @@ test('the list: AI Job Hunter is a Job Seekers row with the exact facts, also in
   const r = rows.find(x => x[1] === 'saeedkolivand/ai-job-hunter-app');
   assert.ok(r, 'row exists');
   assert.deepEqual([r[0], r[3], r[4], r[5], r[6], r[7]], ['AI Job Hunter', 'job', 'os', 'Apache-2.0', 1, 0]);
-  assert.equal(r[2], 'Desktop app that finds jobs, scores them against your résumé and writes tailored cover letters and résumés');
+  assert.equal(r[2], 'Desktop app that finds jobs, scores them against your resume and writes tailored cover letters and resumes.');
   const { freeTier, cardRequired, dataLocation, setup, lastChecked } = r[8];
   assert.deepEqual({ freeTier, cardRequired, dataLocation, setup, catch: r[8].catch, lastChecked }, {
     freeTier: 'Free and open source; runs offline with Ollama or uses your own API key', cardRequired: 'no', dataLocation: 'Runs on your computer', setup: 'Desktop app',
-    catch: 'Large, fast-changing app; crash reports go to Sentry by default (can turn off)', lastChecked: '2026-11-14',
+    catch: 'Large, fast-changing app; crash reports go to Sentry by default (you can turn them off)', lastChecked: '2026-11-14',
   });
   const x = factsFile.find(e => e.repo === 'saeedkolivand/ai-job-hunter-app');
   assert.ok(x && x.confidence === 'high' && x.category === 'job');

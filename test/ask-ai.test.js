@@ -33,8 +33,8 @@ test('the Check OpenOrbia question sends the assistant to the site’s own pages
 });
 
 test('the Find me a free tool question: who, the task in the visitor’s words, tools from the list only', () => {
-  const q = findPrompt('job', '  practising   job interviews.  ');
-  assert.ok(q.startsWith("I'm a job seeker. I want help with: practising job interviews.\n"));
+  const q = findPrompt('job', '  practicing   job interviews.  ');
+  assert.ok(q.startsWith("I'm a job seeker. I want help with: practicing job interviews.\n"));
   assert.ok(q.includes('https://openorbia.com/llms.txt'));
   assert.match(q, /recommend up to 3 tools from that list only/);
   assert.match(q, /If nothing on the list fits, say so/);

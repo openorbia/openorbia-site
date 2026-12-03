@@ -73,12 +73,12 @@ test('each missed rule has its own plain reason, and a card needed only for a re
   assert.deepEqual(why({ cardRequired: 'unknown' }), ['Its official docs don’t say whether a payment card is needed.']);
   assert.deepEqual(why({ cardRequired: 'yes' }), ['It needs a payment card.']);
   assert.deepEqual(why({ cardRequired: 'yes', paidDeps: { level: 'required', what: 'A paid AI plan' } }),
-    ['It needs a payment card, for the paid service it requires.', 'It needs a paid service to be useful: A paid AI plan.']);
+    ['It needs a payment card for the paid service it requires.', 'It needs a paid service to be useful: A paid AI plan.']);
   assert.deepEqual(why({ catch: '' }), ['Its catch isn’t written down yet.']);
   assert.deepEqual(why({ sources: [] }), ['No official source is linked for its facts yet.']);
   assert.deepEqual(why({ lastChecked: '2026-01-02' }), ['Its last check (' + formatChecked('2026-01-02') + ') is more than 3 months old.']);
   assert.match(why({}, { founder: true })[0], /built by OpenOrbia’s founder/);
-  assert.match(why({ featureOnHomepage: false })[0], /ruled it out of featuring/);
+  assert.match(why({ featureOnHomepage: false })[0], /ruled out featuring it/);
 });
 
 test('the counts chain: listed, then runs free, then Verified Free, and every missing tool is named with its reason', () => {

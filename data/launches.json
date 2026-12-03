@@ -54,7 +54,7 @@
       "catch": "SSO, Git version control and Projects are not in the free Community Edition; they need a paid Business or Enterprise plan",
       "paidDeps": {
         "level": "optional",
-        "what": "None needed; AI steps can use paid OpenAI/Anthropic keys or open-source models"
+        "what": "AI steps can use paid OpenAI/Anthropic keys or open-source models"
       },
       "lastChecked": "2026-11-14",
       "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 1 (2026-11-19)."
@@ -203,7 +203,7 @@
       "catch": "Self-hosting means registering your own developer app on each social network; some, like Meta and TikTok, need app review",
       "paidDeps": {
         "level": "optional",
-        "what": "Optional OpenAI key for AI features; paid Postiz Cloud not needed"
+        "what": "An OpenAI key for AI features; paid Postiz Cloud not needed"
       },
       "lastChecked": "2026-11-14",
       "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 1 (2026-11-19)."
@@ -258,7 +258,7 @@
     {
       "slug": "jan",
       "name": "Jan",
-      "tagline": "Offline desktop app for chatting with local AI models",
+      "tagline": "Offline desktop app for chatting with local AI models.",
       "description": "Offline desktop app for chatting with local AI models.\n\nIt helps you chat with AI models that run privately on your own computer.",
       "category": "biz",
       "repo_url": "https://github.com/janhq/jan",
@@ -352,7 +352,7 @@
       "catch": "Needs Python 3.10-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email",
       "paidDeps": {
         "level": "optional",
-        "what": "None with local models through Ollama; cloud models such as OpenAI need your own paid key"
+        "what": "Local models through Ollama need none; cloud models such as OpenAI need your own paid key"
       },
       "lastChecked": "2026-11-19",
       "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 1 (2026-11-19)."
@@ -972,7 +972,7 @@
       "slug": "aisoc",
       "name": "AiSOC",
       "tagline": "Self-hosted AI SOC with alert triage and ATT&CK",
-      "description": "Self-hosted AI SOC: alert merging, AI triage and MITRE ATT&CK investigations.\n\nIt helps you detect and investigate security threats with AI agents a human approves.",
+      "description": "Self-hosted AI SOC: alert merging, AI triage and MITRE ATT&CK investigations.\n\nIt helps you detect and investigate security threats with AI agents whose actions a human approves.",
       "category": "sec",
       "repo_url": "https://github.com/beenuar/AiSOC",
       "website_url": null,
@@ -1222,7 +1222,7 @@
       "catch": "You configure your own AI endpoints and keys",
       "paidDeps": {
         "level": "optional",
-        "what": "Ollama or HuggingFace (free), or your own OpenAI/Azure key"
+        "what": "Ollama or Hugging Face (free), or your own OpenAI/Azure key"
       },
       "lastChecked": "2026-11-14",
       "duplicateNote": "On the Launch List already; the maker confirmed launching it in Launch Week 1 (2026-11-19)."
@@ -1611,7 +1611,7 @@
       "cardRequired": "no",
       "dataLocation": "Runs on your computer",
       "setup": "Desktop app",
-      "catch": "Local models run on your own hardware; cloud models are billed per token on pay as you go",
+      "catch": "Local models run on your own hardware; cloud models are billed per token on a pay-as-you-go basis",
       "paidDeps": {
         "level": "none",
         "what": "None"
@@ -2479,7 +2479,7 @@
       "cardRequired": "no",
       "dataLocation": "Runs on your computer",
       "setup": "Desktop app",
-      "catch": "Needs Krita 5.2+ and an RTX 2060 or better, Apple Silicon or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk",
+      "catch": "Needs Krita 5.2+ and an RTX 2060 or better, an Apple Silicon Mac or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk",
       "paidDeps": {
         "level": "none",
         "what": "None with the local server; the optional online service sells tokens after a few free ones"
@@ -2773,7 +2773,7 @@
       "slug": "ai-job-hunter",
       "name": "AI Job Hunter",
       "tagline": "Desktop app that finds jobs and writes tailored applications",
-      "description": "Desktop app that finds jobs, scores them against your résumé and writes tailored cover letters and résumés\n\nIt helps you find jobs and write tailored resumes and cover letters with AI.",
+      "description": "Desktop app that finds jobs, scores them against your resume and writes tailored cover letters and resumes.\n\nIt helps you find jobs and write tailored resumes and cover letters with AI.",
       "category": "job",
       "repo_url": "https://github.com/saeedkolivand/ai-job-hunter-app",
       "website_url": null,
@@ -2808,7 +2808,7 @@
       "cardRequired": "no",
       "dataLocation": "Runs on your computer",
       "setup": "Desktop app",
-      "catch": "Large, fast-changing app; crash reports go to Sentry by default (can turn off)",
+      "catch": "Large, fast-changing app; crash reports go to Sentry by default (you can turn them off)",
       "paidDeps": {
         "level": "optional",
         "what": "Ollama (free, offline) or your own OpenAI/Anthropic/Gemini key"
@@ -2855,7 +2855,7 @@
       "cardRequired": "no",
       "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
       "setup": "Install & self-host",
-      "catch": "Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives what it writes from",
+      "catch": "Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives the job and resume text it uses to write your documents",
       "paidDeps": {
         "level": "optional",
         "what": "Ollama or LM Studio (free, local), or your own OpenAI-compatible/Anthropic/Mistral key"
@@ -2996,7 +2996,7 @@
       "cardRequired": "no",
       "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
       "setup": "Install & self-host",
-      "catch": "By default a local model only scores postings; letters go to another engine unless Ollama is the only one or you tick it under “Used for”",
+      "catch": "By default a local model only scores postings; cover letters go to another engine unless Ollama is the only one set up or you tick Ollama under “Used for”",
       "paidDeps": {
         "level": "none",
         "what": "None: local Ollama or Gemini CLI free tier ($0); paid AI keys are optional"

@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "ce33c491",
+ "toolsHash": "e013262f",
  "entries": [
   {
    "date": "2026-10-30",
@@ -601,6 +601,91 @@
        "field": "license",
        "from": "MIT",
        "to": "AGPL-3.0"
+      }
+     ]
+    }
+   ],
+   "rechecked": 0,
+   "counts": {
+    "tools": 74,
+    "audiences": {
+     "biz": 31,
+     "job": 21,
+     "sec": 22
+    },
+    "card": {
+     "no": 70,
+     "yes": 2,
+     "notConfirmed": 2
+    },
+    "paidService": {
+     "none": 23,
+     "optional": 48,
+     "required": 3,
+     "notStated": 0
+    },
+    "localAI": 58,
+    "openSource": 65,
+    "checkedWithin3Months": 74
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "ollama",
+     "name": "Ollama",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Local models run on your own hardware; cloud models are billed per token on pay as you go",
+       "to": "Local models run on your own hardware; cloud models are billed per token on a pay-as-you-go basis"
+      }
+     ]
+    },
+    {
+     "slug": "krita-ai-diffusion",
+     "name": "Krita AI Diffusion",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Needs Krita 5.2+ and an RTX 2060 or better, Apple Silicon or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk",
+       "to": "Needs Krita 5.2+ and an RTX 2060 or better, an Apple Silicon Mac or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk"
+      }
+     ]
+    },
+    {
+     "slug": "ai-job-hunter",
+     "name": "AI Job Hunter",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Large, fast-changing app; crash reports go to Sentry by default (can turn off)",
+       "to": "Large, fast-changing app; crash reports go to Sentry by default (you can turn them off)"
+      }
+     ]
+    },
+    {
+     "slug": "dossier",
+     "name": "Dossier",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives what it writes from",
+       "to": "Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives the job and resume text it uses to write your documents"
+      }
+     ]
+    },
+    {
+     "slug": "applypack",
+     "name": "ApplyPack",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "By default a local model only scores postings; letters go to another engine unless Ollama is the only one or you tick it under “Used for”",
+       "to": "By default a local model only scores postings; cover letters go to another engine unless Ollama is the only one set up or you tick Ollama under “Used for”"
       }
      ]
     }

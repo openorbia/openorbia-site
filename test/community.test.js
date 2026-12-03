@@ -31,7 +31,7 @@ test('while Community is off, every tool page sends install questions to /contac
   for (const t of TOOLS) {
     const html = renderTool(t);
     const line = html.slice(html.indexOf('<p class="tool-note tool-help">'));
-    assert.ok(line.startsWith('<p class="tool-note tool-help">Stuck installing ') && line.includes('<a href="/contact/">Contact us</a>'), t.slug);
+    assert.ok(line.startsWith('<p class="tool-note tool-help">Stuck setting up ') && line.includes('<a href="/contact/">Contact us</a>'), t.slug);
   }
 });
 

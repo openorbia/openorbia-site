@@ -11,7 +11,7 @@ const card = row => page.split(`<h2><a href="/tool/${slugOf(row[0])}/">`)[1].spl
 
 test('each tool gets the tag for its access level, from its own facts: Free, Free with optional paid parts, or Needs paid service', () => {
   assert.equal(freeTag({ paidDeps: { level: 'required' } }), '');
-  assert.ok(freeTag({ paidDeps: { level: 'optional' } }).includes('class="tg opt">Free, optional paid parts<'));
+  assert.ok(freeTag({ paidDeps: { level: 'optional' } }).includes('class="tg opt">Free, optional paid features<'));
   assert.ok(freeTag({ paidDeps: { level: 'none' } }).includes('>Free<'));
   assert.ok(freeTag(undefined).includes('>Free<'), 'a listing with no paidDeps keeps the plain Free tag');
   assert.equal(accessLabel(undefined), '', 'nothing is assumed when there is no paidDeps');

@@ -22,7 +22,7 @@ test('suggest matches words from the checked facts, honours constraints, and ret
 test('the request page has the suggestions box and loads its module; the script imports every name it uses', () => {
   const html = renderRequest({ siteKey: 'x' });
   assert.ok(html.includes('id="suggest"') && /<script type="module" src="[^"]*request-suggest\.js/.test(html));
-  assert.ok(html.includes('Nothing you type here is sent until you press Send.'));
+  assert.ok(html.includes('Nothing you type here is sent until you press Send my question.'));
   const js = readFileSync(new URL('../public/assets/request-suggest.js', import.meta.url), 'utf8');
   assert.match(js, /import \{ suggest \} from '\.\/free-setup\.js/);
   assert.match(js, /import \{ accessLabel \} from '\.\/facts\.js/);

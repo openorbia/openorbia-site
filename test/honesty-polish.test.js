@@ -86,7 +86,7 @@ test('no tagline makes a claim the facts do not back (approved rewrites, 2026-11
 
 test('Jan\'s tagline is factual, and tool pages label the skill level and both dates plainly', () => {
   const jan = toolBySlug('jan');
-  assert.equal(jan.description, 'Offline desktop app for chatting with local AI models');
+  assert.equal(jan.description, 'Offline desktop app for chatting with local AI models.');
   const html = renderTool(jan);
   assert.ok(html.includes('<div><dt>Skill level</dt><dd>Basic</dd></div>'));
   assert.ok(html.indexOf('<dt>Skill level</dt>') > html.indexOf('id="side-h"'), 'in At a glance');

@@ -42,7 +42,7 @@ Run open AI models on your own computer or server.
 - Your data: Runs on your computer
 - Setup: Desktop app
 - Paid service: None
-- The catch: Local models run on your own hardware; cloud models are billed per token on pay as you go
+- The catch: Local models run on your own hardware; cloud models are billed per token on a pay-as-you-go basis
 - Helps you: Run open AI models on your own computer and chat with them or use them in apps
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
@@ -60,7 +60,7 @@ Automate business tasks with AI agents across 400+ apps.
 - Card required: No
 - Your data: Your server
 - Setup: Install & self-host
-- Paid service: Optional: None needed; AI steps can use paid OpenAI/Anthropic keys or open-source models
+- Paid service: Optional: AI steps can use paid OpenAI/Anthropic keys or open-source models
 - The catch: SSO, Git version control and Projects are not in the free Community Edition; they need a paid plan
 - Helps you: Build automated workflows and AI agents that connect your apps
 - Local AI: Works with local AI
@@ -155,7 +155,7 @@ Schedule social media posts and write them with AI.
 - Card required: No
 - Your data: Your server
 - Setup: Install & self-host
-- Paid service: Optional: Optional OpenAI key for AI features; paid Postiz Cloud not needed
+- Paid service: Optional: An OpenAI key for AI features; paid Postiz Cloud not needed
 - The catch: Self-hosting means registering your own developer app on each social network; some, like Meta and TikTok, need app review
 - Helps you: Schedule and analyze posts across your social media accounts from one place
 - Local AI: Not listed
@@ -260,7 +260,7 @@ Ask questions across large piles of PDFs, contracts and manuals.
 
 ### Jan
 
-Offline desktop app for chatting with local AI models
+Offline desktop app for chatting with local AI models.
 
 - Page: https://openorbia.com/tool/jan/
 - Source code: https://github.com/janhq/jan
@@ -307,7 +307,7 @@ Build AI agents and automated workflows visually, then run them as an API or MCP
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Install & self-host
-- Paid service: Optional: None with local models through Ollama; cloud models such as OpenAI need your own paid key
+- Paid service: Optional: Local models through Ollama need none; cloud models such as OpenAI need your own paid key
 - The catch: Needs Python 3.10-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email
 - Helps you: Build AI agents and automated workflows visually and run them as an API
 - Local AI: Works with local AI
@@ -365,7 +365,7 @@ Generate, inpaint and extend images with AI inside the free Krita painting app.
 - Your data: Runs on your computer
 - Setup: Desktop app
 - Paid service: None
-- The catch: Needs Krita 5.2+ and an RTX 2060 or better, Apple Silicon or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk
+- The catch: Needs Krita 5.2+ and an RTX 2060 or better, an Apple Silicon Mac or an 8 GB Arc GPU; models take 10 GB to 50 GB+ of disk
 - Helps you: Generate, inpaint and extend parts of your paintings with AI inside Krita
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 29, 2026
@@ -870,7 +870,7 @@ Turns Claude Code into a job search assistant: search, scoring, CV and interview
 
 ### AI Job Hunter
 
-Desktop app that finds jobs, scores them against your résumé and writes tailored cover letters and résumés
+Desktop app that finds jobs, scores them against your resume and writes tailored cover letters and resumes.
 
 - Page: https://openorbia.com/tool/ai-job-hunter/
 - Source code: https://github.com/saeedkolivand/ai-job-hunter-app
@@ -880,7 +880,7 @@ Desktop app that finds jobs, scores them against your résumé and writes tailor
 - Your data: Runs on your computer
 - Setup: Desktop app
 - Paid service: Optional: Ollama (free, offline) or your own OpenAI/Anthropic/Gemini key
-- The catch: Large, fast-changing app; crash reports go to Sentry by default (can turn off)
+- The catch: Large, fast-changing app; crash reports go to Sentry by default (you can turn them off)
 - Helps you: Find jobs and write tailored resumes and cover letters with AI
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
@@ -918,7 +918,7 @@ Self-hosted job application assistant that drafts a tailored resume and cover le
 - Your data: Runs on your computer (cloud AI only if you pick one)
 - Setup: Install & self-host
 - Paid service: Optional: Ollama or LM Studio (free, local), or your own OpenAI-compatible/Anthropic/Mistral key
-- The catch: Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives what it writes from
+- The catch: Needs Docker with Compose and about 2 GB free memory; if you pick a hosted AI model, it receives the job and resume text it uses to write your documents
 - Helps you: Draft a tailored resume and cover letter for each job and track applications
 - Local AI: Works with local AI
 - Facts checked against the docs: Dec 1, 2026
@@ -975,7 +975,7 @@ Finds live job postings from public APIs and RSS, scores your resume, drafts cov
 - Your data: Runs on your computer (cloud AI only if you pick one)
 - Setup: Install & self-host
 - Paid service: None
-- The catch: By default a local model only scores postings; letters go to another engine unless Ollama is the only one or you tick it under “Used for”
+- The catch: By default a local model only scores postings; cover letters go to another engine unless Ollama is the only one set up or you tick Ollama under “Used for”
 - Helps you: Find live job postings, score your resume and draft cover letters
 - Local AI: Works with local AI
 - Facts checked against the docs: Dec 1, 2026
@@ -1052,7 +1052,7 @@ Microsoft's open framework for red-teaming generative AI systems.
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Install & self-host
-- Paid service: Optional: Ollama or HuggingFace (free), or your own OpenAI/Azure key
+- Paid service: Optional: Ollama or Hugging Face (free), or your own OpenAI/Azure key
 - The catch: You configure your own AI endpoints and keys
 - Helps you: Test generative AI systems for safety and security risks with a Python toolkit
 - Local AI: Not listed
@@ -1109,7 +1109,7 @@ AI penetration testing assistant from published security research.
 - Card required: No
 - Your data: Runs on your computer (anonymous usage stats are sent unless you opt out)
 - Setup: Install & self-host
-- Paid service: Optional: Main mode: a Claude Code or Codex CLI login; free option: legacy mode with local Ollama
+- Paid service: Optional: A Claude Code or Codex CLI login for main mode; free option: legacy mode with local Ollama
 - The catch: Main mode needs a Claude Code/Codex login; Ollama only in legacy mode
 - Helps you: Get AI help running penetration tests and capture-the-flag challenges
 - Local AI: Works with local AI
@@ -1225,7 +1225,7 @@ Self-hosted AI SOC: alert merging, AI triage and MITRE ATT&CK investigations.
 - Setup: Install & self-host
 - Paid service: None
 - The catch: Needs Docker Compose with 8 GB memory; the bundled local AI model is small, not a frontier model
-- Helps you: Detect and investigate security threats with AI agents a human approves
+- Helps you: Detect and investigate threats with AI agents whose actions a human approves
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 14, 2026
 - Hands-on tested by OpenOrbia: No

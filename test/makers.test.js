@@ -15,11 +15,11 @@ test('/makers/ covers what makers get, the rules, the free facts, the checklist 
     'open-source license, or a real free plan', 'No trials and no credit card', 'Updated in the last 6 months', 'AI is a core part',
     "What's free", 'Card required', 'Where your data goes', 'Setup', 'The catch', 'Last checked',
     'Logo, 512px square', 'Tagline, up to 60 characters', 'Description, 2 to 3 sentences', '3 to 5 screenshots', '60-second video or GIF', 'Links: website and source code', 'Your name and handles', 'Your maker story',
-    'Every launch week', 'A new launch week starts every Monday', 'Monday 12:00 AM to Sunday 11:59 PM Central']) assert.ok(text.includes(t), t);
+    'Every Launch Week', 'A new Launch Week starts every Monday', 'Monday 12:00 AM to Sunday 11:59 PM Central']) assert.ok(text.includes(t), t);
 });
 
 test('/makers/ says every launch is featured from its launch day, and points to the maker kit for the badge', () => {
-  assert.ok(text.includes('Featured on OpenOrbia badge Every launch is featured on OpenOrbia from its launch day. Show it off: your maker kit has the badge ready to paste. Paste a badge into your README or website.'));
+  assert.ok(text.includes('Featured on OpenOrbia badge Every launch is featured on OpenOrbia from its launch day. Show it off: your maker kit has the badge ready to paste into your README or website.'));
   assert.ok(!text.includes('Once your tool is featured'));
 });
 

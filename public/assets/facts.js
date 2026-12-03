@@ -95,7 +95,7 @@ export const NEEDS_PAID_LABEL = 'Needs paid service';
 // The green "Free" tag on cards: every tool that does not need a paid service to work (the rest carry NEEDS_PAID_LABEL). Paid
 // upgrades are fine and go in the catch; tools whose free part runs out are on /free-to-try/ instead (lib/free-to-try.js).
 export const FREE_LABEL = 'Free';
-export const OPTIONAL_PAID_LABEL = 'Free, optional paid parts';
+export const OPTIONAL_PAID_LABEL = 'Free, optional paid features';
 
 // The three access levels, worked out from paidDeps.level in the tool's own facts (read from its official docs) and nothing else:
 //   none     -> "free":     nothing in the docs needs paying for
