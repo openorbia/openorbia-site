@@ -12,6 +12,7 @@ returns one approval report. Nothing leaves this machine or changes the live sit
 | `.claude/agents/openorbia-*.md` | The researcher, content specialist and maker coordinator as Claude Code subagents, with their tools limited (see below). The lead is the main session. |
 | `ops/formats.md` | The shared task, brief, output, report and checkpoint formats. |
 | `ops/scripts/tool-facts.mjs` | Working script: GitHub metadata, source-link status and change detection for up to 5 listed tools. |
+| `ops/scripts/docs-check.mjs` | Working script: a draft docs-check of one submitted tool (`lib/docs-check.js`): quotes and sources for each Free fact from its own pages or README, and flags where the maker's answers disagree. A draft to verify, never a verdict. |
 | `ops/scripts/dedupe.mjs` | Working script: is a candidate already listed, launching or in the maker tracker. |
 | Private store | Tasks, checkpoints, reports and maker contacts, in the database of the founder's private "OpenOrbia Maker Tracker" page on claude.ai. Not in this repository. |
 
