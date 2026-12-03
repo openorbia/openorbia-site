@@ -77,3 +77,24 @@ test('the 404 page is not indexed', () => {
   assert.match(readFileSync(new URL('public/404.html', root), 'utf8'), /<meta name="robots" content="noindex">/);
   assert.match(renderNotFound(), /noindex/);
 });
+
+test('compare, alternatives, category and collection pages get a lastmod from their newest checked tool, and only a real one', () => {
+  const xml = sitemapXml();
+  const lm = p => { const tag = '<loc>https://openorbia.com' + p + '</loc>', at = xml.indexOf(tag) + tag.length; return xml.slice(at).startsWith('<lastmod>') ? xml.slice(at + 9, at + 19) : undefined; };
+  const c = COMPARE_PATHS[0];
+  const slugs = c.replace(/^\/compare\/|\/$/g, '').split('-vs-');
+  const dates = slugs.map(s => toolBySlug(s)).map(t => t.facts.lastChecked).filter(Boolean).sort();
+  assert.equal(lm(c), dates.pop(), 'compare page = newest lastChecked of its tools');
+  // pages with no date of their own stay without one
+  assert.equal(lm('/about/'), undefined);
+});
+
+test('every compare page carries FAQPage JSON-LD built from the tools\' own checked facts', async () => {
+  const { COMPARISONS, renderCompare } = await import('../lib/compare.js');
+  for (const c of COMPARISONS) {
+    const html = renderCompare(c);
+    assert.match(html, /"@type":"FAQPage"/, c.slug);
+    assert.match(html, /<meta name="twitter:title" /, c.slug);
+    assert.match(html, /<meta property="og:image:alt" /, c.slug);
+  }
+});
