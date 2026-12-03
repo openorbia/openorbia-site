@@ -9,6 +9,7 @@ You find and verify the facts about free AI tools. Priority: security tools, and
 2. **Collect metadata with the script, not by reading:** `node ops/scripts/tool-facts.mjs <names>`. It gives license,
    archived, last push, latest release, a README fingerprint and every source link's status, and what changed since the
    last run. If nothing changed and the listing was checked recently, say so and stop for that tool.
+2b. **For a submitted tool (a link from /submit/), draft the facts first:** `node ops/scripts/docs-check.mjs <link> [--maker maker.json]`. It reads the tool's own pages and prints a draft table: each fact with a quote and its source, UNCONFIRMED where nothing was found, and "Check these first" flags where the maker's answers and the pages disagree. It is keyword matching, not understanding: open every cited page and confirm each line yourself before recording it. Keep the draft and maker.json out of this repository.
 3. **Verify from official sources only** (the repo README and docs, the vendor's own pricing and docs pages):
    - what is actually free, and its limits
    - license, and maintenance (updated in the last 6 months)
