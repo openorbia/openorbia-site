@@ -1924,7 +1924,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Install & self-host",
-    "catch": "The 30B and 35B models need a large GPU or plenty of RAM; the GitHub repositories show no licence tag, so the licence is on each model card",
+    "catch": "The 30B+ models need a big GPU; the licence is on each model card. The GitHub repo was last updated Mar 2026; the models are on Hugging Face",
     "paidDeps": {
       "level": "none",
       "what": "None"
@@ -1948,7 +1948,7 @@
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
-    "catch": "About 685 billion parameters: running it needs a multi-GPU server; DeepSeek’s hosted API is paid",
+    "catch": "About 685B parameters: needs a multi-GPU server; the hosted API is paid. The GitHub repo was last updated Aug 2025; the weights are on Hugging Face",
     "paidDeps": {
       "level": "none",
       "what": "None"
@@ -1994,7 +1994,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Install & self-host",
-    "catch": "Needs Python and espeak-ng; the GitHub repository’s last update was August 2025",
+    "catch": "Needs Python and espeak-ng. The GitHub repo was last updated Aug 2025; the model itself is on Hugging Face",
     "paidDeps": {
       "level": "none",
       "what": "None"

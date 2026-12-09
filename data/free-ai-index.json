@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "2de806b2",
+ "toolsHash": "3c101d3d",
  "entries": [
   {
    "date": "2026-10-30",
@@ -723,6 +723,69 @@
        "field": "catch",
        "from": "By default a local model only scores postings; letters go to another engine unless Ollama is the only one or you tick it under “Used for”",
        "to": "By default a local model only scores postings; cover letters go to another engine unless Ollama is the only one set up or you tick Ollama under “Used for”"
+      }
+     ]
+    }
+   ],
+   "rechecked": 0,
+   "counts": {
+    "tools": 83,
+    "audiences": {
+     "biz": 40,
+     "job": 21,
+     "sec": 22
+    },
+    "card": {
+     "no": 79,
+     "yes": 2,
+     "notConfirmed": 2
+    },
+    "paidService": {
+     "none": 32,
+     "optional": 48,
+     "required": 3,
+     "notStated": 0
+    },
+    "localAI": 67,
+    "openSource": 74,
+    "checkedWithin3Months": 83
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "qwen3-coder",
+     "name": "Qwen3 Coder",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "The 30B and 35B models need a large GPU or plenty of RAM; the GitHub repositories show no licence tag, so the licence is on each model card",
+       "to": "The 30B+ models need a big GPU; the licence is on each model card. The GitHub repo was last updated Mar 2026; the models are on Hugging Face"
+      }
+     ]
+    },
+    {
+     "slug": "deepseek-v3-2",
+     "name": "DeepSeek V3.2",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "About 685 billion parameters: running it needs a multi-GPU server; DeepSeek’s hosted API is paid",
+       "to": "About 685B parameters: needs a multi-GPU server; the hosted API is paid. The GitHub repo was last updated Aug 2025; the weights are on Hugging Face"
+      }
+     ]
+    },
+    {
+     "slug": "kokoro",
+     "name": "Kokoro",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Needs Python and espeak-ng; the GitHub repository’s last update was August 2025",
+       "to": "Needs Python and espeak-ng. The GitHub repo was last updated Aug 2025; the model itself is on Hugging Face"
       }
      ]
     }
