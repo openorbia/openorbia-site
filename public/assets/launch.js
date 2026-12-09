@@ -138,24 +138,41 @@
     const btn = e.target.closest && e.target.closest('button.vote');
     if (!btn || btn.disabled || btn.dataset.state !== 'ready') return;
     btn.disabled = true; // one request at a time
+    // Show the upvote at once (a slow phone connection otherwise leaves the button dead for seconds), then correct it from the
+    // server's answer, or put it back if the request fails.
+    const slug = btn.dataset.slug;
+    const countEl = btn.querySelector('[data-count]');
+    const before = countEl ? Number(countEl.textContent.replace(/\D/g, '')) : NaN;
+    const srBefore = (btn.querySelector('[data-sr]') || {}).textContent;
+    markVoted(slug, Number.isFinite(before) ? before + 1 : NaN);
+    say('Counting your upvote…');
+    const undo = msg => {
+      document.querySelectorAll('button.vote').forEach(b => {
+        if (b.dataset.slug !== slug) return;
+        b.dataset.state = 'ready'; b.disabled = false; b.setAttribute('aria-pressed', 'false');
+        const n = b.querySelector('[data-count]');
+        if (n && Number.isFinite(before)) n.textContent = new Intl.NumberFormat('en-US').format(before);
+        const sr = b.querySelector('[data-sr]');
+        if (sr && srBefore) sr.textContent = srBefore;
+      });
+      say(msg);
+    };
     try {
       const res = await fetch('/api/vote', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ slug: btn.dataset.slug }),
+        body: JSON.stringify({ slug }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
-        markVoted(btn.dataset.slug, data.count);
+        markVoted(slug, data.count);
         if (!data.already) reorderBoard();
         say(data.already ? 'You had already upvoted this launch.' : 'Thanks, your upvote is counted.');
       } else {
-        btn.disabled = false;
-        say(data.error || 'Could not record your upvote. Please try again.');
+        undo(data.error || 'Could not record your upvote. Please try again.');
       }
     } catch {
-      btn.disabled = false;
-      say('Could not reach the server. Check your connection and try again.');
+      undo('Could not reach the server. Check your connection and try again.');
     }
   });
 

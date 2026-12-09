@@ -126,7 +126,7 @@ test('leaderboard rows: logo, category chip and the free-signal line (or none)',
     launch({ slug: 'b', name: 'B', votes: 1, facts: { ...FULL, paidDeps: { level: 'required' } } }),
     launch({ slug: 'c', name: 'C', votes: 0, facts: {} }),
   ] });
-  assert.ok(html.includes('<img class="logo" src="/launches/a/logo.png"'));
+  assert.ok(html.includes('<img class="logo" src="/launches/a/logo-thumb.webp"'));
   assert.equal([...html.matchAll(/<span class="tg cat">Small businesses<\/span>/g)].length, 3);
   assert.ok(html.includes('<span class="free-signal">Runs free · Desktop app</span>'));
   assert.ok(html.includes('<span class="free-signal paid">Needs paid service</span>'));
