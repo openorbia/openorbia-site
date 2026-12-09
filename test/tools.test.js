@@ -188,7 +188,7 @@ test('launch page titles fit search results (about 60 characters, cut at a word)
 
 // Added 2026-12-01: tool pages carry a FAQPage answered only from the tool's own Free facts; an unconfirmed card is not answered
 test('tool pages have FAQ structured data built only from their own facts', async () => {
-  const { toolFaq, toolFaqJsonLd } = await import('../lib/tool-pages.js');
+  const { toolFaq, toolFaqJsonLd, toolSoftwareJsonLd } = await import('../lib/tool-pages.js');
   const ollama = toolFaq(toolBySlug('ollama'));
   assert.deepEqual(ollama.map(([q]) => q), ['Is Ollama free?', 'Does Ollama need a credit card?', 'Does Ollama need a paid service?', 'Where does my data go with Ollama?']);
   assert.ok(ollama[0][1].startsWith(toolBySlug('ollama').facts.freeTier) && ollama[0][1].includes(`The catch: ${toolBySlug('ollama').facts.catch}`));
@@ -197,6 +197,9 @@ test('tool pages have FAQ structured data built only from their own facts', asyn
   for (const t of TOOLS) {
     const html = renderTool(t), ld = toolFaqJsonLd(t);
     assert.ok(ld && ld['@type'] === 'FAQPage' && ld.mainEntity.length >= 2, t.slug);
-    assert.equal(html.split('<script type="application/ld+json">').length - 1, 2, `${t.slug}: breadcrumb and FAQ`);
+    assert.equal(html.split('<script type="application/ld+json">').length - 1, 3, `${t.slug}: breadcrumb, FAQ and software`);
+    const app = toolSoftwareJsonLd(t);
+    assert.ok(app['@type'] === 'SoftwareApplication' && app.name === t.name && app.url === `https://openorbia.com/tool/${t.slug}/`, t.slug);
+    assert.ok(app.sameAs.every(u => u.startsWith('https://')) && !('offers' in app) && !('aggregateRating' in app), `${t.slug}: only official links, no price or rating`);
   }
 });

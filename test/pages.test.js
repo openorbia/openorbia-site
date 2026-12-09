@@ -90,6 +90,12 @@ test('everything from the database is escaped (no script injection)', async () =
   assert.ok(!html.includes('"><script>'));
   assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map(m => m[0]);
+  // the structured-data blocks are data, not code; the database text inside them has its "<" escaped, so it cannot close the tag
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  assert.equal(ld.length, 2, 'breadcrumb and software blocks');
+  assert.ok(ld.every(b => !b.includes('<') && JSON.parse(b)), 'valid JSON with no raw "<"');
+  assert.equal(JSON.parse(ld[1])['@type'], 'SoftwareApplication');
+  scripts.splice(0, scripts.length, ...scripts.filter(s => !s.includes('application/ld+json')));
   assert.deepEqual(scripts, [`<script src="${asset('launch-lock.js')}">`, `<script src="${asset('nav.js')}" defer>`, `<script src="${asset('launch.js')}" defer>`, `<script src="${asset('click-beacon.js')}" defer>`], 'only the site script tags');
 });
 
