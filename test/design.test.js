@@ -99,9 +99,13 @@ test('Submit: the link first, then three groups and "More details", beside "What
 
 // ---- consistency ----
 
-test('CSS and scripts are re-checked on every visit, so a new page never gets an old stylesheet from the browser cache', () => {
+test('CSS and scripts are cached for a year because every link to them carries a version, and the unversioned SVG logos are re-checked daily', () => {
   const headers = file('public/_headers');
-  assert.match(headers, /^\/assets\/\*\n {2}Cache-Control: public, max-age=0, must-revalidate$/m);
+  assert.match(headers, /^\/assets\/\*\n {2}Cache-Control: public, max-age=31536000, immutable$/m);
+  assert.match(headers, /^\/assets\/find-on\/\*\n {2}! Cache-Control\n {2}Cache-Control: public, max-age=86400$/m);
+  assert.ok(headers.indexOf('/assets/*') < headers.indexOf('/assets/find-on/*'), 'the specific rule comes after the general one');
+  // the pages that point at those versioned files must not be cached for long (test/assets.test.js checks every link has its version)
+  assert.ok(!/^\/\*\n(?:.*\n)*? {2}Cache-Control:/m.test(headers.split('\n# Security headers')[1] || ''), 'no long cache on the pages themselves');
 });
 
 test('fonts are cached for a year because their file names carry the version, and the long rule replaces the short one instead of joining it', () => {

@@ -1,9 +1,18 @@
 # Cloudflare Pages headers (https://developers.cloudflare.com/pages/configuration/headers/).
-# The pages and their CSS and scripts change together on every deploy. Without this, browsers keep /assets/ files for 4 hours
-# without asking, so a returning visitor can get a new page with an old stylesheet. must-revalidate with max-age=0 makes the
-# browser ask each time; an unchanged file answers 304 Not Modified, which is quick and small.
+# Every link to a CSS or JS file in /assets/ carries a version (/assets/launch.css?v=<hash>), stamped by `npm run stamp` and
+# enforced by test/assets.test.js, and the pages themselves are re-checked on every visit. A changed file therefore gets a new
+# address and a new page always points at it, so a returning visitor can keep each version for a year without asking again.
+# (Before the stamps, this was max-age=0 so a new page could not meet an old stylesheet; on openorbia.com a Cloudflare zone
+# setting had also been turning that into 4 hours.) The Cloudflare zone's Browser Cache TTL only raises a shorter value, so
+# a year is kept.
 /assets/*
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=31536000, immutable
+
+# The small SVG logos in /assets/find-on/ are linked without a version, so they are re-checked daily instead. "! Cache-Control"
+# removes the rule above first, because Cloudflare would otherwise join the two values.
+/assets/find-on/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
 
 # Fonts are the exception: they never change under the same name (the file name carries the font's version, for example
 # sora-v17-latin.woff2), so a returning visitor keeps them for a year instead of asking again. "! Cache-Control" removes the

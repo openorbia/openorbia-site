@@ -25,7 +25,7 @@ test('public/_headers sends exactly the headers in lib/security-headers.js to ev
     rules[current][l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim();
   }
   assert.deepEqual(rules['/*'], SECURITY_HEADERS);
-  assert.equal(rules['/assets/*']['cache-control'], 'public, max-age=0, must-revalidate', 'the asset cache rule is kept');
+  assert.equal(rules['/assets/*']['cache-control'], 'public, max-age=31536000, immutable', 'the asset cache rule is kept (every asset link is versioned)');
   for (const l of lines) assert.ok(l.length <= 2000, 'Cloudflare limits a _headers line to 2,000 characters');
 });
 

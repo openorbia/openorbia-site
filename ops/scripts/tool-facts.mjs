@@ -79,10 +79,12 @@ async function statusOnce(raw) {
 
 const out = [];
 for (const f of picks) {
-  const repo = gh(`repos/${f.repo}`);
-  const release = gh(`repos/${f.repo}/releases/latest`);
-  const readme = gh(`repos/${f.repo}/readme`);
-  const github = repo ? {
+  // A web-only tool ("web:example.com") has no GitHub repo, so there is nothing to look up: its source links are still checked below.
+  const webOnly = String(f.repo).startsWith('web:');
+  const repo = webOnly ? null : gh(`repos/${f.repo}`);
+  const release = webOnly ? null : gh(`repos/${f.repo}/releases/latest`);
+  const readme = webOnly ? null : gh(`repos/${f.repo}/readme`);
+  const github = webOnly ? { webOnly: true } : repo ? {
     fullName: repo.full_name, license: repo.license?.spdx_id || 'none', archived: repo.archived, pushedAt: repo.pushed_at?.slice(0, 10),
     latestRelease: release ? `${release.tag_name} (${release.published_at?.slice(0, 10)})` : 'none',
     readme: readme ? createHash('sha256').update(readme.content || '').digest('hex').slice(0, 12) : 'none',
