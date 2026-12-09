@@ -650,7 +650,7 @@ Alibaba Cloud’s open Qwen language and coding models (Qwen3.6, Qwen3 Coder) to
 - Your data: Runs on your computer
 - Setup: Install & self-host
 - Paid service: None
-- The catch: The 30B and 35B models need a large GPU or plenty of RAM; the GitHub repositories show no licence tag, so the licence is on each model card
+- The catch: The 30B+ models need a big GPU; the licence is on each model card. The GitHub repo was last updated Mar 2026; the models are on Hugging Face
 - Helps you: Run Alibaba’s open Qwen language and coding models on your own computer
 - Local AI: Works with local AI
 - Facts checked against the docs: Dec 3, 2026
@@ -669,7 +669,7 @@ DeepSeek’s open reasoning model, for your own servers.
 - Your data: Your server
 - Setup: Install & self-host
 - Paid service: None
-- The catch: About 685 billion parameters: running it needs a multi-GPU server; DeepSeek’s hosted API is paid
+- The catch: About 685B parameters: needs a multi-GPU server; the hosted API is paid. The GitHub repo was last updated Aug 2025; the weights are on Hugging Face
 - Helps you: Run DeepSeek’s open reasoning model on your own servers
 - Local AI: Works with local AI
 - Facts checked against the docs: Dec 3, 2026
@@ -707,7 +707,7 @@ A small open text-to-speech model (82 million parameters) to run on your own com
 - Your data: Runs on your computer
 - Setup: Install & self-host
 - Paid service: None
-- The catch: Needs Python and espeak-ng; the GitHub repository’s last update was August 2025
+- The catch: Needs Python and espeak-ng. The GitHub repo was last updated Aug 2025; the model itself is on Hugging Face
 - Helps you: Turn text into spoken audio on your own computer with a small free voice model
 - Local AI: Works with local AI
 - Facts checked against the docs: Dec 3, 2026
