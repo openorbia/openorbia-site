@@ -3379,6 +3379,1114 @@
       },
       "lastChecked": "2026-12-01",
       "duplicateNote": "Added to the Launch List for Launch Week 3 (founder approved 2026-12-01); featured from its public docs, maker invited, not yet confirmed."
+    },
+    {
+      "slug": "openwhispr",
+      "name": "OpenWhispr",
+      "tagline": "Offline voice-to-text, notes and actions on your desktop",
+      "description": "Voice-to-text, notes and actions on your desktop, with offline local models.\n\nIt helps you dictate and take notes by voice, offline with local models or with your own API keys.",
+      "category": "biz",
+      "repo_url": "https://github.com/OpenWhispr/openwhispr",
+      "website_url": "https://openwhispr.com",
+      "logo_url": "/launches/openwhispr/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/openwhispr/shot-1.png",
+          "alt": "OpenWhispr GitHub repository page"
+        },
+        {
+          "src": "/launches/openwhispr/shot-2.png",
+          "alt": "OpenWhispr website home page"
+        },
+        {
+          "src": "/launches/openwhispr/shot-3.png",
+          "alt": "OpenWhispr issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "OpenWhispr",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/OpenWhispr"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "On-device use is free: no account, no word limit",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Free cloud allowance is 2,000 words a week; paid cloud plans add a mobile app, workspace roles and SSO",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own API keys or paid OpenWhispr Cloud plans; on-device models are free"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "vibe",
+      "name": "Vibe",
+      "tagline": "Offline audio and video transcription for your desktop",
+      "description": "Transcribes audio and video fully offline with Whisper, Parakeet and Nemotron models.\n\nIt helps you turn recordings into text on your own computer, with optional summaries through Ollama.",
+      "category": "biz",
+      "repo_url": "https://github.com/thewh1teagle/vibe",
+      "website_url": "https://thewh1teagle.github.io/vibe/",
+      "logo_url": "/launches/vibe/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/vibe/shot-1.png",
+          "alt": "Vibe GitHub repository page"
+        },
+        {
+          "src": "/launches/vibe/shot-2.png",
+          "alt": "Vibe website home page"
+        },
+        {
+          "src": "/launches/vibe/shot-3.png",
+          "alt": "Vibe issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "thewh1teagle",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/thewh1teagle"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (MIT), fully offline",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Model downloads are large; summaries need Ollama set up separately",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "abogen",
+      "name": "Abogen",
+      "tagline": "Turn EPUB, PDF and text into audiobooks with captions",
+      "description": "Turns EPUB, PDF and text files into audiobooks with synced captions, using the Kokoro voice model.\n\nIt helps you make audiobooks on your own computer.",
+      "category": "biz",
+      "repo_url": "https://github.com/denizsafak/abogen",
+      "website_url": null,
+      "logo_url": "/launches/abogen/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/abogen/shot-1.png",
+          "alt": "Abogen GitHub repository page"
+        },
+        {
+          "src": "/launches/abogen/shot-2.png",
+          "alt": "Abogen releases page on GitHub"
+        },
+        {
+          "src": "/launches/abogen/shot-3.png",
+          "alt": "Abogen issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Deniz Safak",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/denizsafak"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (MIT), runs locally",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Python and espeak-ng; GPU setup can be fiddly (no ROCm on Windows)",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "anysub",
+      "name": "Anysub",
+      "tagline": "Self-hosted subtitles from audio and video with Whisper",
+      "description": "Makes subtitles from audio and video with Whisper, in a self-hosted web app with an editor.\n\nIt helps you transcribe and export SRT, VTT and LRC subtitle files on your own server.",
+      "category": "biz",
+      "repo_url": "https://github.com/pluja/anysub",
+      "website_url": null,
+      "logo_url": "/launches/anysub/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/anysub/shot-1.png",
+          "alt": "Anysub GitHub repository page"
+        },
+        {
+          "src": "/launches/anysub/shot-2.png",
+          "alt": "Anysub releases page on GitHub"
+        },
+        {
+          "src": "/launches/anysub/shot-3.png",
+          "alt": "Anysub issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "pluja",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pluja"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker, and an NVIDIA GPU for local models; formerly named Whishper",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Optional OpenAI or Groq key; local models need no key"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "handy",
+      "name": "Handy",
+      "tagline": "Free offline push-to-talk speech-to-text app",
+      "description": "Speech-to-text you trigger with a key press, running completely offline on Windows, macOS and Linux.\n\nIt helps you dictate into any app using local Whisper or Parakeet models.",
+      "category": "biz",
+      "repo_url": "https://github.com/cjpais/Handy",
+      "website_url": "https://handy.computer",
+      "logo_url": "/launches/handy/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/handy/shot-1.png",
+          "alt": "Handy GitHub repository page"
+        },
+        {
+          "src": "/launches/handy/shot-2.png",
+          "alt": "Handy website home page"
+        },
+        {
+          "src": "/launches/handy/shot-3.png",
+          "alt": "Handy issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "CJ Pais",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cjpais"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free, open source (MIT), works completely offline",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Runs local models, so speed depends on your computer",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "libretranslate",
+      "name": "LibreTranslate",
+      "tagline": "Self-hosted machine translation API, free and open source",
+      "description": "A free, open-source translation API you host yourself, powered by Argos Translate.\n\nIt helps you translate text without relying on Google or Azure.",
+      "category": "biz",
+      "repo_url": "https://github.com/LibreTranslate/LibreTranslate",
+      "website_url": "https://libretranslate.com",
+      "logo_url": "/launches/libretranslate/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/libretranslate/shot-1.png",
+          "alt": "LibreTranslate GitHub repository page"
+        },
+        {
+          "src": "/launches/libretranslate/shot-2.png",
+          "alt": "LibreTranslate website home page"
+        },
+        {
+          "src": "/launches/libretranslate/shot-3.png",
+          "alt": "LibreTranslate issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "LibreTranslate",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/LibreTranslate"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (AGPL-3.0), entirely self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "We list only the self-hosted version; quality is lower than commercial tools for some language pairs",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "rembg",
+      "name": "rembg",
+      "tagline": "Remove image backgrounds locally with AI",
+      "description": "Removes backgrounds from images using local segmentation models.\n\nIt helps you cut out subjects from photos with a command-line tool, a Python library or a server.",
+      "category": "biz",
+      "repo_url": "https://github.com/danielgatis/rembg",
+      "website_url": null,
+      "logo_url": "/launches/rembg/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/rembg/shot-1.png",
+          "alt": "rembg GitHub repository page"
+        },
+        {
+          "src": "/launches/rembg/shot-2.png",
+          "alt": "rembg releases page on GitHub"
+        },
+        {
+          "src": "/launches/rembg/shot-3.png",
+          "alt": "rembg issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Daniel Gatis",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/danielgatis"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (MIT), runs locally on CPU or GPU",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "A command-line tool, library and server rather than a polished app",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "aigoat",
+      "name": "AIGoat",
+      "tagline": "Practice attacking AI apps with 46 hands-on labs",
+      "description": "A deliberately vulnerable local AI app with 46 labs for practicing LLM, agent and MCP red-teaming.\n\nIt helps security teams train on attacks in a safe sandbox on their own computer.",
+      "category": "sec",
+      "repo_url": "https://github.com/AISecurityConsortium/AIGoat",
+      "website_url": "https://aigoat.co.in",
+      "logo_url": "/launches/aigoat/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/aigoat/shot-1.png",
+          "alt": "AIGoat GitHub repository page"
+        },
+        {
+          "src": "/launches/aigoat/shot-2.png",
+          "alt": "AIGoat website home page"
+        },
+        {
+          "src": "/launches/aigoat/shot-3.png",
+          "alt": "AIGoat issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "AI Security Consortium",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AISecurityConsortium"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free (Apache-2.0 code); no paid tiers or API keys",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "A training target, not a scanner; the lab content is CC BY-NC-SA (non-commercial)",
+      "paidDeps": {
+        "level": "none",
+        "what": "None; runs with local Ollama"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "pipelock",
+      "name": "Pipelock",
+      "tagline": "Open-source firewall for AI agent traffic",
+      "description": "Inspects HTTP, WebSocket, MCP and agent traffic for secret leaks and prompt injection.\n\nIt helps teams stop AI agents from sending out secrets or following injected instructions.",
+      "category": "sec",
+      "repo_url": "https://github.com/pipelab-org/pipelock",
+      "website_url": "https://pipelab.org",
+      "logo_url": "/launches/pipelock/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/pipelock/shot-1.png",
+          "alt": "Pipelock GitHub repository page"
+        },
+        {
+          "src": "/launches/pipelock/shot-2.png",
+          "alt": "Pipelock website home page"
+        },
+        {
+          "src": "/launches/pipelock/shot-3.png",
+          "alt": "Pipelock issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "PipeLab",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pipelab-org"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free Community plan: full security engine, no card",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Pro and Enterprise plans are paid; the free plan has one default profile; the core is Apache-2.0",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid Pro and Enterprise plans are separate; Community is free"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "dontfeedtheai",
+      "name": "DontFeedTheAI",
+      "tagline": "Strips IPs and secrets before AI sees your pentest data",
+      "description": "An anonymizing proxy for AI-assisted pentesting: it removes IPs, credentials and hostnames before text reaches a cloud AI.\n\nIt helps testers use cloud AI without leaking client data.",
+      "category": "sec",
+      "repo_url": "https://github.com/zeroc00I/DontFeedTheAI",
+      "website_url": null,
+      "logo_url": "/launches/dontfeedtheai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/dontfeedtheai/shot-1.png",
+          "alt": "DontFeedTheAI GitHub repository page"
+        },
+        {
+          "src": "/launches/dontfeedtheai/shot-2.png",
+          "alt": "DontFeedTheAI releases page on GitHub"
+        },
+        {
+          "src": "/launches/dontfeedtheai/shot-3.png",
+          "alt": "DontFeedTheAI issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "zeroc00I",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zeroc00I"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (MIT); detection runs on a local Ollama model",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "You still pay for the cloud AI you forward to; last repo update was July 2026",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own key for the cloud AI you forward to, if any"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "redcell",
+      "name": "REDCELL",
+      "tagline": "AI agents run an authorized pentest in a Kali container",
+      "description": "A team of AI agents runs a pentest end to end inside a Kali container, with a code-scan mode and reports.\n\nFor authorized targets only: it runs real attack tools by default.",
+      "category": "sec",
+      "repo_url": "https://github.com/martian56/redcell",
+      "website_url": null,
+      "logo_url": "/launches/redcell/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/redcell/shot-1.png",
+          "alt": "REDCELL GitHub repository page"
+        },
+        {
+          "src": "/launches/redcell/shot-2.png",
+          "alt": "REDCELL releases page on GitHub"
+        },
+        {
+          "src": "/launches/redcell/shot-3.png",
+          "alt": "REDCELL issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Martian",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/martian56"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Authorized targets only: runs real tools by default; needs Docker, Postgres, Redis and MinIO",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Local Ollama (free) or your own AI provider key"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "opentutor",
+      "name": "OpenTutor",
+      "tagline": "Self-hosted AI tutor from your PDFs, slides and notes",
+      "description": "Turns uploaded PDF, DOCX and PPTX files into notes, flashcards, quizzes and a tutor chat.\n\nIt helps students study from their own material, with spaced-repetition review.",
+      "category": "biz",
+      "repo_url": "https://github.com/zijinz456/OpenTutor",
+      "website_url": null,
+      "logo_url": "/launches/opentutor/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/opentutor/shot-1.png",
+          "alt": "OpenTutor GitHub repository page"
+        },
+        {
+          "src": "/launches/opentutor/shot-2.png",
+          "alt": "OpenTutor releases page on GitHub"
+        },
+        {
+          "src": "/launches/opentutor/shot-3.png",
+          "alt": "OpenTutor issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Zijin Zhang",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zijinz456"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free, open source (MIT), local-first; no API keys needed",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Self-hosted only, no hosted version; answer quality depends on your local model and hardware",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free) by default; OpenAI, Anthropic or Gemini keys optional"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "taxhacker",
+      "name": "TaxHacker",
+      "tagline": "Self-hosted AI accountant for receipts and invoices",
+      "description": "Reads receipts, invoices and PDFs and pulls out merchant, amounts, tax and line items.\n\nIt helps you keep your own books on your own server.",
+      "category": "biz",
+      "repo_url": "https://github.com/vas3k/TaxHacker",
+      "website_url": "https://taxhacker.app",
+      "logo_url": "/launches/taxhacker/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/taxhacker/shot-1.png",
+          "alt": "TaxHacker GitHub repository page"
+        },
+        {
+          "src": "/launches/taxhacker/shot-2.png",
+          "alt": "TaxHacker website home page"
+        },
+        {
+          "src": "/launches/taxhacker/shot-3.png",
+          "alt": "TaxHacker issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Vasily Zubarev",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vas3k"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Self-hosted edition is free and open source (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs Postgres plus your own AI key or a local model; the EUR 10 a month Cloud Edition is separate",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own AI key or a local model; the paid Cloud Edition is separate"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "finsight",
+      "name": "Finsight",
+      "tagline": "Local AI that categorizes your bank statements",
+      "description": "Reads bank or card statements (PDF, CSV, Excel) with a local model and sorts the transactions.\n\nIt helps you spot recurring payments without sending data to the cloud.",
+      "category": "biz",
+      "repo_url": "https://github.com/aj/finsight",
+      "website_url": null,
+      "logo_url": "/launches/finsight/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/finsight/shot-1.png",
+          "alt": "Finsight GitHub repository page"
+        },
+        {
+          "src": "/launches/finsight/shot-2.png",
+          "alt": "Finsight releases page on GitHub"
+        },
+        {
+          "src": "/launches/finsight/shot-3.png",
+          "alt": "Finsight issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "AJ",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aj"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (MIT); runs 100% locally",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Accuracy depends on the local model size; a small project (24 stars)",
+      "paidDeps": {
+        "level": "none",
+        "what": "None; uses Ollama or LM Studio (free)"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "finvo",
+      "name": "Finvo",
+      "tagline": "Self-hosted AI expense tracker you talk to",
+      "description": "Logs expenses by chat or voice, with analytics and household budgets.\n\nIt helps you track spending on your own server with a local model.",
+      "category": "biz",
+      "repo_url": "https://github.com/kylesean/finvo",
+      "website_url": null,
+      "logo_url": "/launches/finvo/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/finvo/shot-1.png",
+          "alt": "Finvo GitHub repository page"
+        },
+        {
+          "src": "/launches/finvo/shot-2.png",
+          "alt": "Finvo releases page on GitHub"
+        },
+        {
+          "src": "/launches/finvo/shot-3.png",
+          "alt": "Finvo issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Ky1eSean",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kylesean"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Heavy setup (several services plus a separate speech server); no hosted plan",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Local Ollama (free) or your own DeepSeek, OpenAI or Qwen key"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "nibomo",
+      "name": "Nibomo",
+      "tagline": "AI flashcards with spaced repetition on web and mobile",
+      "description": "A flashcard app with spaced repetition and an AI chat that creates and edits cards.\n\nIt helps you study on web, iOS and Android.",
+      "category": "biz",
+      "repo_url": "https://github.com/kirill-markin/flashcards-open-source-app",
+      "website_url": "https://nibomo.com",
+      "logo_url": "/launches/nibomo/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/nibomo/shot-1.png",
+          "alt": "Nibomo GitHub repository page"
+        },
+        {
+          "src": "/launches/nibomo/shot-2.png",
+          "alt": "Nibomo website home page"
+        },
+        {
+          "src": "/launches/nibomo/shot-3.png",
+          "alt": "Nibomo issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kirill Markin",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kirill-markin"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free plan: 50 AI chat messages a month, no card needed",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud",
+      "setup": "Browser, ready to use",
+      "catch": "AI is capped at 50 messages a month on Free; Premium is $6.99 a month with a 7-day trial that needs a card",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid Premium plan; self-hosting is free but you pay your own AWS and AI costs"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "llama-swap",
+      "name": "llama-swap",
+      "tagline": "Swap local AI models on demand behind one address",
+      "description": "A proxy that loads and swaps local models for llama.cpp, vLLM and other model servers.\n\nIt helps you run several local models behind one address.",
+      "category": "biz",
+      "repo_url": "https://github.com/mostlygeek/llama-swap",
+      "website_url": "https://llama-swap.ai",
+      "logo_url": "/launches/llama-swap/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/llama-swap/shot-1.png",
+          "alt": "llama-swap GitHub repository page"
+        },
+        {
+          "src": "/launches/llama-swap/shot-2.png",
+          "alt": "llama-swap website home page"
+        },
+        {
+          "src": "/launches/llama-swap/shot-3.png",
+          "alt": "llama-swap issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Benson Wong",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mostlygeek"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Infrastructure: needs a separate local model server such as llama.cpp or vLLM",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "dyad",
+      "name": "Dyad",
+      "tagline": "Free local AI app builder for your own computer",
+      "description": "A local, open-source AI app builder for macOS and Windows.\n\nIt helps you build apps by describing them, using your own API key or local models.",
+      "category": "biz",
+      "repo_url": "https://github.com/dyad-sh/dyad",
+      "website_url": "https://dyad.sh",
+      "logo_url": "/launches/dyad/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/dyad/shot-1.png",
+          "alt": "Dyad GitHub repository page"
+        },
+        {
+          "src": "/launches/dyad/shot-2.png",
+          "alt": "Dyad website home page"
+        },
+        {
+          "src": "/launches/dyad/shot-3.png",
+          "alt": "Dyad issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Dyad",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dyad-sh"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Dyad Free: no sign-up, bring your own API key",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Best results need a paid model API key; Pro ($20 a month) and Max are separate; src/pro is fair-source",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own model API key (or local models); paid Pro and Max plans are separate"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "praisonai",
+      "name": "PraisonAI",
+      "tagline": "Multi-agent framework that can run fully offline",
+      "description": "A Python framework for building teams of AI agents, able to run offline with local models.\n\nIt helps developers build agent workflows without a paid API.",
+      "category": "biz",
+      "repo_url": "https://github.com/MervinPraison/PraisonAI",
+      "website_url": "https://praison.ai",
+      "logo_url": "/launches/praisonai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/praisonai/shot-1.png",
+          "alt": "PraisonAI GitHub repository page"
+        },
+        {
+          "src": "/launches/praisonai/shot-2.png",
+          "alt": "PraisonAI website home page"
+        },
+        {
+          "src": "/launches/praisonai/shot-3.png",
+          "alt": "PraisonAI issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Mervin Praison",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MervinPraison"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (MIT); works with Ollama, no key needed",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "A Python framework, not an app; Private AI is a separate enterprise offering",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free) or your own API keys for cloud models"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "kotaemon",
+      "name": "Kotaemon",
+      "tagline": "Open-source app to chat with your documents",
+      "description": "A RAG interface for asking questions about your documents, with local model support.\n\nIt helps you search and chat over your files on your own machine.",
+      "category": "biz",
+      "repo_url": "https://github.com/Cinnamon/kotaemon",
+      "website_url": null,
+      "logo_url": "/launches/kotaemon/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/kotaemon/shot-1.png",
+          "alt": "Kotaemon GitHub repository page"
+        },
+        {
+          "src": "/launches/kotaemon/shot-2.png",
+          "alt": "Kotaemon releases page on GitHub"
+        },
+        {
+          "src": "/launches/kotaemon/shot-3.png",
+          "alt": "Kotaemon issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Cinnamon",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Cinnamon"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free and open source (Apache-2.0), works with local models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Last repo update was July 2026; running cost depends on your hardware or chosen API",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama or llama-cpp (free), or your own API key"
+      },
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "slug": "resullme",
+      "name": "ResuLLMe",
+      "tagline": "Rewrites and enhances your resume with AI",
+      "description": "Rewrites and enhances your resume with AI.\n\nIt helps you improve your resume with a self-hosted model or your own OpenAI or Gemini key.",
+      "category": "job",
+      "repo_url": "https://github.com/IvanIsCoding/ResuLLMe",
+      "website_url": null,
+      "logo_url": "/launches/resullme/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/resullme/shot-1.png",
+          "alt": "ResuLLMe GitHub repository page"
+        },
+        {
+          "src": "/launches/resullme/shot-2.png",
+          "alt": "ResuLLMe releases page on GitHub"
+        },
+        {
+          "src": "/launches/resullme/shot-3.png",
+          "alt": "ResuLLMe issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "IvanIsCoding",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/IvanIsCoding"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free when self-hosted (MIT); public demo available",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs an OpenAI or Gemini key, or a self-hosted model such as Ollama (any OpenAI-compatible endpoint)",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Self-hosted/Ollama model (free) or your own OpenAI/Gemini key"
+      },
+      "lastChecked": "2026-12-09",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 4 from its public docs (founder approved 2026-12-09); maker not yet confirmed."
+    },
+    {
+      "slug": "interview-coach",
+      "name": "Interview Coach",
+      "tagline": "Voice interview simulator for the command line and web",
+      "description": "A voice interview simulator with command-line and web modes.\n\nIt helps you practice interviews out loud, with a local web dashboard.",
+      "category": "job",
+      "repo_url": "https://github.com/J3rry320/interview-coach",
+      "website_url": null,
+      "logo_url": "/launches/interview-coach/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/interview-coach/shot-1.png",
+          "alt": "Interview Coach GitHub repository page"
+        },
+        {
+          "src": "/launches/interview-coach/shot-2.png",
+          "alt": "Interview Coach releases page on GitHub"
+        },
+        {
+          "src": "/launches/interview-coach/shot-3.png",
+          "alt": "Interview Coach issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "J3rry320",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/J3rry320"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free command-line tool with a local web dashboard",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
+      "setup": "Install & self-host",
+      "catch": "Use Ollama for offline use, or a cloud AI provider",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Ollama (free) or your own Groq/OpenAI/Anthropic key"
+      },
+      "lastChecked": "2026-12-09",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 4 from its public docs (founder approved 2026-12-09); maker not yet confirmed."
+    },
+    {
+      "slug": "jobsync-service",
+      "name": "JobSync-Service",
+      "tagline": "Finds jobs from company hiring systems for your AI app",
+      "description": "Finds jobs straight from company hiring systems (Greenhouse, Lever, Ashby) for your AI assistant.\n\nIt helps your AI app search live job boards through MCP.",
+      "category": "job",
+      "repo_url": "https://github.com/mayank-glitch-cpu/JobSync-Service",
+      "website_url": null,
+      "logo_url": "/launches/jobsync-service/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/jobsync-service/shot-1.png",
+          "alt": "JobSync-Service GitHub repository page"
+        },
+        {
+          "src": "/launches/jobsync-service/shot-2.png",
+          "alt": "JobSync-Service releases page on GitHub"
+        },
+        {
+          "src": "/launches/jobsync-service/shot-3.png",
+          "alt": "JobSync-Service issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "mayank-glitch-cpu",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mayank-glitch-cpu"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free code (MIT); you deploy it yourself",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs an AI app that supports MCP (Claude Desktop, Claude Code, Cursor); that app's plan limits apply",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An MCP AI app; Airtable optional (local markdown file works)"
+      },
+      "lastChecked": "2026-12-09",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 4 from its public docs (founder approved 2026-12-09); maker not yet confirmed."
+    },
+    {
+      "slug": "pentestgpt",
+      "name": "PentestGPT",
+      "tagline": "AI penetration testing assistant from published research",
+      "description": "An AI penetration testing assistant from published security research.\n\nIt helps testers plan and run authorized tests, locally or in Docker.",
+      "category": "sec",
+      "repo_url": "https://github.com/GreyDGL/PentestGPT",
+      "website_url": null,
+      "logo_url": "/launches/pentestgpt/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/pentestgpt/shot-1.png",
+          "alt": "PentestGPT GitHub repository page"
+        },
+        {
+          "src": "/launches/pentestgpt/shot-2.png",
+          "alt": "PentestGPT releases page on GitHub"
+        },
+        {
+          "src": "/launches/pentestgpt/shot-3.png",
+          "alt": "PentestGPT issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "GreyDGL",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/GreyDGL"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 4,
+      "launch_date": "2026-12-14",
+      "freeTier": "Free (MIT); run locally or in Docker",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (anonymous usage stats are sent unless you opt out)",
+      "setup": "Install & self-host",
+      "catch": "Main mode needs a Claude Code/Codex login; Ollama only in legacy mode",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A Claude Code or Codex CLI login for main mode; free option: legacy mode with local Ollama"
+      },
+      "lastChecked": "2026-12-09",
+      "duplicateNote": "On the Launch List already; featured in Launch Week 4 from its public docs (founder approved 2026-12-09); maker not yet confirmed."
     }
   ]
 }
