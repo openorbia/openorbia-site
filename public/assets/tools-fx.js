@@ -23,8 +23,10 @@ if (input && grid) {
     if (!exact) hit = cards.map((_, i) => words.some(w => text[i].includes(w)));
     let shown = 0;
     cards.forEach((c, i) => { c.hidden = !hit[i]; if (hit[i]) shown++; });
-    live.replaceChildren('Scanning ', Object.assign(document.createElement('b'), { textContent: String(total) }), ' tools: ',
-      Object.assign(document.createElement('b'), { textContent: String(shown) }), exact ? (shown === 1 ? ' match' : ' matches') : ' closest', shown ? '' : '. Press Search, or ask for a free setup.');
+    const b = n => Object.assign(document.createElement('b'), { textContent: String(n) });
+    if (!shown) live.replaceChildren('No tool matches. Press Search, or ask for a free setup.');
+    else if (!exact) live.replaceChildren('No tool has every word. Showing the ', b(shown), shown === 1 ? ' closest match.' : ' closest matches.');
+    else live.replaceChildren('Scanning ', b(total), ' tools: ', b(shown), shown === 1 ? ' match' : ' matches');
   };
   let timer;
   input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(show, 120); });
