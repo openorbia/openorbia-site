@@ -409,3 +409,16 @@ test('a tied launch page says so: "Tied #2 of 3", and "Finished tied #2" after t
   assert.ok((await at('mid-tool', AFTER)).includes('Tied #2 of 3 in Launch Week 1'));
   assert.ok((await at('alpha-tool', launchClosesAt('2026-11-23') + 1000)).includes('Finished tied #2 of 3 in Launch Week 1'));
 });
+
+test('lists load the small logo copy, and every non-SVG launch logo has one', async () => {
+  const { readFileSync, existsSync } = await import('node:fs');
+  const { thumbUrl } = await import('../lib/pages.js');
+  assert.equal(thumbUrl('/launches/x-y/logo.png'), '/launches/x-y/logo-thumb.webp');
+  assert.equal(thumbUrl('/launches/x-y/logo.svg'), '/launches/x-y/logo.svg');
+  assert.equal(thumbUrl('https://e.example/logo.png'), 'https://e.example/logo.png');
+  const { launches } = JSON.parse(readFileSync(new URL('../data/launches.json', import.meta.url), 'utf8'));
+  for (const l of launches) {
+    const t = thumbUrl(l.logo_url);
+    if (t !== l.logo_url) assert.ok(existsSync(new URL(`../public${t}`, import.meta.url)), `${l.slug}: run python scripts/make-logo-thumbs.py`);
+  }
+});
