@@ -221,3 +221,14 @@ test('Claim listing is an email to launch@ naming the tool and where it lives: G
   assert.ok(web && decodeURIComponent(claimHref(web)).includes(`(${web.website || web.repo.slice(4)})`), 'a web: tool names its website, never a GitHub address');
   assert.ok(!decodeURIComponent(claimHref(web)).includes('github.com'));
 });
+
+test('a sentence searches by its meaningful words, not word for word', async () => {
+  const { matchesRow, parseFilters } = await import('../public/assets/launch-filters.js');
+  const { ROWS } = await import('../public/assets/tools.js');
+  const hits = q => ROWS.filter(r => matchesRow(r, parseFilters(`?q=${encodeURIComponent(q)}`)));
+  assert.ok(hits('find a free ai tool for my job').length > 0, 'the sentence from the report finds tools');
+  assert.deepEqual(hits('find a free ai tool for my job').map(r => r[0]), hits('job').map(r => r[0]), 'filler and shared words are skipped');
+  assert.equal(hits('free ai tool').length, ROWS.filter(r => matchesRow(r, parseFilters(''))).length, 'only filler: nothing is filtered out');
+  assert.equal(hits('zzzqqq nothing').length, 0);
+  assert.ok(hits('ollama').length >= 1);
+});
