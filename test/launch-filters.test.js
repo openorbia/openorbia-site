@@ -232,3 +232,25 @@ test('a sentence searches by its meaningful words, not word for word', async () 
   assert.equal(hits('zzzqqq nothing').length, 0);
   assert.ok(hits('ollama').length >= 1);
 });
+
+test('plural and verb forms find each other, and a search with no full match shows the closest tools', async () => {
+  const { toolsState, toolsMatching, closestTools, renderToolsPage } = await import('../lib/tools-page.js');
+  const st = q => toolsState(`?q=${encodeURIComponent(q)}`);
+  assert.ok(toolsMatching(st('image generator')).length > 0, 'generator finds generate/generation');
+  assert.equal(toolsMatching(st('i want to summarize documents')).length, 0, 'no tool has every word');
+  const close = closestTools(st('i want to summarize documents'));
+  assert.ok(close.length > 0 && close.length <= 12);
+  assert.deepEqual(closestTools(st('zzzqq nothing')), []);
+  assert.deepEqual(closestTools(st('')), []);
+  const html = renderToolsPage('?q=i+want+to+summarize+documents');
+  assert.ok(html.includes('No tool has every word of') && html.includes('class="tp-grid"'));
+  assert.ok(!renderToolsPage('?q=ollama').includes('No tool has every word'));
+});
+
+test('the home page audience menu offers every audience the Tools page does', () => {
+  const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const menu = home.match(/<select name="for">(.*?)<\/select>/)[1];
+  return import('../public/assets/tools.js').then(({ FOR_OPTIONS }) => {
+    assert.deepEqual([...menu.matchAll(/<option value="([^"]*)"/g)].map(m => m[1]), ['', ...Object.keys(FOR_OPTIONS)]);
+  });
+});

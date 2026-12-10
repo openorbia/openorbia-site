@@ -70,9 +70,26 @@ export function matchesRow(t, state) {
   if (hay.includes(q)) return true;
   // A sentence ("find a free ai tool for my job") rarely appears word for word, so each meaningful word must appear somewhere;
   // filler words and the words every tool here shares (free, ai, tool) are skipped. Nothing meaningful left: nothing is filtered.
-  const words = q.split(/[^a-z0-9+#.]+/).filter(w => w && !FILLER.has(w));
-  return words.every(w => hay.includes(w));
+  return searchWords(q).every(w => hay.includes(w));
 }
+
+// How many of the search's meaningful words a row contains (the Tools page uses it to show the closest matches when no tool has all of them)
+export function rowWordHits(t, q) {
+  const [name, repo, desc, , , , , , facts] = t;
+  const hay = `${name} ${repo} ${desc} ${(facts && facts.task) || ''}`.toLowerCase();
+  return searchWords(String(q || '').trim().toLowerCase()).filter(w => hay.includes(w)).length;
+}
+
+// The meaningful words of a search, each cut back to its stem so "documents", "summarize" and "generator" also find "document",
+// "summarizes" and "generates" (a stem is kept at 4 letters or more)
+export function searchWords(q) {
+  return q.split(/[^a-z0-9+#.]+/).filter(w => w && !FILLER.has(w)).map(stem);
+}
+const stem = w => {
+  let x = w;
+  for (const suf of ['ers', 'ing', 'er', 'or', 'es', 'ed', 's', 'e']) if (x.length - suf.length >= 4 && x.endsWith(suf)) { x = x.slice(0, -suf.length); break; }
+  return x;
+};
 
 const FILLER = new Set(['a', 'an', 'the', 'for', 'to', 'of', 'in', 'on', 'with', 'and', 'or', 'my', 'me', 'i', 'is', 'are', 'that', 'can', 'do', 'it', 'find', 'need', 'want', 'looking', 'some', 'any', 'best', 'good', 'free', 'ai', 'tool', 'tools', 'app', 'apps', 'use', 'using', 'get', 'help']);
 
