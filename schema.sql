@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS launches (
   name         TEXT NOT NULL,
   tagline      TEXT NOT NULL,
   description  TEXT NOT NULL,
-  category     TEXT NOT NULL CHECK (category IN ('biz','job','sec')),
+  category     TEXT NOT NULL CHECK (category IN ('biz','job','sec','dev')),   -- dev: a live database needs the migration in lib/migrations.js
   repo_url     TEXT,
   website_url  TEXT,
   logo_url     TEXT,

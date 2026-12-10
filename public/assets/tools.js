@@ -132,7 +132,8 @@ export function toTool(row) {
 
 export const TOOLS = ROWS.map(toTool);
 
-// More audiences, for browsing only: Launch Week still votes in the three CATEGORIES above, and each tool keeps its one category.
+// More audiences, for browsing only: each tool keeps its one category from the three above. (Launch Week has its own audiences in
+// lib/launch-data.js, where Developers is a fourth; a Launch List tool's category here never changes because of that.)
 // A tool can be in several of these, picked from what its own description and docs say it is for. An audience shows in the menus,
 // the footer and the Launch List tabs only once it has MIN_AUDIENCE tools on the list, so no audience view is near-empty.
 export const AUDIENCES = { dev: 'Developers', research: 'Researchers & writers', creators: 'Creators & marketers' };
