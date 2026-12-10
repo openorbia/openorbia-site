@@ -1,6 +1,8 @@
 /* /tools/: the lit search bar and the tilting cards (lib/tools-page.js). Everything runs in the page: nothing typed is sent anywhere, and
    the form still submits to the server as before. Typing narrows the cards on screen at once; the placeholder types example tasks while
    the box is empty and unfocused; cards tilt toward a mouse. Reduced motion turns off the typing and the tilt; touch screens get no tilt. */
+import { searchWords } from './launch-filters.js?v=621b2b7753';
+
 const input = document.getElementById('q');
 const live = document.getElementById('tp-live');
 const grid = document.querySelector('.tp-grid');
@@ -11,17 +13,22 @@ if (input && grid) {
   const cards = [...grid.querySelectorAll('.tp-card')];
   const text = cards.map(c => c.textContent.toLowerCase());
   const total = cards.length;
+  // The same words the server searches by (filler skipped, stems matched: public/assets/launch-filters.js). When no card has every
+  // word, the cards with some of them stay, the same as the server's "closest matches".
   const show = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+    const words = searchWords(input.value.trim().toLowerCase());
+    if (!words.length) { cards.forEach(c => { c.hidden = false; }); live.textContent = ''; return; }
+    let hit = cards.map((_, i) => words.every(w => text[i].includes(w)));
+    const exact = hit.some(Boolean);
+    if (!exact) hit = cards.map((_, i) => words.some(w => text[i].includes(w)));
     let shown = 0;
-    cards.forEach((c, i) => { const on = words.every(w => text[i].includes(w)); c.hidden = !on; if (on) shown++; });
-    if (!words.length) { live.textContent = ''; return; }
+    cards.forEach((c, i) => { c.hidden = !hit[i]; if (hit[i]) shown++; });
     live.replaceChildren('Scanning ', Object.assign(document.createElement('b'), { textContent: String(total) }), ' tools: ',
-      Object.assign(document.createElement('b'), { textContent: String(shown) }), shown === 1 ? ' match' : ' match', shown ? '' : '. Press Search, or ask for a free setup.');
+      Object.assign(document.createElement('b'), { textContent: String(shown) }), exact ? (shown === 1 ? ' match' : ' matches') : ' closest', shown ? '' : '. Press Search, or ask for a free setup.');
   };
   let timer;
   input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(show, 120); });
-  if (input.value) show();
+  // on load the server has already chosen the cards for this search (including the closest matches), so they are left as they are
 }
 
 // Example tasks typed into the empty search box, one after another (the placeholder only; the real field never changes)
