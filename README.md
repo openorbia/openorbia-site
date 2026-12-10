@@ -48,6 +48,15 @@ Every deployment that is not `--branch main` (for example `npx wrangler pages de
 ## Launch Week
 `data/launches.json` holds the real launches only. The three placeholders are in `data/launches.samples.json` (every entry `"sample": true`, images in `test/fixtures/launches/<slug>/`, never deployed). They load only with `--include-samples`, which `npm run seed:local` and `npm run seed:preview` add. The live database (`openorbia-db`) never gets one: `seed-launches.mjs` refuses `--include-samples` there. The lineup on `/launches/` and the homepage shows exactly the launches seeded for the week, however few, with nothing added to fill it.
 
+#### Audiences
+
+Each launch is ranked in one audience: `biz` (Small businesses), `job` (Job seekers), `sec` (Security teams) or `dev` (Developers),
+from `CATEGORIES` in `lib/launch-data.js`. The Launch List keeps its own three categories (`public/assets/tools.js`), where Developers
+is a browse audience. A live database made before `dev` existed rejects it until the migration `launches.category allows dev` has
+run. That migration rebuilds the `launches` and `votes` tables, so run it only **between weeks, when no voting is open**, and before
+deploying code or adding a `"category": "dev"` launch to `data/launches.json`. Until then, one `dev` row would stop every new launch
+from loading itself, because they are inserted in one batch.
+
 #### Launch Week checklist: from a maker's assets to a live launch
 
 One maker at a time, in this order. Don't skip a step.
