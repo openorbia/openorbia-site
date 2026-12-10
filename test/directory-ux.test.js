@@ -8,7 +8,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cardRows, cardFactsHtml, HOW_WE_CHECK } from '../public/assets/facts.js';
-import { TOOLS, CATEGORIES } from '../public/assets/tools.js';
+import { TOOLS, CATEGORIES, FOR_OPTIONS } from '../public/assets/tools.js';
 import { parseFilters, emptyFilters, SETUP_FILTERS } from '../public/assets/launch-filters.js';
 import { renderHowWeCheck } from '../lib/how-we-check.js';
 import { renderMakers } from '../lib/makers.js';
@@ -54,7 +54,7 @@ test('the homepage search goes to the Launch List with the same filters, above t
   assert.ok(s.includes('<form class="hs" action="/tools/" method="get" role="search">'));
   assert.match(s, /<input id="hs-q" name="q" type="search"[^>]*aria-label="Search free AI tools"/);
   const opts = name => { const a = s.indexOf(`<select name="${name}">`); return [...s.slice(a, s.indexOf('</select>', a)).matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)].map(m => [m[1], m[2]]); };
-  assert.deepEqual(opts('for').slice(1), Object.entries(CATEGORIES));
+  assert.deepEqual(opts('for').slice(1).map(([k, v]) => [k, v.replace(/&amp;/g, '&')]), Object.entries(FOR_OPTIONS), 'every audience the Tools page offers');
   assert.deepEqual(opts('setup').slice(1), Object.entries(SETUP_FILTERS));
   for (const c of ['name="os" value="1"', 'name="local" value="1"', 'name="free" value="1" checked']) assert.ok(s.includes(`<input type="checkbox" ${c}>`), c);
   assert.ok(s.indexOf('name="free" value="1" checked') < s.indexOf('<input type="hidden" name="free" value="0">'), 'the hidden free=0 comes after the box');
