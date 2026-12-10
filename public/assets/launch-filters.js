@@ -64,9 +64,17 @@ export function matchesRow(t, state) {
   if (state.os && badge !== 'os') return false;
   if (state.local && !local) return false;
   const q = String(state.q || '').trim().toLowerCase();
+  if (!q) return true;
   // the search looks in the name, the repo, the description and the plain-language task line ("Tailor your resume to each job...")
-  return !q || `${name} ${repo} ${desc} ${(facts && facts.task) || ''}`.toLowerCase().includes(q);
+  const hay = `${name} ${repo} ${desc} ${(facts && facts.task) || ''}`.toLowerCase();
+  if (hay.includes(q)) return true;
+  // A sentence ("find a free ai tool for my job") rarely appears word for word, so each meaningful word must appear somewhere;
+  // filler words and the words every tool here shares (free, ai, tool) are skipped. Nothing meaningful left: nothing is filtered.
+  const words = q.split(/[^a-z0-9+#.]+/).filter(w => w && !FILLER.has(w));
+  return words.every(w => hay.includes(w));
 }
+
+const FILLER = new Set(['a', 'an', 'the', 'for', 'to', 'of', 'in', 'on', 'with', 'and', 'or', 'my', 'me', 'i', 'is', 'are', 'that', 'can', 'do', 'it', 'find', 'need', 'want', 'looking', 'some', 'any', 'best', 'good', 'free', 'ai', 'tool', 'tools', 'app', 'apps', 'use', 'using', 'get', 'help']);
 
 // Order rows [name, repo, description, category, badge, license, local AI, founder, facts] for `sort`; the default order is left as it is.
 //   verified: the most recently docs-checked first (facts.lastChecked, a tool with no date last)
