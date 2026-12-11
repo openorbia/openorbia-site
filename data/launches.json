@@ -7928,6 +7928,1150 @@
         "what": "Nothing paid is needed. The OpenAI API backend is optional."
       },
       "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "bifrost",
+      "name": "Bifrost",
+      "tagline": "Open-source gateway with one API for many LLMs",
+      "description": "Bifrost is an AI gateway that gives you one OpenAI-compatible API for many model providers.\n\nIt helps you add failover, load balancing, caching and budgets in front of your models.",
+      "category": "biz",
+      "repo_url": "https://github.com/maximhq/bifrost",
+      "website_url": "https://www.getmaxim.ai/bifrost",
+      "logo_url": "/launches/bifrost/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/bifrost/shot-1.png",
+          "alt": "Bifrost GitHub repository page"
+        },
+        {
+          "src": "/launches/bifrost/shot-2.png",
+          "alt": "Bifrost website home page"
+        },
+        {
+          "src": "/launches/bifrost/shot-3.png",
+          "alt": "Bifrost issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Maxim AI",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/maximhq"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free to self-host with npx or Docker; supports local Ollama",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "The gateway is free, but you pay the model providers you connect (Ollama is free). Some features are listed as enterprise only.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Upstream provider API usage costs money; local Ollama models are free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "browser-use",
+      "name": "Browser Use",
+      "tagline": "Open source AI agent that drives a real browser",
+      "description": "Browser Use is a Python library that lets an AI model do tasks in a real web browser.\n\nIt helps you automate web work such as filling forms, collecting data and testing sites.",
+      "category": "biz",
+      "repo_url": "https://github.com/browser-use/browser-use",
+      "website_url": "https://browser-use.com",
+      "logo_url": "/launches/browser-use/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/browser-use/shot-1.png",
+          "alt": "Browser Use GitHub repository page"
+        },
+        {
+          "src": "/launches/browser-use/shot-2.png",
+          "alt": "Browser Use website home page"
+        },
+        {
+          "src": "/launches/browser-use/shot-3.png",
+          "alt": "Browser Use issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Browser Use",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/browser-use"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Open source library. Run a local browser with your own or a local model.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Python 3.11+ and a model: a local one (needs good hardware) or a paid API key. README quickstart favors a paid cloud service. Telemetry is on by default.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Browser Use Cloud and paid model keys are optional. A local browser with a local model is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "tagline": "Let your AI agent debug and test pages in Chrome",
+      "description": "Chrome DevTools MCP lets an AI coding assistant control and inspect a live Chrome browser.\n\nIt helps you debug pages, check network requests and console errors, and find speed problems.",
+      "category": "biz",
+      "repo_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "website_url": "https://developer.chrome.com/docs/devtools/agents",
+      "logo_url": "/launches/chrome-devtools-mcp/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/chrome-devtools-mcp/shot-1.png",
+          "alt": "Chrome DevTools MCP GitHub repository page"
+        },
+        {
+          "src": "/launches/chrome-devtools-mcp/shot-2.png",
+          "alt": "Chrome DevTools MCP website home page"
+        },
+        {
+          "src": "/launches/chrome-devtools-mcp/shot-3.png",
+          "alt": "Chrome DevTools MCP issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Chrome DevTools team (Google)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ChromeDevTools"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Fully free and open source. No paid plan.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "It is a tool for an AI assistant, so you need an MCP-capable client and a model. Google collects usage stats by default; opt out with --no-usage-statistics.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed for the tool itself. Your AI client may have its own costs."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "cline",
+      "name": "Cline",
+      "tagline": "Open source AI coding agent inside VS Code",
+      "description": "Cline is an AI coding agent that works inside your code editor and can edit files and run commands with your approval.\n\nIt helps you build and fix code, and it can use local models so you pay nothing per request.",
+      "category": "biz",
+      "repo_url": "https://github.com/cline/cline",
+      "website_url": "https://cline.bot",
+      "logo_url": "/launches/cline/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/cline/shot-1.png",
+          "alt": "Cline GitHub repository page"
+        },
+        {
+          "src": "/launches/cline/shot-2.png",
+          "alt": "Cline website home page"
+        },
+        {
+          "src": "/launches/cline/shot-3.png",
+          "alt": "Cline issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Cline Bot Inc.",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cline"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free extension. Use local models (Ollama, LM Studio) at no cost.",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs your own model: a local one (needs a good GPU) or a paid API key. Cline lists some free hosted models but we could not confirm which.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid API keys or the Cline provider for hosted models. Local models via Ollama or LM Studio are free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "context7",
+      "name": "Context7",
+      "tagline": "Up-to-date library docs for your AI coding tool",
+      "description": "Context7 gives your AI coding assistant current documentation and code examples for the libraries you use.\n\nIt helps you avoid made-up or outdated code by pulling the right docs into your prompt.",
+      "category": "biz",
+      "repo_url": "https://github.com/upstash/context7",
+      "website_url": "https://context7.com",
+      "logo_url": "/launches/context7/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/context7/shot-1.png",
+          "alt": "Context7 GitHub repository page"
+        },
+        {
+          "src": "/launches/context7/shot-2.png",
+          "alt": "Context7 website home page"
+        },
+        {
+          "src": "/launches/context7/shot-3.png",
+          "alt": "Context7 issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Upstash",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/upstash"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free plan: 1,000 API calls per month, plus 20 bonus calls a day after.",
+      "dataLocation": "Vendor cloud (you can also run the MCP server locally)",
+      "setup": "Install & self-host",
+      "catch": "Hosted use is capped at 1,000 calls a month on the free plan. A free API key is recommended for higher rate limits. You need an AI client that supports MCP.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid plans raise the monthly call limit. The free plan works without them."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "crawl4ai",
+      "name": "Crawl4AI",
+      "tagline": "Open-source web crawler that outputs clean Markdown",
+      "description": "Crawl4AI is a web crawler that turns web pages into clean Markdown and structured data for AI tools.\n\nIt helps you collect pages for RAG and agent projects by running a Python library or a Docker server on your own machine.",
+      "category": "biz",
+      "repo_url": "https://github.com/unclecode/crawl4ai",
+      "website_url": "https://crawl4ai.com",
+      "logo_url": "/launches/crawl4ai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/crawl4ai/shot-1.png",
+          "alt": "Crawl4AI GitHub repository page"
+        },
+        {
+          "src": "/launches/crawl4ai/shot-2.png",
+          "alt": "Crawl4AI website home page"
+        },
+        {
+          "src": "/launches/crawl4ai/shot-3.png",
+          "alt": "Crawl4AI issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "unclecode (Crawl4AI)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/unclecode"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free Apache-2.0 library and Docker server; cloud has 1,000 free credits a month",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "You run the browsers and cover hosting. LLM-based extraction needs a model key or a local model. The hosted cloud is pay as you go.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted Crawl4AI Cloud and paid LLM keys are optional; the self-hosted crawler is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "deepeval",
+      "name": "DeepEval",
+      "tagline": "Pytest-style testing for LLM apps",
+      "description": "DeepEval is an open-source framework for testing and scoring the output of LLM apps.\n\nIt helps you run metrics such as relevancy and faithfulness in unit tests.",
+      "category": "biz",
+      "repo_url": "https://github.com/confident-ai/deepeval",
+      "website_url": "https://deepeval.com",
+      "logo_url": "/launches/deepeval/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/deepeval/shot-1.png",
+          "alt": "DeepEval GitHub repository page"
+        },
+        {
+          "src": "/launches/deepeval/shot-2.png",
+          "alt": "DeepEval website home page"
+        },
+        {
+          "src": "/launches/deepeval/shot-3.png",
+          "alt": "DeepEval issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Confident AI",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/confident-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free Python library; metrics can use any LLM, including local ones",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Many metrics use an LLM as judge, so you need a model; hosted ones cost money. The optional Confident AI cloud needs an account.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted judge LLM APIs cost money; local models and NLP metrics are free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "diffusers",
+      "name": "Diffusers",
+      "tagline": "Run image, video and audio diffusion models in Python",
+      "description": "Diffusers is a Python library from Hugging Face for generating images, video and audio with pretrained diffusion models.\n\nIt helps you run models from the Hugging Face Hub on your own computer and build your own generation pipelines.",
+      "category": "biz",
+      "repo_url": "https://github.com/huggingface/diffusers",
+      "website_url": "https://huggingface.co/docs/diffusers",
+      "logo_url": "/launches/diffusers/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/diffusers/shot-1.png",
+          "alt": "Diffusers GitHub repository page"
+        },
+        {
+          "src": "/launches/diffusers/shot-2.png",
+          "alt": "Diffusers website home page"
+        },
+        {
+          "src": "/launches/diffusers/shot-3.png",
+          "alt": "Diffusers issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Hugging Face",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/huggingface"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free and open source (Apache-2.0); many free models on the Hub",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Python and PyTorch. A GPU is strongly advised. Each model has its own license, and some models need a free Hub account to download.",
+      "paidDeps": {
+        "level": "none",
+        "what": "The library and many open models are free. Paid hardware helps but is not required."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "goose",
+      "name": "goose",
+      "tagline": "Open source local AI agent for code and tasks",
+      "description": "goose is an open source AI agent that runs on your computer and can write code, run commands and use tools.\n\nIt helps you automate engineering tasks, and it can run local models so your data stays on your machine.",
+      "category": "biz",
+      "repo_url": "https://github.com/aaif-goose/goose",
+      "website_url": "https://goose-docs.ai/",
+      "logo_url": "/launches/goose/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/goose/shot-1.png",
+          "alt": "goose GitHub repository page"
+        },
+        {
+          "src": "/launches/goose/shot-2.png",
+          "alt": "goose website home page"
+        },
+        {
+          "src": "/launches/goose/shot-3.png",
+          "alt": "goose issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Agentic AI Foundation (aaif-goose)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/aaif-goose"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free app and CLI. Local models need no API key. Some providers have free tiers.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "You must pick a model. Local models need tool calling support and enough hardware. Free hosted tiers (Groq, Gemini) have limits set by those vendors.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid keys for stronger hosted models. Local models and free provider tiers work without them."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "gptme",
+      "name": "gptme",
+      "tagline": "Open source AI agent in your terminal",
+      "description": "gptme is an AI agent for your terminal that can run shell commands and Python, edit files and browse the web.\n\nIt helps you write code and automate tasks, and it can run fully local through Ollama.",
+      "category": "biz",
+      "repo_url": "https://github.com/gptme/gptme",
+      "website_url": "https://gptme.org/",
+      "logo_url": "/launches/gptme/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/gptme/shot-1.png",
+          "alt": "gptme GitHub repository page"
+        },
+        {
+          "src": "/launches/gptme/shot-2.png",
+          "alt": "gptme website home page"
+        },
+        {
+          "src": "/launches/gptme/shot-3.png",
+          "alt": "gptme issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "gptme (Erik Bjare and contributors)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gptme"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free and open source. Fully local with Ollama, llama.cpp and similar.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs a model: local (needs enough hardware) or a paid API key. It runs code on your machine. A free OpenRouter model is mentioned; limits unconfirmed.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid keys (Anthropic, OpenAI and others) are optional. Local models via Ollama work without them."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "kilo-code",
+      "name": "Kilo Code",
+      "tagline": "Open source AI coding agent for VS Code and JetBrains",
+      "description": "Kilo Code is an AI coding agent for VS Code, JetBrains and the command line.\n\nIt helps you plan, write and debug code with free models, your own keys or local models.",
+      "category": "biz",
+      "repo_url": "https://github.com/Kilo-Org/kilocode",
+      "website_url": "https://kilo.ai/",
+      "logo_url": "/launches/kilo-code/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/kilo-code/shot-1.png",
+          "alt": "Kilo Code GitHub repository page"
+        },
+        {
+          "src": "/launches/kilo-code/shot-2.png",
+          "alt": "Kilo Code website home page"
+        },
+        {
+          "src": "/launches/kilo-code/shot-3.png",
+          "alt": "Kilo Code issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kilo Code (Kilo-Org)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Kilo-Org"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free and open source plan. Auto Free model option and local models at $0.",
+      "dataLocation": "Runs on your computer (hosted models run on vendor servers)",
+      "setup": "Desktop app",
+      "catch": "The free models are chosen \"where available\" and may change. Strong models cost money. Account setup and card rules for the free option are not stated.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid credits or your own provider keys for stronger models. Auto Free and local models (Ollama, LM Studio) cost nothing."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "kittentts",
+      "name": "KittenTTS",
+      "tagline": "Tiny open-source text to speech that runs on CPU",
+      "description": "KittenTTS is a set of small open-source text to speech and speech recognition models.\n\nIt helps you generate speech in real time on a normal CPU, without a GPU.",
+      "category": "biz",
+      "repo_url": "https://github.com/KittenML/KittenTTS",
+      "website_url": null,
+      "logo_url": "/launches/kittentts/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/kittentts/shot-1.png",
+          "alt": "KittenTTS GitHub repository page"
+        },
+        {
+          "src": "/launches/kittentts/shot-2.png",
+          "alt": "KittenTTS releases page on GitHub"
+        },
+        {
+          "src": "/launches/kittentts/shot-3.png",
+          "alt": "KittenTTS issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "KittenML",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/KittenML"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free; small models run in real time on CPU",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Python 3.10+. The largest model needs about 6 GB RAM or an 8 GB GPU. Commercial support is paid. Model licenses are unconfirmed.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid needed"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "markitdown",
+      "name": "MarkItDown",
+      "tagline": "Convert files like PDF and Word into Markdown",
+      "description": "MarkItDown is a Python tool that converts files such as PDF, Word, PowerPoint, Excel and HTML into Markdown.\n\nIt helps you prepare documents for AI tools and text analysis with a command line tool or a few lines of code.",
+      "category": "biz",
+      "repo_url": "https://github.com/microsoft/markitdown",
+      "website_url": null,
+      "logo_url": "/launches/markitdown/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/markitdown/shot-1.png",
+          "alt": "MarkItDown GitHub repository page"
+        },
+        {
+          "src": "/launches/markitdown/shot-2.png",
+          "alt": "MarkItDown releases page on GitHub"
+        },
+        {
+          "src": "/launches/markitdown/shot-3.png",
+          "alt": "MarkItDown issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Microsoft",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/microsoft"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free and open source (MIT); offline conversion for common formats",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Python 3.10 or newer. Image descriptions, better OCR and video use optional paid cloud services (OpenAI or Azure).",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Image captions and Azure services need paid keys; core offline conversion is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "next-ai-draw-io",
+      "name": "Next AI Draw.io",
+      "tagline": "Create and edit draw.io diagrams by chatting with AI",
+      "description": "Next AI Draw.io is a web app that draws and edits draw.io diagrams from plain text instructions.\n\nIt helps you make flowcharts and cloud architecture diagrams, and the result is a normal draw.io file you can edit by hand.",
+      "category": "biz",
+      "repo_url": "https://github.com/DayuanJiang/next-ai-draw-io",
+      "website_url": "https://next-ai-drawio.jiang.jp/",
+      "logo_url": "/launches/next-ai-draw-io/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/next-ai-draw-io/shot-1.png",
+          "alt": "Next AI Draw.io GitHub repository page"
+        },
+        {
+          "src": "/launches/next-ai-draw-io/shot-2.png",
+          "alt": "Next AI Draw.io website home page"
+        },
+        {
+          "src": "/launches/next-ai-draw-io/shot-3.png",
+          "alt": "Next AI Draw.io issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Dayuan Jiang",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/DayuanJiang"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free and open source; hosted demo with a usage limit, or run it locally",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "You need an AI provider. Ollama runs free on your own machine; cloud providers need your own key. The hosted demo has a usage limit.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud model keys cost money; Ollama (local) is a free option."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "opencode",
+      "name": "OpenCode",
+      "tagline": "Open source AI coding agent for your terminal",
+      "description": "OpenCode is an AI coding agent that runs in your terminal and edits code in your projects.\n\nIt helps you write, fix and explain code with a set of free models, or with your own local models.",
+      "category": "biz",
+      "repo_url": "https://github.com/anomalyco/opencode",
+      "website_url": "https://opencode.ai",
+      "logo_url": "/launches/opencode/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/opencode/shot-1.png",
+          "alt": "OpenCode GitHub repository page"
+        },
+        {
+          "src": "/launches/opencode/shot-2.png",
+          "alt": "OpenCode website home page"
+        },
+        {
+          "src": "/launches/opencode/shot-3.png",
+          "alt": "OpenCode issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Anomaly (anomalyco)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/anomalyco"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free to use. Comes with a set of free models, no account needed.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (free hosted models run on vendor servers)",
+      "setup": "Install & self-host",
+      "catch": "Free models are hosted by the vendor and the set can change. For top models you need your own paid key. Local models need a strong computer.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid keys or plans for stronger hosted models. Free models and local models (Ollama) work without them."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "openhands",
+      "name": "OpenHands",
+      "tagline": "Open source platform for AI software agents",
+      "description": "OpenHands is an open source platform where AI agents write code, run commands and fix issues in a sandbox.\n\nIt helps you hand off software tasks and review the results from a web interface.",
+      "category": "biz",
+      "repo_url": "https://github.com/OpenHands/OpenHands",
+      "website_url": "https://openhands.dev",
+      "logo_url": "/launches/openhands/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/openhands/shot-1.png",
+          "alt": "OpenHands GitHub repository page"
+        },
+        {
+          "src": "/launches/openhands/shot-2.png",
+          "alt": "OpenHands releases page on GitHub"
+        },
+        {
+          "src": "/launches/openhands/shot-3.png",
+          "alt": "OpenHands issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "OpenHands (All Hands AI)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/OpenHands"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free to self-host. Connect a local model server such as Ollama or vLLM.",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Local models need heavy hardware: the docs suggest a 24GB GPU or a 64GB Apple Silicon Mac. Otherwise you need a paid API key. Cloud pricing was not confirmed.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid model keys and OpenHands Cloud are optional. Self-hosting with a local model is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "openlit",
+      "name": "OpenLIT",
+      "tagline": "Self-hosted AI observability built on OpenTelemetry",
+      "description": "OpenLIT is a platform that traces, evaluates and monitors LLM apps and AI agents using OpenTelemetry.\n\nIt helps you see cost, latency, prompts and GPU use for your AI apps, with a Python SDK and a Docker Compose setup.",
+      "category": "biz",
+      "repo_url": "https://github.com/openlit/openlit",
+      "website_url": "https://openlit.io",
+      "logo_url": "/launches/openlit/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/openlit/shot-1.png",
+          "alt": "OpenLIT GitHub repository page"
+        },
+        {
+          "src": "/launches/openlit/shot-2.png",
+          "alt": "OpenLIT website home page"
+        },
+        {
+          "src": "/launches/openlit/shot-3.png",
+          "alt": "OpenLIT issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "OpenLIT",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/openlit"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Self-hosting is free (Apache-2.0), no license key or per-trace fee",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You host it with Docker or Kubernetes. Custom roles, audit logs and alerts are in the paid Enterprise edition.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "OpenLIT Enterprise is paid; the self-hosted core is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "opik",
+      "name": "Opik",
+      "tagline": "Trace, test and monitor your LLM apps",
+      "description": "Opik is an open-source platform for tracing, evaluating and monitoring LLM apps and agents.\n\nIt helps you debug your prompts and agents and track quality over time.",
+      "category": "biz",
+      "repo_url": "https://github.com/comet-ml/opik",
+      "website_url": "https://www.comet.com/docs/opik/",
+      "logo_url": "/launches/opik/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/opik/shot-1.png",
+          "alt": "Opik GitHub repository page"
+        },
+        {
+          "src": "/launches/opik/shot-2.png",
+          "alt": "Opik website home page"
+        },
+        {
+          "src": "/launches/opik/shot-3.png",
+          "alt": "Opik issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Comet",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/comet-ml"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free to self-host; free cloud plan: 25k spans a month, 60-day retention",
+      "dataLocation": "Your server (or Comet cloud if you use the hosted plan)",
+      "setup": "Install & self-host",
+      "catch": "Self-hosting needs Docker or Kubernetes. The free cloud plan has limits and email support is paid only.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid Comet cloud plans exist; self-hosting is free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "pdfmathtranslate",
+      "name": "PDFMathTranslate",
+      "tagline": "Translate scientific PDFs and keep the layout",
+      "description": "PDFMathTranslate translates PDF papers while keeping formulas, figures and layout.\n\nIt helps you read papers in another language and get a translated or bilingual PDF.",
+      "category": "biz",
+      "repo_url": "https://github.com/PDFMathTranslate/PDFMathTranslate",
+      "website_url": "https://pdf2zh.com",
+      "logo_url": "/launches/pdfmathtranslate/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/pdfmathtranslate/shot-1.png",
+          "alt": "PDFMathTranslate GitHub repository page"
+        },
+        {
+          "src": "/launches/pdfmathtranslate/shot-2.png",
+          "alt": "PDFMathTranslate website home page"
+        },
+        {
+          "src": "/launches/pdfmathtranslate/shot-3.png",
+          "alt": "PDFMathTranslate issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "PDFMathTranslate",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/PDFMathTranslate"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free; default Google translator, free public site, local install",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "The default translator sends text to Google. Other backends (OpenAI, DeepL) need keys. Public site limits are unconfirmed.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Some translation backends need paid API keys; Google default and Ollama do not"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "pydantic-ai",
+      "name": "Pydantic AI",
+      "tagline": "Python framework for building AI agents",
+      "description": "Pydantic AI is a Python framework for building AI agents with typed, checked outputs.\n\nIt helps developers connect to almost any model, including local ones, and test their agents.",
+      "category": "biz",
+      "repo_url": "https://github.com/pydantic/pydantic-ai",
+      "website_url": "https://pydantic.dev/pydantic-ai",
+      "logo_url": "/launches/pydantic-ai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/pydantic-ai/shot-1.png",
+          "alt": "Pydantic AI GitHub repository page"
+        },
+        {
+          "src": "/launches/pydantic-ai/shot-2.png",
+          "alt": "Pydantic AI website home page"
+        },
+        {
+          "src": "/launches/pydantic-ai/shot-3.png",
+          "alt": "Pydantic AI issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Pydantic",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pydantic"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free open source library. Works with local models such as Ollama.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "For developers who write Python. You need a model: local (Ollama, needs hardware) or a paid API key. Logfire monitoring is a separate service.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid model keys and Pydantic Logfire are optional. Local models work without them."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "pyvideotrans",
+      "name": "pyVideoTrans",
+      "tagline": "Translate and dub videos into other languages",
+      "description": "pyVideoTrans translates a video by transcribing speech, translating subtitles and adding a dubbed voice.\n\nIt helps you make subtitled or dubbed versions of a video in another language.",
+      "category": "biz",
+      "repo_url": "https://github.com/jianchang512/pyvideotrans",
+      "website_url": "https://pyvideotrans.com",
+      "logo_url": "/launches/pyvideotrans/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/pyvideotrans/shot-1.png",
+          "alt": "pyVideoTrans GitHub repository page"
+        },
+        {
+          "src": "/launches/pyvideotrans/shot-2.png",
+          "alt": "pyVideoTrans website home page"
+        },
+        {
+          "src": "/launches/pyvideotrans/shot-3.png",
+          "alt": "pyVideoTrans issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "jianchang512",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jianchang512"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free; local Faster-Whisper, free Edge-TTS, local translation models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Many backends (LLM translation, premium TTS) need paid API keys. GPU speed-up is NVIDIA only. Local models carry their own licenses.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid translation and voice APIs are optional; local and free backends work"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "qdrant",
+      "name": "Qdrant",
+      "tagline": "Open-source vector database for AI search",
+      "description": "Qdrant is a vector database and search engine for storing and searching embeddings.\n\nIt helps you build semantic search, recommendations and RAG apps.",
+      "category": "biz",
+      "repo_url": "https://github.com/qdrant/qdrant",
+      "website_url": "https://qdrant.tech",
+      "logo_url": "/launches/qdrant/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/qdrant/shot-1.png",
+          "alt": "Qdrant GitHub repository page"
+        },
+        {
+          "src": "/launches/qdrant/shot-2.png",
+          "alt": "Qdrant website home page"
+        },
+        {
+          "src": "/launches/qdrant/shot-3.png",
+          "alt": "Qdrant issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Qdrant",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/qdrant"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free to self-host; free cloud tier: 1 GB RAM, 4 GB disk",
+      "dataLocation": "Your server (or Qdrant Cloud if you use the free tier)",
+      "setup": "Install & self-host",
+      "catch": "Docker default is open without authentication; secure it first. The free cloud tier is one small node with no high availability.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid Qdrant Cloud plans exist; self-hosting is free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "sherpa-onnx",
+      "name": "sherpa-onnx",
+      "tagline": "Offline speech to text and text to speech toolkit",
+      "description": "sherpa-onnx runs speech recognition, text to speech, speaker diarization and voice activity detection locally.\n\nIt helps you add speech features to apps without an internet connection or cloud service.",
+      "category": "biz",
+      "repo_url": "https://github.com/k2-fsa/sherpa-onnx",
+      "website_url": "https://k2-fsa.github.io/sherpa/onnx/index.html",
+      "logo_url": "/launches/sherpa-onnx/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/sherpa-onnx/shot-1.png",
+          "alt": "sherpa-onnx GitHub repository page"
+        },
+        {
+          "src": "/launches/sherpa-onnx/shot-2.png",
+          "alt": "sherpa-onnx website home page"
+        },
+        {
+          "src": "/launches/sherpa-onnx/shot-3.png",
+          "alt": "sherpa-onnx issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Next-gen Kaldi (k2-fsa)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/k2-fsa"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free; runs locally with downloadable pretrained models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "A developer toolkit, not a ready app. You pick and download models yourself, and each model has its own license.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid needed"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "smolagents",
+      "name": "smolagents",
+      "tagline": "Small Python library for agents that write code",
+      "description": "smolagents is a Python library for building AI agents that write their actions as code.\n\nIt helps you build and run agents with local models or models from many providers.",
+      "category": "biz",
+      "repo_url": "https://github.com/huggingface/smolagents",
+      "website_url": "https://huggingface.co/docs/smolagents",
+      "logo_url": "/launches/smolagents/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/smolagents/shot-1.png",
+          "alt": "smolagents GitHub repository page"
+        },
+        {
+          "src": "/launches/smolagents/shot-2.png",
+          "alt": "smolagents website home page"
+        },
+        {
+          "src": "/launches/smolagents/shot-3.png",
+          "alt": "smolagents issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Hugging Face",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/huggingface"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free library; works with local models (transformers, Ollama, llama.cpp)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "You must supply a model. Local models need enough hardware; hosted model APIs may charge. The built-in code runner is not a security sandbox.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted model APIs and cloud sandboxes can cost money; local models are free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "speaches",
+      "name": "Speaches",
+      "tagline": "Self-hosted speech-to-text and text-to-speech server",
+      "description": "Speaches is a server with an OpenAI-compatible API for speech-to-text, translation and text-to-speech.\n\nIt helps you run transcription (faster-whisper) and voices (Kokoro, Piper) on your own machine and use them with tools that already speak the OpenAI API.",
+      "category": "biz",
+      "repo_url": "https://github.com/speaches-ai/speaches",
+      "website_url": "https://speaches.ai",
+      "logo_url": "/launches/speaches/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/speaches/shot-1.png",
+          "alt": "Speaches GitHub repository page"
+        },
+        {
+          "src": "/launches/speaches/shot-2.png",
+          "alt": "Speaches website home page"
+        },
+        {
+          "src": "/launches/speaches/shot-3.png",
+          "alt": "Speaches issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "speaches-ai",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/speaches-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 8,
+      "launch_date": "2027-01-11",
+      "freeTier": "Free and open source (MIT); runs on CPU or GPU",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You run it yourself with Docker. Speech models are downloaded on first use. CPU works but is slower than a GPU.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. Models run locally."
+      },
+      "lastChecked": "2026-12-11"
     }
   ]
 }
