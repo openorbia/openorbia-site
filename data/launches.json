@@ -4487,6 +4487,1151 @@
       },
       "lastChecked": "2026-12-09",
       "duplicateNote": "On the Launch List already; featured in Launch Week 4 from its public docs (founder approved 2026-12-09); maker not yet confirmed."
+    },
+    {
+      "slug": "paperless-ai",
+      "name": "Paperless-AI",
+      "tagline": "AI that titles, tags and files your scanned documents",
+      "description": "Paperless-AI reads your scans and documents, then gives them titles, tags and a place in your archive.\n\nIt helps you find any paper fast, and you can ask questions about your whole archive and get answers with sources.",
+      "category": "biz",
+      "repo_url": "https://github.com/clusterzx/paperless-ai",
+      "website_url": "https://clusterzx.github.io/paperless-ai/",
+      "logo_url": "/launches/paperless-ai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/paperless-ai/shot-1.png",
+          "alt": "Paperless-AI GitHub repository page"
+        },
+        {
+          "src": "/launches/paperless-ai/shot-2.png",
+          "alt": "Paperless-AI website home page"
+        },
+        {
+          "src": "/launches/paperless-ai/shot-3.png",
+          "alt": "Paperless-AI issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "clusterzx",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/clusterzx"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source. Self-host with Docker and a local Ollama model.",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You run it yourself with Docker. Local AI (Ollama) needs a capable computer; cloud AI providers need your own paid API key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud AI keys (OpenAI, Claude) are optional. Ollama runs fully local for free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "docling",
+      "name": "Docling",
+      "tagline": "Turn PDFs and office files into clean text for AI",
+      "description": "Docling reads PDFs, Word, PowerPoint, Excel, HTML and images and converts them to clean Markdown or JSON.\n\nIt helps you get your business documents ready for AI tools, and it can run fully on your own computer.",
+      "category": "biz",
+      "repo_url": "https://github.com/docling-project/docling",
+      "website_url": "https://docling-project.github.io/docling",
+      "logo_url": "/launches/docling/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/docling/shot-1.png",
+          "alt": "Docling GitHub repository page"
+        },
+        {
+          "src": "/launches/docling/shot-2.png",
+          "alt": "Docling website home page"
+        },
+        {
+          "src": "/launches/docling/shot-3.png",
+          "alt": "Docling issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Docling Project",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/docling-project"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source Python library and command line tool",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "It is a Python tool, not an app with a window. You need to be comfortable with the command line. Model files download on first use.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. It runs locally."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "dograh",
+      "name": "Dograh",
+      "tagline": "Build AI voice agents that answer phone calls",
+      "description": "Dograh is a platform for building voice agents with a visual workflow builder.\n\nIt helps a small business set up an AI phone assistant for calls, and you can host it yourself instead of paying per minute.",
+      "category": "biz",
+      "repo_url": "https://github.com/dograh-hq/dograh",
+      "website_url": "https://app.dograh.com",
+      "logo_url": "/launches/dograh/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/dograh/shot-1.png",
+          "alt": "Dograh GitHub repository page"
+        },
+        {
+          "src": "/launches/dograh/shot-2.png",
+          "alt": "Dograh website home page"
+        },
+        {
+          "src": "/launches/dograh/shot-3.png",
+          "alt": "Dograh issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Dograh",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/dograh-hq"
+        }
+      ],
+      "maker_story": "",
+      "license": "BSD-2-Clause",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free to self-host. Starts with one Docker command, no API keys needed.",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker. Real phone numbers need a telephony account such as Twilio, which costs money. The cloud version is usage-based.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Phone lines (Twilio and others) and your own LLM, speech keys are paid extras."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "presenton",
+      "name": "Presenton",
+      "tagline": "Make slide decks from a prompt, on your own computer",
+      "description": "Presenton creates presentations from a prompt, a document or your own PowerPoint design, and exports editable decks.\n\nIt helps you build slides fast, with your own AI model so your files stay with you.",
+      "category": "biz",
+      "repo_url": "https://github.com/presenton/presenton",
+      "website_url": "https://presenton.ai",
+      "logo_url": "/launches/presenton/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/presenton/shot-1.png",
+          "alt": "Presenton GitHub repository page"
+        },
+        {
+          "src": "/launches/presenton/shot-2.png",
+          "alt": "Presenton website home page"
+        },
+        {
+          "src": "/launches/presenton/shot-3.png",
+          "alt": "Presenton issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Presenton",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/presenton"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source. Use Ollama locally or sign in with a free ChatGPT account.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "You must connect an AI model. Cloud models need your own paid API key. Local Ollama models need a strong computer, ideally a GPU.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid API keys (OpenAI, Gemini, Claude) are optional. Ollama or a free ChatGPT login also works."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "upscayl",
+      "name": "Upscayl",
+      "tagline": "Free AI image upscaler for Windows, Mac and Linux",
+      "description": "Upscayl makes small or blurry images larger and sharper using AI.\n\nIt helps you fix product photos, logos and scans without paying for an online service or uploading your files.",
+      "category": "biz",
+      "repo_url": "https://github.com/upscayl/upscayl",
+      "website_url": "https://upscayl.org",
+      "logo_url": "/launches/upscayl/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/upscayl/shot-1.png",
+          "alt": "Upscayl GitHub repository page"
+        },
+        {
+          "src": "/launches/upscayl/shot-2.png",
+          "alt": "Upscayl website home page"
+        },
+        {
+          "src": "/launches/upscayl/shot-3.png",
+          "alt": "Upscayl issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Upscayl",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/upscayl"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source desktop app with no limits",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs a Vulkan-compatible graphics card (GPU). Many integrated graphics chips and CPUs do not work.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. Images are processed on your computer."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "opencontracts",
+      "name": "OpenContracts",
+      "tagline": "Open source document analysis with AI and citations",
+      "description": "OpenContracts lets you load contracts and other documents, annotate them, and ask AI agents questions with answers tied to the source text.\n\nIt helps teams review many documents in one place on their own server.",
+      "category": "biz",
+      "repo_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "website_url": "https://open-source-legal.github.io/OpenContracts/",
+      "logo_url": "/launches/opencontracts/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/opencontracts/shot-1.png",
+          "alt": "OpenContracts GitHub repository page"
+        },
+        {
+          "src": "/launches/opencontracts/shot-2.png",
+          "alt": "OpenContracts website home page"
+        },
+        {
+          "src": "/launches/opencontracts/shot-3.png",
+          "alt": "OpenContracts issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Open-Source-Legal",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Open-Source-Legal"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source. Self-host with Docker Compose.",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker and setup work on your own server. AI features need a model, and cloud models need your own paid API key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud LLM keys are optional. The code includes an Ollama provider for local models."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "khoj",
+      "name": "Khoj",
+      "tagline": "Your AI second brain for notes, docs and the web",
+      "description": "Khoj is a personal AI app that answers questions from your documents and the web, runs research and schedules automations.\n\nIt helps you search your own files in plain language and works with local or online models.",
+      "category": "biz",
+      "repo_url": "https://github.com/khoj-ai/khoj",
+      "website_url": "https://khoj.dev",
+      "logo_url": "/launches/khoj/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/khoj/shot-1.png",
+          "alt": "Khoj GitHub repository page"
+        },
+        {
+          "src": "/launches/khoj/shot-2.png",
+          "alt": "Khoj website home page"
+        },
+        {
+          "src": "/launches/khoj/shot-3.png",
+          "alt": "Khoj issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Khoj",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/khoj-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source to self-host. Hosted app at app.khoj.dev.",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Self-hosting needs 8 GB RAM minimum and ideally a GPU. Cloud AI models need your own paid key. Hosted plan limits are unconfirmed.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "OpenAI, Anthropic or Gemini keys are optional. Local open models via Ollama work."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "surfsense",
+      "name": "SurfSense",
+      "tagline": "Private AI research agent for your own documents",
+      "description": "SurfSense is a desktop app that researches, summarizes and edits your documents with an AI agent. The index stays on your disk.\n\nIt helps you work with confidential files without sending them to a cloud service.",
+      "category": "biz",
+      "repo_url": "https://github.com/MODSetter/SurfSense",
+      "website_url": "https://www.surfsense.com",
+      "logo_url": "/launches/surfsense/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/surfsense/shot-1.png",
+          "alt": "SurfSense GitHub repository page"
+        },
+        {
+          "src": "/launches/surfsense/shot-2.png",
+          "alt": "SurfSense releases page on GitHub"
+        },
+        {
+          "src": "/launches/surfsense/shot-3.png",
+          "alt": "SurfSense issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "MODSetter",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MODSetter"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source desktop app for Windows and Mac",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "You pick the model. A remote model sends your text to that provider and may need a paid key. Hardware needs for local models are not stated.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A remote model key is optional. Any OpenAI-compatible or local model can be used."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "rowboat",
+      "name": "Rowboat",
+      "tagline": "Desktop AI assistant that builds a memory of your work",
+      "description": "Rowboat is a desktop AI assistant with a knowledge graph of your email, notes and meetings, stored as plain Markdown on your machine.\n\nIt helps you get work done and lets you run agent teams in shared group chats.",
+      "category": "biz",
+      "repo_url": "https://github.com/rowboatlabs/rowboat",
+      "website_url": "https://www.rowboatlabs.com",
+      "logo_url": "/launches/rowboat/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/rowboat/shot-1.png",
+          "alt": "Rowboat GitHub repository page"
+        },
+        {
+          "src": "/launches/rowboat/shot-2.png",
+          "alt": "Rowboat website home page"
+        },
+        {
+          "src": "/launches/rowboat/shot-3.png",
+          "alt": "Rowboat issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Rowboat Labs",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/rowboatlabs"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source desktop app for Mac, Windows and Linux",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs a model: Ollama, LM Studio or your own paid API key. Voice, research search and some tools need separate optional keys.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted model keys, Deepgram, ElevenLabs and Exa are optional. Local models work."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "docsgpt",
+      "name": "DocsGPT",
+      "tagline": "Private AI agents and search grounded in your docs",
+      "description": "DocsGPT lets you build AI assistants that answer from your own documents, with a chat widget, agent builder and API.\n\nIt helps you give customers and staff quick answers from your handbook or help pages.",
+      "category": "biz",
+      "repo_url": "https://github.com/arc53/DocsGPT",
+      "website_url": "https://www.docsgpt.cloud/",
+      "logo_url": "/launches/docsgpt/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/docsgpt/shot-1.png",
+          "alt": "DocsGPT GitHub repository page"
+        },
+        {
+          "src": "/launches/docsgpt/shot-2.png",
+          "alt": "DocsGPT website home page"
+        },
+        {
+          "src": "/launches/docsgpt/shot-3.png",
+          "alt": "DocsGPT issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Arc53",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/arc53"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source. Self-host in one command. Free cloud trial exists.",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker. Cloud models need your own paid key; local models (Ollama) need a strong computer. Cloud app plan limits are unconfirmed.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "OpenAI, Anthropic and other keys are optional. Local models via Ollama work."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "wilson-open-accountant",
+      "name": "Wilson Open Accountant",
+      "tagline": "Private AI bookkeeper that keeps data on your computer",
+      "description": "Wilson imports your bank transactions, sorts them into spending categories, tracks budgets and builds reports.\n\nIt helps you keep your books in order, and all data stays in a local database on your computer.",
+      "category": "biz",
+      "repo_url": "https://github.com/openaccountant/wilson",
+      "website_url": "https://openaccountant.ai",
+      "logo_url": "/launches/wilson-open-accountant/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/wilson-open-accountant/shot-1.png",
+          "alt": "Wilson Open Accountant GitHub repository page"
+        },
+        {
+          "src": "/launches/wilson-open-accountant/shot-2.png",
+          "alt": "Wilson Open Accountant website home page"
+        },
+        {
+          "src": "/launches/wilson-open-accountant/shot-3.png",
+          "alt": "Wilson Open Accountant issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Open Accountant",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/openaccountant"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source. Use local Ollama models for AI categorizing.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "It is a command line tool with a web dashboard. You need Ollama running locally or a cloud AI key. Not a licensed accountant.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud AI keys (OpenAI and others) are optional. Ollama runs locally for free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "moneyprinterturbo",
+      "name": "MoneyPrinterTurbo",
+      "tagline": "Make short videos from a topic or keyword with AI",
+      "description": "MoneyPrinterTurbo writes a script, adds stock footage, voiceover, subtitles and music, and renders a short video from a topic.\n\nIt helps you produce social media clips without editing software.",
+      "category": "biz",
+      "repo_url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "website_url": null,
+      "logo_url": "/launches/moneyprinterturbo/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/moneyprinterturbo/shot-1.png",
+          "alt": "MoneyPrinterTurbo GitHub repository page"
+        },
+        {
+          "src": "/launches/moneyprinterturbo/shot-2.png",
+          "alt": "MoneyPrinterTurbo releases page on GitHub"
+        },
+        {
+          "src": "/launches/moneyprinterturbo/shot-3.png",
+          "alt": "MoneyPrinterTurbo issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "harry0703",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/harry0703"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source. Free Edge TTS voices, free Pexels footage key.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Python 3.11 or Docker and an LLM for scripts (Ollama, or a free OpenRouter model, or a paid key). Stock footage needs a free Pexels key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid LLM, voice and video APIs are optional. Ollama and free providers are supported."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "sim",
+      "name": "Sim",
+      "tagline": "Open source builder for AI agent workflows",
+      "description": "Sim is a visual builder for AI agents and automated workflows, with 280+ integrations.\n\nIt helps you automate business tasks such as email, data entry and reports, and you can host it yourself.",
+      "category": "biz",
+      "repo_url": "https://github.com/simstudioai/sim",
+      "website_url": "https://www.sim.ai",
+      "logo_url": "/launches/sim/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/sim/shot-1.png",
+          "alt": "Sim GitHub repository page"
+        },
+        {
+          "src": "/launches/sim/shot-2.png",
+          "alt": "Sim website home page"
+        },
+        {
+          "src": "/launches/sim/shot-3.png",
+          "alt": "Sim issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Sim",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/simstudioai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free to self-host. Cloud Free plan: 1,000 one-time credits, no card.",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Self-hosting needs Node 20 and Docker. On the cloud Free plan you use your own model keys. Local Ollama or vLLM models work when self-hosted.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud model keys and Sim paid plans are optional. Self-hosting with Ollama is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "paddleocr",
+      "name": "PaddleOCR",
+      "tagline": "Free OCR toolkit that reads text from images and PDFs",
+      "description": "PaddleOCR reads text from images and PDFs in many languages and turns documents into structured data.\n\nIt helps you pull text out of scans, receipts and forms without paying for an OCR service.",
+      "category": "biz",
+      "repo_url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "website_url": "https://www.paddleocr.com",
+      "logo_url": "/launches/paddleocr/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/paddleocr/shot-1.png",
+          "alt": "PaddleOCR GitHub repository page"
+        },
+        {
+          "src": "/launches/paddleocr/shot-2.png",
+          "alt": "PaddleOCR releases page on GitHub"
+        },
+        {
+          "src": "/launches/paddleocr/shot-3.png",
+          "alt": "PaddleOCR issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "PaddlePaddle",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/PaddlePaddle"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Fully free and open source, no usage limits",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "It is a Python toolkit, not an app. You install it with pip. Some models are faster with a GPU, but CPU works.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. It runs locally."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "pipecat",
+      "name": "Pipecat",
+      "tagline": "Open source framework for real-time voice AI agents",
+      "description": "Pipecat is a Python framework for building voice and multimodal AI agents that talk in real time.\n\nIt helps you put together speech-to-text, an AI model and text-to-speech into one voice assistant you run yourself.",
+      "category": "biz",
+      "repo_url": "https://github.com/pipecat-ai/pipecat",
+      "website_url": "https://pipecat.ai",
+      "logo_url": "/launches/pipecat/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/pipecat/shot-1.png",
+          "alt": "Pipecat GitHub repository page"
+        },
+        {
+          "src": "/launches/pipecat/shot-2.png",
+          "alt": "Pipecat website home page"
+        },
+        {
+          "src": "/launches/pipecat/shot-3.png",
+          "alt": "Pipecat issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Pipecat (pipecat-ai)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/pipecat-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "BSD-2-Clause",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Framework is free and open source; you pay only for services you pick",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "For developers. Python 3.11+. Most speech and AI services it connects to are paid; local options like Whisper, Piper and Ollama are listed.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted speech and AI services are paid. Local models can replace them."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "fathom",
+      "name": "Fathom",
+      "tagline": "AI meeting recorder with free unlimited recordings",
+      "description": "Fathom records your video meetings, transcribes them and writes an AI summary.\n\nIt helps you stop taking notes and find what was said later through search, clips and playlists.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://fathom.ai",
+      "logo_url": "/launches/fathom/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/fathom/shot-1.png",
+          "alt": "Fathom website home page"
+        },
+        {
+          "src": "/launches/fathom/shot-2.png",
+          "alt": "Fathom pricing page showing the free plan"
+        },
+        {
+          "src": "/launches/fathom/shot-3.png",
+          "alt": "Fathom website home page in a narrow window"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Fathom",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://fathom.ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Free plan",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free plan: unlimited recordings, transcripts and instant AI summaries",
+      "dataLocation": "Vendor cloud",
+      "setup": "Browser, ready to use",
+      "catch": "Some features have limited use on the free plan. Bot-free capture is a Mac beta. Recordings are stored in the vendor cloud.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid team and business plans add features. The free plan works alone."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "feedlog",
+      "name": "FeedLog",
+      "tagline": "AI support widget, knowledge base and feedback board",
+      "description": "FeedLog adds an AI support agent, a self-improving knowledge base and a public feedback board to your site.\n\nIt helps a small team answer customer questions faster and collect feature requests in one place.",
+      "category": "biz",
+      "repo_url": "https://github.com/linkcraftstudio/feedlog",
+      "website_url": "https://feedlog.ai",
+      "logo_url": "/launches/feedlog/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/feedlog/shot-1.png",
+          "alt": "FeedLog GitHub repository page"
+        },
+        {
+          "src": "/launches/feedlog/shot-2.png",
+          "alt": "FeedLog website home page"
+        },
+        {
+          "src": "/launches/feedlog/shot-3.png",
+          "alt": "FeedLog issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "LinkCraft Studio",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/linkcraftstudio"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free Starter plan: 30 AI resolutions a month, 1 seat. Or self-host free",
+      "dataLocation": "Vendor cloud (or your server if you self-host)",
+      "setup": "Browser, ready to use",
+      "catch": "Free hosted plan is capped at 30 AI resolutions a month. Self-hosting needs PostgreSQL with pgvector and your own AI model service.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Extra AI resolutions cost $0.20 each. Self-hosting needs an AI model (Ollama works)."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "doctr",
+      "name": "docTR",
+      "tagline": "Free OCR library for reading text in documents",
+      "description": "docTR is a Python library that finds and reads text in images and PDFs using deep learning.\n\nIt helps you turn scanned documents into text you can search and process, all on your own machine.",
+      "category": "biz",
+      "repo_url": "https://github.com/mindee/doctr",
+      "website_url": "https://mindee.github.io/doctr/",
+      "logo_url": "/launches/doctr/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/doctr/shot-1.png",
+          "alt": "docTR GitHub repository page"
+        },
+        {
+          "src": "/launches/doctr/shot-2.png",
+          "alt": "docTR website home page"
+        },
+        {
+          "src": "/launches/doctr/shot-3.png",
+          "alt": "docTR issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Mindee",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mindee"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Fully free and open source, no usage limits",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "A Python library, not an app. Needs Python 3.11 or newer. A GPU speeds it up but is not required.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. It runs locally."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "marker",
+      "name": "Marker",
+      "tagline": "Convert PDFs and documents to Markdown or JSON",
+      "description": "Marker converts PDFs, images and Office files into clean Markdown, JSON or HTML, keeping tables and equations.\n\nIt helps you prepare documents for search, notes or AI tools without sending files to a cloud service.",
+      "category": "biz",
+      "repo_url": "https://github.com/datalab-to/marker",
+      "website_url": "https://www.datalab.to",
+      "logo_url": "/launches/marker/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/marker/shot-1.png",
+          "alt": "Marker GitHub repository page"
+        },
+        {
+          "src": "/launches/marker/shot-2.png",
+          "alt": "Marker website home page"
+        },
+        {
+          "src": "/launches/marker/shot-3.png",
+          "alt": "Marker issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Datalab",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/datalab-to"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Code is free. Model weights free for personal use and small companies",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Model weights have a license cap: free for research, personal use and startups under $5M funding or revenue. Larger firms need a paid license.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted Datalab API and the optional LLM mode are paid. Local use is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "unstructured",
+      "name": "Unstructured",
+      "tagline": "Open source tools to prepare documents for AI",
+      "description": "Unstructured is a Python library that reads PDFs, Word files, HTML, images and more, and splits them into clean text elements.\n\nIt helps you get messy business documents ready for search, analysis or AI tools.",
+      "category": "biz",
+      "repo_url": "https://github.com/Unstructured-IO/unstructured",
+      "website_url": "https://www.unstructured.io/",
+      "logo_url": "/launches/unstructured/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/unstructured/shot-1.png",
+          "alt": "Unstructured GitHub repository page"
+        },
+        {
+          "src": "/launches/unstructured/shot-2.png",
+          "alt": "Unstructured website home page"
+        },
+        {
+          "src": "/launches/unstructured/shot-3.png",
+          "alt": "Unstructured issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Unstructured",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Unstructured-IO"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Open source library is free with no limits",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Higher-quality models are only in the paid Transform API. The free library needs extra tools for PDFs and images, and sends anonymous usage pings.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid Transform API gives better output. The free library works alone."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "postmill",
+      "name": "Postmill",
+      "tagline": "Self-hosted social media scheduler with AI tools",
+      "description": "Postmill is a social media scheduler with a publishing calendar, a design editor, analytics and a reply inbox for 45+ channels.\n\nIt helps you plan and post across your business accounts on a server you control, instead of paying for a monthly scheduling plan.",
+      "category": "biz",
+      "repo_url": "https://github.com/postmill-ai/postmill-app",
+      "website_url": "https://postmill.ai",
+      "logo_url": "/launches/postmill/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/postmill/shot-1.png",
+          "alt": "Postmill GitHub repository page"
+        },
+        {
+          "src": "/launches/postmill/shot-2.png",
+          "alt": "Postmill website home page"
+        },
+        {
+          "src": "/launches/postmill/shot-3.png",
+          "alt": "Postmill issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Postmill (postmill-ai)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/postmill-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Self-hosting is free and open source, with no feature gates stated",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You run it yourself (Docker, Postgres, Redis). Each social network needs its own developer app. The hosted service costs from $9 a month.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted plans are paid. AI features use your own API keys; check the provider for cost."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "agent-desk",
+      "name": "Agent Desk",
+      "tagline": "Open source AI customer support desk you host yourself",
+      "description": "Agent Desk is a customer support system with an AI agent that answers from your knowledge base, hands off to a human, and tracks tickets.\n\nIt helps a small team answer common customer questions automatically and keep every conversation in one place.",
+      "category": "biz",
+      "repo_url": "https://github.com/huabeitech/agent-desk",
+      "website_url": "https://agent-desk.huabei.pro",
+      "logo_url": "/launches/agent-desk/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/agent-desk/shot-1.png",
+          "alt": "Agent Desk GitHub repository page"
+        },
+        {
+          "src": "/launches/agent-desk/shot-2.png",
+          "alt": "Agent Desk website home page"
+        },
+        {
+          "src": "/launches/agent-desk/shot-3.png",
+          "alt": "Agent Desk issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Huabei Tech (huabeitech)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/huabeitech"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Fully free and open source to self-host",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You run it with Docker. The AI needs an OpenAI-compatible model: a local Ollama model works for free, hosted models cost money. Docs are partly Chinese.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted AI models are paid. A local model through Ollama is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "minthcm",
+      "name": "MintHCM",
+      "tagline": "Open source HR system with a built-in AI agent",
+      "description": "MintHCM is an HR platform for employee records, recruitment, leave and other people processes, with an AI agent and MCP support built in.\n\nIt helps a growing company run HR on its own server and keep employee data under its own control.",
+      "category": "biz",
+      "repo_url": "https://github.com/minthcm/minthcm",
+      "website_url": "https://minthcm.org",
+      "logo_url": "/launches/minthcm/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/minthcm/shot-1.png",
+          "alt": "MintHCM GitHub repository page"
+        },
+        {
+          "src": "/launches/minthcm/shot-2.png",
+          "alt": "MintHCM website home page"
+        },
+        {
+          "src": "/launches/minthcm/shot-3.png",
+          "alt": "MintHCM issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "MintHCM",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/minthcm"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source; the README states no gated features",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You host it: Apache, PHP 8.2, MySQL or MariaDB and ElasticSearch (a Docker image exists). The AI agent works with any model you connect.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted AI models are paid. Local models can be used; the core HR system needs nothing paid."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "rasa-open-source",
+      "name": "Rasa Open Source",
+      "tagline": "Free framework for building your own chatbots",
+      "description": "Rasa Open Source is a Python framework for building text and voice chatbots that understand messages and follow dialogue rules.\n\nIt helps you build a customer support or FAQ assistant that runs on your own server with no per-message fees.",
+      "category": "biz",
+      "repo_url": "https://github.com/RasaHQ/rasa",
+      "website_url": "https://rasa.com",
+      "logo_url": "/launches/rasa-open-source/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/rasa-open-source/shot-1.png",
+          "alt": "Rasa Open Source GitHub repository page"
+        },
+        {
+          "src": "/launches/rasa-open-source/shot-2.png",
+          "alt": "Rasa Open Source website home page"
+        },
+        {
+          "src": "/launches/rasa-open-source/shot-3.png",
+          "alt": "Rasa Open Source issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Rasa Technologies",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/RasaHQ"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Open source and free to run, with no usage limits",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "For developers. The project is in maintenance mode. Rasa moved new work to Hello Rasa and CALM, which are separate products.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. The open source version runs locally."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "zero-email",
+      "name": "Zero",
+      "tagline": "Open source AI email app you can host yourself",
+      "description": "Zero is an email app that gives you one inbox for Gmail and other providers, with AI help for writing and searching mail.\n\nIt helps you keep your email data on a server you control instead of a closed email service.",
+      "category": "biz",
+      "repo_url": "https://github.com/Mail-0/Zero",
+      "website_url": "https://0.email",
+      "logo_url": "/launches/zero-email/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/zero-email/shot-1.png",
+          "alt": "Zero GitHub repository page"
+        },
+        {
+          "src": "/launches/zero-email/shot-2.png",
+          "alt": "Zero website home page"
+        },
+        {
+          "src": "/launches/zero-email/shot-3.png",
+          "alt": "Zero issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Zero (Mail-0)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Mail-0"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source to self-host",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Developer setup: Node, pnpm, Docker and a Google Cloud OAuth app. AI features use an OpenRouter key, which is paid. Hosted pricing is unconfirmed.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "AI chat, compose and search need an OpenRouter key (paid). Plain email works without it."
+      },
+      "lastChecked": "2026-12-11"
     }
   ]
 }
