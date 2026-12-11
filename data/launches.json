@@ -5632,6 +5632,1154 @@
         "what": "AI chat, compose and search need an OpenRouter key (paid). Plain email works without it."
       },
       "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "aula",
+      "name": "Aula",
+      "tagline": "Local AI study app for exam prep",
+      "description": "Aula turns your notes, slides and past exams into lessons, flashcards with spaced repetition and timed mock exams.\n\nIt helps you study offline with a local model, or with the Claude or ChatGPT plan you already have.",
+      "category": "job",
+      "repo_url": "https://github.com/luumlabs/aula",
+      "website_url": null,
+      "logo_url": "/launches/aula/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/aula/shot-1.png",
+          "alt": "Aula GitHub repository page"
+        },
+        {
+          "src": "/launches/aula/shot-2.png",
+          "alt": "Aula releases page on GitHub"
+        },
+        {
+          "src": "/launches/aula/shot-3.png",
+          "alt": "Aula issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Luum Labs",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/luumlabs"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free, no account; free local AI model that works offline",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "The local model download is large (tens of GB for the biggest) and needs enough RAM. Windows build is not code-signed yet.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Claude or ChatGPT plans and API keys cost money; the built-in local model is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "blinko",
+      "name": "Blinko",
+      "tagline": "Self-hosted AI card notes with natural-language search",
+      "description": "Blinko is a private note tool for quickly capturing ideas as Markdown cards.\n\nIt helps you find old notes with AI-powered search while all data stays on your own server.",
+      "category": "biz",
+      "repo_url": "https://github.com/blinkospace/blinko",
+      "website_url": "https://blinko.space",
+      "logo_url": "/launches/blinko/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/blinko/shot-1.png",
+          "alt": "Blinko GitHub repository page"
+        },
+        {
+          "src": "/launches/blinko/shot-2.png",
+          "alt": "Blinko website home page"
+        },
+        {
+          "src": "/launches/blinko/shot-3.png",
+          "alt": "Blinko issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "blinkospace",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blinkospace"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source, self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You host it yourself with Docker or the install script. AI search needs a model provider you configure (unconfirmed which are free).",
+      "paidDeps": {
+        "level": "optional",
+        "what": "AI features need a model provider; paid APIs are optional and cost may apply."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "bloomtutor",
+      "name": "BloomTutor",
+      "tagline": "Open-source AI tutor with adaptive lessons",
+      "description": "BloomTutor is an AI tutor that builds Socratic, adaptive courses on any topic or from your own materials and PDFs.\n\nIt helps you learn at your own pace with a self-hosted web app or a hosted version.",
+      "category": "job",
+      "repo_url": "https://github.com/Li-Evan/BloomTutor",
+      "website_url": "https://bloomtutor.app",
+      "logo_url": "/launches/bloomtutor/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/bloomtutor/shot-1.png",
+          "alt": "BloomTutor GitHub repository page"
+        },
+        {
+          "src": "/launches/bloomtutor/shot-2.png",
+          "alt": "BloomTutor website home page"
+        },
+        {
+          "src": "/launches/bloomtutor/shot-3.png",
+          "alt": "BloomTutor issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Li-Evan",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Li-Evan"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Self-host free, or hosted with 500 free credits, no card",
+      "cardRequired": "no",
+      "dataLocation": "Your server (hosted version is vendor cloud)",
+      "setup": "Install & self-host",
+      "catch": "Self-hosting needs Python, Node and an OpenAI-compatible model (a local Ollama works). Hosted credits run out; the terminal skill needs Claude Code.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted credit plans start at $7.99 per month; a local Ollama model with the self-hosted app needs nothing paid."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "cherry-studio",
+      "name": "Cherry Studio",
+      "tagline": "Desktop AI workspace for many models and agents",
+      "description": "Cherry Studio is a desktop app where you chat with many AI models, build local knowledge bases and run agents.\n\nIt helps you use cloud or local models (Ollama, LM Studio) from one place.",
+      "category": "biz",
+      "repo_url": "https://github.com/CherryHQ/cherry-studio",
+      "website_url": "https://cherryai.com",
+      "logo_url": "/launches/cherry-studio/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/cherry-studio/shot-1.png",
+          "alt": "Cherry Studio GitHub repository page"
+        },
+        {
+          "src": "/launches/cherry-studio/shot-2.png",
+          "alt": "Cherry Studio website home page"
+        },
+        {
+          "src": "/launches/cherry-studio/shot-3.png",
+          "alt": "Cherry Studio issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "CherryHQ",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/CherryHQ"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free Community Edition; use local models or your own keys",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "You bring the models: your own API keys (billed by the provider) or local models that need a strong computer. Some features need extra downloads.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud model keys cost money; local models via Ollama or LM Studio are free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "dayflow",
+      "name": "Dayflow",
+      "tagline": "Automatic work journal and timeline for Mac",
+      "description": "Dayflow records your screen activity and turns it into a timeline of what you got done.\n\nIt helps you write standup updates and see where your day went, with recordings stored on your Mac.",
+      "category": "biz",
+      "repo_url": "https://github.com/JerryZLiu/Dayflow",
+      "website_url": "https://www.dayflow.so",
+      "logo_url": "/launches/dayflow/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/dayflow/shot-1.png",
+          "alt": "Dayflow GitHub repository page"
+        },
+        {
+          "src": "/launches/dayflow/shot-2.png",
+          "alt": "Dayflow website home page"
+        },
+        {
+          "src": "/launches/dayflow/shot-3.png",
+          "alt": "Dayflow issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Jerry Liu",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/JerryZLiu"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free plan and open-source app; local models or your own key",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "macOS 14 or later only (a Windows version is on a waitlist). Free analysis needs a local model (Ollama or LM Studio) or your own key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Pro is $20 per month and manages AI for you; the free plan uses local models or your own keys."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "freelingo",
+      "name": "FreeLingo",
+      "tagline": "Open-source AI language learning with a voice tutor",
+      "description": "FreeLingo is a language learning platform with A1 to C2 study plans, an AI tutor, voice conversations, flashcards and spaced repetition.\n\nIt helps you practice a language on your own server or on the hosted free plan.",
+      "category": "job",
+      "repo_url": "https://github.com/artcc/freelingo",
+      "website_url": "https://freelingo.app",
+      "logo_url": "/launches/freelingo/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/freelingo/shot-1.png",
+          "alt": "FreeLingo GitHub repository page"
+        },
+        {
+          "src": "/launches/freelingo/shot-2.png",
+          "alt": "FreeLingo website home page"
+        },
+        {
+          "src": "/launches/freelingo/shot-3.png",
+          "alt": "FreeLingo issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Arturo Carretero Calvo",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/artcc"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Self-host free; hosted free plan with usage limits",
+      "cardRequired": "no",
+      "dataLocation": "Your server (hosted plan is vendor cloud)",
+      "setup": "Install & self-host",
+      "catch": "Self-hosting needs Docker, Ollama or a cloud LLM key, and an NVIDIA GPU for the default local speech. Hosted free plan has quotas.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted plans cost EUR 9.95 per month; cloud LLM or speech keys cost money; Ollama and local speech are free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "jobnavigator",
+      "name": "JobNavigator",
+      "tagline": "Self-hosted job-hunt automation with AI scoring",
+      "description": "JobNavigator scrapes career pages and job boards, scores jobs against your resumes with AI, and tracks every application.\n\nIt helps you tailor resumes and cover letters, auto-fill forms and get Telegram alerts, all on your own server.",
+      "category": "job",
+      "repo_url": "https://github.com/vesaias/JobNavigator",
+      "website_url": "https://vesaias.github.io/JobNavigator-demo",
+      "logo_url": "/launches/jobnavigator/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/jobnavigator/shot-1.png",
+          "alt": "JobNavigator GitHub repository page"
+        },
+        {
+          "src": "/launches/jobnavigator/shot-2.png",
+          "alt": "JobNavigator website home page"
+        },
+        {
+          "src": "/launches/jobnavigator/shot-3.png",
+          "alt": "JobNavigator issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "vesaias",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vesaias"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source; self-host with Docker",
+      "cardRequired": "no",
+      "dataLocation": "Your server (AI provider you choose sees prompts)",
+      "setup": "Install & self-host",
+      "catch": "You run Docker Compose yourself. AI scoring needs a provider: a local model (Ollama, LM Studio) is free; API keys and some paid job-board scrapers cost money.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud AI keys and Apify job-board scrapers are paid; local models and career-page scraping are free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "noscribe",
+      "name": "noScribe",
+      "tagline": "Free offline transcription app for interviews",
+      "description": "noScribe turns interview recordings into text on your computer, using Whisper and speaker detection for up to eight speakers.\n\nIt helps researchers and journalists transcribe private audio and fix the result in a built-in editor.",
+      "category": "biz",
+      "repo_url": "https://github.com/kaixxx/noScribe",
+      "website_url": "https://noscribe.de",
+      "logo_url": "/launches/noscribe/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/noscribe/shot-1.png",
+          "alt": "noScribe GitHub repository page"
+        },
+        {
+          "src": "/launches/noscribe/shot-2.png",
+          "alt": "noScribe website home page"
+        },
+        {
+          "src": "/launches/noscribe/shot-3.png",
+          "alt": "noScribe issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kai Dröge",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kaixxx"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source; runs fully offline",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs a reasonably strong computer; transcription is slow without a GPU. Beware the unrelated noscribe.ai site, which sells a service.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. Donations are optional."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "obsidian-copilot",
+      "name": "Copilot for Obsidian",
+      "tagline": "AI agents and chat inside your Obsidian vault",
+      "description": "Copilot for Obsidian adds AI chat and agents to your notes, working with OpenCode, Claude Code, Codex or your own model.\n\nIt helps you search, write and organize notes without leaving Obsidian.",
+      "category": "biz",
+      "repo_url": "https://github.com/logancyang/obsidian-copilot",
+      "website_url": "https://www.obsidiancopilot.com",
+      "logo_url": "/launches/obsidian-copilot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/obsidian-copilot/shot-1.png",
+          "alt": "Copilot for Obsidian GitHub repository page"
+        },
+        {
+          "src": "/launches/obsidian-copilot/shot-2.png",
+          "alt": "Copilot for Obsidian website home page"
+        },
+        {
+          "src": "/launches/obsidian-copilot/shot-3.png",
+          "alt": "Copilot for Obsidian issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Brevilabs (Logan Yang)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/logancyang"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Plugin is free; use your own key, local model or agent login",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (depends on the model you pick)",
+      "setup": "Desktop app",
+      "catch": "Needs the Obsidian app. Copilot-hosted models and some features need a paid plan. Your own provider may charge for usage.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid Copilot plans add hosted models; local models and your own keys work free of Copilot fees."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "onhand",
+      "name": "Onhand",
+      "tagline": "Browser AI that highlights the answer on the page you read",
+      "description": "Onhand is a browser extension that answers questions about the web page, PDF or paper you have open. It scrolls to the right spot and highlights it.\n\nIt helps you study and research without leaving the page, and you can save sessions to replay later.",
+      "category": "job",
+      "repo_url": "https://github.com/Phineas1500/Onhand",
+      "website_url": "https://useonhand.com",
+      "logo_url": "/launches/onhand/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/onhand/shot-1.png",
+          "alt": "Onhand GitHub repository page"
+        },
+        {
+          "src": "/launches/onhand/shot-2.png",
+          "alt": "Onhand website home page"
+        },
+        {
+          "src": "/launches/onhand/shot-3.png",
+          "alt": "Onhand issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Onhand (Phineas1500)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Phineas1500"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free extension. Onhand Free needs no API key or account, with daily caps.",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (questions go to an AI provider)",
+      "setup": "Desktop app",
+      "catch": "Onhand Free has daily request caps and requires anonymous diagnostics. Your own API key or Codex sign-in is optional. It runs in Chrome, Firefox and Edge.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own provider API keys or Codex plan are optional. The Onhand Free path works alone."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "open-tutorai-ce",
+      "name": "Open TutorAI CE",
+      "tagline": "Open source AI tutor platform you host yourself",
+      "description": "Open TutorAI CE is a self-hosted learning platform with an AI tutor, local document search and voice modes.\n\nIt helps you study from your own textbooks and notes using local Ollama models or any OpenAI-compatible API.",
+      "category": "job",
+      "repo_url": "https://github.com/Open-TutorAi/open-tutor-ai-CE",
+      "website_url": "https://opentutorai.com",
+      "logo_url": "/launches/open-tutorai-ce/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/open-tutorai-ce/shot-1.png",
+          "alt": "Open TutorAI CE GitHub repository page"
+        },
+        {
+          "src": "/launches/open-tutorai-ce/shot-2.png",
+          "alt": "Open TutorAI CE website home page"
+        },
+        {
+          "src": "/launches/open-tutorai-ce/shot-3.png",
+          "alt": "Open TutorAI CE issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Open-TutorAi",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Open-TutorAi"
+        }
+      ],
+      "maker_story": "",
+      "license": "BSD-3-Clause",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free community edition; run it with free local models",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You must set up Docker or Python and Node yourself. Local models need a capable computer. An Enterprise Edition is sold separately.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud model APIs like OpenAI are paid; local Ollama models are free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "openmaic",
+      "name": "OpenMAIC",
+      "tagline": "Open multi-agent AI classroom from any topic",
+      "description": "OpenMAIC turns a topic or document into an interactive classroom with slides, quizzes, simulations and AI teachers.\n\nIt helps you learn or teach a subject with a class of AI agents you can talk to.",
+      "category": "job",
+      "repo_url": "https://github.com/THU-MAIC/OpenMAIC",
+      "website_url": "https://open.maic.chat",
+      "logo_url": "/launches/openmaic/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/openmaic/shot-1.png",
+          "alt": "OpenMAIC GitHub repository page"
+        },
+        {
+          "src": "/launches/openmaic/shot-2.png",
+          "alt": "OpenMAIC website home page"
+        },
+        {
+          "src": "/launches/openmaic/shot-3.png",
+          "alt": "OpenMAIC issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "THU-MAIC (Tsinghua University)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/THU-MAIC"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free, open source; run it yourself with a local model",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs Node.js, pnpm and PostgreSQL (or Docker). Free use needs a local model via Ollama or Lemonade, which needs a capable computer.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted models such as OpenAI cost money; Ollama and Lemonade local models need no key."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "openwhisper",
+      "name": "OpenWhisper",
+      "tagline": "Local dictation, meeting notes and transcription",
+      "description": "OpenWhisper is a desktop app for dictation, audio-file transcription and meeting notes using local speech models.\n\nIt helps you type by voice and keep transcripts on your computer, with optional AI cleanup.",
+      "category": "biz",
+      "repo_url": "https://github.com/Knuckles92/OpenWhisper",
+      "website_url": "https://openwhisper.fiorilabs.tech",
+      "logo_url": "/launches/openwhisper/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/openwhisper/shot-1.png",
+          "alt": "OpenWhisper GitHub repository page"
+        },
+        {
+          "src": "/launches/openwhisper/shot-2.png",
+          "alt": "OpenWhisper website home page"
+        },
+        {
+          "src": "/launches/openwhisper/shot-3.png",
+          "alt": "OpenWhisper issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Knuckles92",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Knuckles92"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source; local speech models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Windows, Linux (x86_64) and Apple Silicon Mac. Models download on first use. Cloud APIs and a GPU are optional.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud speech or AI APIs cost money; local models need no key."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "otter-ai",
+      "name": "Otter.ai",
+      "tagline": "AI meeting notes and transcription, free Basic plan",
+      "description": "Otter.ai records and transcribes meetings and files, then writes summaries and lets you ask questions about them.\n\nIt helps you keep notes without typing during calls.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://otter.ai",
+      "logo_url": "/launches/otter-ai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/otter-ai/shot-1.png",
+          "alt": "Otter.ai website home page"
+        },
+        {
+          "src": "/launches/otter-ai/shot-2.png",
+          "alt": "Otter.ai pricing page showing the free plan"
+        },
+        {
+          "src": "/launches/otter-ai/shot-3.png",
+          "alt": "Otter.ai pricing page, full view"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Otter.ai",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://otter.ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Free plan",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Basic: 300 min/month, 30 min per conversation, 3 file imports",
+      "dataLocation": "Vendor cloud",
+      "setup": "Browser, ready to use",
+      "catch": "Free plan has 20 AI chat questions a month, 25 saved conversations and 3 lifetime file imports. Audio goes to Otter servers.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Pro and Business plans add minutes, imports and features; Basic works free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "resume-ai",
+      "name": "resume-ai",
+      "tagline": "Local resume builder that exports ATS-ready DOCX",
+      "description": "resume-ai is a local-first workspace that tailors resumes with an LLM and Markdown, then exports DOCX or PDF.\n\nIt helps you track job applications on a Kanban board and keep your resume data on your own computer.",
+      "category": "job",
+      "repo_url": "https://github.com/resume-llm/resume-ai",
+      "website_url": null,
+      "logo_url": "/launches/resume-ai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/resume-ai/shot-1.png",
+          "alt": "resume-ai GitHub repository page"
+        },
+        {
+          "src": "/launches/resume-ai/shot-2.png",
+          "alt": "resume-ai releases page on GitHub"
+        },
+        {
+          "src": "/launches/resume-ai/shot-3.png",
+          "alt": "resume-ai issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "resume-llm",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/resume-llm"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source; works with local Ollama models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker Compose. Local models need enough RAM or a GPU. Ollama Cloud and OpenAI modes need an API key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "OpenAI-style endpoints need a key and may cost money; local Ollama is free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "rezi",
+      "name": "Rezi",
+      "tagline": "AI resume builder with a free no-card plan",
+      "description": "Rezi is a web resume builder with an AI writer, editor and ATS-friendly templates.\n\nIt helps you build and download a resume that applicant tracking systems can read.",
+      "category": "job",
+      "repo_url": null,
+      "website_url": "https://www.rezi.ai",
+      "logo_url": "/launches/rezi/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/rezi/shot-1.png",
+          "alt": "Rezi website home page"
+        },
+        {
+          "src": "/launches/rezi/shot-2.png",
+          "alt": "Rezi pricing page showing the free plan"
+        },
+        {
+          "src": "/launches/rezi/shot-3.png",
+          "alt": "Rezi website home page in a narrow window"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Rezi",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://www.rezi.ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Free plan",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free: 1 resume, 1 AI interview, 3 PDF downloads",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud",
+      "setup": "Browser, ready to use",
+      "catch": "Free plan has 1 resume, 3 PDF downloads, limited templates, partial Rezi Score and no cover letter tools. Unlimited use needs Pro.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Pro and Lifetime plans remove limits; the free plan works on its own."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "scriberr",
+      "name": "Scriberr",
+      "tagline": "Offline, self-hosted audio transcription",
+      "description": "Scriberr transcribes audio and video on your own machine with Whisper and NVIDIA Parakeet models, with word-level timing.\n\nIt helps you get accurate transcripts and chat with them without sending recordings to a cloud service.",
+      "category": "biz",
+      "repo_url": "https://github.com/rishikanthc/Scriberr",
+      "website_url": "https://scriberr.app",
+      "logo_url": "/launches/scriberr/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/scriberr/shot-1.png",
+          "alt": "Scriberr GitHub repository page"
+        },
+        {
+          "src": "/launches/scriberr/shot-2.png",
+          "alt": "Scriberr website home page"
+        },
+        {
+          "src": "/launches/scriberr/shot-3.png",
+          "alt": "Scriberr issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Rishikanth Chandrasekaran",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/rishikanthc"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source; transcription runs locally",
+      "cardRequired": "no",
+      "dataLocation": "Your server (audio is transcribed locally)",
+      "setup": "Install & self-host",
+      "catch": "Install with Docker or Homebrew. An NVIDIA GPU makes it much faster; CPU works but is slow. Chat can use local models or OpenAI.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. An OpenAI key is optional for chat."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "speakr",
+      "name": "Speakr",
+      "tagline": "Self-hosted audio transcription and AI note-taking",
+      "description": "Speakr transcribes audio recordings and turns them into summaries, titles and searchable notes.\n\nIt helps you keep meeting and interview recordings on your own server and chat with your whole library.",
+      "category": "biz",
+      "repo_url": "https://github.com/murtaza-nasir/speakr",
+      "website_url": null,
+      "logo_url": "/launches/speakr/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/speakr/shot-1.png",
+          "alt": "Speakr GitHub repository page"
+        },
+        {
+          "src": "/launches/speakr/shot-2.png",
+          "alt": "Speakr releases page on GitHub"
+        },
+        {
+          "src": "/launches/speakr/shot-3.png",
+          "alt": "Speakr issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Murtaza Nasir",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/murtaza-nasir"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free, open source app; run it on your own server",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You run Docker yourself. Best speaker labels need a GPU for WhisperX; cloud engines and some text models need API keys.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud transcription and text models cost money; a self-hosted WhisperX engine and local model do not."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "speed-of-sound",
+      "name": "Speed of Sound",
+      "tagline": "Offline voice typing for the Linux desktop",
+      "description": "Speed of Sound turns your speech into text and types it into whatever app is focused.\n\nIt helps you dictate on Linux with on-device Whisper and other models, so no audio leaves your machine.",
+      "category": "biz",
+      "repo_url": "https://github.com/zugaldia/speedofsound",
+      "website_url": "https://speedofsound.io",
+      "logo_url": "/launches/speed-of-sound/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/speed-of-sound/shot-1.png",
+          "alt": "Speed of Sound GitHub repository page"
+        },
+        {
+          "src": "/launches/speed-of-sound/shot-2.png",
+          "alt": "Speed of Sound website home page"
+        },
+        {
+          "src": "/launches/speed-of-sound/shot-3.png",
+          "alt": "Speed of Sound issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "zugaldia",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zugaldia"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Fully free and open source, offline transcription built in",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Linux only. The project is in maintenance mode, so new features are unlikely. LLM text polishing is optional.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Optional text polishing can use paid cloud LLMs; local Ollama or llama.cpp works free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "swarmvault",
+      "name": "SwarmVault",
+      "tagline": "Local knowledge graph and wiki builder for your files",
+      "description": "SwarmVault turns documents, code, notes and URLs into a markdown wiki and a local knowledge graph you can search.\n\nIt helps you build a private second brain and agent memory, offline by default.",
+      "category": "biz",
+      "repo_url": "https://github.com/swarmclawai/swarmvault",
+      "website_url": "https://www.swarmvault.ai",
+      "logo_url": "/launches/swarmvault/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/swarmvault/shot-1.png",
+          "alt": "SwarmVault GitHub repository page"
+        },
+        {
+          "src": "/launches/swarmvault/shot-2.png",
+          "alt": "SwarmVault website home page"
+        },
+        {
+          "src": "/launches/swarmvault/shot-3.png",
+          "alt": "SwarmVault issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "SwarmClaw AI",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/swarmclawai"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source; runs offline with no API keys",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "The CLI needs Node 24 or newer. The offline heuristic provider is basic; sharper results need a local model such as Ollama.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud model providers are optional; the offline provider and Ollama are free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "tldv",
+      "name": "tl;dv",
+      "tagline": "Free AI notetaker for Zoom, Google Meet and Teams",
+      "description": "tl;dv records your video meetings, transcribes them and writes AI notes.\n\nIt helps you stop taking notes and find what was said later in a searchable recording.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://tldv.io",
+      "logo_url": "/launches/tldv/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/tldv/shot-1.png",
+          "alt": "tl;dv website home page"
+        },
+        {
+          "src": "/launches/tldv/shot-2.png",
+          "alt": "tl;dv pricing page showing the free plan"
+        },
+        {
+          "src": "/launches/tldv/shot-3.png",
+          "alt": "tl;dv website home page in a narrow window"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "tl;dv",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://tldv.io"
+        }
+      ],
+      "maker_story": "",
+      "license": "Free plan",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free plan: recording and transcripts, AI notes for 10 meetings in total",
+      "dataLocation": "Vendor cloud",
+      "setup": "Browser, ready to use",
+      "catch": "Free AI notes cover 10 meetings for the life of the account. Recordings last 3 hours each, 40 a week, and are kept 3 months.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid Pro and Business plans add AI features and admin tools. Free works alone."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "transcria",
+      "name": "TranscrIA",
+      "tagline": "Self-hosted meeting transcription on your own GPU",
+      "description": "TranscrIA turns meeting recordings into speaker-labeled transcripts, summaries and Word minutes.\n\nIt helps you transcribe privately with no cloud, running on your own NVIDIA GPU.",
+      "category": "biz",
+      "repo_url": "https://github.com/Martossien/transcria",
+      "website_url": null,
+      "logo_url": "/launches/transcria/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/transcria/shot-1.png",
+          "alt": "TranscrIA GitHub repository page"
+        },
+        {
+          "src": "/launches/transcria/shot-2.png",
+          "alt": "TranscrIA releases page on GitHub"
+        },
+        {
+          "src": "/launches/transcria/shot-3.png",
+          "alt": "TranscrIA issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Martossien",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Martossien"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source; non-gated models work without a token",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs an NVIDIA GPU (compute 7.5+). README lists Linux; newer notes mention Windows 11. Best models are gated and need a free Hugging Face token.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid needed; you supply your own GPU hardware."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "whisperx",
+      "name": "WhisperX",
+      "tagline": "Fast speech-to-text with word timestamps and speakers",
+      "description": "WhisperX is a Python library that turns audio into text with word-level timestamps and speaker labels. It builds on faster-whisper.\n\nIt helps you transcribe lectures, interviews and meetings on your own computer.",
+      "category": "biz",
+      "repo_url": "https://github.com/m-bain/whisperX",
+      "website_url": null,
+      "logo_url": "/launches/whisperx/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/whisperx/shot-1.png",
+          "alt": "WhisperX GitHub repository page"
+        },
+        {
+          "src": "/launches/whisperx/shot-2.png",
+          "alt": "WhisperX releases page on GitHub"
+        },
+        {
+          "src": "/launches/whisperx/shot-3.png",
+          "alt": "WhisperX issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Max Bain",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/m-bain"
+        }
+      ],
+      "maker_story": "",
+      "license": "BSD-2-Clause",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source. Models run locally; no paid API needed.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Command line and Python only. A GPU is advised; CPU works more slowly. Speaker labels need a free Hugging Face token and accepting a model agreement.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. A free Hugging Face token is needed for speaker labels."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "whisrs",
+      "name": "whisrs",
+      "tagline": "Voice dictation and read-aloud for Linux",
+      "description": "whisrs types what you say at the cursor in any app on Linux, on Wayland or X11, and can read selected text aloud.\n\nIt helps you dictate offline with whisper.cpp or use cloud speech services.",
+      "category": "biz",
+      "repo_url": "https://github.com/y0sif/whisrs",
+      "website_url": "https://y0sif.github.io/whisrs/",
+      "logo_url": "/launches/whisrs/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/whisrs/shot-1.png",
+          "alt": "whisrs GitHub repository page"
+        },
+        {
+          "src": "/launches/whisrs/shot-2.png",
+          "alt": "whisrs website home page"
+        },
+        {
+          "src": "/launches/whisrs/shot-3.png",
+          "alt": "whisrs issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "y0sif",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/y0sif"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free and open source; offline whisper.cpp mode",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (offline mode)",
+      "setup": "Install & self-host",
+      "catch": "Linux only and run from a terminal with a daemon and hotkey, no GUI. Default backend Groq is cloud with a free tier and needs an API key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Deepgram, OpenAI and OpenRouter speech are paid; local whisper.cpp and the Groq free tier are not."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "writing-tools",
+      "name": "Writing Tools",
+      "tagline": "System-wide AI grammar and rewrite helper",
+      "description": "Writing Tools is a small desktop app that fixes, rewrites and summarizes text you select in any app.\n\nIt helps you write better using a free Gemini API key or local models through Ollama.",
+      "category": "biz",
+      "repo_url": "https://github.com/theJayTea/WritingTools",
+      "website_url": null,
+      "logo_url": "/launches/writing-tools/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/writing-tools/shot-1.png",
+          "alt": "Writing Tools GitHub repository page"
+        },
+        {
+          "src": "/launches/writing-tools/shot-2.png",
+          "alt": "Writing Tools releases page on GitHub"
+        },
+        {
+          "src": "/launches/writing-tools/shot-3.png",
+          "alt": "Writing Tools issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "theJayTea",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/theJayTea"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free open source app; use a free Gemini key or local models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud models send text to the provider)",
+      "setup": "Desktop app",
+      "catch": "Needs your own API key (free Gemini tier) or a local model. Local Llama 3.1 8B needs about 8 GB RAM or VRAM. Free key limits are set by Google.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid providers (OpenAI, Anthropic) are optional; free Gemini or local Ollama works."
+      },
+      "lastChecked": "2026-12-11"
     }
   ]
 }
