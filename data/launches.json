@@ -6780,6 +6780,1154 @@
         "what": "Paid providers (OpenAI, Anthropic) are optional; free Gemini or local Ollama works."
       },
       "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "agent-audit",
+      "name": "agent-audit",
+      "tagline": "Static security scanner for LLM agent code",
+      "description": "agent-audit scans agent code and MCP configs with 51 rules mapped to the OWASP Agentic Top 10, including prompt injection and leaked secrets.\n\nIt helps you catch risks in LangChain, CrewAI or AutoGen projects before you ship.",
+      "category": "sec",
+      "repo_url": "https://github.com/HeadyZhang/agent-audit",
+      "website_url": "https://headyzhang.github.io/agent-audit/",
+      "logo_url": "/launches/agent-audit/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/agent-audit/shot-1.png",
+          "alt": "agent-audit GitHub repository page"
+        },
+        {
+          "src": "/launches/agent-audit/shot-2.png",
+          "alt": "agent-audit website home page"
+        },
+        {
+          "src": "/launches/agent-audit/shot-3.png",
+          "alt": "agent-audit issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "HeadyZhang",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/HeadyZhang"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; pip install agent-audit",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Static analysis only, so it can miss runtime problems and give false alarms. Needs Python. Run from the command line.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid needed"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "agentic-radar",
+      "name": "Agentic Radar",
+      "tagline": "Security scanner for LLM agent workflows",
+      "description": "Agentic Radar scans the code of agent workflows built with LangGraph, CrewAI, n8n, OpenAI Agents or AutoGen and maps risks to the OWASP LLM Top 10.\n\nIt helps you see your agent workflow as a graph and find weak spots.",
+      "category": "sec",
+      "repo_url": "https://github.com/splx-ai/agentic-radar",
+      "website_url": "https://splx.ai",
+      "logo_url": "/launches/agentic-radar/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/agentic-radar/shot-1.png",
+          "alt": "Agentic Radar GitHub repository page"
+        },
+        {
+          "src": "/launches/agentic-radar/shot-2.png",
+          "alt": "Agentic Radar website home page"
+        },
+        {
+          "src": "/launches/agentic-radar/shot-3.png",
+          "alt": "Agentic Radar issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "SplxAI",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/splx-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; static scan runs fully locally",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Prompt hardening and the adversarial test command need an OpenAI or Azure OpenAI key. Test mode supports OpenAI Agents only. Needs Python.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "OpenAI or Azure OpenAI key for prompt hardening and the test command"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "ai-infra-guard",
+      "name": "AI-Infra-Guard (A.I.G)",
+      "tagline": "Red teaming platform for AI agents, MCP and AI infra",
+      "description": "A.I.G scans AI infrastructure, MCP servers, agent skills and agents for known vulnerabilities and tests models against jailbreak prompts.\n\nIt helps you find security holes in your AI stack from a local web page.",
+      "category": "sec",
+      "repo_url": "https://github.com/Tencent/AI-Infra-Guard",
+      "website_url": "https://tencent.github.io/AI-Infra-Guard/",
+      "logo_url": "/launches/ai-infra-guard/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/ai-infra-guard/shot-1.png",
+          "alt": "AI-Infra-Guard (A.I.G) GitHub repository page"
+        },
+        {
+          "src": "/launches/ai-infra-guard/shot-2.png",
+          "alt": "AI-Infra-Guard (A.I.G) website home page"
+        },
+        {
+          "src": "/launches/ai-infra-guard/shot-3.png",
+          "alt": "AI-Infra-Guard (A.I.G) issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Tencent Zhuque Lab",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Tencent"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; self-host with Docker",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Agent, skill and jailbreak scans need an LLM API key (LLM_API_KEY). Docker is needed for the web platform. Use on systems you own.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "LLM API key for agent, skill and jailbreak scans; a local model endpoint may work"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "amical",
+      "name": "Amical",
+      "tagline": "Free offline voice typing for macOS and Windows",
+      "description": "Amical is a voice typing app that turns speech into text in any app using local Whisper and Parakeet models. It works offline and needs no account.\n\nIt helps you dictate with push-to-talk or hands-free mode and keep your audio on your computer.",
+      "category": "biz",
+      "repo_url": "https://github.com/amicalhq/amical",
+      "website_url": "https://amical.ai",
+      "logo_url": "/launches/amical/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/amical/shot-1.png",
+          "alt": "Amical GitHub repository page"
+        },
+        {
+          "src": "/launches/amical/shot-2.png",
+          "alt": "Amical website home page"
+        },
+        {
+          "src": "/launches/amical/shot-3.png",
+          "alt": "Amical issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Amical",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/amicalhq"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source, local models, no account",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "macOS and Windows only, no Linux. Local speech models need macOS 15 or later. Hosted providers need your own API key.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. Hosted providers such as OpenRouter are optional."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "api-relay-audit",
+      "name": "API Relay Audit",
+      "tagline": "Audit AI API relays and LLM proxies locally",
+      "description": "API Relay Audit tests a third-party AI API relay for prompt injection, model substitution, tool-call rewriting and error leakage.\n\nIt helps you check a relay or proxy before you trust it with your traffic.",
+      "category": "sec",
+      "repo_url": "https://github.com/toby-bridges/api-relay-audit",
+      "website_url": "https://apirelayaudit.com",
+      "logo_url": "/launches/api-relay-audit/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/api-relay-audit/shot-1.png",
+          "alt": "API Relay Audit GitHub repository page"
+        },
+        {
+          "src": "/launches/api-relay-audit/shot-2.png",
+          "alt": "API Relay Audit website home page"
+        },
+        {
+          "src": "/launches/api-relay-audit/shot-3.png",
+          "alt": "API Relay Audit issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "toby-bridges",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/toby-bridges"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; single Python script, no dependencies",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs Python, curl and an API key for the relay you test. The probes use metered tokens, so a full audit costs a little. A report is not a safety guarantee.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Tokens on the relay you audit are billed by that relay; use --connectivity for a cheap check"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "betterwispr",
+      "name": "BetterWispr",
+      "tagline": "Free open-source voice dictation for Mac",
+      "description": "BetterWispr types what you say into any Mac app. Hold a shortcut, speak and release. It uses on-device Whisper, Parakeet and Apple speech models.\n\nIt helps you dictate privately, with optional text formatting through Ollama or your own API key.",
+      "category": "biz",
+      "repo_url": "https://github.com/opennookorg/betterwispr",
+      "website_url": "https://betterwispr.com",
+      "logo_url": "/launches/betterwispr/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/betterwispr/shot-1.png",
+          "alt": "BetterWispr GitHub repository page"
+        },
+        {
+          "src": "/launches/betterwispr/shot-2.png",
+          "alt": "BetterWispr website home page"
+        },
+        {
+          "src": "/launches/betterwispr/shot-3.png",
+          "alt": "BetterWispr issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "OpenNook",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/opennookorg"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source with on-device models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Mac only (macOS 14 or later, Apple Silicon recommended). Formatting with Claude Code, Codex or an API needs those paid services.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Dictate-and-format can use paid APIs or subscriptions. Local models and Ollama work for free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "decepticon",
+      "name": "Decepticon",
+      "tagline": "Autonomous AI red team agent (authorized targets only)",
+      "description": "Decepticon is an autonomous hacking agent for red team work that runs recon and exploitation steps inside a Kali sandbox.\n\nIt helps security teams test systems they own or have written permission to test. Use it on authorized targets only.",
+      "category": "sec",
+      "repo_url": "https://github.com/BitterSecurity/Decepticon",
+      "website_url": "https://decepticon.red",
+      "logo_url": "/launches/decepticon/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/decepticon/shot-1.png",
+          "alt": "Decepticon GitHub repository page"
+        },
+        {
+          "src": "/launches/decepticon/shot-2.png",
+          "alt": "Decepticon website home page"
+        },
+        {
+          "src": "/launches/decepticon/shot-3.png",
+          "alt": "Decepticon issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "BitterSecurity",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/BitterSecurity"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; self-host with Docker Compose",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Offensive tool: authorized targets only, with written permission. Needs Docker and an LLM provider (API key, or local Ollama, which is free).",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid LLM API key or subscription for best results; local Ollama models are free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "docksec",
+      "name": "DockSec",
+      "tagline": "Docker security scanner that explains findings",
+      "description": "DockSec runs Trivy, Hadolint and Docker Scout on your Dockerfile and images, then explains the findings in plain English.\n\nIt helps you fix container security issues with concrete Dockerfile changes.",
+      "category": "sec",
+      "repo_url": "https://github.com/OWASP/DockSec",
+      "website_url": "https://owasp.github.io/DockSec/",
+      "logo_url": "/launches/docksec/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/docksec/shot-1.png",
+          "alt": "DockSec GitHub repository page"
+        },
+        {
+          "src": "/launches/docksec/shot-2.png",
+          "alt": "DockSec releases page on GitHub"
+        },
+        {
+          "src": "/launches/docksec/shot-3.png",
+          "alt": "DockSec issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "OWASP",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/OWASP"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; scan-only mode needs no API key",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "AI explanations need a provider API key, or a local Ollama model. You must install Trivy, Hadolint and Docker yourself.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "OpenAI, Anthropic or Google key for AI advice; --scan-only and Ollama are free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "guardrails-ai",
+      "name": "Guardrails AI",
+      "tagline": "Add input and output checks to LLM apps",
+      "description": "Guardrails is a Python framework that runs input and output guards around LLM calls to catch risks and force structured output.\n\nIt helps you stop bad or malformed model answers before they reach your users.",
+      "category": "sec",
+      "repo_url": "https://github.com/guardrails-ai/guardrails",
+      "website_url": "https://www.guardrailsai.com/docs",
+      "logo_url": "/launches/guardrails-ai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/guardrails-ai/shot-1.png",
+          "alt": "Guardrails AI GitHub repository page"
+        },
+        {
+          "src": "/launches/guardrails-ai/shot-2.png",
+          "alt": "Guardrails AI website home page"
+        },
+        {
+          "src": "/launches/guardrails-ai/shot-3.png",
+          "alt": "Guardrails AI issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Guardrails AI",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/guardrails-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; pip install and run it yourself",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "It is a Python library, not a ready app. Hosted remote validator inference is being discontinued, so validators now run locally.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own LLM provider key if you wrap an LLM call; the guards run without one"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "lexicon",
+      "name": "Lexicon",
+      "tagline": "Offline writing assistant for grammar, rewriting and tone",
+      "description": "Lexicon is a distraction-free editor with proofreading and local AI rewriting that runs on your machine. It needs no account.\n\nIt helps you fix grammar, tighten drafts and export your work without sending text to a cloud service.",
+      "category": "sec",
+      "repo_url": "https://github.com/AashishH15/Lexicon",
+      "website_url": "https://lexicon-writer.pages.dev/",
+      "logo_url": "/launches/lexicon/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/lexicon/shot-1.png",
+          "alt": "Lexicon GitHub repository page"
+        },
+        {
+          "src": "/launches/lexicon/shot-2.png",
+          "alt": "Lexicon website home page"
+        },
+        {
+          "src": "/launches/lexicon/shot-3.png",
+          "alt": "Lexicon issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Aashish H",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AashishH15"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source, local processing by default",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Optional AI model is a 0.8 GB or 1.4 GB download. Builds are unsigned, so Windows and Mac show security warnings. macOS build is pre-release.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "lxask",
+      "name": "lxask",
+      "tagline": "Offline Linux command assistant that checks man pages",
+      "description": "lxask is a command-line assistant that runs a small model on your own machine and checks each command against the man pages. It needs no API key, cloud or account.\n\nIt helps you find the right Linux command, with an optional offline security tool catalog.",
+      "category": "sec",
+      "repo_url": "https://github.com/arxhr007/lxask",
+      "website_url": "https://arxhr007.github.io/lxask/",
+      "logo_url": "/launches/lxask/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/lxask/shot-1.png",
+          "alt": "lxask GitHub repository page"
+        },
+        {
+          "src": "/launches/lxask/shot-2.png",
+          "alt": "lxask website home page"
+        },
+        {
+          "src": "/launches/lxask/shot-3.png",
+          "alt": "lxask issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "arxhr007",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/arxhr007"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source, no cloud, key or account",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "64-bit Linux only (x86_64 or ARM64). About 1.1 GB disk and 1.3 GB memory. On a Mac you must build it from source.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "muesli",
+      "name": "Muesli",
+      "tagline": "Local meeting transcription and dictation for Mac",
+      "description": "Muesli is a native Mac app that transcribes meetings and dictation on your Mac without a meeting bot. You can turn transcripts into notes.\n\nIt helps you capture calls and speak into any text field while speech recognition stays on your device.",
+      "category": "sec",
+      "repo_url": "https://github.com/Muesli-HQ/muesli",
+      "website_url": "https://muesli.works",
+      "logo_url": "/launches/muesli/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/muesli/shot-1.png",
+          "alt": "Muesli GitHub repository page"
+        },
+        {
+          "src": "/launches/muesli/shot-2.png",
+          "alt": "Muesli website home page"
+        },
+        {
+          "src": "/launches/muesli/shot-3.png",
+          "alt": "Muesli issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Muesli",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Muesli-HQ"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source with on-device speech models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (hosted AI is optional)",
+      "setup": "Desktop app",
+      "catch": "Mac only: Apple Silicon with macOS 14.2 or later. Summaries with OpenAI or Anthropic need your own paid key, or use a local model like Ollama.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Hosted AI summaries need your own API key. On-device models and Ollama work for free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "murmure",
+      "name": "Murmure",
+      "tagline": "Fully local speech-to-text with no data collection",
+      "description": "Murmure is a desktop app that turns your speech into text using the Parakeet model on your own computer. It supports 25 European languages and works without internet.\n\nIt helps you dictate into any app and optionally clean up the text with a local language model.",
+      "category": "sec",
+      "repo_url": "https://github.com/Kieirra/murmure",
+      "website_url": "https://www.murmure.app",
+      "logo_url": "/launches/murmure/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/murmure/shot-1.png",
+          "alt": "Murmure GitHub repository page"
+        },
+        {
+          "src": "/launches/murmure/shot-2.png",
+          "alt": "Murmure website home page"
+        },
+        {
+          "src": "/launches/murmure/shot-3.png",
+          "alt": "Murmure issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kieirra",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Kieirra"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source, fully offline",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs a one-time model download. Covers European languages only. On GNOME with Wayland you set up the shortcut yourself.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. LLM post-processing can use a local model."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "newmean-pii",
+      "name": "newmean pii",
+      "tagline": "Mask personal data before it reaches an LLM",
+      "description": "newmean pii is a set of small multilingual models that find and mask personal data in text in 54 languages.\n\nIt helps you strip names and emails from text before you send it to ChatGPT, Claude or any other LLM.",
+      "category": "sec",
+      "repo_url": "https://github.com/newmean-ai/pii",
+      "website_url": "https://pii.newmean.ai",
+      "logo_url": "/launches/newmean-pii/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/newmean-pii/shot-1.png",
+          "alt": "newmean pii GitHub repository page"
+        },
+        {
+          "src": "/launches/newmean-pii/shot-2.png",
+          "alt": "newmean pii website home page"
+        },
+        {
+          "src": "/launches/newmean-pii/shot-3.png",
+          "alt": "newmean pii issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "newmean",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/newmean-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free for any use, commercial included; models 2.6 to 15.5 MB",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "It is a developer library (npm, pip, Swift, Kotlin), not an app. Models can miss some data or mask harmless text. Model files download once.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid; models and SDK are Apache-2.0"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "off-grid",
+      "name": "Off Grid",
+      "tagline": "Offline AI chat, images and voice input on phone or Mac",
+      "description": "Off Grid runs language models, vision, image generation and Whisper speech-to-text on your own device. It needs no account and no API key.\n\nIt helps you chat with AI, read documents and dictate by voice without sending data to a cloud.",
+      "category": "sec",
+      "repo_url": "https://github.com/off-grid-ai/OGAM",
+      "website_url": "https://getoffgridai.co",
+      "logo_url": "/launches/off-grid/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/off-grid/shot-1.png",
+          "alt": "Off Grid GitHub repository page"
+        },
+        {
+          "src": "/launches/off-grid/shot-2.png",
+          "alt": "Off Grid website home page"
+        },
+        {
+          "src": "/launches/off-grid/shot-3.png",
+          "alt": "Off Grid issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Off Grid AI (Ali Chherawalla)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/off-grid-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free app: local chat, vision, images and voice input",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (phone or Mac)",
+      "setup": "Desktop app",
+      "catch": "Android, iOS and Mac only. Voice replies (on-device text-to-speech) are a paid Pro feature. Models are large downloads and need enough phone RAM.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Pro adds on-device text-to-speech and sync: $119 once or $7.99 a month. Free app works without it."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "pasteguard",
+      "name": "PasteGuard",
+      "tagline": "Local privacy proxy that masks data before AI sees it",
+      "description": "PasteGuard is a local proxy and browser extension that masks names, emails, secrets and API keys before they reach an AI provider.\n\nIt helps you use cloud AI chats, APIs and coding agents without sending raw private data.",
+      "category": "sec",
+      "repo_url": "https://github.com/sgasser/pasteguard",
+      "website_url": "https://pasteguard.com",
+      "logo_url": "/launches/pasteguard/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/pasteguard/shot-1.png",
+          "alt": "PasteGuard GitHub repository page"
+        },
+        {
+          "src": "/launches/pasteguard/shot-2.png",
+          "alt": "PasteGuard website home page"
+        },
+        {
+          "src": "/launches/pasteguard/shot-3.png",
+          "alt": "PasteGuard issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Stefan Gasser",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sgasser"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; run the Docker image yourself",
+      "cardRequired": "no",
+      "dataLocation": "Your server (runs locally or in your own infrastructure)",
+      "setup": "Install & self-host",
+      "catch": "Needs Docker. You point your tools at the proxy. Route mode needs a local model such as Ollama. Detection is not perfect.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own cloud AI provider is paid if you use one; PasteGuard itself is free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "prismor",
+      "name": "Prismor",
+      "tagline": "Self-hosted runtime control for AI agent tool calls",
+      "description": "Prismor watches or blocks risky tool calls from coding agents such as Claude Code and Codex, and shows sessions in a local dashboard.\n\nIt helps you catch secret leaks, prompt injection and risky package installs before they run.",
+      "category": "sec",
+      "repo_url": "https://github.com/PrismorSec/prismor",
+      "website_url": "https://prismor.dev",
+      "logo_url": "/launches/prismor/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/prismor/shot-1.png",
+          "alt": "Prismor GitHub repository page"
+        },
+        {
+          "src": "/launches/prismor/shot-2.png",
+          "alt": "Prismor releases page on GitHub"
+        },
+        {
+          "src": "/launches/prismor/shot-3.png",
+          "alt": "Prismor issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Prismor",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/PrismorSec"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; self-hosted with a local dashboard",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "It hooks into your agents, so a wrong enforce rule can block real work. Start in observe mode. Needs Python. The README says the AI judge uses a login you have.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "The optional LLM judge uses an existing agent login; its cost depends on that plan"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "qvac",
+      "name": "QVAC",
+      "tagline": "Local AI SDK to run models on your own device",
+      "description": "QVAC is an SDK and local server for running language, speech, vision and image models on your device. It works in JavaScript and Python, and has an OpenAI-compatible server.\n\nIt helps you build private apps or serve local models to your AI tools with no cloud.",
+      "category": "sec",
+      "repo_url": "https://github.com/tetherto/qvac",
+      "website_url": "https://qvac.tether.io",
+      "logo_url": "/launches/qvac/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/qvac/shot-1.png",
+          "alt": "QVAC GitHub repository page"
+        },
+        {
+          "src": "/launches/qvac/shot-2.png",
+          "alt": "QVAC website home page"
+        },
+        {
+          "src": "/launches/qvac/shot-3.png",
+          "alt": "QVAC issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Tether (QVAC)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/tetherto"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source. Runs open models locally, no API keys.",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Developer tool: needs Node or Python and model downloads. Speed depends on your hardware. It is not a crypto product.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. Models download free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "rizzo-pii",
+      "name": "rizzo-pii",
+      "tagline": "Local, reversible anonymizer for legal documents",
+      "description": "rizzo-pii is a desktop app and small model that finds personal data in documents and swaps it for placeholders on your own computer.\n\nIt helps you share documents with an LLM, then restore the real values from the answer locally.",
+      "category": "sec",
+      "repo_url": "https://github.com/Rizzo-AI-Academy/rizzo-pii",
+      "website_url": "https://rizzo-ai-academy.github.io/rizzo-pii/",
+      "logo_url": "/launches/rizzo-pii/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/rizzo-pii/shot-1.png",
+          "alt": "rizzo-pii GitHub repository page"
+        },
+        {
+          "src": "/launches/rizzo-pii/shot-2.png",
+          "alt": "rizzo-pii website home page"
+        },
+        {
+          "src": "/launches/rizzo-pii/shot-3.png",
+          "alt": "rizzo-pii issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Rizzo AI Academy",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Rizzo-AI-Academy"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; runs offline on CPU, no API key",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Built Italian-first for Italian legal text; other languages may work less well. Check the output before you share a document.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid; the cloud LLM you send placeholder text to is your own choice"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "skillspector",
+      "name": "SkillSpector",
+      "tagline": "Scan AI agent skills for risks before you install them",
+      "description": "SkillSpector scans skills for Claude Code, Codex and MCP for prompt injection, data exfiltration and supply-chain risks.\n\nIt helps you check a third-party skill before you let your agent use it.",
+      "category": "sec",
+      "repo_url": "https://github.com/NVIDIA/SkillSpector",
+      "website_url": "https://docs.nvidia.com/skills/scanning-agent-skills",
+      "logo_url": "/launches/skillspector/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/skillspector/shot-1.png",
+          "alt": "SkillSpector GitHub repository page"
+        },
+        {
+          "src": "/launches/skillspector/shot-2.png",
+          "alt": "SkillSpector website home page"
+        },
+        {
+          "src": "/launches/skillspector/shot-3.png",
+          "alt": "SkillSpector issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "NVIDIA",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/NVIDIA"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source; static scan runs with the --no-llm flag",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "The optional AI review needs an LLM API key (DeepSeek by default). Needs Python 3.13 or Docker. The static scan alone is less deep.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "LLM API key for the optional semantic review; the --no-llm static scan is free"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "snyk-agent-scan",
+      "name": "Agent Scan",
+      "tagline": "Security scanner for AI agents, MCP servers and skills",
+      "description": "Agent Scan finds the agents, MCP servers and skills on your machine and checks them for prompt injection and other risks.\n\nIt helps you spot a risky MCP server or skill in your Claude, Cursor or VS Code setup.",
+      "category": "sec",
+      "repo_url": "https://github.com/snyk/agent-scan",
+      "website_url": "https://github.com/snyk/agent-scan",
+      "logo_url": "/launches/snyk-agent-scan/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/snyk-agent-scan/shot-1.png",
+          "alt": "Agent Scan GitHub repository page"
+        },
+        {
+          "src": "/launches/snyk-agent-scan/shot-2.png",
+          "alt": "Agent Scan website home page"
+        },
+        {
+          "src": "/launches/snyk-agent-scan/shot-3.png",
+          "alt": "Agent Scan issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Snyk",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/snyk"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free CLI with a free Snyk account token; daily scan limit",
+      "dataLocation": "Vendor cloud (component details go to the Agent Scan API)",
+      "setup": "Install & self-host",
+      "catch": "Needs a Snyk account and API token. Free tokens have a daily limit. Tool names, descriptions and skill text are sent to Snyk.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid Snyk plans raise limits; the free token works within a daily limit"
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "speakoflow",
+      "name": "SpeakoFlow",
+      "tagline": "Free offline voice dictation and AI assistant",
+      "description": "SpeakoFlow is a voice dictation app for Windows, macOS and Linux. Speech is transcribed on your computer, and an assistant can answer questions and write up meetings.\n\nIt helps you dictate into any app and use local or cloud models of your choice.",
+      "category": "biz",
+      "repo_url": "https://github.com/AbhishekBarali/SpeakoFlow",
+      "website_url": "https://www.speakoflow.com",
+      "logo_url": "/launches/speakoflow/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/speakoflow/shot-1.png",
+          "alt": "SpeakoFlow GitHub repository page"
+        },
+        {
+          "src": "/launches/speakoflow/shot-2.png",
+          "alt": "SpeakoFlow website home page"
+        },
+        {
+          "src": "/launches/speakoflow/shot-3.png",
+          "alt": "SpeakoFlow issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Abhishek Barali",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/AbhishekBarali"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source, local by default",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (cloud services are optional)",
+      "setup": "Desktop app",
+      "catch": "Local models are large downloads. Cloud speech and assistant options need your own API keys. Mac call capture needs a virtual audio device.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Cloud providers need your own paid keys. Local models and Ollama work for free."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "speech-note",
+      "name": "Speech Note",
+      "tagline": "Offline speech-to-text, text-to-speech and translation",
+      "description": "Speech Note is a Linux desktop app for note taking, reading aloud and translating. Speech recognition, voice synthesis and translation all run offline on your computer.\n\nIt helps you dictate notes and listen to text without sending anything over the network.",
+      "category": "sec",
+      "repo_url": "https://github.com/mkiol/dsnote",
+      "website_url": null,
+      "logo_url": "/launches/speech-note/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/speech-note/shot-1.png",
+          "alt": "Speech Note GitHub repository page"
+        },
+        {
+          "src": "/launches/speech-note/shot-2.png",
+          "alt": "Speech Note releases page on GitHub"
+        },
+        {
+          "src": "/launches/speech-note/shot-3.png",
+          "alt": "Speech Note issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Michal Kosciesza (mkiol)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mkiol"
+        }
+      ],
+      "maker_story": "",
+      "license": "MPL-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source, fully offline",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Linux and Sailfish OS only. Models are downloaded separately and can be large. GPU acceleration needs optional add-on packages.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. Donations are optional."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "typewhisper-mac",
+      "name": "TypeWhisper for Mac",
+      "tagline": "Private speech-to-text for macOS that runs on-device",
+      "description": "TypeWhisper turns your voice into text in any Mac app using on-device speech models. You can then run the text through reusable workflows.\n\nIt helps you dictate and transcribe audio while keeping your voice data on your Mac.",
+      "category": "sec",
+      "repo_url": "https://github.com/TypeWhisper/typewhisper-mac",
+      "website_url": null,
+      "logo_url": "/launches/typewhisper-mac/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/typewhisper-mac/shot-1.png",
+          "alt": "TypeWhisper for Mac GitHub repository page"
+        },
+        {
+          "src": "/launches/typewhisper-mac/shot-2.png",
+          "alt": "TypeWhisper for Mac releases page on GitHub"
+        },
+        {
+          "src": "/launches/typewhisper-mac/shot-3.png",
+          "alt": "TypeWhisper for Mac issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "TypeWhisper",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TypeWhisper"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source with local models (Premium extras exist)",
+      "dataLocation": "Runs on your computer (cloud engines are optional)",
+      "setup": "Desktop app",
+      "catch": "Mac only (macOS 14 or later). Premium features such as speaker detection and cloud sync need a paid license. Pricing was not confirmed from the README.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Premium features and optional cloud APIs (Groq, OpenAI, xAI) cost extra. Local dictation works without them."
+      },
+      "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "whisperlivekit",
+      "name": "WhisperLiveKit",
+      "tagline": "Real-time speech-to-text server that runs on your machine",
+      "description": "WhisperLiveKit is a self-hosted server that turns live speech into text with low delay. It can also label speakers and translate.\n\nIt helps you add private live transcription to your own apps through a local web page or an OpenAI-style API.",
+      "category": "biz",
+      "repo_url": "https://github.com/QuentinFuxa/WhisperLiveKit",
+      "website_url": null,
+      "logo_url": "/launches/whisperlivekit/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/whisperlivekit/shot-1.png",
+          "alt": "WhisperLiveKit GitHub repository page"
+        },
+        {
+          "src": "/launches/whisperlivekit/shot-2.png",
+          "alt": "WhisperLiveKit releases page on GitHub"
+        },
+        {
+          "src": "/launches/whisperlivekit/shot-3.png",
+          "alt": "WhisperLiveKit issues page on GitHub"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Quentin Fuxa",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/QuentinFuxa"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free and open source. Models run locally with no API key.",
+      "cardRequired": "no",
+      "dataLocation": "Your server (runs on your own computer)",
+      "setup": "Install & self-host",
+      "catch": "Needs Python and model downloads. A GPU is strongly recommended; CPU works but is slower. Some model weights have their own licenses.",
+      "paidDeps": {
+        "level": "none",
+        "what": "Nothing paid is needed. The OpenAI API backend is optional."
+      },
+      "lastChecked": "2026-12-11"
     }
   ]
 }
