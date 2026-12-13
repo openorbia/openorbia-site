@@ -1593,6 +1593,101 @@ A Go tool inspired by garak that jailbreak-tests LLMs, including local Ollama mo
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/praetorian-inc/augustus#can-i-test-local-models-without-api-keys
 
+### Giskard
+
+Scans LLM apps and agents for vulnerabilities and quality problems, and tests them with checks.
+
+- Page: https://openorbia.com/tool/giskard/
+- Source code: https://github.com/Giskard-AI/giskard-oss
+- License: Apache-2.0
+- Free tier: Free Python library (Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Required: An LLM provider API key, such as OpenAI, for scans and LLM judges
+- The catch: The scan and LLM-judge checks need an LLM provider and its API key (default OpenAI gpt-4o-mini); telemetry is on unless you opt out
+- Helps you: Scan an LLM app or agent for vulnerabilities and test it with automated checks
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Giskard-AI/giskard-oss#readme, https://github.com/Giskard-AI/giskard-oss/blob/main/LICENSE
+
+### Presidio
+
+Finds and masks personal data (PII) in text and images.
+
+- Page: https://openorbia.com/tool/presidio/
+- Source code: https://github.com/data-privacy-stack/presidio
+- License: MIT
+- Free tier: Free Python libraries and Docker images (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: You download a spaCy language model before the first run (en_core_web_lg in the docs)
+- Helps you: Find and mask personal data in text and images
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/data-privacy-stack/presidio#readme, https://github.com/data-privacy-stack/presidio/blob/main/docs/installation.md, https://github.com/data-privacy-stack/presidio/blob/main/LICENSE
+
+### Inspect AI
+
+The UK AI Security Institute’s framework for evaluating LLMs and agents, with 200+ ready-made evals.
+
+- Page: https://openorbia.com/tool/inspect-ai/
+- Source code: https://github.com/UKGovernmentBEIS/inspect_ai
+- License: MIT
+- Free tier: Free framework and CLI (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Optional: Local models via Ollama or Hugging Face (free), or a paid API like OpenAI
+- The catch: Needs a model to evaluate: a local one (Ollama, Hugging Face, vLLM) or a provider API with your own key
+- Helps you: Run safety and capability evaluations on a model or agent
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/docs/index.qmd, https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/docs/providers.qmd, https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE
+
+### Granite Guardian
+
+IBM’s open models that judge prompts and AI responses for risks like jailbreaks, harm and ungrounded answers.
+
+- Page: https://openorbia.com/tool/granite-guardian/
+- Source code: https://github.com/ibm-granite/granite-guardian
+- License: Apache-2.0
+- Free tier: Free open-weight models (Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: You run the model yourself (Hugging Face Transformers or vLLM); the main models have 8B parameters
+- Helps you: Check prompts and AI responses for jailbreaks, harm and ungrounded answers
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/ibm-granite/granite-guardian#readme, https://github.com/ibm-granite/granite-guardian/blob/main/LICENSE
+
+### Adversarial Robustness Toolbox
+
+Python library to attack and defend machine learning models: evasion, poisoning, extraction and inference.
+
+- Page: https://openorbia.com/tool/adversarial-robustness-toolbox/
+- Source code: https://github.com/Trusted-AI/adversarial-robustness-toolbox
+- License: MIT
+- Free tier: Free Python library (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Made for ML engineers: you bring your own model (TensorFlow, PyTorch, scikit-learn and others) and write Python
+- Helps you: Test ML models against evasion, poisoning, extraction and inference attacks
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Trusted-AI/adversarial-robustness-toolbox#readme, https://github.com/Trusted-AI/adversarial-robustness-toolbox/blob/main/LICENSE
+
 ## Pages
 
 - [How we check tools](https://openorbia.com/how-we-check/): listing rules, what each fact means, how often tools are rechecked, and what the checks don't cover
@@ -1601,7 +1696,7 @@ A Go tool inspired by garak that jailbreak-tests LLMs, including local Ollama mo
 - [Free AI APIs](https://openorbia.com/free-ai-apis/): free tiers of AI model APIs, checked against each provider's own pages
 - [Guides](https://openorbia.com/guides/): comparisons, free AI APIs, local AI memory needs and free alternatives to paid tools, in one place
 - [Free AI resume builders](https://openorbia.com/best/free-ai-resume-builders/): 10 free tools for writing and tailoring a resume, side by side with the catch
-- [Free AI red-teaming and LLM testing tools](https://openorbia.com/best/free-ai-red-teaming-tools/): 5 free tools for testing AI apps for jailbreaks and other weaknesses, side by side with the catch
+- [Free AI red-teaming and LLM testing tools](https://openorbia.com/best/free-ai-red-teaming-tools/): 8 free tools for testing AI apps for jailbreaks and other weaknesses, side by side with the catch
 - [Private AI chat assistants](https://openorbia.com/best/private-ai-chat-assistants/): 5 free tools for chatting with AI models in an app you control, side by side with the catch
 - [Free workflow automation software](https://openorbia.com/best/free-workflow-automation-software/): 3 free tools for automating tasks between your apps, side by side with the catch
 - [Free AI interview practice tools](https://openorbia.com/best/free-ai-interview-practice-tools/): 4 free tools for practicing for job interviews, side by side with the catch

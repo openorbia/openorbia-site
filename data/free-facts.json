@@ -2077,5 +2077,122 @@
     "confidence": "medium",
     "category": "biz",
     "lastChecked": "2026-12-03"
+  },
+  {
+    "repo": "Giskard-AI/giskard-oss",
+    "name": "Giskard",
+    "freeTier": "Free Python library (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The scan and LLM-judge checks need an LLM provider and its API key (default OpenAI gpt-4o-mini); telemetry is on unless you opt out",
+    "paidDeps": {
+      "level": "required",
+      "what": "An LLM provider API key, such as OpenAI, for scans and LLM judges"
+    },
+    "accessType": "not-confirmed",
+    "sources": [
+      "https://github.com/Giskard-AI/giskard-oss#readme",
+      "https://github.com/Giskard-AI/giskard-oss/blob/main/LICENSE"
+    ],
+    "task": "Scan an LLM app or agent for vulnerabilities and test it with automated checks",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "data-privacy-stack/presidio",
+    "name": "Presidio",
+    "freeTier": "Free Python libraries and Docker images (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "You download a spaCy language model before the first run (en_core_web_lg in the docs)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (the spaCy language models are free)"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/data-privacy-stack/presidio#readme",
+      "https://github.com/data-privacy-stack/presidio/blob/main/docs/installation.md",
+      "https://github.com/data-privacy-stack/presidio/blob/main/LICENSE"
+    ],
+    "task": "Find and mask personal data in text and images",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "UKGovernmentBEIS/inspect_ai",
+    "name": "Inspect AI",
+    "freeTier": "Free framework and CLI (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs a model to evaluate: a local one (Ollama, Hugging Face, vLLM) or a provider API with your own key",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Local models via Ollama or Hugging Face (free), or a paid API like OpenAI"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/docs/index.qmd",
+      "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/docs/providers.qmd",
+      "https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/LICENSE"
+    ],
+    "task": "Run safety and capability evaluations on a model or agent",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "ibm-granite/granite-guardian",
+    "name": "Granite Guardian",
+    "freeTier": "Free open-weight models (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "You run the model yourself (Hugging Face Transformers or vLLM); the main models have 8B parameters",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (the models download free from Hugging Face)"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/ibm-granite/granite-guardian#readme",
+      "https://github.com/ibm-granite/granite-guardian/blob/main/LICENSE"
+    ],
+    "task": "Check prompts and AI responses for jailbreaks, harm and ungrounded answers",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Trusted-AI/adversarial-robustness-toolbox",
+    "name": "Adversarial Robustness Toolbox",
+    "freeTier": "Free Python library (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Made for ML engineers: you bring your own model (TensorFlow, PyTorch, scikit-learn and others) and write Python",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Trusted-AI/adversarial-robustness-toolbox#readme",
+      "https://github.com/Trusted-AI/adversarial-robustness-toolbox/blob/main/LICENSE"
+    ],
+    "task": "Test ML models against evasion, poisoning, extraction and inference attacks",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
   }
 ]

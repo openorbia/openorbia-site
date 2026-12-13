@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "1a7be301",
+ "toolsHash": "c7495168",
  "entries": [
   {
    "date": "2026-10-30",
@@ -812,6 +812,56 @@
     "localAI": 67,
     "openSource": 74,
     "checkedWithin3Months": 83
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "added": [
+    {
+     "slug": "giskard",
+     "name": "Giskard"
+    },
+    {
+     "slug": "presidio",
+     "name": "Presidio"
+    },
+    {
+     "slug": "inspect-ai",
+     "name": "Inspect AI"
+    },
+    {
+     "slug": "granite-guardian",
+     "name": "Granite Guardian"
+    },
+    {
+     "slug": "adversarial-robustness-toolbox",
+     "name": "Adversarial Robustness Toolbox"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 88,
+    "audiences": {
+     "biz": 40,
+     "job": 21,
+     "sec": 27
+    },
+    "card": {
+     "no": 84,
+     "yes": 2,
+     "notConfirmed": 2
+    },
+    "paidService": {
+     "none": 35,
+     "optional": 49,
+     "required": 4,
+     "notStated": 0
+    },
+    "localAI": 70,
+    "openSource": 79,
+    "checkedWithin3Months": 88
    }
   }
  ]
