@@ -242,8 +242,11 @@ test('plural and verb forms find each other, and a search with no full match sho
   assert.ok(close.length > 0 && close.length <= 12);
   assert.deepEqual(closestTools(st('zzzqq nothing')), []);
   assert.deepEqual(closestTools(st('')), []);
+  // a sentence is read as filters (lib/understand.js); "Search the exact words instead" (raw=1) gives the closest matches
   const html = renderToolsPage('?q=i+want+to+summarize+documents');
-  assert.ok(html.includes('No tool has every word of') && html.includes('class="tp-grid"'));
+  assert.ok(html.includes('We read this as') && html.includes('class="tp-grid"') && html.includes('Why it fits'));
+  const raw = renderToolsPage('?q=i+want+to+summarize+documents&raw=1');
+  assert.ok(raw.includes('No tool has every word of') && raw.includes('class="tp-grid"') && !raw.includes('We read this as'));
   assert.ok(!renderToolsPage('?q=ollama').includes('No tool has every word'));
 });
 

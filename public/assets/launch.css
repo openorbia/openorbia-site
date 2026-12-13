@@ -838,6 +838,10 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0}
 .tp-chk{margin:0;color:#62e3a8;font-size:12.5px}
 .tp-none{color:#c9d2ee}
+.tp-read{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;color:#c9d2ee;font-size:14px}
+.tp-read a{margin-left:6px;font-size:13px}
+.tp-why{margin:0;color:#7fe7ff;font-size:13px}
+.tp-why b{color:#c9d2ee;font-weight:600}
 .tp-sort{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;margin:6px auto 0;font-size:14px}
 .tp-sort-l{color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .tp-sort a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted);text-decoration:none}
