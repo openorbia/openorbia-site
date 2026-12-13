@@ -9,6 +9,18 @@
 - Tools are "Docs checked" unless marked "Hands-on tested", which OpenOrbia gives only to tools it has actually run.
 - Each tool page is the source of truth for its facts: https://www.openorbia.com/tool/<slug>/. The short index is https://www.openorbia.com/llms.txt.
 
+About OpenOrbia:
+
+- Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
+- What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
+- Tools listed: 332, of which 302 run free with no paid service at all
+- Categories: Productivity, Automation & AI, Careers, Security
+- Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
+- Founder: Khaja Syed
+- Cost: free to use, and launching a tool is free. Nobody can pay to be listed, ranked higher or featured.
+- What it offers: the tool directory (https://www.openorbia.com/tools/), Launch Week with community voting (https://www.openorbia.com/launches/), the Hall of Fame of Launch Week winners (https://www.openorbia.com/hall-of-fame/), Find my free setup (https://www.openorbia.com/request/), side-by-side comparisons (https://www.openorbia.com/compare/), open stats (https://www.openorbia.com/stats/), Atom and JSON feeds (https://www.openorbia.com/feeds/) and free tool submissions (https://www.openorbia.com/submit/)
+- Open data: the Free AI Index at https://www.openorbia.com/free-ai-index/ (JSON: https://www.openorbia.com/api/free-ai-index.json) and the Tools API at https://www.openorbia.com/api/tools.json
+
 ## Small businesses
 
 ### AnythingLLM
