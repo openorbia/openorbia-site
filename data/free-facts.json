@@ -5069,5 +5069,925 @@
     "confidence": "medium",
     "category": "sec",
     "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "microsoft/TRELLIS",
+    "name": "TRELLIS",
+    "freeTier": "Free open-source code and models (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs an NVIDIA GPU with at least 16 GB of memory; tested only on Linux",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A capable GPU, local or rented"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/microsoft/TRELLIS#readme",
+      "https://github.com/microsoft/TRELLIS/blob/HEAD/LICENSE"
+    ],
+    "task": "Turn an image into a 3D model",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "ultralytics/ultralytics",
+    "name": "Ultralytics YOLO",
+    "freeTier": "Free under AGPL-3.0; an Enterprise License is sold for closed products",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "AGPL-3.0 means sharing your code if you ship it; commercial closed use needs a paid license",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/ultralytics/ultralytics#readme",
+      "https://github.com/ultralytics/ultralytics/blob/HEAD/LICENSE"
+    ],
+    "task": "Detect and track objects in images and video",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "OpenBMB/MiniCPM-o",
+    "name": "MiniCPM-V",
+    "freeTier": "Free open models (Apache-2.0 code; separate model license)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The model weights have their own license and usage statement; read them before commercial use",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/OpenBMB/MiniCPM-o#readme",
+      "https://github.com/OpenBMB/MiniCPM-o/blob/HEAD/LICENSE"
+    ],
+    "task": "Run a vision and voice AI model on your own device",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "livekit/agents",
+    "name": "LiveKit Agents",
+    "freeTier": "Free open-source framework (Apache-2.0); LiveKit Cloud is paid beyond free use",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "For developers; needs speech and model providers, and a LiveKit server or LiveKit Cloud",
+    "paidDeps": {
+      "level": "required",
+      "what": "Speech and language model providers"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/livekit/agents#readme",
+      "https://github.com/livekit/agents/blob/HEAD/LICENSE"
+    ],
+    "task": "Build a voice AI agent that talks with people",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Agenta-AI/agenta",
+    "name": "Agenta",
+    "freeTier": "Free self-hosted (MIT core); a cloud version exists",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Enterprise code under ee/ has a separate license; you supply the models or subscriptions",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/Agenta-AI/agenta#readme",
+      "https://github.com/Agenta-AI/agenta/blob/HEAD/LICENSE"
+    ],
+    "task": "Build an AI coworker your team can message",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "assistant-ui/assistant-ui",
+    "name": "assistant-ui",
+    "freeTier": "Free open-source library (MIT); optional paid Assistant Cloud",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For web developers; you connect a model provider",
+    "paidDeps": {
+      "level": "required",
+      "what": "A model provider API key, or Ollama"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/assistant-ui/assistant-ui#readme",
+      "https://github.com/assistant-ui/assistant-ui/blob/HEAD/LICENSE"
+    ],
+    "task": "Add an AI chat window to a React app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Chainlit/chainlit",
+    "name": "Chainlit",
+    "freeTier": "Free open-source framework (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "For Python developers; you bring the model and logic",
+    "paidDeps": {
+      "level": "required",
+      "what": "A model provider API key, or a local model"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Chainlit/chainlit#readme",
+      "https://github.com/Chainlit/chainlit/blob/HEAD/LICENSE"
+    ],
+    "task": "Turn a Python AI script into a chat app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "CopilotKit/CopilotKit",
+    "name": "CopilotKit",
+    "freeTier": "Free open-source framework (MIT); Intelligence add-on has a free plan",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For web developers; needs a model provider key; production add-ons are paid",
+    "paidDeps": {
+      "level": "required",
+      "what": "A model provider API key, such as OpenAI"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/CopilotKit/CopilotKit#readme",
+      "https://github.com/CopilotKit/CopilotKit/blob/HEAD/LICENSE"
+    ],
+    "task": "Add an AI assistant inside your web app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "stanfordnlp/dspy",
+    "name": "DSPy",
+    "freeTier": "Free open-source library (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For Python developers; needs a model provider key or a local model",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/stanfordnlp/dspy#readme",
+      "https://github.com/stanfordnlp/dspy/blob/HEAD/LICENSE"
+    ],
+    "task": "Build AI pipelines that tune their own prompts",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "deepset-ai/haystack",
+    "name": "Haystack",
+    "freeTier": "Free open-source framework (Apache-2.0); paid enterprise platform exists",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers; sends anonymous telemetry unless you opt out",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/deepset-ai/haystack#readme",
+      "https://github.com/deepset-ai/haystack/blob/HEAD/LICENSE"
+    ],
+    "task": "Build search and question answering over your data",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "name": "LangChain",
+    "freeTier": "Free open-source framework (MIT); LangSmith is a separate paid service",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers; you connect your own model providers and tools",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/langchain-ai/langchain#readme",
+      "https://github.com/langchain-ai/langchain/blob/HEAD/LICENSE"
+    ],
+    "task": "Build an AI agent or app in Python or JavaScript",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "langchain-ai/langgraph",
+    "name": "LangGraph",
+    "freeTier": "Free open-source library (MIT); paid hosting platform exists",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers; you supply models and decide how the agent moves between steps",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/langchain-ai/langgraph#readme",
+      "https://github.com/langchain-ai/langgraph/blob/HEAD/LICENSE"
+    ],
+    "task": "Build AI agents that follow a set of steps",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "run-llama/llama_index",
+    "name": "LlamaIndex",
+    "freeTier": "Free open-source framework (MIT); LlamaParse is a paid service",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers; the company now focuses on its paid LlamaParse platform",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/run-llama/llama_index#readme",
+      "https://github.com/run-llama/llama_index/blob/HEAD/LICENSE"
+    ],
+    "task": "Build AI apps that answer from your documents",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "567-labs/instructor",
+    "name": "Instructor",
+    "freeTier": "Free open-source library (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For Python developers; needs a model provider key or a local model",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/567-labs/instructor#readme",
+      "https://github.com/567-labs/instructor/blob/HEAD/LICENSE"
+    ],
+    "task": "Pull structured fields out of text with AI",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "dottxt-ai/outlines",
+    "name": "Outlines",
+    "freeTier": "Free open-source library (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For Python developers; works with hosted and local models",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/dottxt-ai/outlines#readme",
+      "https://github.com/dottxt-ai/outlines/blob/HEAD/LICENSE"
+    ],
+    "task": "Get reliable JSON out of an AI model",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "PrefectHQ/marvin",
+    "name": "Marvin",
+    "freeTier": "Free open-source library (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Uses OpenAI by default and needs provider credentials",
+    "paidDeps": {
+      "level": "required",
+      "what": "A model provider API key, such as OpenAI"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/PrefectHQ/marvin#readme",
+      "https://github.com/PrefectHQ/marvin/blob/HEAD/LICENSE"
+    ],
+    "task": "Run small AI tasks from Python code",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "microsoft/semantic-kernel",
+    "name": "Semantic Kernel",
+    "freeTier": "Free open-source SDK (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers; connect OpenAI, Azure or local models through Ollama",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider API key, or a local model through Ollama"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/microsoft/semantic-kernel#readme",
+      "https://github.com/microsoft/semantic-kernel/blob/HEAD/LICENSE"
+    ],
+    "task": "Build AI agents in .NET, Python or Java",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "vercel/ai",
+    "name": "Vercel AI SDK",
+    "freeTier": "Free open-source library (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Defaults to the paid Vercel AI Gateway; you can call providers directly with their keys",
+    "paidDeps": {
+      "level": "required",
+      "what": "A model provider API key or Vercel AI Gateway key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/vercel/ai#readme",
+      "https://github.com/vercel/ai/blob/HEAD/LICENSE"
+    ],
+    "task": "Add AI features to a TypeScript or Next.js app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "jlowin/fastmcp",
+    "name": "FastMCP",
+    "freeTier": "Free open-source framework (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For Python developers building MCP servers",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/jlowin/fastmcp#readme",
+      "https://github.com/jlowin/fastmcp/blob/HEAD/LICENSE"
+    ],
+    "task": "Build a tool that AI assistants can use through MCP",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "mcp-use/mcp-use",
+    "name": "mcp-use",
+    "freeTier": "Free open-source toolkit (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers; a hosted cloud is offered separately",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mcp-use/mcp-use#readme",
+      "https://github.com/mcp-use/mcp-use/blob/HEAD/LICENSE"
+    ],
+    "task": "Build and test MCP servers for AI assistants",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "oraios/serena",
+    "name": "Serena",
+    "freeTier": "Free open-source toolkit (MIT); optional paid JetBrains plugin",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs an AI client or agent to drive it; the JetBrains backend is a paid plugin",
+    "paidDeps": {
+      "level": "optional",
+      "what": "An AI client that supports MCP"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/oraios/serena#readme",
+      "https://github.com/oraios/serena/blob/HEAD/LICENSE"
+    ],
+    "task": "Help a coding agent find its way around large code",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Arize-ai/phoenix",
+    "name": "Arize Phoenix",
+    "freeTier": "Free to self-host (Elastic License 2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Source-available: you cannot offer it as a managed service; Arize AX is the paid platform",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/Arize-ai/phoenix#readme",
+      "https://github.com/Arize-ai/phoenix/blob/HEAD/LICENSE"
+    ],
+    "task": "Trace and test what your AI app is doing",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Helicone/helicone",
+    "name": "Helicone",
+    "freeTier": "Cloud free tier of 10,000 requests a month, no card; free to self-host",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (or your server if self-hosted)",
+    "setup": "Browser, ready to use",
+    "catch": "The gateway adds a hop between your app and the model provider",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://github.com/Helicone/helicone#readme",
+      "https://github.com/Helicone/helicone/blob/HEAD/LICENSE"
+    ],
+    "task": "See cost and errors for each AI request",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "lmnr-ai/lmnr",
+    "name": "Laminar",
+    "freeTier": "Free to self-host (Apache-2.0); managed platform exists",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Self-hosting runs several services in Docker; the vendor suggests its cloud for production",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/lmnr-ai/lmnr#readme",
+      "https://github.com/lmnr-ai/lmnr/blob/HEAD/LICENSE"
+    ],
+    "task": "Trace each step your AI agent takes",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "traceloop/openllmetry",
+    "name": "OpenLLMetry",
+    "freeTier": "Free open-source SDK (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers; sends traces to the backend you choose, such as Traceloop or your own",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/traceloop/openllmetry#readme",
+      "https://github.com/traceloop/openllmetry/blob/HEAD/LICENSE"
+    ],
+    "task": "Add tracing to an AI app with OpenTelemetry",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "pezzolabs/pezzo",
+    "name": "Pezzo",
+    "freeTier": "Free to self-host (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Self-hosting needs PostgreSQL, ClickHouse and Redis through Docker",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/pezzolabs/pezzo#readme",
+      "https://github.com/pezzolabs/pezzo/blob/HEAD/LICENSE"
+    ],
+    "task": "Manage prompts and track AI costs",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "explodinggradients/ragas",
+    "name": "Ragas",
+    "freeTier": "Free open-source library (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Scoring uses a model as judge, so it needs a model provider key such as OpenAI",
+    "paidDeps": {
+      "level": "required",
+      "what": "A model provider API key, such as OpenAI"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/explodinggradients/ragas#readme",
+      "https://github.com/explodinggradients/ragas/blob/HEAD/LICENSE"
+    ],
+    "task": "Score the answers of your RAG app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "EleutherAI/lm-evaluation-harness",
+    "name": "lm-evaluation-harness",
+    "freeTier": "Free open-source tool (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Local models need a GPU; API models cost what the provider charges",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A capable GPU, local or rented"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/EleutherAI/lm-evaluation-harness#readme",
+      "https://github.com/EleutherAI/lm-evaluation-harness/blob/HEAD/LICENSE"
+    ],
+    "task": "Benchmark a language model on standard tests",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "dezoito/ollama-grid-search",
+    "name": "Ollama Grid Search",
+    "freeTier": "Free desktop app (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs Ollama running locally or on a server; macOS build is not notarized",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local)"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/dezoito/ollama-grid-search#readme",
+      "https://github.com/dezoito/ollama-grid-search/blob/HEAD/LICENSE"
+    ],
+    "task": "Compare local AI models on the same prompts",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "BerriAI/litellm",
+    "name": "LiteLLM",
+    "freeTier": "Free open-source gateway (MIT core); enterprise features are paid",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "You still pay each provider for model use; enterprise code has its own license",
+    "paidDeps": {
+      "level": "optional",
+      "what": "API keys for the providers you route to"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/BerriAI/litellm#readme",
+      "https://github.com/BerriAI/litellm/blob/HEAD/LICENSE"
+    ],
+    "task": "Use many AI providers through one API",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "vllm-project/vllm",
+    "name": "vLLM",
+    "freeTier": "Free open-source server (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Built for GPUs and servers; not a desktop app",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A capable GPU, local or rented"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/vllm-project/vllm#readme",
+      "https://github.com/vllm-project/vllm/blob/HEAD/LICENSE"
+    ],
+    "task": "Serve an open AI model to your apps",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "sgl-project/sglang",
+    "name": "SGLang",
+    "freeTier": "Free open-source server (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Built for GPUs and servers; for developers",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A capable GPU, local or rented"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/sgl-project/sglang#readme",
+      "https://github.com/sgl-project/sglang/blob/HEAD/LICENSE"
+    ],
+    "task": "Serve open AI models quickly on your own GPUs",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "EricLBuehler/mistral.rs",
+    "name": "mistral.rs",
+    "freeTier": "Free open-source engine (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "A command-line server; you download the models yourself",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/EricLBuehler/mistral.rs#readme",
+      "https://github.com/EricLBuehler/mistral.rs/blob/HEAD/LICENSE"
+    ],
+    "task": "Run an open AI model on your computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "aphrodite-engine/aphrodite-engine",
+    "name": "Sonar (Aphrodite Engine)",
+    "freeTier": "Free open-source engine (AGPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "For servers with NVIDIA, AMD or Apple GPUs; AGPL applies if you offer it as a service",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A capable GPU, local or rented"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/aphrodite-engine/aphrodite-engine#readme",
+      "https://github.com/aphrodite-engine/aphrodite-engine/blob/HEAD/LICENSE"
+    ],
+    "task": "Serve open AI models to your apps",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "theroyallab/tabbyAPI",
+    "name": "TabbyAPI",
+    "freeTier": "Free open-source server (AGPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs an NVIDIA GPU, or an AMD GPU on Linux; only this repo is the official source",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/theroyallab/tabbyAPI#readme",
+      "https://github.com/theroyallab/tabbyAPI/blob/HEAD/LICENSE"
+    ],
+    "task": "Run a fast local AI model server on your GPU",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "meta-llama/llama-stack",
+    "name": "OGX (Llama Stack)",
+    "freeTier": "Free open-source server (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "For developers; you connect it to a model backend such as Ollama or vLLM",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model backend, such as Ollama (free) or a provider"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/meta-llama/llama-stack#readme",
+      "https://github.com/meta-llama/llama-stack/blob/HEAD/LICENSE"
+    ],
+    "task": "Run one API server for AI apps on your own hardware",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "mlc-ai/mlc-llm",
+    "name": "MLC LLM",
+    "freeTier": "Free open-source engine (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers; compiling models takes setup work",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mlc-ai/mlc-llm#readme",
+      "https://github.com/mlc-ai/mlc-llm/blob/HEAD/LICENSE"
+    ],
+    "task": "Run an AI model on a phone, laptop or GPU",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "mlc-ai/web-llm",
+    "name": "WebLLM",
+    "freeTier": "Free open-source library (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (in your browser)",
+    "setup": "Install & self-host",
+    "catch": "Needs a browser with WebGPU; the first model download can take a while",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mlc-ai/web-llm#readme",
+      "https://github.com/mlc-ai/web-llm/blob/HEAD/LICENSE"
+    ],
+    "task": "Run an AI model in a web page",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "huggingface/transformers.js",
+    "name": "Transformers.js",
+    "freeTier": "Free open-source library (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (in your browser)",
+    "setup": "Install & self-host",
+    "catch": "For JavaScript developers; WebGPU support is still experimental in many browsers",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/huggingface/transformers.js#readme",
+      "https://github.com/huggingface/transformers.js/blob/HEAD/LICENSE"
+    ],
+    "task": "Run AI models in a web app without a server",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "axolotl-ai-cloud/axolotl",
+    "name": "Axolotl",
+    "freeTier": "Free open-source framework (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Training needs a capable GPU, your own or rented",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A capable GPU, local or rented"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/axolotl-ai-cloud/axolotl#readme",
+      "https://github.com/axolotl-ai-cloud/axolotl/blob/HEAD/LICENSE"
+    ],
+    "task": "Fine-tune an open AI model with a config file",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
   }
 ]

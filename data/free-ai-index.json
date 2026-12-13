@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "ac157690",
+ "toolsHash": "2884f5c4",
  "entries": [
   {
    "date": "2026-10-30",
@@ -1302,6 +1302,166 @@
      "name": "Unsloth"
     },
     {
+     "slug": "trellis",
+     "name": "TRELLIS"
+    },
+    {
+     "slug": "ultralytics-yolo",
+     "name": "Ultralytics YOLO"
+    },
+    {
+     "slug": "minicpm-v",
+     "name": "MiniCPM-V"
+    },
+    {
+     "slug": "livekit-agents",
+     "name": "LiveKit Agents"
+    },
+    {
+     "slug": "agenta",
+     "name": "Agenta"
+    },
+    {
+     "slug": "assistant-ui",
+     "name": "assistant-ui"
+    },
+    {
+     "slug": "chainlit",
+     "name": "Chainlit"
+    },
+    {
+     "slug": "copilotkit",
+     "name": "CopilotKit"
+    },
+    {
+     "slug": "dspy",
+     "name": "DSPy"
+    },
+    {
+     "slug": "haystack",
+     "name": "Haystack"
+    },
+    {
+     "slug": "langchain",
+     "name": "LangChain"
+    },
+    {
+     "slug": "langgraph",
+     "name": "LangGraph"
+    },
+    {
+     "slug": "llamaindex",
+     "name": "LlamaIndex"
+    },
+    {
+     "slug": "instructor",
+     "name": "Instructor"
+    },
+    {
+     "slug": "outlines",
+     "name": "Outlines"
+    },
+    {
+     "slug": "marvin",
+     "name": "Marvin"
+    },
+    {
+     "slug": "semantic-kernel",
+     "name": "Semantic Kernel"
+    },
+    {
+     "slug": "vercel-ai-sdk",
+     "name": "Vercel AI SDK"
+    },
+    {
+     "slug": "fastmcp",
+     "name": "FastMCP"
+    },
+    {
+     "slug": "mcp-use",
+     "name": "mcp-use"
+    },
+    {
+     "slug": "serena",
+     "name": "Serena"
+    },
+    {
+     "slug": "arize-phoenix",
+     "name": "Arize Phoenix"
+    },
+    {
+     "slug": "helicone",
+     "name": "Helicone"
+    },
+    {
+     "slug": "laminar",
+     "name": "Laminar"
+    },
+    {
+     "slug": "openllmetry",
+     "name": "OpenLLMetry"
+    },
+    {
+     "slug": "pezzo",
+     "name": "Pezzo"
+    },
+    {
+     "slug": "ragas",
+     "name": "Ragas"
+    },
+    {
+     "slug": "lm-evaluation-harness",
+     "name": "lm-evaluation-harness"
+    },
+    {
+     "slug": "ollama-grid-search",
+     "name": "Ollama Grid Search"
+    },
+    {
+     "slug": "litellm",
+     "name": "LiteLLM"
+    },
+    {
+     "slug": "vllm",
+     "name": "vLLM"
+    },
+    {
+     "slug": "sglang",
+     "name": "SGLang"
+    },
+    {
+     "slug": "mistral-rs",
+     "name": "mistral.rs"
+    },
+    {
+     "slug": "sonar-aphrodite-engine",
+     "name": "Sonar (Aphrodite Engine)"
+    },
+    {
+     "slug": "tabbyapi",
+     "name": "TabbyAPI"
+    },
+    {
+     "slug": "ogx-llama-stack",
+     "name": "OGX (Llama Stack)"
+    },
+    {
+     "slug": "mlc-llm",
+     "name": "MLC LLM"
+    },
+    {
+     "slug": "webllm",
+     "name": "WebLLM"
+    },
+    {
+     "slug": "transformers-js",
+     "name": "Transformers.js"
+    },
+    {
+     "slug": "axolotl",
+     "name": "Axolotl"
+    },
+    {
      "slug": "giskard",
      "name": "Giskard"
     },
@@ -1342,26 +1502,26 @@
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 213,
+    "tools": 253,
     "audiences": {
-     "biz": 161,
+     "biz": 201,
      "job": 21,
      "sec": 31
     },
     "card": {
-     "no": 209,
+     "no": 249,
      "yes": 2,
      "notConfirmed": 2
     },
     "paidService": {
-     "none": 86,
-     "optional": 104,
-     "required": 23,
+     "none": 100,
+     "optional": 123,
+     "required": 30,
      "notStated": 0
     },
-    "localAI": 163,
-    "openSource": 195,
-    "checkedWithin3Months": 213
+    "localAI": 188,
+    "openSource": 234,
+    "checkedWithin3Months": 253
    }
   }
  ]
