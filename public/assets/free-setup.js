@@ -1,6 +1,6 @@
 // "Find my free setup": instant matches from the checked Launch List facts, computed in the browser. Nothing typed is sent anywhere.
 // It only ranks by how many of the person's words appear in a tool's own description, task and free-tier text; it never picks a "best" tool.
-import { TOOLS } from './tools.js?v=061f8ffb79';
+import { TOOLS } from './tools.js?v=27e8e17076';
 
 const STOP = new Set('a an and are as at be by can do for from get have how i in into is it its me my of on or our so that the their them this to use using want we with without you your need make my free ai tool tools'.split(' '));
 

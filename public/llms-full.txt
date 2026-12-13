@@ -3830,6 +3830,842 @@ Free open-source framework for fine-tuning and post-training language models.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/axolotl-ai-cloud/axolotl#readme, https://github.com/axolotl-ai-cloud/axolotl/blob/HEAD/LICENSE
 
+### ChatGPT
+
+OpenAI's AI chat app, with a free plan for everyday questions, writing and files.
+
+- Page: https://openorbia.com/tool/chatgpt/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free plan: unlimited text chats; uploads, images and voice limited
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Go, Plus or Pro plans for more messages, tools and uploads
+- The catch: Needs an OpenAI account; the free plan has tighter limits on uploads, image creation, voice and deep research
+- Helps you: Ask questions, draft text and work through files in a chat
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://chatgpt.com/pricing/
+
+### Claude
+
+Anthropic's AI chat app, with a free plan on web, desktop and mobile.
+
+- Page: https://openorbia.com/tool/claude/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free plan with limited use every 5 hours and every week
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro, Max or Ultra plans for more use and features such as Claude Code
+- The catch: Needs an account; free use runs out after a set amount every 5 hours and every week
+- Helps you: Ask questions, write and analyze documents in a chat
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://claude.com/pricing
+
+### Gemini
+
+Google's AI chat app, free with a Google account.
+
+- Page: https://openorbia.com/tool/gemini/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free with a Google Account; includes 15 GB of Google cloud storage
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Google AI plans for more Gemini access and Gemini in Gmail
+- The catch: Needs a Google Account; the free plan has less access to Gemini than Google AI Pro
+- Helps you: Ask questions, write and plan with an AI chat
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://gemini.google/subscriptions/
+
+### Grok
+
+xAI's AI chat app, with a free plan that also covers some Grok Build coding requests.
+
+- Page: https://openorbia.com/tool/grok/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free plan with limited chat requests
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Plus, Premium, Super or Ultra plans, from $8 a month
+- The catch: Free chat requests are limited; the page does not give the exact number
+- Helps you: Ask questions and draft text in an AI chat
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://grok.com/pricing
+
+### Microsoft Copilot
+
+Microsoft's AI assistant, free when you sign in with a Microsoft account.
+
+- Page: https://openorbia.com/tool/microsoft-copilot/
+- Source code: Not published (closed source)
+- License: Proprietary (free to use)
+- Free tier: Free with a signed-in Microsoft account
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: None
+- The catch: Needs a Microsoft account sign-in for the free use described on the page
+- Helps you: Ask questions and get help writing in a chat
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.microsoft.com/en-us/microsoft-copilot/for-individuals
+
+### Le Chat
+
+Mistral AI's chat assistant, with a free plan on web and mobile.
+
+- Page: https://openorbia.com/tool/le-chat/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free plan: limited messages, web searches and coding sessions
+- Card required: Not confirmed
+- Your data: Vendor cloud (Mistral AI, France)
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro or Team plans for more use
+- The catch: Needs a Mistral account; messages, searches and image generation are limited on the free plan
+- Helps you: Ask questions, search the web and draft text in a chat
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://mistral.ai/pricing
+
+### Lumo
+
+Proton's AI assistant, with a free plan and no card needed.
+
+- Page: https://openorbia.com/tool/lumo/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free plan: limited messages and chat history; no card
+- Card required: No
+- Your data: Vendor cloud (Proton)
+- Setup: Browser, ready to use
+- Paid service: Optional: Lumo Plus, $119.88 a year, for more use
+- The catch: Messages, chat history, skills and scheduled tasks are limited on the free plan
+- Helps you: Ask questions and draft text in a chat
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://proton.me/lumo/pricing
+
+### Duck.ai
+
+DuckDuckGo's free AI chat, which anonymizes your chats before they reach the AI model.
+
+- Page: https://openorbia.com/tool/duck-ai/
+- Source code: Not published (closed source)
+- License: Proprietary (free to use)
+- Free tier: Free to use in the browser
+- Card required: No
+- Your data: Vendor cloud (DuckDuckGo, then the chosen AI model)
+- Setup: Browser, ready to use
+- Paid service: None
+- The catch: Your chats are anonymized by DuckDuckGo, but they still go to an outside AI model provider
+- Helps you: Ask an AI model questions without signing in
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://duck.ai/
+
+### HuggingChat
+
+Hugging Face's chat app for open-source AI models.
+
+- Page: https://openorbia.com/tool/huggingchat/
+- Source code: Not published (closed source)
+- License: Proprietary (free to use)
+- Free tier: Free chat with open-source models in the browser
+- Card required: Not confirmed
+- Your data: Vendor cloud (Hugging Face)
+- Setup: Browser, ready to use
+- Paid service: None
+- The catch: The page does not state usage limits; some features need a Hugging Face account
+- Helps you: Chat with open-source AI models and compare them
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://huggingface.co/chat/
+
+### Amp
+
+Coding agent with a free Hobby plan when you bring your own model access.
+
+- Page: https://openorbia.com/tool/amp/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Hobby plan, no monthly fee; use your own AI subscription or API key
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Desktop app
+- Paid service: Required: Your own AI subscription or API key, or Amp credits
+- The catch: Free Hobby use needs your own ChatGPT, Claude or other subscription, an API key, or Amp credits
+- Helps you: Hand coding tasks to an AI agent in your repository
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://ampcode.com/pricing
+
+### Devin Desktop
+
+AI code editor, formerly Windsurf, with a free plan.
+
+- Page: https://openorbia.com/tool/devin-desktop/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free plan: a light agent quota, limited models, unlimited inline edits
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Desktop app
+- Paid service: Optional: Pro, $20 a month, or Max, $200 a month, for more use
+- The catch: Windsurf was renamed Devin Desktop; the free plan limits which models you can use and how much agent work
+- Helps you: Write and edit code with an AI agent in an editor
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://devin.ai/pricing
+
+### Grok Build
+
+AI code editor and coding agent, formerly Cursor, now part of xAI's Grok plans.
+
+- Page: https://openorbia.com/tool/grok-build/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Grok free plan includes limited Grok Build agent requests
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Desktop app
+- Paid service: Optional: Grok plans from $8 a month for more agent requests
+- The catch: Cursor was renamed Grok Build; free agent requests are limited and third-party models are billed separately
+- Helps you: Write and change code with an AI agent
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://cursor.com/, https://grok.com/pricing
+
+### Jules
+
+Google's coding agent that works on your GitHub repository in the background.
+
+- Page: https://openorbia.com/tool/jules/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 15 tasks a day, 3 at a time
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Google AI Pro or Ultra for 100 or 300 tasks a day
+- The catch: Works on GitHub repositories and needs a Google account; higher limits and newer models need Google AI Pro or Ultra
+- Helps you: Hand a coding task to an agent and review its pull request
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://jules.google/, https://jules.google/docs/usage-limits
+
+### Kiro
+
+AI code editor that plans work from written specs, with a free plan.
+
+- Page: https://openorbia.com/tool/kiro/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 50 credits a month on open-weight models and Claude Sonnet 4.5
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Desktop app
+- Paid service: Optional: Pro, $20 a month, for 1,000 credits and premium models
+- The catch: Premium models and more credits need a paid plan
+- Helps you: Plan and build a feature from a written spec with an AI agent
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://kiro.dev/pricing/
+
+### Amazon Q Developer
+
+AWS's AI coding assistant for editors and the command line, with a free tier.
+
+- Page: https://openorbia.com/tool/amazon-q-developer/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 50 agentic requests a month; 1,000 lines a month for Java upgrades
+- Card required: Not confirmed
+- Your data: Vendor cloud (AWS)
+- Setup: Desktop app
+- Paid service: Optional: Pro tier, $19 a month per user, for higher limits
+- The catch: Runs as a plugin in your editor or command line; the free tier caps agentic chat and coding requests
+- Helps you: Get code suggestions and chat about your code in your editor
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://aws.amazon.com/q/developer/pricing/
+
+### Bolt.new
+
+Build and host web apps by describing them in a chat.
+
+- Page: https://openorbia.com/tool/bolt-new/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 1M tokens a month, 300K a day (about 3 prompts)
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro plans for more tokens, no daily cap and custom domains
+- The catch: The daily token cap allows only a few prompts; custom domains need a paid plan
+- Helps you: Build a website or web app from a description
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://bolt.new/pricing
+
+### Lovable
+
+Build web apps by describing them in a chat, with a free plan.
+
+- Page: https://openorbia.com/tool/lovable/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free plan with credit grants and 5 lovable.app sites; no card
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro, $25 a month, for 100 monthly credits and top-ups
+- The catch: Publishing on the free plan is invite-only, and the free credit amount is not stated on the pricing page
+- Helps you: Build a web app from a description
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://lovable.dev/pricing
+
+### v0
+
+Vercel's AI app and interface builder, with a free plan.
+
+- Page: https://openorbia.com/tool/v0/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: $5 of one-time credits for new users; 7 messages a day
+- Card required: Not confirmed
+- Your data: Vendor cloud (Vercel)
+- Setup: Browser, ready to use
+- Paid service: Optional: Plus, $30 a month per user, for monthly credits and all models
+- The catch: The free plan allows 7 messages a day after the one-time credits
+- Helps you: Build a web page or app from a description and deploy it
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://v0.app/pricing
+
+### OpenRouter
+
+One API for hundreds of AI models, including free models.
+
+- Page: https://openorbia.com/tool/openrouter/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 25+ free models, 50 requests a day
+- Card required: No
+- Your data: Vendor cloud (OpenRouter, then the model provider)
+- Setup: Browser, ready to use
+- Paid service: Optional: Pay-as-you-go credits for paid models and higher limits
+- The catch: Free models are capped at 50 requests a day; you choose which providers see your prompts
+- Helps you: Call many AI models through one API key
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://openrouter.ai/pricing
+
+### Google AI Studio
+
+Google's playground and API key page for Gemini models, with a free tier.
+
+- Page: https://openorbia.com/tool/google-ai-studio/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free tier of the Gemini API with limits; some models excluded
+- Card required: No
+- Your data: Vendor cloud (Google)
+- Setup: Browser, ready to use
+- Paid service: Optional: Pay-as-you-go API pricing for more use and all models
+- The catch: On the free tier your content is used to improve Google's products; the newest models are paid only
+- Helps you: Try Gemini models and get an API key for your app
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://ai.google.dev/gemini-api/docs/pricing
+
+### Cloudflare Workers AI
+
+Run open AI models on Cloudflare's network, with a daily free allowance.
+
+- Page: https://openorbia.com/tool/cloudflare-workers-ai/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 10,000 Neurons a day at no charge
+- Card required: No
+- Your data: Vendor cloud (Cloudflare)
+- Setup: Browser, ready to use
+- Paid service: Optional: Workers Paid, $0.011 per 1,000 Neurons over the free allowance
+- The catch: Needs a Cloudflare account and some coding; some models need a paid billing method
+- Helps you: Add an AI model to your app without running servers
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://developers.cloudflare.com/workers-ai/platform/pricing/
+
+### Botpress
+
+Build AI chat agents for support and sales, with a free plan.
+
+- Page: https://openorbia.com/tool/botpress/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 100 conversations a month, 3 seats, 3 AI agents
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Paid plans from $150 a month for 250 conversations
+- The catch: The free plan stops at 100 conversations a month, with no top-ups
+- Helps you: Build a chatbot that answers customer questions
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://botpress.com/pricing
+
+### Bardeen
+
+Browser automation for sales and research tasks, with free monthly credits.
+
+- Page: https://openorbia.com/tool/bardeen/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 100 free credits a month; imports and exports cost no credits
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Basic, $10 a month, for 100 more credits
+- The catch: Each row an action creates costs a credit, so 100 credits go quickly
+- Helps you: Scrape leads from the web into a spreadsheet
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.bardeen.ai/pricing
+
+### HARPA
+
+Browser extension that chats about the page you are on and automates web tasks.
+
+- Page: https://openorbia.com/tool/harpa/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 25 power messages a month, 3 commands, 3 automations
+- Card required: No
+- Your data: Vendor cloud (or your own AI login or keys)
+- Setup: Browser, ready to use
+- Paid service: Optional: Paid plans for more messages, commands and automations
+- The catch: Uses your own ChatGPT, Claude or Gemini login on the free plan; desktop Chrome-family browsers only
+- Helps you: Summarize a web page or automate a browser task
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://harpa.ai/pricing
+
+### Glasp
+
+Highlight web pages, PDFs and videos, and get AI summaries.
+
+- Page: https://openorbia.com/tool/glasp/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Unlimited highlights, 3 YouTube summaries a day; no card
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro plans for more summaries and AI chat
+- The catch: AI chat and summaries have daily or monthly caps on the free plan
+- Helps you: Highlight what you read and summarize YouTube videos
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://glasp.co/pricing
+
+### Descript
+
+Edit video and audio by editing the transcript, with AI tools.
+
+- Page: https://openorbia.com/tool/descript/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 60 media minutes a month; no card
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Desktop app
+- Paid service: Optional: Hobbyist, Creator or Business plans for more minutes and AI credits
+- The catch: One hour of media a month on the free plan
+- Helps you: Edit a podcast or video by editing its transcript
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.descript.com/pricing
+
+### ElevenLabs
+
+AI voices for text to speech, speech to text and sound effects.
+
+- Page: https://openorbia.com/tool/elevenlabs/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 10k credits a month, 3 Studio projects
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Starter, $6 a month, adds a commercial license and voice cloning
+- The catch: The free plan has no commercial license; that starts with the Starter plan
+- Helps you: Turn a script into a natural-sounding voiceover
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://elevenlabs.io/pricing
+
+### Auphonic
+
+AI audio leveling and noise reduction for podcasts and recordings.
+
+- Page: https://openorbia.com/tool/auphonic/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 2 hours of audio a month
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Credit plans from $11 a month for 9 hours
+- The catch: Free productions get an Auphonic jingle, and unused free hours do not carry over
+- Helps you: Level and clean up a podcast recording
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://auphonic.com/pricing
+
+### MacWhisper
+
+Mac app that transcribes audio on your computer with Whisper models.
+
+- Page: https://openorbia.com/tool/macwhisper/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: MacWhisper Free: transcribe audio files on your Mac
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: Optional: MacWhisper Pro, a one-time license
+- The catch: Mac only; Pro features need a license key from a paid MacWhisper Pro license
+- Helps you: Transcribe a recording on your Mac without uploading it
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://goodsnooze.gumroad.com/l/macwhisper
+
+### Otter
+
+Meeting notes app that records, transcribes and summarizes calls.
+
+- Page: https://openorbia.com/tool/otter/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Basic plan, free forever, with AI meeting summaries
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Business, from $19.99 a month per user
+- The catch: Basic covers summaries and basic integrations; file imports and higher minute limits need Business
+- Helps you: Record a meeting and get a summary
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://otter.ai/pricing
+
+### MeetGeek
+
+AI meeting recorder that writes summaries of your calls.
+
+- Page: https://openorbia.com/tool/meetgeek/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 3 hours of recording a month, basic AI summaries
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro, $15.99 a month, for unlimited recording
+- The catch: Three hours of recording a month on the free plan
+- Helps you: Record a meeting and get a summary
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://meetgeek.ai/pricing
+
+### Read AI
+
+Meeting summaries and transcripts across video calls, with a free plan.
+
+- Page: https://openorbia.com/tool/read-ai/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 5 meeting transcripts a month; no card
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Paid plans for more meetings
+- The catch: Five meetings a month on the free plan
+- Helps you: Get a transcript and summary of a meeting
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.read.ai/plans-pricing
+
+### Tactiq
+
+Browser extension for live meeting transcripts and AI notes.
+
+- Page: https://openorbia.com/tool/tactiq/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 10 transcripts and 5 AI credits a month; no card
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro, $8 a month per user billed yearly
+- The catch: Five AI credits a month on the free plan
+- Helps you: Transcribe a Google Meet, Zoom or Teams call
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://tactiq.io/buy
+
+### Quill Meetings
+
+Mac meeting recorder that transcribes on your device.
+
+- Page: https://openorbia.com/tool/quill-meetings/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Unlimited recordings and transcripts kept on your device
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: Optional: Lite, $6.99 a month, or Pro, for AI notes
+- The catch: Mac only; AI notes, tasks and documents need Quill Pro
+- Helps you: Transcribe your meetings on your Mac
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.quillmeetings.com/pricing
+
+### Tana
+
+Notes and meeting agent that turns calls into organized notes.
+
+- Page: https://openorbia.com/tool/tana/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free forever: unlimited meetings (fair use), 30 days of history
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Paid plans, with a 14-day trial
+- The catch: Searchable meeting history covers 30 days on the free plan
+- Helps you: Capture meeting notes without a bot joining the call
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://tana.inc/pricing
+
+### Napkin
+
+Turns text into diagrams and visuals for slides and documents.
+
+- Page: https://openorbia.com/tool/napkin/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 500 AI credits a week, unlimited PNG and PDF export
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Plus, $9 a month per person
+- The catch: Visuals carry Napkin branding on the free plan
+- Helps you: Turn a paragraph into a diagram
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.napkin.ai/pricing/
+
+### Uizard
+
+Design app screens and wireframes from text with AI.
+
+- Page: https://openorbia.com/tool/uizard/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 3 AI generations a month, 2 projects
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro plans for more generations and projects
+- The catch: Three AI generations a month on the free plan
+- Helps you: Mock up an app screen from a description
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://uizard.io/pricing/
+
+### Clipdrop
+
+AI image tools: background removal, cleanup, upscaling and relighting.
+
+- Page: https://openorbia.com/tool/clipdrop/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 20 uses a day each of background removal, cleanup, upscaling
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Clipdrop Pro for more uses
+- The catch: Each free tool is capped at 20 uses per 24 hours
+- Helps you: Remove the background from a product photo
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://clipdrop.co/pricing
+
+### Cleanup.pictures
+
+Remove unwanted objects and people from photos.
+
+- Page: https://openorbia.com/tool/cleanup-pictures/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Unlimited images, exported at up to 720px
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Pro, $5 a month, for full resolution
+- The catch: Free exports are limited to 720px
+- Helps you: Remove an object from a photo
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://cleanup.pictures/pricing
+
+### Krea
+
+AI image and video generation, with real-time models and a daily free allowance.
+
+- Page: https://openorbia.com/tool/krea/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 100 units a day; no card
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Paid plans for more units and models
+- The catch: The free allowance resets each day; more units and some models need a paid plan
+- Helps you: Generate and edit images from a prompt
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.krea.ai/pricing
+
+### Draw Things
+
+Image generation app for Mac, iPhone and iPad that runs models on your device.
+
+- Page: https://openorbia.com/tool/draw-things/
+- Source code: Not published (closed source)
+- License: Proprietary (free to use)
+- Free tier: Free Edition: generate images on your device
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: Optional: Draw Things+, $8.99 a month, for more cloud compute
+- The catch: Apple devices only (iPhone, iPad and Mac), from the App Store
+- Helps you: Generate images on your Mac
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://drawthings.ai/pricing/
+
+### AIVA
+
+AI music composer for soundtracks and background music.
+
+- Page: https://openorbia.com/tool/aiva/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 3 downloads a month, tracks up to 3 minutes; no card
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Standard, €11 a month, for monetization on video platforms
+- The catch: Free tracks are for non-commercial use only, AIVA owns the copyright, and you must credit AIVA
+- Helps you: Compose background music for a video
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.aiva.ai/
+
+### Mubert
+
+AI music generator for videos and podcasts.
+
+- Page: https://openorbia.com/tool/mubert/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 25 tracks a month, 5 MP3 downloads a month
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Paid plans for commercial use and more downloads
+- The catch: Free tracks have a fixed length, and commercial use needs a paid plan
+- Helps you: Generate background music for a video
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://mubert.com/render/pricing
+
+### Google Flow Music
+
+Google's song generator, formerly Riffusion, with daily free credits.
+
+- Page: https://openorbia.com/tool/google-flow-music/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Daily top-up credits, 2 generations at a time; no card
+- Card required: No
+- Your data: Vendor cloud (Google)
+- Setup: Browser, ready to use
+- Paid service: Optional: Starter, $6 a month, for 3,000 credits a month
+- The catch: Riffusion is now Google Flow Music; you must be 18 or older, in a supported region, with a Google Account
+- Helps you: Make a song from a text prompt
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.flowmusic.app/pricing
+
 ## Job seekers
 
 ### career-ops
@@ -4230,6 +5066,82 @@ Mock interviews for tech roles on a local Ollama model: spoken questions, follow
 - Facts checked against the docs: Dec 1, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Yuvakunaal/local-ai-interviewer#readme, https://github.com/Yuvakunaal/local-ai-interviewer#quick-start
+
+### Careerflow
+
+Job search tools: LinkedIn review, application tracker and resume builder.
+
+- Page: https://openorbia.com/tool/careerflow/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Basic plan: LinkedIn review, limited tracker, autofill and resume builder
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Premium plans billed every few months
+- The catch: Most free tools are limited versions; the pricing page lists no exact caps
+- Helps you: Review your LinkedIn profile and track applications
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.careerflow.ai/
+
+### Huru
+
+AI mock interviews with instant feedback.
+
+- Page: https://openorbia.com/tool/huru/
+- Source code: Not published (closed source)
+- License: Proprietary (free to use)
+- Free tier: Free: unlimited mock interviews and AI feedback reports
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: None
+- The catch: Needs an account; mock interviews and feedback run on Huru's servers
+- Helps you: Practice a job interview and get feedback
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://huru.ai/
+
+### LoopCV
+
+Finds job openings and sends applications for you.
+
+- Page: https://openorbia.com/tool/loopcv/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: 1 job search, 10 applications a month, 2 AI CV checks
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Standard Looper, $19.99 a month, for 100 applications
+- The catch: Free applications go out at low priority
+- Helps you: Find matching jobs and apply automatically
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.loopcv.pro/pricing/
+
+### Teal
+
+Job tracker and resume builder with keyword matching.
+
+- Page: https://openorbia.com/tool/teal/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free forever job tracker and resume builder; no card
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Teal+, $13 a week
+- The catch: Advanced resume analysis and unlimited keyword matching need Teal+
+- Helps you: Track job applications and tailor your resume
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://www.tealhq.com/pricing
 
 ## Security teams
 
@@ -4834,10 +5746,10 @@ MCP server that lets AI assistants use Ghidra's reverse engineering tools to ana
 - [Free AI red-teaming and LLM testing tools](https://openorbia.com/best/free-ai-red-teaming-tools/): 9 free tools for testing AI apps for jailbreaks and other weaknesses, side by side with the catch
 - [Private AI chat assistants](https://openorbia.com/best/private-ai-chat-assistants/): 10 free tools for chatting with AI models in an app you control, side by side with the catch
 - [Free workflow automation software](https://openorbia.com/best/free-workflow-automation-software/): 10 free tools for automating tasks between your apps, side by side with the catch
-- [Free AI interview practice tools](https://openorbia.com/best/free-ai-interview-practice-tools/): 4 free tools for practicing for job interviews, side by side with the catch
+- [Free AI interview practice tools](https://openorbia.com/best/free-ai-interview-practice-tools/): 5 free tools for practicing for job interviews, side by side with the catch
 - [Free AI agent platforms](https://openorbia.com/best/free-ai-agent-platforms/): 10 free tools for building AI agents and apps, side by side with the catch
 - [Free self-hosted AI platforms](https://openorbia.com/best/free-self-hosted-ai-platforms/): 10 free tools for running AI chat, agents and workflows on your own server, side by side with the catch
-- [Free AI job search tools](https://openorbia.com/best/free-ai-job-search-tools/): 5 free tools for finding and tracking job openings, side by side with the catch
+- [Free AI job search tools](https://openorbia.com/best/free-ai-job-search-tools/): 6 free tools for finding and tracking job openings, side by side with the catch
 - [Free SOC and alert triage tools](https://openorbia.com/best/free-soc-tools/): 3 free tools for running a security operations center and triaging alerts, side by side with the catch
 - [This week's launches](https://openorbia.com/launches/): Launch Week, new tools every Monday
 - [Tools API](https://openorbia.com/developers/): every tool and its checked facts as read-only JSON, at https://openorbia.com/api/tools.json

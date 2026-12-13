@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "2884f5c4",
+ "toolsHash": "07daa5db",
  "entries": [
   {
    "date": "2026-10-30",
@@ -1462,6 +1462,198 @@
      "name": "Axolotl"
     },
     {
+     "slug": "chatgpt",
+     "name": "ChatGPT"
+    },
+    {
+     "slug": "claude",
+     "name": "Claude"
+    },
+    {
+     "slug": "gemini",
+     "name": "Gemini"
+    },
+    {
+     "slug": "grok",
+     "name": "Grok"
+    },
+    {
+     "slug": "microsoft-copilot",
+     "name": "Microsoft Copilot"
+    },
+    {
+     "slug": "le-chat",
+     "name": "Le Chat"
+    },
+    {
+     "slug": "lumo",
+     "name": "Lumo"
+    },
+    {
+     "slug": "duck-ai",
+     "name": "Duck.ai"
+    },
+    {
+     "slug": "huggingchat",
+     "name": "HuggingChat"
+    },
+    {
+     "slug": "amp",
+     "name": "Amp"
+    },
+    {
+     "slug": "devin-desktop",
+     "name": "Devin Desktop"
+    },
+    {
+     "slug": "grok-build",
+     "name": "Grok Build"
+    },
+    {
+     "slug": "jules",
+     "name": "Jules"
+    },
+    {
+     "slug": "kiro",
+     "name": "Kiro"
+    },
+    {
+     "slug": "amazon-q-developer",
+     "name": "Amazon Q Developer"
+    },
+    {
+     "slug": "bolt-new",
+     "name": "Bolt.new"
+    },
+    {
+     "slug": "lovable",
+     "name": "Lovable"
+    },
+    {
+     "slug": "v0",
+     "name": "v0"
+    },
+    {
+     "slug": "openrouter",
+     "name": "OpenRouter"
+    },
+    {
+     "slug": "google-ai-studio",
+     "name": "Google AI Studio"
+    },
+    {
+     "slug": "cloudflare-workers-ai",
+     "name": "Cloudflare Workers AI"
+    },
+    {
+     "slug": "botpress",
+     "name": "Botpress"
+    },
+    {
+     "slug": "bardeen",
+     "name": "Bardeen"
+    },
+    {
+     "slug": "harpa",
+     "name": "HARPA"
+    },
+    {
+     "slug": "glasp",
+     "name": "Glasp"
+    },
+    {
+     "slug": "descript",
+     "name": "Descript"
+    },
+    {
+     "slug": "elevenlabs",
+     "name": "ElevenLabs"
+    },
+    {
+     "slug": "auphonic",
+     "name": "Auphonic"
+    },
+    {
+     "slug": "macwhisper",
+     "name": "MacWhisper"
+    },
+    {
+     "slug": "otter",
+     "name": "Otter"
+    },
+    {
+     "slug": "meetgeek",
+     "name": "MeetGeek"
+    },
+    {
+     "slug": "read-ai",
+     "name": "Read AI"
+    },
+    {
+     "slug": "tactiq",
+     "name": "Tactiq"
+    },
+    {
+     "slug": "quill-meetings",
+     "name": "Quill Meetings"
+    },
+    {
+     "slug": "tana",
+     "name": "Tana"
+    },
+    {
+     "slug": "napkin",
+     "name": "Napkin"
+    },
+    {
+     "slug": "uizard",
+     "name": "Uizard"
+    },
+    {
+     "slug": "clipdrop",
+     "name": "Clipdrop"
+    },
+    {
+     "slug": "cleanup-pictures",
+     "name": "Cleanup.pictures"
+    },
+    {
+     "slug": "krea",
+     "name": "Krea"
+    },
+    {
+     "slug": "draw-things",
+     "name": "Draw Things"
+    },
+    {
+     "slug": "aiva",
+     "name": "AIVA"
+    },
+    {
+     "slug": "mubert",
+     "name": "Mubert"
+    },
+    {
+     "slug": "google-flow-music",
+     "name": "Google Flow Music"
+    },
+    {
+     "slug": "careerflow",
+     "name": "Careerflow"
+    },
+    {
+     "slug": "huru",
+     "name": "Huru"
+    },
+    {
+     "slug": "loopcv",
+     "name": "LoopCV"
+    },
+    {
+     "slug": "teal",
+     "name": "Teal"
+    },
+    {
      "slug": "giskard",
      "name": "Giskard"
     },
@@ -1502,26 +1694,26 @@
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 253,
+    "tools": 301,
     "audiences": {
-     "biz": 201,
-     "job": 21,
+     "biz": 245,
+     "job": 25,
      "sec": 31
     },
     "card": {
-     "no": 249,
+     "no": 275,
      "yes": 2,
-     "notConfirmed": 2
+     "notConfirmed": 24
     },
     "paidService": {
-     "none": 100,
-     "optional": 123,
-     "required": 30,
+     "none": 104,
+     "optional": 166,
+     "required": 31,
      "notStated": 0
     },
-    "localAI": 188,
+    "localAI": 191,
     "openSource": 234,
-    "checkedWithin3Months": 253
+    "checkedWithin3Months": 301
    }
   }
  ]
