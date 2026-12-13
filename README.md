@@ -41,6 +41,10 @@ Security headers (Content Security Policy and others) come from `lib/security-he
 - First time on a database: `npm run db:schema:remote` (safe to re-run)
 
 
+### Restore the database
+
+D1 keeps 30 days of history (Time Travel), so lost or damaged data can be put back to any minute in that window. Steps: [docs/restore-database.md](docs/restore-database.md).
+
 ### Preview environment
 Every deployment that is not `--branch main` (for example `npx wrangler pages deploy --project-name openorbia --branch launch-day`) is a preview. Previews have their own D1 database, `openorbia-db-preview`, bound in `wrangler.toml` under `[[env.preview.d1_databases]]`, and their own `VOTE_SECRET` (`npx wrangler pages secret put VOTE_SECRET --project-name openorbia --env preview`), so voting, clicks and signups on a preview never touch the live data. Production keeps `openorbia-db`. There is no `BREVO_API_KEY` on previews, so they send no email.
 - Set it up or bring it up to date: `npm run db:schema:preview` then `npm run db:migrate:preview`.
