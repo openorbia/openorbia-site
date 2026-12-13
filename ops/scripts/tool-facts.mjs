@@ -16,6 +16,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOOLS } from '../../public/assets/tools.js';
+import { hfModelId, latestDate, monthsSince } from './activity.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MAX = 5;
@@ -93,7 +94,17 @@ for (const f of picks) {
   for (const u of f.sources || []) sources[u] = await status(u);
   const before = cache[f.repo]?.github;
   const changed = before ? Object.keys(github).filter(k => before[k] !== github[k]) : ['first check'];
-  const monthsSincePush = github.pushedAt ? Math.round((Date.now() - Date.parse(github.pushedAt)) / (30 * 864e5)) : null;
+  // an open-weight model's releases are on Hugging Face (activity.mjs): the latest update of a model in its sources counts too
+  const hfUpdated = [];
+  for (const id of [...new Set((f.sources || []).map(hfModelId).filter(Boolean))]) {
+    try {
+      const r = await fetch(`https://huggingface.co/api/models/${id}`, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'openorbia-ops tool-facts' } });
+      if (r.ok) hfUpdated.push((await r.json()).lastModified);
+    } catch { /* not counted; the GitHub date still applies */ }
+  }
+  if (hfUpdated.length) github.modelUpdatedAt = latestDate(hfUpdated);
+  const lastActivity = latestDate([github.pushedAt, github.modelUpdatedAt]);
+  const monthsSincePush = monthsSince(lastActivity);
   out.push({
     name: f.name, repo: f.repo, checked: new Date().toISOString().slice(0, 10),
     listing: { freeTier: f.freeTier, cardRequired: f.cardRequired, dataLocation: f.dataLocation, setup: f.setup, catch: f.catch, paidDeps: f.paidDeps, level: f.level, confidence: f.confidence, lastChecked: f.lastChecked },
@@ -104,7 +115,7 @@ for (const f of picks) {
       // GitHub answers for a transferred or renamed repo with its new name: the owner or name changed
       github.fullName && github.fullName.toLowerCase() !== f.repo.toLowerCase() && `repo is now ${github.fullName} (moved or transferred)`,
       before && github.license && before.license && before.license !== github.license && `license changed: ${before.license} -> ${github.license}`,
-      monthsSincePush !== null && monthsSincePush > 6 && `no push for ${monthsSincePush} months (rule: updated in the last 6)`,
+      monthsSincePush !== null && monthsSincePush > 6 && `no update for ${monthsSincePush} months (last ${lastActivity}${github.modelUpdatedAt ? ', model included' : ''}; rule: updated in the last 6)`,
       ...Object.entries(sources).filter(([, s]) => s !== 200).map(([u, s]) => `source ${u} answered ${s}`),
     ].filter(Boolean),
   });

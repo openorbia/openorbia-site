@@ -1,6 +1,6 @@
 # Weekly tool check: GitHub metadata and source links for every Launch List tool (ops/scripts/tool-facts.mjs --all), compared with
 # last week's run kept in the Actions cache (never committed). Opens an issue when a tool is archived, moved or transferred to
-# another owner, deleted, changed its license, has had no push for over 6 months, or a source link broke. It never edits a listing
+# another owner, deleted, changed its license, has had no update for over 6 months (for an open-weight model, its Hugging Face page counts), or a source link broke. It never edits a listing
 # or publishes, and never commits to main. It does keep a small dated snapshot of each run on the separate `tool-history` branch
 # (ops/scripts/save-history.mjs), the history behind license-change and free-tier tracking; that step is the only reason this
 # workflow can write repository contents. Scheduled runs only happen from the default branch (main).
