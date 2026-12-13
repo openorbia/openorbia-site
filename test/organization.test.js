@@ -7,6 +7,7 @@ import { ORGANIZATION, WEBSITE } from '../lib/organization.js';
 import { aboutJsonLd } from '../lib/about.js';
 import { llmsTxt, llmsFullTxt } from '../lib/llms.js';
 import { TOOLS } from '../public/assets/tools.js';
+import { faqJsonLd } from '../lib/faq.js';
 
 const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
 const homeGraph = () => {
@@ -36,4 +37,12 @@ test('llms.txt and llms-full.txt carry the About OpenOrbia profile with the live
     assert.ok(txt.includes(`- Founder: ${ORGANIZATION.founder.name}`));
     assert.match(txt, /https:\/\/www\.openorbia\.com\/api\/tools\.json/);
   }
+});
+
+test('the FAQ answers who founded OpenOrbia and whether it has an API, in its structured data too', () => {
+  const qs = faqJsonLd().mainEntity;
+  const founded = qs.find(q => q.name === 'Who founded OpenOrbia?');
+  assert.ok(founded && founded.acceptedAnswer.text.includes(`founded by ${ORGANIZATION.founder.name} in ${ORGANIZATION.foundingDate}`));
+  assert.ok(qs.find(q => q.name === 'Does OpenOrbia have an API?'));
+  assert.ok(qs.find(q => q.name === 'Is OpenOrbia free?'));
 });

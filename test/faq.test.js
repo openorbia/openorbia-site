@@ -40,7 +40,7 @@ test('the answers match the site rules: free, no paid placement, the recheck pol
 });
 
 test('every link in the answers goes to a real page or one of the two email addresses', () => {
-  const pages = { '/directories/': 'functions/directories/index.js', '/how-we-check/#scope-h': 'functions/how-we-check/index.js', '/how-we-check/': 'functions/how-we-check/index.js', '/tools/': 'functions/tools/index.js', '/how-voting-works/': 'functions/how-voting-works/index.js', '/submit/': 'functions/submit/index.js', '/makers/': 'functions/makers/index.js' };
+  const pages = { '/directories/': 'functions/directories/index.js', '/how-we-check/#scope-h': 'functions/how-we-check/index.js', '/how-we-check/': 'functions/how-we-check/index.js', '/tools/': 'functions/tools/index.js', '/how-voting-works/': 'functions/how-voting-works/index.js', '/submit/': 'functions/submit/index.js', '/makers/': 'functions/makers/index.js', '/about/': 'functions/about/index.js', '/developers/': 'functions/developers/index.js', '/free-ai-index/': 'functions/free-ai-index/index.js' };
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<nav class="crumbs"[\s\S]*?<\/nav>/, '');   // the breadcrumb is checked in test/crumbs.test.js
   for (const [, href] of main.matchAll(/href="([^"]+)"/g)) {
     if (href.startsWith('mailto:')) { assert.ok([`mailto:${CONTACT_EMAIL}`, 'mailto:launch@openorbia.com'].includes(href), href); continue; }
