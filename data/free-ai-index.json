@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "201fecd1",
+ "toolsHash": "4141bb8e",
  "entries": [
   {
    "date": "2026-10-30",
@@ -906,6 +906,206 @@
      "name": "KoboldCpp"
     },
     {
+     "slug": "chatbox",
+     "name": "Chatbox"
+    },
+    {
+     "slug": "big-agi",
+     "name": "Big-AGI"
+    },
+    {
+     "slug": "deepchat",
+     "name": "DeepChat"
+    },
+    {
+     "slug": "nextchat",
+     "name": "NextChat"
+    },
+    {
+     "slug": "hugging-face-chat-ui",
+     "name": "Hugging Face Chat UI"
+    },
+    {
+     "slug": "alpaca",
+     "name": "Alpaca"
+    },
+    {
+     "slug": "newelle",
+     "name": "Newelle"
+    },
+    {
+     "slug": "enchanted",
+     "name": "Enchanted"
+    },
+    {
+     "slug": "text-generation-webui",
+     "name": "text-generation-webui"
+    },
+    {
+     "slug": "localai",
+     "name": "LocalAI"
+    },
+    {
+     "slug": "llamafile",
+     "name": "llamafile"
+    },
+    {
+     "slug": "harbor",
+     "name": "Harbor"
+    },
+    {
+     "slug": "exo",
+     "name": "exo"
+    },
+    {
+     "slug": "lemonade",
+     "name": "Lemonade"
+    },
+    {
+     "slug": "ramalama",
+     "name": "RamaLama"
+    },
+    {
+     "slug": "hollama",
+     "name": "Hollama"
+    },
+    {
+     "slug": "mlx-lm",
+     "name": "MLX LM"
+    },
+    {
+     "slug": "pinokio",
+     "name": "Pinokio"
+    },
+    {
+     "slug": "applio",
+     "name": "Applio"
+    },
+    {
+     "slug": "gpt-sovits",
+     "name": "GPT-SoVITS"
+    },
+    {
+     "slug": "cosyvoice",
+     "name": "CosyVoice"
+    },
+    {
+     "slug": "funasr",
+     "name": "FunASR"
+    },
+    {
+     "slug": "moonshine",
+     "name": "Moonshine"
+    },
+    {
+     "slug": "pyannote-audio",
+     "name": "pyannote.audio"
+    },
+    {
+     "slug": "spleeter",
+     "name": "Spleeter"
+    },
+    {
+     "slug": "chainner",
+     "name": "chaiNNer"
+    },
+    {
+     "slug": "easy-diffusion",
+     "name": "Easy Diffusion"
+    },
+    {
+     "slug": "sd-next",
+     "name": "SD.Next"
+    },
+    {
+     "slug": "stability-matrix",
+     "name": "Stability Matrix"
+    },
+    {
+     "slug": "swarmui",
+     "name": "SwarmUI"
+    },
+    {
+     "slug": "kohya-ss",
+     "name": "Kohya SS"
+    },
+    {
+     "slug": "onetrainer",
+     "name": "OneTrainer"
+    },
+    {
+     "slug": "ai-toolkit",
+     "name": "AI Toolkit"
+    },
+    {
+     "slug": "yue",
+     "name": "YuE"
+    },
+    {
+     "slug": "magenta-realtime",
+     "name": "Magenta RealTime"
+    },
+    {
+     "slug": "pot",
+     "name": "Pot"
+    },
+    {
+     "slug": "read-frog",
+     "name": "Read Frog"
+    },
+    {
+     "slug": "morphic",
+     "name": "Morphic"
+    },
+    {
+     "slug": "open-deep-research",
+     "name": "Open Deep Research"
+    },
+    {
+     "slug": "paperqa2",
+     "name": "PaperQA2"
+    },
+    {
+     "slug": "autogpt",
+     "name": "AutoGPT"
+    },
+    {
+     "slug": "agent-zero",
+     "name": "Agent Zero"
+    },
+    {
+     "slug": "localagi",
+     "name": "LocalAGI"
+    },
+    {
+     "slug": "open-interpreter",
+     "name": "Open Interpreter"
+    },
+    {
+     "slug": "openmanus",
+     "name": "OpenManus"
+    },
+    {
+     "slug": "nanobrowser",
+     "name": "Nanobrowser"
+    },
+    {
+     "slug": "ui-tars-desktop",
+     "name": "UI-TARS Desktop"
+    },
+    {
+     "slug": "skyvern",
+     "name": "Skyvern"
+    },
+    {
+     "slug": "finrobot",
+     "name": "FinRobot"
+    },
+    {
+     "slug": "birdnet",
+     "name": "BirdNET"
+    },
+    {
      "slug": "giskard",
      "name": "Giskard"
     },
@@ -942,26 +1142,26 @@
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 113,
+    "tools": 163,
     "audiences": {
-     "biz": 62,
+     "biz": 112,
      "job": 21,
      "sec": 30
     },
     "card": {
-     "no": 109,
+     "no": 159,
      "yes": 2,
      "notConfirmed": 2
     },
     "paidService": {
-     "none": 49,
-     "optional": 57,
-     "required": 7,
+     "none": 79,
+     "optional": 74,
+     "required": 10,
      "notStated": 0
     },
-    "localAI": 88,
-    "openSource": 101,
-    "checkedWithin3Months": 113
+    "localAI": 133,
+    "openSource": 149,
+    "checkedWithin3Months": 163
    }
   }
  ]

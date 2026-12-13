@@ -2769,5 +2769,1155 @@
     "confidence": "medium",
     "category": "sec",
     "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "chatboxai/chatbox",
+    "name": "Chatbox",
+    "freeTier": "Free Community Edition desktop app (GPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "You connect a provider in settings: your own API key, or local models through Ollama",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or a provider API key"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/chatboxai/chatbox#readme",
+      "https://github.com/chatboxai/chatbox/blob/HEAD/LICENSE"
+    ],
+    "task": "Chat with several AI models from one desktop app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "enricoros/big-AGI",
+    "name": "Big-AGI",
+    "freeTier": "Free open-source app and free hosted tier; Pro is $10.99/month",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Browser, ready to use",
+    "catch": "You bring your own API keys for the models; Pro adds features and funds development",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Your own model API keys, or a local model"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/enricoros/big-AGI#readme",
+      "https://github.com/enricoros/big-AGI/blob/HEAD/LICENSE"
+    ],
+    "task": "Ask several AI models the same question and compare answers",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "ThinkInAIXYZ/deepchat",
+    "name": "DeepChat",
+    "freeTier": "Free desktop app (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs a model: a cloud provider key, or local models through Ollama",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or a cloud provider key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/ThinkInAIXYZ/deepchat#readme",
+      "https://github.com/ThinkInAIXYZ/deepchat/blob/HEAD/LICENSE"
+    ],
+    "task": "Chat with AI models that can use tools on your desktop",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "ChatGPTNextWeb/NextChat",
+    "name": "NextChat",
+    "freeTier": "Free (MIT); one-click free deploy on Vercel",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (chats stay in your browser)",
+    "setup": "Install & self-host",
+    "catch": "You need an API key for the AI models you use; chats are stored locally in the browser",
+    "paidDeps": {
+      "level": "required",
+      "what": "An API key for a model provider, such as OpenAI"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/ChatGPTNextWeb/NextChat#readme",
+      "https://github.com/ChatGPTNextWeb/NextChat/blob/HEAD/LICENSE"
+    ],
+    "task": "Run your own private AI chat page",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "huggingface/chat-ui",
+    "name": "Hugging Face Chat UI",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Works only with OpenAI-compatible APIs: the Hugging Face router with your token, or a local llama.cpp server",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A local llama.cpp server (free) or a Hugging Face token"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/huggingface/chat-ui#readme",
+      "https://github.com/huggingface/chat-ui/blob/HEAD/LICENSE"
+    ],
+    "task": "Host your own chat page for open AI models",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Jeffser/Alpaca",
+    "name": "Alpaca",
+    "freeTier": "Free Linux app (GPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Linux only; cloud models need your own API keys",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Jeffser/Alpaca#readme",
+      "https://github.com/Jeffser/Alpaca/blob/HEAD/COPYING"
+    ],
+    "task": "Chat with local AI models on Linux",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "qwersyk/Newelle",
+    "name": "Newelle",
+    "freeTier": "Free Linux app (GPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Linux (GNOME) app, installed through Flatpak",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Local models (free) or a provider API key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/qwersyk/Newelle#readme",
+      "https://github.com/qwersyk/Newelle/blob/HEAD/COPYING"
+    ],
+    "task": "Talk to an AI assistant on your Linux desktop",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "gluonfield/enchanted",
+    "name": "Enchanted",
+    "freeTier": "Free app (Apache-2.0) on the App Store",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "You must run your own Ollama server (v0.1.14 or later) for the app to connect to",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (needs your own Ollama server)"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/gluonfield/enchanted#readme",
+      "https://github.com/gluonfield/enchanted/blob/HEAD/LICENSE"
+    ],
+    "task": "Chat with your local AI models from a Mac or iPhone",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "oobabooga/text-generation-webui",
+    "name": "text-generation-webui",
+    "freeTier": "Free (AGPL-3.0), no telemetry",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Portable builds run GGUF models; other backends, training and image generation need the full install",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/oobabooga/text-generation-webui#readme",
+      "https://github.com/oobabooga/text-generation-webui/blob/HEAD/LICENSE"
+    ],
+    "task": "Chat with an AI model fully offline on your computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "mudler/LocalAI",
+    "name": "LocalAI",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "A server for your own hardware: install with Docker, the script or the desktop app (macOS and Linux)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mudler/LocalAI#readme",
+      "https://github.com/mudler/LocalAI/blob/HEAD/LICENSE"
+    ],
+    "task": "Run your own private AI API for chat, images and speech",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Mozilla-Ocho/llamafile",
+    "name": "llamafile",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "On Windows a llamafile over 4 GB will not run directly; use the separate binary with the model",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Mozilla-Ocho/llamafile#readme",
+      "https://github.com/Mozilla-Ocho/llamafile/blob/HEAD/LICENSE"
+    ],
+    "task": "Run an AI model from a single downloaded file",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "av/harbor",
+    "name": "Harbor",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Runs its services in containers, so you need Docker (or Podman) set up first",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/av/harbor#readme",
+      "https://github.com/av/harbor/blob/HEAD/LICENSE"
+    ],
+    "task": "Start a complete local AI setup with one command",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "exo-explore/exo",
+    "name": "exo",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "The app needs an Apple silicon Mac with macOS 15.1+; Linux runs from source",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/exo-explore/exo#readme",
+      "https://github.com/exo-explore/exo/blob/HEAD/LICENSE"
+    ],
+    "task": "Run a large AI model across your own devices",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "lemonade-sdk/lemonade",
+    "name": "Lemonade",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Runs models on your own hardware; cloud providers are an optional extra",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/lemonade-sdk/lemonade#readme",
+      "https://github.com/lemonade-sdk/lemonade/blob/HEAD/LICENSE"
+    ],
+    "task": "Serve local AI models to your apps from your own PC",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "containers/ramalama",
+    "name": "RamaLama",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Built on containers: you need Podman or Docker",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/containers/ramalama#readme",
+      "https://github.com/containers/ramalama/blob/HEAD/LICENSE"
+    ],
+    "task": "Run an AI model in a container without setting up drivers",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "fmaclen/hollama",
+    "name": "Hollama",
+    "freeTier": "Free (MIT); web, macOS, Windows and Linux",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (data stays in your browser)",
+    "setup": "Browser, ready to use",
+    "catch": "A front end only: it needs an Ollama server or an OpenAI key to talk to",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or an OpenAI key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/fmaclen/hollama#readme",
+      "https://github.com/fmaclen/hollama/blob/HEAD/LICENSE"
+    ],
+    "task": "Chat with your Ollama models in a clean web page",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "ml-explore/mlx-lm",
+    "name": "MLX LM",
+    "freeTier": "Free Python package (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Apple silicon Macs only; large models need macOS 15 or later",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/ml-explore/mlx-lm#readme",
+      "https://github.com/ml-explore/mlx-lm/blob/HEAD/LICENSE"
+    ],
+    "task": "Run or fine-tune an AI model on your Mac",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "pinokiocomputer/pinokio",
+    "name": "Pinokio",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Install scripts can run any command; Pinokio shows the script’s source before it runs, so check it",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/pinokiocomputer/pinokio#readme",
+      "https://github.com/pinokiocomputer/pinokio/blob/HEAD/LICENSE"
+    ],
+    "task": "Install a local AI app with one click",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "IAHispano/Applio",
+    "name": "Applio",
+    "freeTier": "Free (MIT code and model weights)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "You must have the rights and consent for any voice you convert (its Terms of Use)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/IAHispano/Applio#readme",
+      "https://github.com/IAHispano/Applio/blob/HEAD/LICENSE"
+    ],
+    "task": "Convert a voice recording into a different voice you have rights to",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "RVC-Boss/GPT-SoVITS",
+    "name": "GPT-SoVITS",
+    "freeTier": "Free (MIT); Windows integrated package",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Built for NVIDIA GPUs with CUDA; check the supported Python and PyTorch versions",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/RVC-Boss/GPT-SoVITS#readme",
+      "https://github.com/RVC-Boss/GPT-SoVITS/blob/HEAD/LICENSE"
+    ],
+    "task": "Make a text-to-speech voice from a short recording",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "FunAudioLLM/CosyVoice",
+    "name": "CosyVoice",
+    "freeTier": "Free code and models (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "For developers: clone the repo and download the pretrained models first",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/FunAudioLLM/CosyVoice#readme",
+      "https://github.com/FunAudioLLM/CosyVoice/blob/HEAD/LICENSE"
+    ],
+    "task": "Generate natural speech in several languages",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "modelscope/FunASR",
+    "name": "FunASR",
+    "freeTier": "Free (MIT); a free Colab notebook to try it",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "A Python toolkit: you install PyTorch first, and a GPU needs matching wheels",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/modelscope/FunASR#readme",
+      "https://github.com/modelscope/FunASR/blob/HEAD/LICENSE"
+    ],
+    "task": "Transcribe audio files on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "moonshine-ai/moonshine",
+    "name": "Moonshine",
+    "freeTier": "Free code and models (MIT, except a few legacy models)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "A toolkit for developers building voice apps, not a ready-made app",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/moonshine-ai/moonshine#readme",
+      "https://github.com/moonshine-ai/moonshine/blob/HEAD/LICENSE"
+    ],
+    "task": "Add private, offline speech recognition to an app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "pyannote/pyannote-audio",
+    "name": "pyannote.audio",
+    "freeTier": "Free open-source models (MIT); paid pyannoteAI models with free credits",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Open models run locally; the top models need a pyannoteAI API key. Telemetry is optional",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/pyannote/pyannote-audio#readme",
+      "https://github.com/pyannote/pyannote-audio/blob/HEAD/LICENSE"
+    ],
+    "task": "Find who spoke when in a meeting recording",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "deezer/spleeter",
+    "name": "Spleeter",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Command-line Python tool; the spleeter command sometimes fails on Windows",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/deezer/spleeter#readme",
+      "https://github.com/deezer/spleeter/blob/HEAD/LICENSE"
+    ],
+    "task": "Separate vocals and accompaniment in a song",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "chaiNNer-org/chaiNNer",
+    "name": "chaiNNer",
+    "freeTier": "Free desktop app (GPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "You install a neural network framework from its dependency manager first",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/chaiNNer-org/chaiNNer#readme",
+      "https://github.com/chaiNNer-org/chaiNNer/blob/HEAD/LICENSE"
+    ],
+    "task": "Upscale and batch-edit images with AI models",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "easydiffusion/easydiffusion",
+    "name": "Easy Diffusion",
+    "freeTier": "Free desktop install",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "The license adds the model’s use-based restrictions (CreativeML Open RAIL-M)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/easydiffusion/easydiffusion#readme",
+      "https://github.com/easydiffusion/easydiffusion/blob/HEAD/LICENSE"
+    ],
+    "task": "Create images from text prompts on your own PC",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "vladmandic/sdnext",
+    "name": "SD.Next",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Runs on NVIDIA, AMD, Intel, Apple or CPU, but setup differs by hardware",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/vladmandic/sdnext#readme",
+      "https://github.com/vladmandic/sdnext/blob/HEAD/LICENSE.txt"
+    ],
+    "task": "Generate and edit images with open models",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "LykosAI/StabilityMatrix",
+    "name": "Stability Matrix",
+    "freeTier": "Free desktop app (AGPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "A manager: the image apps it installs each have their own licenses and needs",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/LykosAI/StabilityMatrix#readme",
+      "https://github.com/LykosAI/StabilityMatrix/blob/HEAD/LICENSE"
+    ],
+    "task": "Install image generation apps without the command line",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "mcmonkeyprojects/SwarmUI",
+    "name": "SwarmUI",
+    "freeTier": "Free and open source (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "On Windows 10 you may need to install git and .NET 8 first",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mcmonkeyprojects/SwarmUI#readme",
+      "https://github.com/mcmonkeyprojects/SwarmUI/blob/HEAD/LICENSE.txt"
+    ],
+    "task": "Generate images with open models on your own PC",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "bmaltais/kohya_ss",
+    "name": "Kohya SS",
+    "freeTier": "Free (Apache-2.0); runs locally or on Colab or Runpod",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Training needs a capable GPU; check the GPU requirements page first",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/bmaltais/kohya_ss#readme",
+      "https://github.com/bmaltais/kohya_ss/blob/HEAD/LICENSE.md"
+    ],
+    "task": "Train a custom image style from your own pictures",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Nerogar/OneTrainer",
+    "name": "OneTrainer",
+    "freeTier": "Free (AGPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "You choose a CUDA, ROCm or CPU environment at install; ROCm on Windows is experimental",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Nerogar/OneTrainer#readme",
+      "https://github.com/Nerogar/OneTrainer/blob/HEAD/LICENSE.txt"
+    ],
+    "task": "Fine-tune an image model on your own pictures",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "ostris/ai-toolkit",
+    "name": "AI Toolkit",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs an NVIDIA GPU with enough memory; Apple silicon support is experimental",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/ostris/ai-toolkit#readme",
+      "https://github.com/ostris/ai-toolkit/blob/HEAD/LICENSE"
+    ],
+    "task": "Train a LoRA for an image model",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "multimodal-art-projection/YuE",
+    "name": "YuE",
+    "freeTier": "Free (Apache-2.0); free online demo",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The main setup needs Linux and an NVIDIA GPU with 24 GB of memory",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/multimodal-art-projection/YuE#readme",
+      "https://github.com/multimodal-art-projection/YuE/blob/HEAD/LICENSE"
+    ],
+    "task": "Generate a song with vocals from your lyrics",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "magenta/magenta-realtime",
+    "name": "Magenta RealTime",
+    "freeTier": "Free open models (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Real-time streaming needs an Apple silicon Mac (Pro/Max chip for the larger models)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/magenta/magenta-realtime#readme",
+      "https://github.com/magenta/magenta-realtime/blob/HEAD/LICENSE"
+    ],
+    "task": "Generate music live on your Mac",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "pot-app/pot-desktop",
+    "name": "Pot",
+    "freeTier": "Free desktop app (GPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Docs are mostly in Chinese; AI translation needs an engine such as Ollama or an API key",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or an API key for a translation engine"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/pot-app/pot-desktop#readme",
+      "https://github.com/pot-app/pot-desktop/blob/HEAD/LICENSE"
+    ],
+    "task": "Translate selected text or a screenshot on your desktop",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "mengxi-ream/read-frog",
+    "name": "Read Frog",
+    "freeTier": "Free extension (GPL-3.0); free AI voices for read-aloud",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Browser, ready to use",
+    "catch": "AI translation needs one of 20+ providers: a key for OpenAI and others, or local Ollama",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or a provider API key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mengxi-ream/read-frog#readme",
+      "https://github.com/mengxi-ream/read-frog/blob/HEAD/LICENSE"
+    ],
+    "task": "Translate web pages while you read them",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "miurla/morphic",
+    "name": "Morphic",
+    "freeTier": "Free self-hosted (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Needs at least one AI provider key (OpenAI, Anthropic, Google, Ollama and others); search via bundled SearXNG",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or an AI provider key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/miurla/morphic#readme",
+      "https://github.com/miurla/morphic/blob/HEAD/LICENSE"
+    ],
+    "task": "Run your own AI search engine",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "langchain-ai/open_deep_research",
+    "name": "Open Deep Research",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Defaults to OpenAI models; OpenRouter and local Ollama models need extra setup",
+    "paidDeps": {
+      "level": "optional",
+      "what": "OpenAI by default, or local models via Ollama"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/langchain-ai/open_deep_research#readme",
+      "https://github.com/langchain-ai/open_deep_research/blob/HEAD/LICENSE"
+    ],
+    "task": "Research a question and get a written report",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Future-House/paper-qa",
+    "name": "PaperQA2",
+    "freeTier": "Free Python package (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Uses OpenAI by default; local models and embeddings work with extra setup. Needs Python 3.11+",
+    "paidDeps": {
+      "level": "optional",
+      "what": "OpenAI by default, or local models"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Future-House/paper-qa#readme",
+      "https://github.com/Future-House/paper-qa/blob/HEAD/LICENSE"
+    ],
+    "task": "Ask questions about a folder of research papers",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Significant-Gravitas/AutoGPT",
+    "name": "AutoGPT",
+    "freeTier": "Free to self-host; the hosted platform is paid",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "The platform is under Polyform Shield: free for personal and internal use, not as a competing hosted service",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Your own model keys, or a local model"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/Significant-Gravitas/AutoGPT#readme",
+      "https://github.com/Significant-Gravitas/AutoGPT/blob/HEAD/LICENSE"
+    ],
+    "task": "Build an AI agent that runs a recurring task",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "agent0ai/agent-zero",
+    "name": "Agent Zero",
+    "freeTier": "Free (MIT); desktop launcher for Windows, macOS and Linux",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs a model: an AI account, a provider API key or a local model server",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A local model server (free) or a provider API key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/agent0ai/agent-zero#readme",
+      "https://github.com/agent0ai/agent-zero/blob/HEAD/LICENSE"
+    ],
+    "task": "Give an AI agent a task and let it work in its own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "mudler/LocalAGI",
+    "name": "LocalAGI",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Runs with Docker Compose; GPU setups have their own compose files",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mudler/LocalAGI#readme",
+      "https://github.com/mudler/LocalAGI/blob/HEAD/LICENSE"
+    ],
+    "task": "Build a local AI agent or chatbot without code",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "openinterpreter/open-interpreter",
+    "name": "Open Interpreter",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Now a fork of OpenAI Codex; you need credentials for the model provider you pick",
+    "paidDeps": {
+      "level": "optional",
+      "what": "An OpenAI-compatible model provider"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/openinterpreter/open-interpreter#readme",
+      "https://github.com/openinterpreter/open-interpreter/blob/HEAD/LICENSE"
+    ],
+    "task": "Ask an AI agent to do tasks in your terminal",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "FoundationAgents/OpenManus",
+    "name": "OpenManus",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "You add your own LLM API keys in config.toml; local browser mode needs no browser key",
+    "paidDeps": {
+      "level": "required",
+      "what": "An LLM API key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/FoundationAgents/OpenManus#readme",
+      "https://github.com/FoundationAgents/OpenManus/blob/HEAD/LICENSE"
+    ],
+    "task": "Hand an AI agent a multi-step task",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "nanobrowser/nanobrowser",
+    "name": "Nanobrowser",
+    "freeTier": "Free extension (Apache-2.0); no subscription",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Browser, ready to use",
+    "catch": "You pay only for your own model: a cloud API key, or local Ollama or LM Studio",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama or LM Studio (free, local) or a cloud API key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/nanobrowser/nanobrowser#readme",
+      "https://github.com/nanobrowser/nanobrowser/blob/HEAD/LICENSE"
+    ],
+    "task": "Let an AI agent fill in or research things in your browser",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "bytedance/UI-TARS-desktop",
+    "name": "UI-TARS Desktop",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs a vision model: deploy UI-TARS yourself, or use a provider such as Anthropic with your key",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A self-deployed UI-TARS model, or a provider API key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/bytedance/UI-TARS-desktop#readme",
+      "https://github.com/bytedance/UI-TARS-desktop/blob/HEAD/LICENSE"
+    ],
+    "task": "Tell your computer what to do in plain words",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Skyvern-AI/skyvern",
+    "name": "Skyvern",
+    "freeTier": "Free self-hosted (AGPL-3.0); paid Skyvern Cloud",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs an LLM key (or Ollama); usage telemetry is on unless you set SKYVERN_TELEMETRY",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or an LLM API key"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/Skyvern-AI/skyvern#readme",
+      "https://github.com/Skyvern-AI/skyvern/blob/HEAD/LICENSE"
+    ],
+    "task": "Automate a repetitive website task",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "AI4Finance-Foundation/FinRobot",
+    "name": "FinRobot",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs an OpenAI key and a Financial Modeling Prep key; the desktop app is Apple silicon only",
+    "paidDeps": {
+      "level": "required",
+      "what": "OpenAI and Financial Modeling Prep API keys"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/AI4Finance-Foundation/FinRobot#readme",
+      "https://github.com/AI4Finance-Foundation/FinRobot/blob/HEAD/LICENSE"
+    ],
+    "task": "Get an AI-written analysis of a public company",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "kahst/BirdNET-Analyzer",
+    "name": "BirdNET",
+    "freeTier": "Free (MIT code; Apache-2.0 models)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Each model comes with its own license terms to accept",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/kahst/BirdNET-Analyzer#readme",
+      "https://github.com/kahst/BirdNET-Analyzer/blob/HEAD/LICENSE"
+    ],
+    "task": "Find which birds are singing in a recording",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
   }
 ]
