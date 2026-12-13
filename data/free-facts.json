@@ -7751,5 +7751,71 @@
     "confidence": "medium",
     "category": "sec",
     "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:chat.qwen.ai",
+    "name": "Qwen Chat",
+    "freeTier": "Free to use",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Qwen)",
+    "setup": "Browser, ready to use",
+    "catch": "The page does not state usage limits",
+    "paidDeps": {
+      "level": "none",
+      "what": "None stated"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://qwen.ai/"
+    ],
+    "task": "Ask questions and draft text in a chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:notebooklm.google",
+    "name": "Gemini Notebook",
+    "freeTier": "Standard limits for chat, slides and audio overviews; 50 sources per notebook",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Google)",
+    "setup": "Browser, ready to use",
+    "catch": "NotebookLM is now Gemini Notebook; it needs a Google Account, and the standard limits are explained in the Help Center",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Google AI Plus, Pro or Ultra for higher limits and more sources"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://notebook.google/plans"
+    ],
+    "task": "Ask questions about your own documents and turn them into an audio overview",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:colab.research.google.com",
+    "name": "Google Colab",
+    "freeTier": "Free of charge, including GPUs and TPUs when available",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Google)",
+    "setup": "Browser, ready to use",
+    "catch": "Free resources are not guaranteed, limits change, and idle or restricted uses can be cut off",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid Colab plans for more reliable compute"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://research.google.com/colaboratory/faq.html"
+    ],
+    "task": "Run a Python notebook with a free GPU",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
   }
 ]

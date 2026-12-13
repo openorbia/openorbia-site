@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "c8c68a62",
+ "toolsHash": "d8b01da7",
  "entries": [
   {
    "date": "2026-10-30",
@@ -1746,6 +1746,18 @@
      "name": "Wordtune"
     },
     {
+     "slug": "qwen-chat",
+     "name": "Qwen Chat"
+    },
+    {
+     "slug": "gemini-notebook",
+     "name": "Gemini Notebook"
+    },
+    {
+     "slug": "google-colab",
+     "name": "Google Colab"
+    },
+    {
      "slug": "careerflow",
      "name": "Careerflow"
     },
@@ -1822,26 +1834,26 @@
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 333,
+    "tools": 336,
     "audiences": {
-     "biz": 272,
+     "biz": 275,
      "job": 29,
      "sec": 32
     },
     "card": {
      "no": 288,
      "yes": 2,
-     "notConfirmed": 43
+     "notConfirmed": 46
     },
     "paidService": {
-     "none": 104,
-     "optional": 198,
+     "none": 105,
+     "optional": 200,
      "required": 31,
      "notStated": 0
     },
     "localAI": 193,
     "openSource": 234,
-    "checkedWithin3Months": 333
+    "checkedWithin3Months": 336
    }
   }
  ]

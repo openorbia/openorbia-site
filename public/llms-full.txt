@@ -5179,6 +5179,63 @@ Rewrites sentences and summarizes text as you write.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://wordtune.com/plans
 
+### Qwen Chat
+
+Chat assistant for the Qwen AI models, free to use.
+
+- Page: https://openorbia.com/tool/qwen-chat/
+- Source code: Not published (closed source)
+- License: Proprietary (free to use)
+- Free tier: Free to use
+- Card required: Not confirmed
+- Your data: Vendor cloud (Qwen)
+- Setup: Browser, ready to use
+- Paid service: None
+- The catch: The page does not state usage limits
+- Helps you: Ask questions and draft text in a chat
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://qwen.ai/
+
+### Gemini Notebook
+
+Google's research notebook, formerly NotebookLM: chat with your sources and make audio overviews.
+
+- Page: https://openorbia.com/tool/gemini-notebook/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Standard limits for chat, slides and audio overviews; 50 sources per notebook
+- Card required: Not confirmed
+- Your data: Vendor cloud (Google)
+- Setup: Browser, ready to use
+- Paid service: Optional: Google AI Plus, Pro or Ultra for higher limits and more sources
+- The catch: NotebookLM is now Gemini Notebook; it needs a Google Account, and the standard limits are explained in the Help Center
+- Helps you: Ask questions about your own documents and turn them into an audio overview
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://notebook.google/plans
+
+### Google Colab
+
+Hosted Jupyter notebooks with free access to GPUs and TPUs.
+
+- Page: https://openorbia.com/tool/google-colab/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free of charge, including GPUs and TPUs when available
+- Card required: Not confirmed
+- Your data: Vendor cloud (Google)
+- Setup: Browser, ready to use
+- Paid service: Optional: Paid Colab plans for more reliable compute
+- The catch: Free resources are not guaranteed, limits change, and idle or restricted uses can be cut off
+- Helps you: Run a Python notebook with a free GPU
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://research.google.com/colaboratory/faq.html
+
 ## Job seekers
 
 ### career-ops
