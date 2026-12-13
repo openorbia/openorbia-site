@@ -54,7 +54,8 @@ jobs:
             echo "No change this week."
             exit 0
           fi
-          branch="data-refresh-$(date -u +%F)"
+          # the run number keeps a second run on the same day (a manual one) from colliding with the first one's branch
+          branch="data-refresh-$(date -u +%F)-run$GITHUB_RUN_NUMBER"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"

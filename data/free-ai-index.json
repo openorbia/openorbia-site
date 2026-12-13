@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "c9e52bcc",
+ "toolsHash": "32acbdcc",
  "entries": [
   {
    "date": "2026-10-30",
@@ -1812,6 +1812,14 @@
     {
      "slug": "selvedge",
      "name": "Selvedge"
+    },
+    {
+     "slug": "kaeso",
+     "name": "Kaeso"
+    },
+    {
+     "slug": "ostum-desktop",
+     "name": "OSTUM Desktop"
     }
    ],
    "removed": [
@@ -1855,26 +1863,26 @@
    ],
    "rechecked": 3,
    "counts": {
-    "tools": 330,
+    "tools": 332,
     "audiences": {
-     "biz": 269,
+     "biz": 271,
      "job": 29,
      "sec": 32
     },
     "card": {
-     "no": 282,
+     "no": 284,
      "yes": 2,
      "notConfirmed": 46
     },
     "paidService": {
-     "none": 103,
-     "optional": 197,
+     "none": 104,
+     "optional": 198,
      "required": 30,
      "notStated": 0
     },
-    "localAI": 188,
-    "openSource": 228,
-    "checkedWithin3Months": 330
+    "localAI": 190,
+    "openSource": 230,
+    "checkedWithin3Months": 332
    }
   }
  ]

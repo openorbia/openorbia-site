@@ -5122,6 +5122,44 @@ Keeps a record of project decisions that your AI coding agent can look up later.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/masondelan/selvedge#readme, https://github.com/masondelan/selvedge/blob/main/LICENSE
 
+### Kaeso
+
+Self-hosted AI gateway: one OpenAI- or Anthropic-compatible API with budgets and request logs.
+
+- Page: https://openorbia.com/tool/kaeso/
+- Source code: https://github.com/logicplanes/kaeso
+- License: MIT
+- Free tier: Everything: self-hosted gateway (MIT), no paid edition
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Your AI providers' usage, or free local models (Ollama, vLLM, LM Studio)
+- The catch: Needs a Linux server or computer with Docker; you pay the AI providers you connect, or run local models with Ollama or vLLM
+- Helps you: Send all your apps' AI requests through one gateway with budgets and logs
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/logicplanes/kaeso#readme, https://github.com/logicplanes/kaeso/blob/HEAD/LICENSE
+
+### OSTUM Desktop
+
+Offline Windows AI assistant, in Russian, for chat, documents, photos and meeting notes.
+
+- Page: https://openorbia.com/tool/ostum-desktop/
+- Source code: https://github.com/Ranis2023/ostum-desktop
+- License: MIT
+- Free tier: Free desktop app (MIT) with local chat; no account
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: Windows only and the app is in Russian; setup downloads about 13 GB of models; Pro needs a subscription to the developer's Telegram channel
+- Helps you: Chat with a local AI about your documents, photos and meetings on Windows
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Ranis2023/ostum-desktop/blob/HEAD/README.en.md, https://github.com/Ranis2023/ostum-desktop/blob/HEAD/LICENSE
+
 ## Job seekers
 
 ### career-ops
