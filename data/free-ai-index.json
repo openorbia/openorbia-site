@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "1a7be301",
+ "toolsHash": "d8b01da7",
  "entries": [
   {
    "date": "2026-10-30",
@@ -812,6 +812,1048 @@
     "localAI": 67,
     "openSource": 74,
     "checkedWithin3Months": 83
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "added": [
+    {
+     "slug": "flowise",
+     "name": "Flowise"
+    },
+    {
+     "slug": "surya",
+     "name": "Surya"
+    },
+    {
+     "slug": "mineru",
+     "name": "MinerU"
+    },
+    {
+     "slug": "vexa",
+     "name": "Vexa"
+    },
+    {
+     "slug": "karakeep",
+     "name": "Karakeep"
+    },
+    {
+     "slug": "fabric",
+     "name": "Fabric"
+    },
+    {
+     "slug": "nextcloud-assistant",
+     "name": "Nextcloud Assistant"
+    },
+    {
+     "slug": "prompt-optimizer",
+     "name": "Prompt Optimizer"
+    },
+    {
+     "slug": "smart-connections",
+     "name": "Smart Connections"
+    },
+    {
+     "slug": "f5-tts",
+     "name": "F5-TTS"
+    },
+    {
+     "slug": "deepfilternet",
+     "name": "DeepFilterNet"
+    },
+    {
+     "slug": "ebook2audiobook",
+     "name": "ebook2audiobook"
+    },
+    {
+     "slug": "ultimate-vocal-remover",
+     "name": "Ultimate Vocal Remover"
+    },
+    {
+     "slug": "lobechat",
+     "name": "LobeChat"
+    },
+    {
+     "slug": "gpt-researcher",
+     "name": "GPT Researcher"
+    },
+    {
+     "slug": "llama-cpp",
+     "name": "llama.cpp"
+    },
+    {
+     "slug": "argos-translate",
+     "name": "Argos Translate"
+    },
+    {
+     "slug": "5ire",
+     "name": "5ire"
+    },
+    {
+     "slug": "videolingo",
+     "name": "VideoLingo"
+    },
+    {
+     "slug": "babeldoc",
+     "name": "BabelDOC"
+    },
+    {
+     "slug": "withoutbg",
+     "name": "withoutBG"
+    },
+    {
+     "slug": "koboldcpp",
+     "name": "KoboldCpp"
+    },
+    {
+     "slug": "chatbox",
+     "name": "Chatbox"
+    },
+    {
+     "slug": "big-agi",
+     "name": "Big-AGI"
+    },
+    {
+     "slug": "deepchat",
+     "name": "DeepChat"
+    },
+    {
+     "slug": "nextchat",
+     "name": "NextChat"
+    },
+    {
+     "slug": "hugging-face-chat-ui",
+     "name": "Hugging Face Chat UI"
+    },
+    {
+     "slug": "alpaca",
+     "name": "Alpaca"
+    },
+    {
+     "slug": "newelle",
+     "name": "Newelle"
+    },
+    {
+     "slug": "enchanted",
+     "name": "Enchanted"
+    },
+    {
+     "slug": "text-generation-webui",
+     "name": "text-generation-webui"
+    },
+    {
+     "slug": "localai",
+     "name": "LocalAI"
+    },
+    {
+     "slug": "llamafile",
+     "name": "llamafile"
+    },
+    {
+     "slug": "harbor",
+     "name": "Harbor"
+    },
+    {
+     "slug": "exo",
+     "name": "exo"
+    },
+    {
+     "slug": "lemonade",
+     "name": "Lemonade"
+    },
+    {
+     "slug": "ramalama",
+     "name": "RamaLama"
+    },
+    {
+     "slug": "hollama",
+     "name": "Hollama"
+    },
+    {
+     "slug": "mlx-lm",
+     "name": "MLX LM"
+    },
+    {
+     "slug": "pinokio",
+     "name": "Pinokio"
+    },
+    {
+     "slug": "applio",
+     "name": "Applio"
+    },
+    {
+     "slug": "gpt-sovits",
+     "name": "GPT-SoVITS"
+    },
+    {
+     "slug": "cosyvoice",
+     "name": "CosyVoice"
+    },
+    {
+     "slug": "funasr",
+     "name": "FunASR"
+    },
+    {
+     "slug": "moonshine",
+     "name": "Moonshine"
+    },
+    {
+     "slug": "pyannote-audio",
+     "name": "pyannote.audio"
+    },
+    {
+     "slug": "spleeter",
+     "name": "Spleeter"
+    },
+    {
+     "slug": "chainner",
+     "name": "chaiNNer"
+    },
+    {
+     "slug": "easy-diffusion",
+     "name": "Easy Diffusion"
+    },
+    {
+     "slug": "sd-next",
+     "name": "SD.Next"
+    },
+    {
+     "slug": "stability-matrix",
+     "name": "Stability Matrix"
+    },
+    {
+     "slug": "swarmui",
+     "name": "SwarmUI"
+    },
+    {
+     "slug": "kohya-ss",
+     "name": "Kohya SS"
+    },
+    {
+     "slug": "onetrainer",
+     "name": "OneTrainer"
+    },
+    {
+     "slug": "ai-toolkit",
+     "name": "AI Toolkit"
+    },
+    {
+     "slug": "yue",
+     "name": "YuE"
+    },
+    {
+     "slug": "magenta-realtime",
+     "name": "Magenta RealTime"
+    },
+    {
+     "slug": "pot",
+     "name": "Pot"
+    },
+    {
+     "slug": "read-frog",
+     "name": "Read Frog"
+    },
+    {
+     "slug": "morphic",
+     "name": "Morphic"
+    },
+    {
+     "slug": "open-deep-research",
+     "name": "Open Deep Research"
+    },
+    {
+     "slug": "paperqa2",
+     "name": "PaperQA2"
+    },
+    {
+     "slug": "autogpt",
+     "name": "AutoGPT"
+    },
+    {
+     "slug": "agent-zero",
+     "name": "Agent Zero"
+    },
+    {
+     "slug": "localagi",
+     "name": "LocalAGI"
+    },
+    {
+     "slug": "open-interpreter",
+     "name": "Open Interpreter"
+    },
+    {
+     "slug": "openmanus",
+     "name": "OpenManus"
+    },
+    {
+     "slug": "nanobrowser",
+     "name": "Nanobrowser"
+    },
+    {
+     "slug": "ui-tars-desktop",
+     "name": "UI-TARS Desktop"
+    },
+    {
+     "slug": "skyvern",
+     "name": "Skyvern"
+    },
+    {
+     "slug": "finrobot",
+     "name": "FinRobot"
+    },
+    {
+     "slug": "birdnet",
+     "name": "BirdNET"
+    },
+    {
+     "slug": "codex-cli",
+     "name": "Codex CLI"
+    },
+    {
+     "slug": "qwen-code",
+     "name": "Qwen Code"
+    },
+    {
+     "slug": "tabby",
+     "name": "Tabby"
+    },
+    {
+     "slug": "twinny",
+     "name": "Twinny"
+    },
+    {
+     "slug": "void",
+     "name": "Void"
+    },
+    {
+     "slug": "zed",
+     "name": "Zed"
+    },
+    {
+     "slug": "wave-terminal",
+     "name": "Wave Terminal"
+    },
+    {
+     "slug": "crush",
+     "name": "Crush"
+    },
+    {
+     "slug": "bolt-diy",
+     "name": "bolt.diy"
+    },
+    {
+     "slug": "onlook",
+     "name": "Onlook"
+    },
+    {
+     "slug": "openui",
+     "name": "OpenUI"
+    },
+    {
+     "slug": "screenshot-to-code",
+     "name": "screenshot-to-code"
+    },
+    {
+     "slug": "pr-agent",
+     "name": "PR-Agent"
+    },
+    {
+     "slug": "swe-agent",
+     "name": "SWE-agent"
+    },
+    {
+     "slug": "shell-gpt",
+     "name": "Shell GPT"
+    },
+    {
+     "slug": "llm",
+     "name": "LLM"
+    },
+    {
+     "slug": "deepwiki-open",
+     "name": "DeepWiki-Open"
+    },
+    {
+     "slug": "claude-code-router",
+     "name": "Claude Code Router"
+    },
+    {
+     "slug": "desktop-commander",
+     "name": "Desktop Commander"
+    },
+    {
+     "slug": "playwright-mcp",
+     "name": "Playwright MCP"
+    },
+    {
+     "slug": "privategpt",
+     "name": "PrivateGPT"
+    },
+    {
+     "slug": "qanything",
+     "name": "QAnything"
+    },
+    {
+     "slug": "quivr",
+     "name": "Quivr"
+    },
+    {
+     "slug": "maxkb",
+     "name": "MaxKB"
+    },
+    {
+     "slug": "fastgpt",
+     "name": "FastGPT"
+    },
+    {
+     "slug": "lightrag",
+     "name": "LightRAG"
+    },
+    {
+     "slug": "graphrag",
+     "name": "GraphRAG"
+    },
+    {
+     "slug": "txtai",
+     "name": "txtai"
+    },
+    {
+     "slug": "chat2db",
+     "name": "Chat2DB"
+    },
+    {
+     "slug": "data-formulator",
+     "name": "Data Formulator"
+    },
+    {
+     "slug": "wrenai",
+     "name": "WrenAI"
+    },
+    {
+     "slug": "firecrawl",
+     "name": "Firecrawl"
+    },
+    {
+     "slug": "jina-reader",
+     "name": "Jina Reader"
+    },
+    {
+     "slug": "scrapegraphai",
+     "name": "ScrapeGraphAI"
+    },
+    {
+     "slug": "jupyter-ai",
+     "name": "Jupyter AI"
+    },
+    {
+     "slug": "coze-studio",
+     "name": "Coze Studio"
+    },
+    {
+     "slug": "crewai",
+     "name": "CrewAI"
+    },
+    {
+     "slug": "letta",
+     "name": "Letta"
+    },
+    {
+     "slug": "mem0",
+     "name": "Mem0"
+    },
+    {
+     "slug": "stagehand",
+     "name": "Stagehand"
+    },
+    {
+     "slug": "agno",
+     "name": "Agno"
+    },
+    {
+     "slug": "camel",
+     "name": "CAMEL"
+    },
+    {
+     "slug": "mastra",
+     "name": "Mastra"
+    },
+    {
+     "slug": "openai-agents-sdk",
+     "name": "OpenAI Agents SDK"
+    },
+    {
+     "slug": "graphiti",
+     "name": "Graphiti"
+    },
+    {
+     "slug": "langfuse",
+     "name": "Langfuse"
+    },
+    {
+     "slug": "kiln",
+     "name": "Kiln"
+    },
+    {
+     "slug": "llama-factory",
+     "name": "LLaMA-Factory"
+    },
+    {
+     "slug": "unsloth",
+     "name": "Unsloth"
+    },
+    {
+     "slug": "trellis",
+     "name": "TRELLIS"
+    },
+    {
+     "slug": "ultralytics-yolo",
+     "name": "Ultralytics YOLO"
+    },
+    {
+     "slug": "minicpm-v",
+     "name": "MiniCPM-V"
+    },
+    {
+     "slug": "livekit-agents",
+     "name": "LiveKit Agents"
+    },
+    {
+     "slug": "agenta",
+     "name": "Agenta"
+    },
+    {
+     "slug": "assistant-ui",
+     "name": "assistant-ui"
+    },
+    {
+     "slug": "chainlit",
+     "name": "Chainlit"
+    },
+    {
+     "slug": "copilotkit",
+     "name": "CopilotKit"
+    },
+    {
+     "slug": "dspy",
+     "name": "DSPy"
+    },
+    {
+     "slug": "haystack",
+     "name": "Haystack"
+    },
+    {
+     "slug": "langchain",
+     "name": "LangChain"
+    },
+    {
+     "slug": "langgraph",
+     "name": "LangGraph"
+    },
+    {
+     "slug": "llamaindex",
+     "name": "LlamaIndex"
+    },
+    {
+     "slug": "instructor",
+     "name": "Instructor"
+    },
+    {
+     "slug": "outlines",
+     "name": "Outlines"
+    },
+    {
+     "slug": "marvin",
+     "name": "Marvin"
+    },
+    {
+     "slug": "semantic-kernel",
+     "name": "Semantic Kernel"
+    },
+    {
+     "slug": "vercel-ai-sdk",
+     "name": "Vercel AI SDK"
+    },
+    {
+     "slug": "fastmcp",
+     "name": "FastMCP"
+    },
+    {
+     "slug": "mcp-use",
+     "name": "mcp-use"
+    },
+    {
+     "slug": "serena",
+     "name": "Serena"
+    },
+    {
+     "slug": "arize-phoenix",
+     "name": "Arize Phoenix"
+    },
+    {
+     "slug": "helicone",
+     "name": "Helicone"
+    },
+    {
+     "slug": "laminar",
+     "name": "Laminar"
+    },
+    {
+     "slug": "openllmetry",
+     "name": "OpenLLMetry"
+    },
+    {
+     "slug": "pezzo",
+     "name": "Pezzo"
+    },
+    {
+     "slug": "ragas",
+     "name": "Ragas"
+    },
+    {
+     "slug": "lm-evaluation-harness",
+     "name": "lm-evaluation-harness"
+    },
+    {
+     "slug": "ollama-grid-search",
+     "name": "Ollama Grid Search"
+    },
+    {
+     "slug": "litellm",
+     "name": "LiteLLM"
+    },
+    {
+     "slug": "vllm",
+     "name": "vLLM"
+    },
+    {
+     "slug": "sglang",
+     "name": "SGLang"
+    },
+    {
+     "slug": "mistral-rs",
+     "name": "mistral.rs"
+    },
+    {
+     "slug": "sonar-aphrodite-engine",
+     "name": "Sonar (Aphrodite Engine)"
+    },
+    {
+     "slug": "tabbyapi",
+     "name": "TabbyAPI"
+    },
+    {
+     "slug": "ogx-llama-stack",
+     "name": "OGX (Llama Stack)"
+    },
+    {
+     "slug": "mlc-llm",
+     "name": "MLC LLM"
+    },
+    {
+     "slug": "webllm",
+     "name": "WebLLM"
+    },
+    {
+     "slug": "transformers-js",
+     "name": "Transformers.js"
+    },
+    {
+     "slug": "axolotl",
+     "name": "Axolotl"
+    },
+    {
+     "slug": "chatgpt",
+     "name": "ChatGPT"
+    },
+    {
+     "slug": "claude",
+     "name": "Claude"
+    },
+    {
+     "slug": "gemini",
+     "name": "Gemini"
+    },
+    {
+     "slug": "grok",
+     "name": "Grok"
+    },
+    {
+     "slug": "microsoft-copilot",
+     "name": "Microsoft Copilot"
+    },
+    {
+     "slug": "le-chat",
+     "name": "Le Chat"
+    },
+    {
+     "slug": "lumo",
+     "name": "Lumo"
+    },
+    {
+     "slug": "duck-ai",
+     "name": "Duck.ai"
+    },
+    {
+     "slug": "huggingchat",
+     "name": "HuggingChat"
+    },
+    {
+     "slug": "amp",
+     "name": "Amp"
+    },
+    {
+     "slug": "devin-desktop",
+     "name": "Devin Desktop"
+    },
+    {
+     "slug": "grok-build",
+     "name": "Grok Build"
+    },
+    {
+     "slug": "jules",
+     "name": "Jules"
+    },
+    {
+     "slug": "kiro",
+     "name": "Kiro"
+    },
+    {
+     "slug": "amazon-q-developer",
+     "name": "Amazon Q Developer"
+    },
+    {
+     "slug": "bolt-new",
+     "name": "Bolt.new"
+    },
+    {
+     "slug": "lovable",
+     "name": "Lovable"
+    },
+    {
+     "slug": "v0",
+     "name": "v0"
+    },
+    {
+     "slug": "openrouter",
+     "name": "OpenRouter"
+    },
+    {
+     "slug": "google-ai-studio",
+     "name": "Google AI Studio"
+    },
+    {
+     "slug": "cloudflare-workers-ai",
+     "name": "Cloudflare Workers AI"
+    },
+    {
+     "slug": "botpress",
+     "name": "Botpress"
+    },
+    {
+     "slug": "bardeen",
+     "name": "Bardeen"
+    },
+    {
+     "slug": "harpa",
+     "name": "HARPA"
+    },
+    {
+     "slug": "glasp",
+     "name": "Glasp"
+    },
+    {
+     "slug": "descript",
+     "name": "Descript"
+    },
+    {
+     "slug": "elevenlabs",
+     "name": "ElevenLabs"
+    },
+    {
+     "slug": "auphonic",
+     "name": "Auphonic"
+    },
+    {
+     "slug": "macwhisper",
+     "name": "MacWhisper"
+    },
+    {
+     "slug": "otter",
+     "name": "Otter"
+    },
+    {
+     "slug": "meetgeek",
+     "name": "MeetGeek"
+    },
+    {
+     "slug": "read-ai",
+     "name": "Read AI"
+    },
+    {
+     "slug": "tactiq",
+     "name": "Tactiq"
+    },
+    {
+     "slug": "quill-meetings",
+     "name": "Quill Meetings"
+    },
+    {
+     "slug": "tana",
+     "name": "Tana"
+    },
+    {
+     "slug": "napkin",
+     "name": "Napkin"
+    },
+    {
+     "slug": "uizard",
+     "name": "Uizard"
+    },
+    {
+     "slug": "clipdrop",
+     "name": "Clipdrop"
+    },
+    {
+     "slug": "cleanup-pictures",
+     "name": "Cleanup.pictures"
+    },
+    {
+     "slug": "krea",
+     "name": "Krea"
+    },
+    {
+     "slug": "draw-things",
+     "name": "Draw Things"
+    },
+    {
+     "slug": "aiva",
+     "name": "AIVA"
+    },
+    {
+     "slug": "mubert",
+     "name": "Mubert"
+    },
+    {
+     "slug": "google-flow-music",
+     "name": "Google Flow Music"
+    },
+    {
+     "slug": "kimi",
+     "name": "Kimi"
+    },
+    {
+     "slug": "brave-leo",
+     "name": "Brave Leo"
+    },
+    {
+     "slug": "lm-studio",
+     "name": "LM Studio"
+    },
+    {
+     "slug": "msty-studio",
+     "name": "Msty Studio"
+    },
+    {
+     "slug": "groq",
+     "name": "Groq"
+    },
+    {
+     "slug": "nvidia-api-catalog",
+     "name": "NVIDIA API Catalog"
+    },
+    {
+     "slug": "exa",
+     "name": "Exa"
+    },
+    {
+     "slug": "tavily",
+     "name": "Tavily"
+    },
+    {
+     "slug": "you-com-search-api",
+     "name": "You.com Search API"
+    },
+    {
+     "slug": "replit",
+     "name": "Replit"
+    },
+    {
+     "slug": "felo",
+     "name": "Felo"
+    },
+    {
+     "slug": "askyourpdf",
+     "name": "AskYourPDF"
+    },
+    {
+     "slug": "chatpdf",
+     "name": "ChatPDF"
+    },
+    {
+     "slug": "humata",
+     "name": "Humata"
+    },
+    {
+     "slug": "reclaim",
+     "name": "Reclaim"
+    },
+    {
+     "slug": "notta",
+     "name": "Notta"
+    },
+    {
+     "slug": "natural-reader",
+     "name": "Natural Reader"
+    },
+    {
+     "slug": "adobe-podcast",
+     "name": "Adobe Podcast"
+    },
+    {
+     "slug": "moises",
+     "name": "Moises"
+    },
+    {
+     "slug": "suno",
+     "name": "Suno"
+    },
+    {
+     "slug": "udio",
+     "name": "Udio"
+    },
+    {
+     "slug": "vocal-remover",
+     "name": "Vocal Remover"
+    },
+    {
+     "slug": "recraft",
+     "name": "Recraft"
+    },
+    {
+     "slug": "playground",
+     "name": "Playground"
+    },
+    {
+     "slug": "immersive-translate",
+     "name": "Immersive Translate"
+    },
+    {
+     "slug": "grammarly",
+     "name": "Grammarly"
+    },
+    {
+     "slug": "wordtune",
+     "name": "Wordtune"
+    },
+    {
+     "slug": "qwen-chat",
+     "name": "Qwen Chat"
+    },
+    {
+     "slug": "gemini-notebook",
+     "name": "Gemini Notebook"
+    },
+    {
+     "slug": "google-colab",
+     "name": "Google Colab"
+    },
+    {
+     "slug": "careerflow",
+     "name": "Careerflow"
+    },
+    {
+     "slug": "huru",
+     "name": "Huru"
+    },
+    {
+     "slug": "loopcv",
+     "name": "LoopCV"
+    },
+    {
+     "slug": "teal",
+     "name": "Teal"
+    },
+    {
+     "slug": "jobscan",
+     "name": "Jobscan"
+    },
+    {
+     "slug": "resume-worded",
+     "name": "Resume Worded"
+    },
+    {
+     "slug": "simplify-copilot",
+     "name": "Simplify Copilot"
+    },
+    {
+     "slug": "yoodli",
+     "name": "Yoodli"
+    },
+    {
+     "slug": "giskard",
+     "name": "Giskard"
+    },
+    {
+     "slug": "presidio",
+     "name": "Presidio"
+    },
+    {
+     "slug": "inspect-ai",
+     "name": "Inspect AI"
+    },
+    {
+     "slug": "granite-guardian",
+     "name": "Granite Guardian"
+    },
+    {
+     "slug": "adversarial-robustness-toolbox",
+     "name": "Adversarial Robustness Toolbox"
+    },
+    {
+     "slug": "picklescan",
+     "name": "Picklescan"
+    },
+    {
+     "slug": "detoxify",
+     "name": "Detoxify"
+    },
+    {
+     "slug": "textattack",
+     "name": "TextAttack"
+    },
+    {
+     "slug": "ghidramcp",
+     "name": "GhidraMCP"
+    },
+    {
+     "slug": "aikido",
+     "name": "Aikido"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 336,
+    "audiences": {
+     "biz": 275,
+     "job": 29,
+     "sec": 32
+    },
+    "card": {
+     "no": 288,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 105,
+     "optional": 200,
+     "required": 31,
+     "notStated": 0
+    },
+    "localAI": 193,
+    "openSource": 234,
+    "checkedWithin3Months": 336
    }
   }
  ]
