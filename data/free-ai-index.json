@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "07daa5db",
+ "toolsHash": "c8c68a62",
  "entries": [
   {
    "date": "2026-10-30",
@@ -1638,6 +1638,114 @@
      "name": "Google Flow Music"
     },
     {
+     "slug": "kimi",
+     "name": "Kimi"
+    },
+    {
+     "slug": "brave-leo",
+     "name": "Brave Leo"
+    },
+    {
+     "slug": "lm-studio",
+     "name": "LM Studio"
+    },
+    {
+     "slug": "msty-studio",
+     "name": "Msty Studio"
+    },
+    {
+     "slug": "groq",
+     "name": "Groq"
+    },
+    {
+     "slug": "nvidia-api-catalog",
+     "name": "NVIDIA API Catalog"
+    },
+    {
+     "slug": "exa",
+     "name": "Exa"
+    },
+    {
+     "slug": "tavily",
+     "name": "Tavily"
+    },
+    {
+     "slug": "you-com-search-api",
+     "name": "You.com Search API"
+    },
+    {
+     "slug": "replit",
+     "name": "Replit"
+    },
+    {
+     "slug": "felo",
+     "name": "Felo"
+    },
+    {
+     "slug": "askyourpdf",
+     "name": "AskYourPDF"
+    },
+    {
+     "slug": "chatpdf",
+     "name": "ChatPDF"
+    },
+    {
+     "slug": "humata",
+     "name": "Humata"
+    },
+    {
+     "slug": "reclaim",
+     "name": "Reclaim"
+    },
+    {
+     "slug": "notta",
+     "name": "Notta"
+    },
+    {
+     "slug": "natural-reader",
+     "name": "Natural Reader"
+    },
+    {
+     "slug": "adobe-podcast",
+     "name": "Adobe Podcast"
+    },
+    {
+     "slug": "moises",
+     "name": "Moises"
+    },
+    {
+     "slug": "suno",
+     "name": "Suno"
+    },
+    {
+     "slug": "udio",
+     "name": "Udio"
+    },
+    {
+     "slug": "vocal-remover",
+     "name": "Vocal Remover"
+    },
+    {
+     "slug": "recraft",
+     "name": "Recraft"
+    },
+    {
+     "slug": "playground",
+     "name": "Playground"
+    },
+    {
+     "slug": "immersive-translate",
+     "name": "Immersive Translate"
+    },
+    {
+     "slug": "grammarly",
+     "name": "Grammarly"
+    },
+    {
+     "slug": "wordtune",
+     "name": "Wordtune"
+    },
+    {
      "slug": "careerflow",
      "name": "Careerflow"
     },
@@ -1652,6 +1760,22 @@
     {
      "slug": "teal",
      "name": "Teal"
+    },
+    {
+     "slug": "jobscan",
+     "name": "Jobscan"
+    },
+    {
+     "slug": "resume-worded",
+     "name": "Resume Worded"
+    },
+    {
+     "slug": "simplify-copilot",
+     "name": "Simplify Copilot"
+    },
+    {
+     "slug": "yoodli",
+     "name": "Yoodli"
     },
     {
      "slug": "giskard",
@@ -1688,32 +1812,36 @@
     {
      "slug": "ghidramcp",
      "name": "GhidraMCP"
+    },
+    {
+     "slug": "aikido",
+     "name": "Aikido"
     }
    ],
    "removed": [],
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 301,
+    "tools": 333,
     "audiences": {
-     "biz": 245,
-     "job": 25,
-     "sec": 31
+     "biz": 272,
+     "job": 29,
+     "sec": 32
     },
     "card": {
-     "no": 275,
+     "no": 288,
      "yes": 2,
-     "notConfirmed": 24
+     "notConfirmed": 43
     },
     "paidService": {
      "none": 104,
-     "optional": 166,
+     "optional": 198,
      "required": 31,
      "notStated": 0
     },
-    "localAI": 191,
+    "localAI": 193,
     "openSource": 234,
-    "checkedWithin3Months": 301
+    "checkedWithin3Months": 333
    }
   }
  ]
