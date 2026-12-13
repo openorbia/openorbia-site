@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "2a7f0074",
+ "toolsHash": "c9e52bcc",
  "entries": [
   {
    "date": "2026-10-30",
@@ -818,10 +818,6 @@
    "date": "2026-12-13",
    "added": [
     {
-     "slug": "flowise",
-     "name": "Flowise"
-    },
-    {
      "slug": "surya",
      "name": "Surya"
     },
@@ -1046,20 +1042,12 @@
      "name": "Magenta RealTime"
     },
     {
-     "slug": "pot",
-     "name": "Pot"
-    },
-    {
      "slug": "read-frog",
      "name": "Read Frog"
     },
     {
      "slug": "morphic",
      "name": "Morphic"
-    },
-    {
-     "slug": "open-deep-research",
-     "name": "Open Deep Research"
     },
     {
      "slug": "paperqa2",
@@ -1090,10 +1078,6 @@
      "name": "Nanobrowser"
     },
     {
-     "slug": "ui-tars-desktop",
-     "name": "UI-TARS Desktop"
-    },
-    {
      "slug": "skyvern",
      "name": "Skyvern"
     },
@@ -1112,10 +1096,6 @@
     {
      "slug": "qwen-code",
      "name": "Qwen Code"
-    },
-    {
-     "slug": "tabby",
-     "name": "Tabby"
     },
     {
      "slug": "twinny",
@@ -1324,10 +1304,6 @@
     {
      "slug": "assistant-ui",
      "name": "assistant-ui"
-    },
-    {
-     "slug": "chainlit",
-     "name": "Chainlit"
     },
     {
      "slug": "copilotkit",
@@ -1838,7 +1814,16 @@
      "name": "Selvedge"
     }
    ],
-   "removed": [],
+   "removed": [
+    {
+     "slug": "deepseek-v3-2",
+     "name": "DeepSeek V3.2"
+    },
+    {
+     "slug": "kokoro",
+     "name": "Kokoro"
+    }
+   ],
    "changed": [
     {
      "slug": "orkas",
@@ -1870,26 +1855,26 @@
    ],
    "rechecked": 3,
    "counts": {
-    "tools": 338,
+    "tools": 330,
     "audiences": {
-     "biz": 277,
+     "biz": 269,
      "job": 29,
      "sec": 32
     },
     "card": {
-     "no": 290,
+     "no": 282,
      "yes": 2,
      "notConfirmed": 46
     },
     "paidService": {
-     "none": 106,
-     "optional": 201,
-     "required": 31,
+     "none": 103,
+     "optional": 197,
+     "required": 30,
      "notStated": 0
     },
-    "localAI": 193,
-    "openSource": 236,
-    "checkedWithin3Months": 338
+    "localAI": 188,
+    "openSource": 228,
+    "checkedWithin3Months": 330
    }
   }
  ]
