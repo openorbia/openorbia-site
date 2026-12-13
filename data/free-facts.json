@@ -7680,5 +7680,51 @@
     "confidence": "medium",
     "category": "biz",
     "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "logicplanes/kaeso",
+    "name": "Kaeso",
+    "freeTier": "Everything: self-hosted gateway (MIT), no paid edition",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Needs a Linux server or computer with Docker; you pay the AI providers you connect, or run local models with Ollama or vLLM",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Your AI providers' usage, or free local models (Ollama, vLLM, LM Studio)"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/logicplanes/kaeso#readme",
+      "https://github.com/logicplanes/kaeso/blob/HEAD/LICENSE"
+    ],
+    "task": "Send all your apps' AI requests through one gateway with budgets and logs",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Ranis2023/ostum-desktop",
+    "name": "OSTUM Desktop",
+    "freeTier": "Free desktop app (MIT) with local chat; no account",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Windows only and the app is in Russian; setup downloads about 13 GB of models; Pro needs a subscription to the developer's Telegram channel",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Ranis2023/ostum-desktop/blob/HEAD/README.en.md",
+      "https://github.com/Ranis2023/ostum-desktop/blob/HEAD/LICENSE"
+    ],
+    "task": "Chat with a local AI about your documents, photos and meetings on Windows",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
   }
 ]
