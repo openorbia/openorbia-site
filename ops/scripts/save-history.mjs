@@ -33,10 +33,12 @@ export function snapshot(tools, date) {
 export const historyPath = date => `history/${date}.json`;
 
 const gh = (args, input) => execFileSync('gh', args, { encoding: 'utf8', input, stdio: ['pipe', 'pipe', 'pipe'] });
+// Fields go as a JSON body on stdin (--input -), never as arguments: a base64 snapshot of a few hundred tools is larger than the
+// operating system allows for one command line (spawnSync E2BIG, the 2026-12-13 run).
+export const apiArgs = (path, method = 'GET', hasBody = false) => ['api', '-X', method, path, ...(hasBody ? ['--input', '-'] : [])];
 const api = (path, fields = {}, method = 'GET') => {
-  const args = ['api', '-X', method, path];
-  for (const [k, v] of Object.entries(fields)) args.push('-f', `${k}=${v}`);
-  return JSON.parse(gh(args) || '{}');
+  const hasBody = Object.keys(fields).length > 0;
+  return JSON.parse(gh(apiArgs(path, method, hasBody), hasBody ? JSON.stringify(fields) : undefined) || '{}');
 };
 
 function save(repo, path, json, message) {

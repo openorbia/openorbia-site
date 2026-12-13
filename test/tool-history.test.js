@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { snapshot, historyPath, BRANCH } from '../ops/scripts/save-history.mjs';
+import { snapshot, historyPath, BRANCH, apiArgs } from '../ops/scripts/save-history.mjs';
 
 const root = new URL('../', import.meta.url);
 const script = readFileSync(new URL('ops/scripts/save-history.mjs', root), 'utf8');
@@ -45,4 +45,11 @@ test('the script only ever writes to the tool-history branch, and the workflow s
   assert.ok(workflow.indexOf('save-history.mjs') > workflow.indexOf('tool-facts.mjs --all'), 'after the check');
   assert.match(workflow, /persist-credentials: false/, 'the checkout still keeps no token');
   for (const [, ref] of workflow.matchAll(/uses: [^@\s]+@(\S+)/g)) assert.match(ref, /^[0-9a-f]{40}$/);
+});
+
+test('API fields go as a JSON body on stdin, never as command-line arguments (a large snapshot hit E2BIG)', () => {
+  assert.deepEqual(apiArgs('repos/o/r/contents/x', 'PUT', true), ['api', '-X', 'PUT', 'repos/o/r/contents/x', '--input', '-']);
+  assert.deepEqual(apiArgs('repos/o/r/git/ref/heads/b'), ['api', '-X', 'GET', 'repos/o/r/git/ref/heads/b']);
+  const src = readFileSync(new URL('ops/scripts/save-history.mjs', root), 'utf8');
+  assert.doesNotMatch(src, /'-f'/);
 });

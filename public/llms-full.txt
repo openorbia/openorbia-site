@@ -398,15 +398,15 @@ Desktop app where a team of AI agents does your tasks.
 - Page: https://openorbia.com/tool/orkas/
 - Source code: https://github.com/Orkas-AI/Orkas
 - License: MIT
-- Free tier: Free app (MIT), 500 starter credits; your own key or local model after
+- Free tier: Free app (MIT) with starter credits; your own key or local model after
 - Card required: Not confirmed
 - Your data: Runs on your computer (cloud AI only if you pick one)
 - Setup: Desktop app
 - Paid service: Optional: Your own AI key, a free local model, or Orkas credits
-- The catch: After the 500 starter credits you need your own AI key, a local model or paid credits; the packaged app needs sign-in
+- The catch: After the starter credits you need your own AI key, a local model or paid credits; the packaged app needs sign-in
 - Helps you: Have a team of AI agents research and draft a document on your own computer
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 30, 2026
+- Facts checked against the docs: Dec 13, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Orkas-AI/Orkas#readme, https://orkas.ai/pricing/
 
@@ -5236,6 +5236,44 @@ Hosted Jupyter notebooks with free access to GPUs and TPUs.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://research.google.com/colaboratory/faq.html
 
+### Agenterm
+
+Lets your AI agent run terminal commands on a teammate's computer, once they approve.
+
+- Page: https://openorbia.com/tool/agenterm/
+- Source code: https://github.com/Heming9/agenterm
+- License: Apache-2.0
+- Free tier: Free to self-host (Apache-2.0); the hosted preview is free too
+- Card required: No
+- Your data: Your server (the hosted preview relays commands through Agenterm's server)
+- Setup: Install & self-host
+- Paid service: Optional: Your AI agent's own plan (such as Codex, Claude Code or Gemini CLI)
+- The catch: The agent gets terminal access with that computer user's permissions; management access has no sign-in yet; bring your own MCP-compatible AI agent
+- Helps you: Let your AI agent fix a teammate's computer through a terminal they approve
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Heming9/agenterm#readme, https://github.com/Heming9/agenterm/blob/main/docs/deployment.md, https://github.com/Heming9/agenterm/blob/main/docs/usage.md
+
+### Selvedge
+
+Keeps a record of project decisions that your AI coding agent can look up later.
+
+- Page: https://openorbia.com/tool/selvedge/
+- Source code: https://github.com/masondelan/selvedge
+- License: MIT
+- Free tier: Everything: local MCP server and CLI (MIT), no account or API key
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Needs Python 3.10+ (uv or pip) and an MCP-compatible coding agent; recalled notes go to whichever model your agent uses
+- Helps you: Give your AI coding agent a memory of past project decisions and the reasons
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/masondelan/selvedge#readme, https://github.com/masondelan/selvedge/blob/main/LICENSE
+
 ## Job seekers
 
 ### career-ops
@@ -5917,10 +5955,10 @@ Self-hosted multi-agent system for automated pentests on systems you are authori
 - Your data: Your server
 - Setup: Install & self-host
 - Paid service: Optional: Ollama or vLLM local model (free), or your own cloud AI key
-- The catch: Needs an LLM (cloud key or local Ollama/vLLM); a EULA applies; only test systems you own or are authorized to assess
+- The catch: Needs an LLM (cloud key or local Ollama/vLLM); VXControl's EULA applies and its update checks send component versions; test only systems you may assess
 - Helps you: Run automated, AI-driven penetration tests on systems you are authorized to test
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 13, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/vxcontrol/pentagi#readme, https://github.com/vxcontrol/pentagi/blob/main/EULA.md, https://pentagi.com/enterprise/
 
@@ -5973,11 +6011,11 @@ AI agent that pentests web apps and APIs.
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Install & self-host
-- Paid service: Optional: Your own AI key (Anthropic/OpenAI/xAI) or local Ollama/vLLM via custom config
+- Paid service: Optional: Your own AI key (Anthropic/OpenAI) or local Ollama/vLLM via custom config
 - The catch: Needs your source code and an AI key; black-box testing is paid Pro
 - Helps you: Run an AI pentester that finds and proves web app security flaws
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 13, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/KeygraphHQ/shannon#readme, https://github.com/KeygraphHQ/shannon/blob/main/docs/ai-providers.md, https://keygraph.io/pricing.html
 

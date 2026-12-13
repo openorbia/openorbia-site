@@ -956,7 +956,7 @@
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
-    "catch": "Needs an LLM (cloud key or local Ollama/vLLM); a EULA applies; only test systems you own or are authorized to assess",
+    "catch": "Needs an LLM (cloud key or local Ollama/vLLM); VXControl's EULA applies and its update checks send component versions; test only systems you may assess",
     "paidDeps": {
       "level": "optional",
       "what": "Ollama or vLLM local model (free), or your own cloud AI key"
@@ -971,7 +971,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-13"
   },
   {
     "repo": "NVIDIA-NeMo/Guardrails",
@@ -1031,7 +1031,7 @@
     "catch": "Needs your source code and an AI key; black-box testing is paid Pro",
     "paidDeps": {
       "level": "optional",
-      "what": "Your own AI key (Anthropic/OpenAI/xAI) or local Ollama/vLLM via custom config"
+      "what": "Your own AI key (Anthropic/OpenAI) or local Ollama/vLLM via custom config"
     },
     "accessType": "open-core",
     "sources": [
@@ -1043,7 +1043,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-13"
   },
   {
     "repo": "meta-llama/PurpleLlama",
@@ -1645,11 +1645,11 @@
   {
     "repo": "Orkas-AI/Orkas",
     "name": "Orkas",
-    "freeTier": "Free app (MIT), 500 starter credits; your own key or local model after",
+    "freeTier": "Free app (MIT) with starter credits; your own key or local model after",
     "cardRequired": "unknown",
     "dataLocation": "Runs on your computer (cloud AI only if you pick one)",
     "setup": "Desktop app",
-    "catch": "After the 500 starter credits you need your own AI key, a local model or paid credits; the packaged app needs sign-in",
+    "catch": "After the starter credits you need your own AI key, a local model or paid credits; the packaged app needs sign-in",
     "paidDeps": {
       "level": "optional",
       "what": "Your own AI key, a free local model, or Orkas credits"
@@ -1663,7 +1663,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-11-30"
+    "lastChecked": "2026-12-13"
   },
   {
     "repo": "Loggableim/lastbrowser",
@@ -7813,6 +7813,53 @@
       "https://research.google.com/colaboratory/faq.html"
     ],
     "task": "Run a Python notebook with a free GPU",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Heming9/agenterm",
+    "name": "Agenterm",
+    "freeTier": "Free to self-host (Apache-2.0); the hosted preview is free too",
+    "cardRequired": "no",
+    "dataLocation": "Your server (the hosted preview relays commands through Agenterm's server)",
+    "setup": "Install & self-host",
+    "catch": "The agent gets terminal access with that computer user's permissions; management access has no sign-in yet; bring your own MCP-compatible AI agent",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Your AI agent's own plan (such as Codex, Claude Code or Gemini CLI)"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Heming9/agenterm#readme",
+      "https://github.com/Heming9/agenterm/blob/main/docs/deployment.md",
+      "https://github.com/Heming9/agenterm/blob/main/docs/usage.md"
+    ],
+    "task": "Let your AI agent fix a teammate's computer through a terminal they approve",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "masondelan/selvedge",
+    "name": "Selvedge",
+    "freeTier": "Everything: local MCP server and CLI (MIT), no account or API key",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs Python 3.10+ (uv or pip) and an MCP-compatible coding agent; recalled notes go to whichever model your agent uses",
+    "paidDeps": {
+      "level": "none",
+      "what": "None; your coding agent may need its own plan"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/masondelan/selvedge#readme",
+      "https://github.com/masondelan/selvedge/blob/main/LICENSE"
+    ],
+    "task": "Give your AI coding agent a memory of past project decisions and the reasons",
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
