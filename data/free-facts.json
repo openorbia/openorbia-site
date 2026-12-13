@@ -5989,5 +5989,1063 @@
     "confidence": "medium",
     "category": "biz",
     "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:chatgpt.com",
+    "name": "ChatGPT",
+    "freeTier": "Free plan: unlimited text chats; uploads, images and voice limited",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Needs an OpenAI account; the free plan has tighter limits on uploads, image creation, voice and deep research",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Go, Plus or Pro plans for more messages, tools and uploads"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://chatgpt.com/pricing/"
+    ],
+    "task": "Ask questions, draft text and work through files in a chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:claude.ai",
+    "name": "Claude",
+    "freeTier": "Free plan with limited use every 5 hours and every week",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Needs an account; free use runs out after a set amount every 5 hours and every week",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, Max or Ultra plans for more use and features such as Claude Code"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://claude.com/pricing"
+    ],
+    "task": "Ask questions, write and analyze documents in a chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:gemini.google.com",
+    "name": "Gemini",
+    "freeTier": "Free with a Google Account; includes 15 GB of Google cloud storage",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Needs a Google Account; the free plan has less access to Gemini than Google AI Pro",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Google AI plans for more Gemini access and Gemini in Gmail"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://gemini.google/subscriptions/"
+    ],
+    "task": "Ask questions, write and plan with an AI chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:grok.com",
+    "name": "Grok",
+    "freeTier": "Free plan with limited chat requests",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free chat requests are limited; the page does not give the exact number",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Plus, Premium, Super or Ultra plans, from $8 a month"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://grok.com/pricing"
+    ],
+    "task": "Ask questions and draft text in an AI chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:copilot.com",
+    "name": "Microsoft Copilot",
+    "freeTier": "Free with a signed-in Microsoft account",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Needs a Microsoft account sign-in for the free use described on the page",
+    "paidDeps": {
+      "level": "none",
+      "what": "None stated for the free use"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals"
+    ],
+    "task": "Ask questions and get help writing in a chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:chat.mistral.ai",
+    "name": "Le Chat",
+    "freeTier": "Free plan: limited messages, web searches and coding sessions",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Mistral AI, France)",
+    "setup": "Browser, ready to use",
+    "catch": "Needs a Mistral account; messages, searches and image generation are limited on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro or Team plans for more use"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://mistral.ai/pricing"
+    ],
+    "task": "Ask questions, search the web and draft text in a chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:lumo.proton.me",
+    "name": "Lumo",
+    "freeTier": "Free plan: limited messages and chat history; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (Proton)",
+    "setup": "Browser, ready to use",
+    "catch": "Messages, chat history, skills and scheduled tasks are limited on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Lumo Plus, $119.88 a year, for more use"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://proton.me/lumo/pricing"
+    ],
+    "task": "Ask questions and draft text in a chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:duck.ai",
+    "name": "Duck.ai",
+    "freeTier": "Free to use in the browser",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (DuckDuckGo, then the chosen AI model)",
+    "setup": "Browser, ready to use",
+    "catch": "Your chats are anonymized by DuckDuckGo, but they still go to an outside AI model provider",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://duck.ai/"
+    ],
+    "task": "Ask an AI model questions without signing in",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:huggingface.co/chat",
+    "name": "HuggingChat",
+    "freeTier": "Free chat with open-source models in the browser",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Hugging Face)",
+    "setup": "Browser, ready to use",
+    "catch": "The page does not state usage limits; some features need a Hugging Face account",
+    "paidDeps": {
+      "level": "none",
+      "what": "None stated for the chat app"
+    },
+    "accessType": "not-confirmed",
+    "sources": [
+      "https://huggingface.co/chat/"
+    ],
+    "task": "Chat with open-source AI models and compare them",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:ampcode.com",
+    "name": "Amp",
+    "freeTier": "Hobby plan, no monthly fee; use your own AI subscription or API key",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Desktop app",
+    "catch": "Free Hobby use needs your own ChatGPT, Claude or other subscription, an API key, or Amp credits",
+    "paidDeps": {
+      "level": "required",
+      "what": "Your own AI subscription or API key, or Amp credits"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://ampcode.com/pricing"
+    ],
+    "task": "Hand coding tasks to an AI agent in your repository",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:devin.ai/desktop",
+    "name": "Devin Desktop",
+    "freeTier": "Free plan: a light agent quota, limited models, unlimited inline edits",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Desktop app",
+    "catch": "Windsurf was renamed Devin Desktop; the free plan limits which models you can use and how much agent work",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, $20 a month, or Max, $200 a month, for more use"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://devin.ai/pricing"
+    ],
+    "task": "Write and edit code with an AI agent in an editor",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:cursor.com",
+    "name": "Grok Build",
+    "freeTier": "Grok free plan includes limited Grok Build agent requests",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Desktop app",
+    "catch": "Cursor was renamed Grok Build; free agent requests are limited and third-party models are billed separately",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Grok plans from $8 a month for more agent requests"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://cursor.com/",
+      "https://grok.com/pricing"
+    ],
+    "task": "Write and change code with an AI agent",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:jules.google",
+    "name": "Jules",
+    "freeTier": "15 tasks a day, 3 at a time",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Works on GitHub repositories and needs a Google account; higher limits and newer models need Google AI Pro or Ultra",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Google AI Pro or Ultra for 100 or 300 tasks a day"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://jules.google/",
+      "https://jules.google/docs/usage-limits"
+    ],
+    "task": "Hand a coding task to an agent and review its pull request",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:kiro.dev",
+    "name": "Kiro",
+    "freeTier": "50 credits a month on open-weight models and Claude Sonnet 4.5",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Desktop app",
+    "catch": "Premium models and more credits need a paid plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, $20 a month, for 1,000 credits and premium models"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://kiro.dev/pricing/"
+    ],
+    "task": "Plan and build a feature from a written spec with an AI agent",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:aws.amazon.com/q/developer",
+    "name": "Amazon Q Developer",
+    "freeTier": "50 agentic requests a month; 1,000 lines a month for Java upgrades",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (AWS)",
+    "setup": "Desktop app",
+    "catch": "Runs as a plugin in your editor or command line; the free tier caps agentic chat and coding requests",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro tier, $19 a month per user, for higher limits"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://aws.amazon.com/q/developer/pricing/"
+    ],
+    "task": "Get code suggestions and chat about your code in your editor",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:bolt.new",
+    "name": "Bolt.new",
+    "freeTier": "1M tokens a month, 300K a day (about 3 prompts)",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The daily token cap allows only a few prompts; custom domains need a paid plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro plans for more tokens, no daily cap and custom domains"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://bolt.new/pricing"
+    ],
+    "task": "Build a website or web app from a description",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:lovable.dev",
+    "name": "Lovable",
+    "freeTier": "Free plan with credit grants and 5 lovable.app sites; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Publishing on the free plan is invite-only, and the free credit amount is not stated on the pricing page",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, $25 a month, for 100 monthly credits and top-ups"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://lovable.dev/pricing"
+    ],
+    "task": "Build a web app from a description",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:v0.app",
+    "name": "v0",
+    "freeTier": "$5 of one-time credits for new users; 7 messages a day",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Vercel)",
+    "setup": "Browser, ready to use",
+    "catch": "The free plan allows 7 messages a day after the one-time credits",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Plus, $30 a month per user, for monthly credits and all models"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://v0.app/pricing"
+    ],
+    "task": "Build a web page or app from a description and deploy it",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:openrouter.ai",
+    "name": "OpenRouter",
+    "freeTier": "25+ free models, 50 requests a day",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (OpenRouter, then the model provider)",
+    "setup": "Browser, ready to use",
+    "catch": "Free models are capped at 50 requests a day; you choose which providers see your prompts",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pay-as-you-go credits for paid models and higher limits"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://openrouter.ai/pricing"
+    ],
+    "task": "Call many AI models through one API key",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:aistudio.google.com",
+    "name": "Google AI Studio",
+    "freeTier": "Free tier of the Gemini API with limits; some models excluded",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (Google)",
+    "setup": "Browser, ready to use",
+    "catch": "On the free tier your content is used to improve Google's products; the newest models are paid only",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pay-as-you-go API pricing for more use and all models"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://ai.google.dev/gemini-api/docs/pricing"
+    ],
+    "task": "Try Gemini models and get an API key for your app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:cloudflare.com",
+    "name": "Cloudflare Workers AI",
+    "freeTier": "10,000 Neurons a day at no charge",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (Cloudflare)",
+    "setup": "Browser, ready to use",
+    "catch": "Needs a Cloudflare account and some coding; some models need a paid billing method",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Workers Paid, $0.011 per 1,000 Neurons over the free allowance"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+    ],
+    "task": "Add an AI model to your app without running servers",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:botpress.com",
+    "name": "Botpress",
+    "freeTier": "100 conversations a month, 3 seats, 3 AI agents",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The free plan stops at 100 conversations a month, with no top-ups",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans from $150 a month for 250 conversations"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://botpress.com/pricing"
+    ],
+    "task": "Build a chatbot that answers customer questions",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:bardeen.ai",
+    "name": "Bardeen",
+    "freeTier": "100 free credits a month; imports and exports cost no credits",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Each row an action creates costs a credit, so 100 credits go quickly",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Basic, $10 a month, for 100 more credits"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.bardeen.ai/pricing"
+    ],
+    "task": "Scrape leads from the web into a spreadsheet",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:harpa.ai",
+    "name": "HARPA",
+    "freeTier": "25 power messages a month, 3 commands, 3 automations",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (or your own AI login or keys)",
+    "setup": "Browser, ready to use",
+    "catch": "Uses your own ChatGPT, Claude or Gemini login on the free plan; desktop Chrome-family browsers only",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans for more messages, commands and automations"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://harpa.ai/pricing"
+    ],
+    "task": "Summarize a web page or automate a browser task",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:glasp.co",
+    "name": "Glasp",
+    "freeTier": "Unlimited highlights, 3 YouTube summaries a day; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "AI chat and summaries have daily or monthly caps on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro plans for more summaries and AI chat"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://glasp.co/pricing"
+    ],
+    "task": "Highlight what you read and summarize YouTube videos",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:descript.com",
+    "name": "Descript",
+    "freeTier": "60 media minutes a month; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Desktop app",
+    "catch": "One hour of media a month on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Hobbyist, Creator or Business plans for more minutes and AI credits"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.descript.com/pricing"
+    ],
+    "task": "Edit a podcast or video by editing its transcript",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:elevenlabs.io",
+    "name": "ElevenLabs",
+    "freeTier": "10k credits a month, 3 Studio projects",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The free plan has no commercial license; that starts with the Starter plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Starter, $6 a month, adds a commercial license and voice cloning"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://elevenlabs.io/pricing"
+    ],
+    "task": "Turn a script into a natural-sounding voiceover",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:auphonic.com",
+    "name": "Auphonic",
+    "freeTier": "2 hours of audio a month",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free productions get an Auphonic jingle, and unused free hours do not carry over",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Credit plans from $11 a month for 9 hours"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://auphonic.com/pricing"
+    ],
+    "task": "Level and clean up a podcast recording",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:goodsnooze.gumroad.com/l/macwhisper",
+    "name": "MacWhisper",
+    "freeTier": "MacWhisper Free: transcribe audio files on your Mac",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Mac only; Pro features need a license key from a paid MacWhisper Pro license",
+    "paidDeps": {
+      "level": "optional",
+      "what": "MacWhisper Pro, a one-time license"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://goodsnooze.gumroad.com/l/macwhisper"
+    ],
+    "task": "Transcribe a recording on your Mac without uploading it",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:otter.ai",
+    "name": "Otter",
+    "freeTier": "Basic plan, free forever, with AI meeting summaries",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Basic covers summaries and basic integrations; file imports and higher minute limits need Business",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Business, from $19.99 a month per user"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://otter.ai/pricing"
+    ],
+    "task": "Record a meeting and get a summary",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:meetgeek.ai",
+    "name": "MeetGeek",
+    "freeTier": "3 hours of recording a month, basic AI summaries",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Three hours of recording a month on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, $15.99 a month, for unlimited recording"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://meetgeek.ai/pricing"
+    ],
+    "task": "Record a meeting and get a summary",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:read.ai",
+    "name": "Read AI",
+    "freeTier": "5 meeting transcripts a month; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Five meetings a month on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans for more meetings"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.read.ai/plans-pricing"
+    ],
+    "task": "Get a transcript and summary of a meeting",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:tactiq.io",
+    "name": "Tactiq",
+    "freeTier": "10 transcripts and 5 AI credits a month; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Five AI credits a month on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, $8 a month per user billed yearly"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://tactiq.io/buy"
+    ],
+    "task": "Transcribe a Google Meet, Zoom or Teams call",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:quillmeetings.com",
+    "name": "Quill Meetings",
+    "freeTier": "Unlimited recordings and transcripts kept on your device",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Mac only; AI notes, tasks and documents need Quill Pro",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Lite, $6.99 a month, or Pro, for AI notes"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.quillmeetings.com/pricing"
+    ],
+    "task": "Transcribe your meetings on your Mac",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:tana.inc",
+    "name": "Tana",
+    "freeTier": "Free forever: unlimited meetings (fair use), 30 days of history",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Searchable meeting history covers 30 days on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans, with a 14-day trial"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://tana.inc/pricing"
+    ],
+    "task": "Capture meeting notes without a bot joining the call",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:napkin.ai",
+    "name": "Napkin",
+    "freeTier": "500 AI credits a week, unlimited PNG and PDF export",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Visuals carry Napkin branding on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Plus, $9 a month per person"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.napkin.ai/pricing/"
+    ],
+    "task": "Turn a paragraph into a diagram",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:uizard.io",
+    "name": "Uizard",
+    "freeTier": "3 AI generations a month, 2 projects",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Three AI generations a month on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro plans for more generations and projects"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://uizard.io/pricing/"
+    ],
+    "task": "Mock up an app screen from a description",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:clipdrop.co",
+    "name": "Clipdrop",
+    "freeTier": "20 uses a day each of background removal, cleanup, upscaling",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Each free tool is capped at 20 uses per 24 hours",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Clipdrop Pro for more uses"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://clipdrop.co/pricing"
+    ],
+    "task": "Remove the background from a product photo",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:cleanup.pictures",
+    "name": "Cleanup.pictures",
+    "freeTier": "Unlimited images, exported at up to 720px",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free exports are limited to 720px",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, $5 a month, for full resolution"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://cleanup.pictures/pricing"
+    ],
+    "task": "Remove an object from a photo",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:krea.ai",
+    "name": "Krea",
+    "freeTier": "100 units a day; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The free allowance resets each day; more units and some models need a paid plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans for more units and models"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.krea.ai/pricing"
+    ],
+    "task": "Generate and edit images from a prompt",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:drawthings.ai",
+    "name": "Draw Things",
+    "freeTier": "Free Edition: generate images on your device",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Apple devices only (iPhone, iPad and Mac), from the App Store",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Draw Things+, $8.99 a month, for more cloud compute"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://drawthings.ai/pricing/"
+    ],
+    "task": "Generate images on your Mac",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:aiva.ai",
+    "name": "AIVA",
+    "freeTier": "3 downloads a month, tracks up to 3 minutes; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free tracks are for non-commercial use only, AIVA owns the copyright, and you must credit AIVA",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Standard, €11 a month, for monetization on video platforms"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.aiva.ai/"
+    ],
+    "task": "Compose background music for a video",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:mubert.com",
+    "name": "Mubert",
+    "freeTier": "25 tracks a month, 5 MP3 downloads a month",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free tracks have a fixed length, and commercial use needs a paid plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans for commercial use and more downloads"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://mubert.com/render/pricing"
+    ],
+    "task": "Generate background music for a video",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:flowmusic.app",
+    "name": "Google Flow Music",
+    "freeTier": "Daily top-up credits, 2 generations at a time; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud (Google)",
+    "setup": "Browser, ready to use",
+    "catch": "Riffusion is now Google Flow Music; you must be 18 or older, in a supported region, with a Google Account",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Starter, $6 a month, for 3,000 credits a month"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.flowmusic.app/pricing"
+    ],
+    "task": "Make a song from a text prompt",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:careerflow.ai",
+    "name": "Careerflow",
+    "freeTier": "Basic plan: LinkedIn review, limited tracker, autofill and resume builder",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Most free tools are limited versions; the pricing page lists no exact caps",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Premium plans billed every few months"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.careerflow.ai/"
+    ],
+    "task": "Review your LinkedIn profile and track applications",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:huru.ai",
+    "name": "Huru",
+    "freeTier": "Free: unlimited mock interviews and AI feedback reports",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Needs an account; mock interviews and feedback run on Huru's servers",
+    "paidDeps": {
+      "level": "none",
+      "what": "None for job seekers"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://huru.ai/"
+    ],
+    "task": "Practice a job interview and get feedback",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:loopcv.pro",
+    "name": "LoopCV",
+    "freeTier": "1 job search, 10 applications a month, 2 AI CV checks",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free applications go out at low priority",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Standard Looper, $19.99 a month, for 100 applications"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.loopcv.pro/pricing/"
+    ],
+    "task": "Find matching jobs and apply automatically",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:tealhq.com",
+    "name": "Teal",
+    "freeTier": "Free forever job tracker and resume builder; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Advanced resume analysis and unlimited keyword matching need Teal+",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Teal+, $13 a week"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.tealhq.com/pricing"
+    ],
+    "task": "Track job applications and tailor your resume",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-13"
   }
 ]
