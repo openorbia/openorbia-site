@@ -22,6 +22,7 @@ Production changes when a pull request is merged to `main`: the **Deploy** workf
 3. Open https://www.openorbia.com and check the change. To roll back, revert the pull request (the revert deploys by itself), or Cloudflare → Workers & Pages → openorbia → Deployments → Rollback for an immediate rollback.
 The workflow refuses to run production from any branch other than `main`.
 4. After the deploy, the **Verify the live site** job (the same workflow) waits for the edge servers, then runs `scripts/check-live.mjs` and `scripts/audit-live.mjs` (every page in the sitemap: status, title, description, canonical, one h1, image alt text, every internal link and image). It only reads, and opens an issue if something fails; it never deploys or changes anything. Run the audit yourself with `node scripts/audit-live.mjs`.
+5. Between deploys, `.github/workflows/live-watch.yml` runs the same `scripts/check-live.mjs` every 6 hours and checks that openorbia.com still redirects to https://www.openorbia.com/ (a Cloudflare redirect rule, set in the dashboard). On a failure it opens one "Live site watch" issue, or comments on the open one; when the site passes again it closes it. It only reads. Start it by hand from the Actions tab to check the site now.
 
 By hand from a computer (needs `CLOUDFLARE_API_TOKEN` for the OpenOrbia account only):
 

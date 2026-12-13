@@ -1,0 +1,86 @@
+# Watches the live site between deploys: every 6 hours it runs the same read-only check as the deploy's "Verify the live site"
+# (scripts/check-live.mjs: key pages, banned wording and every sitemap URL answering 200) and checks that openorbia.com still
+# redirects to https://www.openorbia.com/ (the Cloudflare redirect rule, set in the dashboard). Only GET requests; it never
+# deploys or changes anything. On a failure it opens one issue ("Live site watch"), or adds a comment to the open one, so a
+# long outage is one thread; when the site passes again it comments and closes that issue.
+name: Live site watch
+
+on:
+  schedule:
+    - cron: '23 */6 * * *' # every 6 hours, at 23 minutes past (00:23, 06:23, 12:23, 18:23 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: live-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Check the key pages and the sitemap
+        id: check
+        continue-on-error: true
+        run: |
+          # a blip (one slow answer) is not an outage: three tries, two minutes apart
+          for attempt in 1 2 3; do
+            node scripts/check-live.mjs && exit 0
+            echo "Attempt $attempt did not pass; trying again."
+            [ "$attempt" -lt 3 ] && sleep 120
+          done
+          exit 1
+
+      - name: Check that openorbia.com redirects to www
+        id: redirect
+        continue-on-error: true
+        run: |
+          for attempt in 1 2 3; do
+            got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://openorbia.com/tools/?q=x)
+            echo "openorbia.com/tools/?q=x -> $got"
+            [ "$got" = "301 https://www.openorbia.com/tools/?q=x" ] && exit 0
+            [ "$attempt" -lt 3 ] && sleep 60
+          done
+          exit 1
+
+      - name: Open or update the issue when a check fails
+        if: ${{ steps.check.outcome == 'failure' || steps.redirect.outcome == 'failure' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PAGES: ${{ steps.check.outcome }}
+          REDIRECT: ${{ steps.redirect.outcome }}
+        run: |
+          body="The scheduled read-only check of https://www.openorbia.com failed at $(date -u '+%F %H:%M UTC').
+          - Pages and sitemap: $PAGES
+          - openorbia.com redirects to www: $REDIRECT
+          Details: $RUN_URL"
+          open=$(gh issue list --state open --search 'in:title "Live site watch"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"
+          else gh issue create --title "Live site watch: a check failed ($(date -u +%F))" --body "$body"; fi
+          exit 1
+
+      - name: Close the open issue when the site passes again
+        if: ${{ steps.check.outcome == 'success' && steps.redirect.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --state open --search 'in:title "Live site watch"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Passing again at $(date -u '+%F %H:%M UTC'): $RUN_URL"
+            gh issue close "$open"
+          fi
