@@ -24,7 +24,7 @@ test('the draft says it is a draft, links each tool, shows old and new wording, 
   const md = renderDigest(digestData(ENTRIES, { now: NOW }), { today: '2026-12-04' });
   assert.match(md, /\*\*DRAFT\.\*\*/);
   assert.ok(md.includes('Nothing was sent') && md.includes('add the unsubscribe link before sending'));
-  assert.ok(md.includes('[New One](https://openorbia.com/tool/new-one/)'));
+  assert.ok(md.includes('[New One](https://www.openorbia.com/tool/new-one/)'));
   assert.ok(md.includes('is now "AGPL-3.0" (was "MIT")'));
   assert.ok(md.includes('they come from the live database'));
 });

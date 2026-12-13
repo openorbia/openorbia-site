@@ -27,9 +27,9 @@ const rows = () => db.rows('SELECT slug, day, count FROM clicks ORDER BY slug, d
 const ip = () => `198.51.100.${(visitors++ % 250) + 1}`;
 const click = (body, { headers = {}, now = NOV23_EVENING, e = env, type = 'application/json', visitor } = {}) => handleClick({
   env: e, now,
-  request: new Request('https://openorbia.com/api/click', {
+  request: new Request('https://www.openorbia.com/api/click', {
     method: 'POST',
-    headers: { 'content-type': type, origin: 'https://openorbia.com', 'cf-connecting-ip': visitor || ip(), 'user-agent': 'TestBrowser/1.0', ...headers },
+    headers: { 'content-type': type, origin: 'https://www.openorbia.com', 'cf-connecting-ip': visitor || ip(), 'user-agent': 'TestBrowser/1.0', ...headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   }),
 });
@@ -52,7 +52,7 @@ test('POST /api/click {slug} adds one to the tool\'s count for the day (same ups
 
 test('the beacon and /go/ write to the same row: a tool\'s count is the sum of both paths', async () => {
   await click({ slug: 'vigil' });
-  const go = await goResponse({ request: new Request('https://openorbia.com/go/vigil', { headers: { 'cf-connecting-ip': ip() } }), env, params: { slug: 'vigil' }, now: NOV23_EVENING });
+  const go = await goResponse({ request: new Request('https://www.openorbia.com/go/vigil', { headers: { 'cf-connecting-ip': ip() } }), env, params: { slug: 'vigil' }, now: NOV23_EVENING });
   assert.equal(go.status, 302);
   await click({ slug: 'vigil' });
   assert.deepEqual(rows(), [{ slug: 'vigil', day: '2026-11-23', count: 3 }]);
@@ -92,23 +92,23 @@ test('sendBeacon content types are accepted (JSON Blob, plain text string); othe
 // ---- only our own pages ----
 
 test('Origin must be openorbia.com or a preview host: no Origin and no Referer is refused, a Referer alone is enough', async () => {
-  const noOrigin = await handleClick({ env, now: NOV23_EVENING, request: new Request('https://openorbia.com/api/click', {
+  const noOrigin = await handleClick({ env, now: NOV23_EVENING, request: new Request('https://www.openorbia.com/api/click', {
     method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': ip() }, body: JSON.stringify({ slug: 'meetily' }) }) });
   assert.equal(noOrigin.status, 403);
   assert.equal((await noOrigin.json()).code, 'forbidden_origin');
   assert.equal((await click({ slug: 'meetily' }, { headers: { origin: '' } })).status, 403, 'an empty Origin is not an origin');
-  for (const origin of ['https://openorbia.com', 'https://www.openorbia.com', 'https://launch-day.openorbia.pages.dev', 'https://71a3986a.openorbia.pages.dev', 'https://openorbia.pages.dev']) {
+  for (const origin of ['https://www.openorbia.com', 'https://www.openorbia.com', 'https://launch-day.openorbia.pages.dev', 'https://71a3986a.openorbia.pages.dev', 'https://openorbia.pages.dev']) {
     assert.equal((await click({ slug: 'meetily' }, { headers: { origin } })).status, 204, origin);
   }
-  for (const origin of ['https://evil.example', 'https://openorbia.com.evil.example', 'https://notopenorbia.com', 'https://evil-openorbia.pages.dev', 'http://openorbia.com', 'null', 'https://user@openorbia.com@evil.example']) {
+  for (const origin of ['https://evil.example', 'https://www.openorbia.com.evil.example', 'https://notopenorbia.com', 'https://evil-openorbia.pages.dev', 'http://openorbia.com', 'null', 'https://user@openorbia.com@evil.example']) {
     assert.equal((await click({ slug: 'meetily' }, { headers: { origin } })).status, 403, origin);
   }
-  assert.equal((await click({ slug: 'meetily' }, { headers: { origin: 'https://evil.example', referer: 'https://openorbia.com/launch-list/' } })).status, 403, 'a bad Origin is not rescued by a good Referer');
-  const refererOnly = await handleClick({ env, now: NOV23_EVENING, request: new Request('https://openorbia.com/api/click', {
+  assert.equal((await click({ slug: 'meetily' }, { headers: { origin: 'https://evil.example', referer: 'https://www.openorbia.com/launch-list/' } })).status, 403, 'a bad Origin is not rescued by a good Referer');
+  const refererOnly = await handleClick({ env, now: NOV23_EVENING, request: new Request('https://www.openorbia.com/api/click', {
     method: 'POST', headers: { 'content-type': 'application/json', referer: 'https://launch-day.openorbia.pages.dev/launch-list/?for=job', 'cf-connecting-ip': ip() }, body: JSON.stringify({ slug: 'meetily' }) }) });
   assert.equal(refererOnly.status, 204);
-  assert.equal((await handleClick({ env, now: NOV23_EVENING, request: new Request('https://openorbia.com/api/click', {
-    method: 'POST', headers: { 'content-type': 'application/json', referer: 'https://evil.example/https://openorbia.com/', 'cf-connecting-ip': ip() }, body: JSON.stringify({ slug: 'meetily' }) }) })).status, 403);
+  assert.equal((await handleClick({ env, now: NOV23_EVENING, request: new Request('https://www.openorbia.com/api/click', {
+    method: 'POST', headers: { 'content-type': 'application/json', referer: 'https://evil.example/https://www.openorbia.com/', 'cf-connecting-ip': ip() }, body: JSON.stringify({ slug: 'meetily' }) }) })).status, 403);
   assert.equal((await click({ slug: 'meetily' }, { headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
   assert.equal((await click({ slug: 'meetily' }, { headers: { 'sec-fetch-site': 'same-site' } })).status, 403, 'same-site but another origin is not ours');
   assert.equal((await click({ slug: 'meetily' }, { headers: { 'sec-fetch-site': 'same-origin' } })).status, 204);
@@ -116,9 +116,9 @@ test('Origin must be openorbia.com or a preview host: no Origin and no Referer i
 });
 
 test('isOurOrigin: exact hosts and our preview hosts only; localhost over http for development', () => {
-  for (const o of ['https://openorbia.com', 'https://www.openorbia.com/', 'https://launch-day.openorbia.pages.dev', 'http://localhost:8788', 'http://127.0.0.1:8788', 'https://openorbia.com/launch-list/']) assert.equal(isOurOrigin(o), true, o);
-  for (const o of ['', 'null', 'openorbia.com', 'https://openorbia.com.evil.example', 'https://evil.example/openorbia.com', 'https://a.b.openorbia.pages.dev.evil.example', 'http://openorbia.com', 'https://localhost', 'ftp://openorbia.com', 'https://openorbia.com@evil.example', 'javascript:alert(1)', undefined, null]) assert.equal(isOurOrigin(o), false, String(o));
-  assert.equal(requestIsOurs(new Request('https://x.test/', { headers: { origin: 'https://openorbia.com' } })), true);
+  for (const o of ['https://www.openorbia.com', 'https://www.openorbia.com/', 'https://launch-day.openorbia.pages.dev', 'http://localhost:8788', 'http://127.0.0.1:8788', 'https://www.openorbia.com/launch-list/']) assert.equal(isOurOrigin(o), true, o);
+  for (const o of ['', 'null', 'openorbia.com', 'https://www.openorbia.com.evil.example', 'https://evil.example/openorbia.com', 'https://a.b.openorbia.pages.dev.evil.example', 'http://openorbia.com', 'https://localhost', 'ftp://openorbia.com', 'https://www.openorbia.com@evil.example', 'javascript:alert(1)', undefined, null]) assert.equal(isOurOrigin(o), false, String(o));
+  assert.equal(requestIsOurs(new Request('https://x.test/', { headers: { origin: 'https://www.openorbia.com' } })), true);
   assert.equal(requestIsOurs(new Request('https://x.test/')), false);
 });
 
@@ -157,26 +157,26 @@ test('the limit is per visitor (IP and user agent), an IPv6 /64 is one visitor, 
   // /go/ draws on the same budget: after 28 beacons, two /go/ clicks count and the third does not
   const who = '203.0.113.40';
   for (let i = 0; i < 28; i++) await click({ slug: 'vigil' }, { visitor: who });
-  const go = () => goResponse({ request: new Request('https://openorbia.com/go/vigil', { headers: { 'cf-connecting-ip': who, 'user-agent': 'TestBrowser/1.0' } }), env, params: { slug: 'vigil' }, now: NOV23_EVENING });
+  const go = () => goResponse({ request: new Request('https://www.openorbia.com/go/vigil', { headers: { 'cf-connecting-ip': who, 'user-agent': 'TestBrowser/1.0' } }), env, params: { slug: 'vigil' }, now: NOV23_EVENING });
   for (let i = 0; i < 3; i++) assert.equal((await go()).status, 302, 'the visitor is always sent on');
   assert.equal(rows().find(r => r.slug === 'vigil').count, 30, 'but only 30 were counted');
 });
 
 test('/go/ over the limit, or with nothing to key the limit with, still redirects and just does not count', async () => {
   const who = '203.0.113.50';
-  const go = (e = env) => goResponse({ request: new Request('https://openorbia.com/go/ollama', { headers: { 'cf-connecting-ip': who } }), env: e, params: { slug: 'ollama' }, now: NOV23_EVENING });
+  const go = (e = env) => goResponse({ request: new Request('https://www.openorbia.com/go/ollama', { headers: { 'cf-connecting-ip': who } }), env: e, params: { slug: 'ollama' }, now: NOV23_EVENING });
   for (let i = 0; i < 35; i++) assert.equal((await go()).status, 302);
   assert.equal(rows()[0].count, 30);
   assert.equal((await go({ DB: db })).status, 302, 'no VOTE_SECRET');
   assert.equal(rows()[0].count, 30, 'and nothing was counted without a way to limit it');
-  const head = await goResponse({ request: new Request('https://openorbia.com/go/ollama', { method: 'HEAD', headers: { 'cf-connecting-ip': who } }), env, params: { slug: 'ollama' }, now: NOV23_EVENING + 120 * 1000 });
+  const head = await goResponse({ request: new Request('https://www.openorbia.com/go/ollama', { method: 'HEAD', headers: { 'cf-connecting-ip': who } }), env, params: { slug: 'ollama' }, now: NOV23_EVENING + 120 * 1000 });
   assert.equal(head.status, 302);
   assert.equal(rows()[0].count, 30, 'HEAD is never counted');
 });
 
 test('/go/ has no same-origin rule: email and newsletter links arrive from elsewhere, often with no Referer', async () => {
   for (const headers of [{}, { referer: 'https://mail.google.com/' }, { origin: 'https://evil.example' }]) {
-    const res = await goResponse({ request: new Request('https://openorbia.com/go/ollama', { headers: { 'cf-connecting-ip': ip(), ...headers } }), env, params: { slug: 'ollama' }, now: NOV23_EVENING });
+    const res = await goResponse({ request: new Request('https://www.openorbia.com/go/ollama', { headers: { 'cf-connecting-ip': ip(), ...headers } }), env, params: { slug: 'ollama' }, now: NOV23_EVENING });
     assert.equal(res.status, 302, JSON.stringify(headers));
   }
   assert.equal(rows()[0].count, 3);
@@ -184,7 +184,7 @@ test('/go/ has no same-origin rule: email and newsletter links arrive from elsew
 
 test('only hashes are kept for the limit: no raw IP, user agent or referrer in any table, and no cookie', async () => {
   const res = await click({ slug: 'vigil' }, { visitor: '203.0.113.77', headers: {
-    'user-agent': 'Mozilla/5.0 SecretBrowser/1.0', referer: 'https://openorbia.com/launch-list/', cookie: 'sid=abc123', 'accept-language': 'xx-YY',
+    'user-agent': 'Mozilla/5.0 SecretBrowser/1.0', referer: 'https://www.openorbia.com/launch-list/', cookie: 'sid=abc123', 'accept-language': 'xx-YY',
   } });
   assert.equal(res.status, 204);
   assert.equal(res.headers.get('set-cookie'), null);
@@ -207,10 +207,10 @@ test('no database or no secret is reported, not hidden (there is no redirect to 
 
 test('the Pages Function takes POST and answers other methods with 405', async () => {
   const fn = await import('../functions/api/click.js');
-  const post = await fn.onRequestPost({ env, request: new Request('https://openorbia.com/api/click', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://openorbia.com', 'cf-connecting-ip': ip() }, body: JSON.stringify({ slug: 'ollama' }) }) });
+  const post = await fn.onRequestPost({ env, request: new Request('https://www.openorbia.com/api/click', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.openorbia.com', 'cf-connecting-ip': ip() }, body: JSON.stringify({ slug: 'ollama' }) }) });
   assert.equal(post.status, 204);
   assert.equal(rows().length, 1);
-  const get = await fn.onRequest({ request: new Request('https://openorbia.com/api/click'), env });
+  const get = await fn.onRequest({ request: new Request('https://www.openorbia.com/api/click'), env });
   assert.equal(get.status, 405);
   assert.equal(get.headers.get('allow'), 'POST');
   assert.equal(rows()[0].count, 1, 'a GET counts nothing');
@@ -304,6 +304,6 @@ test('launch pages keep their real addresses and are not counted: they have no d
 test('/go/ and /api/click are both documented, and crawlers are kept out of /go/ only', () => {
   const robots = file('public/robots.txt');
   assert.deepEqual(robots.split('\n').filter(l => l.startsWith('Disallow:')), ['Disallow: /go/']);
-  assert.ok(robots.includes('Allow: /') && robots.includes('Sitemap: https://openorbia.com/sitemap.xml'));
+  assert.ok(robots.includes('Allow: /') && robots.includes('Sitemap: https://www.openorbia.com/sitemap.xml'));
   assert.ok(!robots.includes('/api/'), '/api/ is not listed');
 });

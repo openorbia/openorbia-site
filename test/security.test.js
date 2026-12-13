@@ -27,7 +27,7 @@ test('/security/ is a normal page: 200 HTML, title and canonical, its own route 
   const res = securityResponse();
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);
-  assert.ok(html.includes('<title>Security policy and how to report a problem | OpenOrbia</title>') && html.includes('<link rel="canonical" href="https://openorbia.com/security/">'));
+  assert.ok(html.includes('<title>Security policy and how to report a problem | OpenOrbia</title>') && html.includes('<link rel="canonical" href="https://www.openorbia.com/security/">'));
   for (const f of ['functions/security/index.js', 'functions/security/_middleware.js']) assert.ok(existsSync(new URL(`../${f}`, import.meta.url)), f);
   assert.ok(file('functions/security/_middleware.js').includes("export { onRequest } from '../../lib/security-headers.js';"));
   assert.ok(STATIC_PATHS.includes('/security/'));
@@ -63,7 +63,7 @@ test('the wording: a small, independent site; reports by email to hello@openorbi
   assert.ok(html.includes('<a href="mailto:hello@openorbia.com">hello@openorbia.com</a>'));
   assert.ok(html.includes(`<li>${COOKIE_LINE}</li>`) && renderPrivacy().includes(`<li>${COOKIE_LINE}</li>`), 'the same cookie line on both pages');
   assert.ok(md.includes(`- ${COOKIE_LINE}\n`));
-  assert.ok(html.includes('<a href="/.well-known/security.txt">https://openorbia.com/.well-known/security.txt</a>'));
+  assert.ok(html.includes('<a href="/.well-known/security.txt">https://www.openorbia.com/.well-known/security.txt</a>'));
 });
 
 test('security.txt has the five fields (email is the one contact), points at our policy and itself, and expires in under a year (renew it before then)', () => {
@@ -72,8 +72,8 @@ test('security.txt has the five fields (email is the one contact), points at our
     'Contact: mailto:hello@openorbia.com',
     'Expires: 2027-11-04T00:00:00.000Z',
     'Preferred-Languages: en',
-    'Policy: https://openorbia.com/security/',
-    'Canonical: https://openorbia.com/.well-known/security.txt',
+    'Policy: https://www.openorbia.com/security/',
+    'Canonical: https://www.openorbia.com/.well-known/security.txt',
   ].join('\n') + '\n');
   const expires = Date.parse(txt.match(/^Expires: (.+)$/m)[1]);
   const left = expires - Date.now();

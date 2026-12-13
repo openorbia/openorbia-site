@@ -23,7 +23,7 @@ export const WHO = [
   ['creators', 'Creator or marketer', 'a creator or marketer'],
 ];
 export const TASK_MAX = 120;
-const SITE = 'https://openorbia.com';
+const SITE = 'https://www.openorbia.com';
 
 export const aboutPrompt = () => `Read ${SITE}/llms.txt and ${SITE}/how-we-check/ first, then answer from those pages:
 1. What is OpenOrbia and who is it for?

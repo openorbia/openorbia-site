@@ -22,7 +22,7 @@ beforeEach(() => {
 async function vote(body, { ip = '198.51.100.7', ua = 'TestBrowser/1.0', now = NOW, contentType = 'application/json', headers = {}, env: e = env, raw } = {}) {
   const h = new Headers({ 'content-type': contentType, 'user-agent': ua, ...headers });
   if (ip) h.set('cf-connecting-ip', ip);
-  const request = new Request('https://openorbia.com/api/vote', { method: 'POST', headers: h, body: raw ?? JSON.stringify(body) });
+  const request = new Request('https://www.openorbia.com/api/vote', { method: 'POST', headers: h, body: raw ?? JSON.stringify(body) });
   const res = await handleVote({ request, env: e, now });
   return { res, status: res.status, json: await res.json() };
 }
@@ -144,7 +144,7 @@ test('cross-site votes are refused; same-origin ones pass', async () => {
   assert.equal((await vote({ slug: 'alpha-tool' }, { headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
   assert.equal((await vote({ slug: 'alpha-tool' }, { headers: { 'sec-fetch-site': 'same-site' } })).status, 403);
   assert.equal(votesFor('alpha-tool'), 0);
-  const ok = await vote({ slug: 'alpha-tool' }, { headers: { origin: 'https://openorbia.com', 'sec-fetch-site': 'same-origin' } });
+  const ok = await vote({ slug: 'alpha-tool' }, { headers: { origin: 'https://www.openorbia.com', 'sec-fetch-site': 'same-origin' } });
   assert.equal(ok.status, 200);
 });
 
@@ -245,7 +245,7 @@ test('the Pages Function handles POST with the real clock and answers other meth
   // the Function reads Date.now() itself, so mock the clock: Wednesday of Launch Week 1, then the Monday after it closed
   addLaunch(db, { slug: 'this-week', name: 'This Week', launch_week: 1, launch_date: '2026-11-23' });
   t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 10, 25, 18, 0) });
-  const post = who => onRequestPost({ env, request: new Request('https://openorbia.com/api/vote', {
+  const post = who => onRequestPost({ env, request: new Request('https://www.openorbia.com/api/vote', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'cf-connecting-ip': who, 'user-agent': 'FnTest/1.0' },
     body: JSON.stringify({ slug: 'this-week' }),
@@ -259,7 +259,7 @@ test('the Pages Function handles POST with the real clock and answers other meth
   assert.equal(late.status, 403);
   assert.equal((await late.json()).code, 'voting_closed');
 
-  const get = await onRequest({ request: new Request('https://openorbia.com/api/vote'), env });
+  const get = await onRequest({ request: new Request('https://www.openorbia.com/api/vote'), env });
   assert.equal(get.status, 405);
   assert.equal(get.headers.get('allow'), 'POST');
 });

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Read-only check of the live site (or a preview): only GET requests, never a form post.
 //
-//   npm run check:live                                    https://openorbia.com
+//   npm run check:live                                    https://www.openorbia.com
 //   BASE_URL=https://pr-92.openorbia.pages.dev npm run check:live
 //
 // For /, /launches/, /how-voting-works/, /makers/, /faq/ and /submit/ it checks: HTTP 200; at most one time zone named in the
@@ -94,7 +94,7 @@ export function pageRows(path, status, html) {
 
 const get = (url, fetchImpl) => fetchImpl(url, { method: 'GET', redirect: 'manual', headers: { 'user-agent': UA, accept: 'text/html,application/xml' } });
 
-export async function checkLive({ base = 'https://openorbia.com', fetchImpl = fetch, log = console } = {}) {
+export async function checkLive({ base = 'https://www.openorbia.com', fetchImpl = fetch, log = console } = {}) {
   const rows = [], counts = [];
   for (const path of PAGES) {
     let status = 0, html = '';
@@ -124,7 +124,7 @@ export async function checkLive({ base = 'https://openorbia.com', fetchImpl = fe
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const base = process.env.BASE_URL || 'https://openorbia.com';
+  const base = process.env.BASE_URL || 'https://www.openorbia.com';
   console.log(`Checking ${base} (GET only)`);
   const { failed } = await checkLive({ base });
   process.exit(failed ? 1 : 0);

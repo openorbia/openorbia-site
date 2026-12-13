@@ -32,7 +32,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: https://openorbia.com/launches/
+      url: https://www.openorbia.com/launches/
     concurrency:
       group: seed-production
       cancel-in-progress: false # never cut a database load off halfway
@@ -64,4 +64,4 @@ jobs:
           fi
       - name: Show what the live site now lists
         run: |
-          curl -fsS "https://openorbia.com/api/launches?limit=50" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(`Live API: ${j.total} launches`)})'
+          curl -fsS "https://www.openorbia.com/api/launches?limit=50" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(`Live API: ${j.total} launches`)})'

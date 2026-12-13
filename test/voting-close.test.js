@@ -13,7 +13,7 @@ beforeEach(() => { db = createDb(); env = { DB: db, VOTE_SECRET: SECRET }; });
 const iso = ms => new Date(ms).toISOString();
 const central = ms => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'long', hour: 'numeric', minute: '2-digit', hourCycle: 'h12' }).format(ms);
 let who = 0;
-const vote = (slug, now) => handleVote({ env, now, request: new Request('https://openorbia.com/api/vote', {
+const vote = (slug, now) => handleVote({ env, now, request: new Request('https://www.openorbia.com/api/vote', {
   method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': `198.51.100.${(who++ % 250) + 1}`, 'user-agent': `T${who}` }, body: JSON.stringify({ slug }),
 }) });
 const addVotes = (slug, n) => { for (let i = 0; i < n; i++) db.sql(`INSERT INTO votes (launch_slug, voter_hash, created_at) VALUES ('${slug}', 'v${slug}${i}', 'x')`); };
@@ -88,7 +88,7 @@ test('the close follows the Central clock across DST: a fixed UTC-6 would keep t
 
 test('a launch page says when voting closes while it is open, and "Final results" after', async () => {
   addLaunch(db, { slug: 'a-tool', name: 'A Tool', launch_week: 1, launch_date: '2026-11-23' });
-  const req = new Request('https://openorbia.com/launch/a-tool/');
+  const req = new Request('https://www.openorbia.com/launch/a-tool/');
   const open = await page(await launchResponse({ request: req, env, params: { slug: 'a-tool' }, now: launchOpensAt('2026-11-23') + 3600 * 1000 }));
   assert.ok(open.html.includes('Voting closes Sunday at 11:59 PM Central'));
   assert.ok(!open.html.includes('Final results'));
@@ -106,7 +106,7 @@ test('a launch page says when voting closes while it is open, and "Final results
 
 test('the leaderboard and the homepage JSON know when a week is over', async () => {
   addLaunch(db, { slug: 'a-tool', name: 'A Tool', launch_week: 1, launch_date: '2026-11-23' });
-  const req = new Request('https://openorbia.com/launches/');
+  const req = new Request('https://www.openorbia.com/launches/');
   const open = await page(await leaderboardResponse({ request: req, env, now: launchOpensAt('2026-11-23') + 24 * 3600 * 1000 }));
   assert.ok(open.html.includes('Voting closes Sunday at 11:59 PM Central'));
   assert.ok(!open.html.includes('Final results'));
@@ -114,7 +114,7 @@ test('the leaderboard and the homepage JSON know when a week is over', async () 
   assert.ok(done.html.includes('Final results') && done.html.includes('Voting is closed.'));
   assert.ok(done.html.includes('href="/launches/week-1/results/"'));
   assert.match(done.html, /data-state="ended"/);
-  const json = await (await launchesApiResponse({ request: new Request('https://openorbia.com/api/launches'), env, now: launchClosesAt('2026-11-23') + 1000 })).json();
+  const json = await (await launchesApiResponse({ request: new Request('https://www.openorbia.com/api/launches'), env, now: launchClosesAt('2026-11-23') + 1000 })).json();
   assert.equal(json.closed, true);
   assert.equal(json.closes_at, '2026-11-30T05:59:00.000Z');
 });

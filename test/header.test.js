@@ -54,7 +54,7 @@ test('every link in the menus goes to a real page, and every Launch List filter 
     '/wanted/': 'functions/wanted/index.js', '/guides/': 'functions/guides/index.js', '/faq/': 'functions/faq/index.js', '/categories/': 'functions/categories/index.js', '/directories/': 'functions/directories/index.js' };
   const hrefs = [...new Set([...Object.values(MENUS).join('').matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&')))];
   for (const h of hrefs) {
-    const url = new URL(h, 'https://openorbia.com');
+    const url = new URL(h, 'https://www.openorbia.com');
     assert.ok(pages[url.pathname] && existsSync(new URL(`../${pages[url.pathname]}`, import.meta.url)), `${h}: page exists`);
     if (url.pathname === '/tools/') assert.ok(ROWS.filter(r => matchesRow(r, parseFilters(url.search))).length > 0, `${h}: shows tools`);
   }

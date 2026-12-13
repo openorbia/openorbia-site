@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Read-only audit of every page in the live sitemap (or a preview): only GET and HEAD requests, never a form post.
 //
-//   node scripts/audit-live.mjs                                   https://openorbia.com
+//   node scripts/audit-live.mjs                                   https://www.openorbia.com
 //   BASE_URL=https://pr-92.openorbia.pages.dev node scripts/audit-live.mjs [--report file.md]
 //
 // For each URL in /sitemap.xml it checks: HTTP 200; a title and a meta description; one canonical link that points at the page itself;
@@ -70,7 +70,7 @@ export async function getWithRetry(url, init, { fetchImpl = fetch, wait = ms => 
 const pool = async (items, n, fn) => { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) await fn(items[i++]); })); };
 
 async function main() {
-  const base = (process.env.BASE_URL || 'https://openorbia.com').replace(/\/$/, '');
+  const base = (process.env.BASE_URL || 'https://www.openorbia.com').replace(/\/$/, '');
   const out = process.argv.includes('--report') ? process.argv[process.argv.indexOf('--report') + 1] : '';
   const headers = { 'user-agent': UA };
   const sitemap = await (await fetch(`${base}/sitemap.xml`, { headers })).text();

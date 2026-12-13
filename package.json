@@ -2,7 +2,7 @@
   "name": "openorbia-site",
   "private": true,
   "type": "module",
-  "description": "Source for https://openorbia.com: static site + Cloudflare Pages Functions + D1.",
+  "description": "Source for https://www.openorbia.com: static site + Cloudflare Pages Functions + D1.",
   "engines": {
     "node": ">=22.5"
   },

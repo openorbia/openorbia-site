@@ -19,7 +19,7 @@ const SECRET = 'test-secret-0123456789abcdef';
 beforeEach(() => { db = createDb(); env = { DB: db, VOTE_SECRET: SECRET }; });
 const rows = () => db.rows('SELECT slug, day, count FROM clicks ORDER BY slug, day').map(r => ({ ...r }));
 const go = (slug, { method = 'GET', now = NOV23_EVENING, headers = {}, e = env } = {}) =>
-  goResponse({ request: new Request(`https://openorbia.com/go/${slug}`, { method, headers }), env: e, params: { slug }, now });
+  goResponse({ request: new Request(`https://www.openorbia.com/go/${slug}`, { method, headers }), env: e, params: { slug }, now });
 
 // ---- counting ----
 
@@ -101,10 +101,10 @@ test('counting never gets in the way of the link: no database, or a failing one,
 test('the Pages Function exports GET and HEAD', async () => {
   const fn = await import('../functions/go/[slug].js');
   env.VOTE_SECRET = SECRET;
-  const res = await fn.onRequestGet({ request: new Request('https://openorbia.com/go/ollama'), env, params: { slug: 'ollama' } });
+  const res = await fn.onRequestGet({ request: new Request('https://www.openorbia.com/go/ollama'), env, params: { slug: 'ollama' } });
   assert.equal(res.status, 302);
   assert.equal(rows().length, 1);
-  const head = await fn.onRequestHead({ request: new Request('https://openorbia.com/go/ollama', { method: 'HEAD' }), env, params: { slug: 'ollama' } });
+  const head = await fn.onRequestHead({ request: new Request('https://www.openorbia.com/go/ollama', { method: 'HEAD' }), env, params: { slug: 'ollama' } });
   assert.equal(head.status, 302);
   assert.equal(rows()[0].count, 1, 'HEAD did not count');
 });

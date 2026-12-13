@@ -34,7 +34,7 @@ test('/makers/ has the two buttons and the address as text with a copy button', 
 test('/makers/ is a normal page: one h1, skip link, canonical, 200 HTML', async () => {
   assert.equal((html.match(/<h1/g) || []).length, 1);
   assert.ok(html.includes('class="skip"') && html.includes('id="main"'));
-  assert.match(html, /<link rel="canonical" href="https:\/\/openorbia\.com\/makers\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.openorbia\.com\/makers\/">/);
   const res = makersResponse();
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);

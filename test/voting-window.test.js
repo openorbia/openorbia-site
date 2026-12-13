@@ -60,7 +60,7 @@ test('what the vote API says matches what it enforces: the opening message befor
   const db = createDb(), env = { DB: db, VOTE_SECRET: 'test-secret-0123456789abcdef' };
   addLaunch(db, { slug: 'spring', name: 'Spring', launch_week: 1, launch_date: '2027-03-08' });
   const vote = async now => {
-    const res = await handleVote({ env, now, request: new Request('https://openorbia.com/api/vote', { method: 'POST',
+    const res = await handleVote({ env, now, request: new Request('https://www.openorbia.com/api/vote', { method: 'POST',
       headers: { 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.7', 'user-agent': `t${now}` }, body: JSON.stringify({ slug: 'spring' }) }) });
     return { status: res.status, json: await res.json() };
   };

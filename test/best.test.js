@@ -55,7 +55,7 @@ test('the page: 200, canonical, ItemList in page order, FAQ answer equals the vi
     const res = bestResponse({ params: { slug: p.slug } });
     assert.equal(res.status, 200);
     const html = await res.text();
-    assert.ok(html.includes(`<link rel="canonical" href="https://openorbia.com/best/${p.slug}/">`));
+    assert.ok(html.includes(`<link rel="canonical" href="https://www.openorbia.com/best/${p.slug}/">`));
     const ld = jsonLds(html), graph = ld.find(d => d['@graph'])['@graph'], faq = ld.find(d => d['@type'] === 'FAQPage');
     assert.deepEqual(graph.find(n => n['@type'] === 'ItemList').itemListElement.map(i => i.name), p.tools.map(t => t.name));
     assert.equal(faq.mainEntity[0].acceptedAnswer.text, bestAnswer(p));
@@ -77,7 +77,7 @@ test('wired in: sitemap with lastmod, trailing-slash redirect, guides hub, tool 
   const xml = sitemapXml();
   for (const p of BEST) {
     assert.ok(SLASH_PAGES.test(`/best/${p.slug}`), p.slug);
-    assert.ok(xml.includes(`<loc>https://openorbia.com/best/${p.slug}/</loc><lastmod>${bestChecked(p)}</lastmod>`), `${p.slug} sitemap`);
+    assert.ok(xml.includes(`<loc>https://www.openorbia.com/best/${p.slug}/</loc><lastmod>${bestChecked(p)}</lastmod>`), `${p.slug} sitemap`);
     assert.ok(renderGuides().includes(`href="/best/${p.slug}/"`), `${p.slug} on /guides/`);
     for (const t of p.tools) assert.ok(renderTool(t).includes(`href="/best/${p.slug}/"`), `${t.slug} links ${p.slug}`);
   }

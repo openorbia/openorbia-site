@@ -1,6 +1,6 @@
 # openorbia-site
 
-Source for https://openorbia.com: a static site in `public/`, Cloudflare Pages Functions in `functions/` (shared code in `lib/`) and a D1 database.
+Source for https://www.openorbia.com: a static site in `public/`, Cloudflare Pages Functions in `functions/` (shared code in `lib/`) and a D1 database.
 
 ## Pages and API
 - `/` homepage: waitlist form and the "This week's launches" section
@@ -19,7 +19,7 @@ The site is deployed with wrangler (direct upload); the Cloudflare project is no
 Production changes when a pull request is merged to `main`: the **Deploy** workflow runs on the push to `main`, and nothing is deployed from any other branch. Merging is the approval, so nothing is merged without Khaja's say-so.
 1. Merge the pull request to `main`. Wait for CI to be green first: a merge deploys at once.
 2. The Production job runs the tests, then uploads with wrangler (`--branch main`) in the `production` environment. To redeploy by hand: GitHub → Actions → **Deploy** → **Run workflow**, branch **main**.
-3. Open https://openorbia.com and check the change. To roll back, revert the pull request (the revert deploys by itself), or Cloudflare → Workers & Pages → openorbia → Deployments → Rollback for an immediate rollback.
+3. Open https://www.openorbia.com and check the change. To roll back, revert the pull request (the revert deploys by itself), or Cloudflare → Workers & Pages → openorbia → Deployments → Rollback for an immediate rollback.
 The workflow refuses to run production from any branch other than `main`.
 4. After the deploy, the **Verify the live site** job (the same workflow) waits for the edge servers, then runs `scripts/check-live.mjs` and `scripts/audit-live.mjs` (every page in the sitemap: status, title, description, canonical, one h1, image alt text, every internal link and image). It only reads, and opens an issue if something fails; it never deploys or changes anything. Run the audit yourself with `node scripts/audit-live.mjs`.
 
@@ -100,7 +100,7 @@ Every Monday, `.github/workflows/refresh-data.yml` counts the GitHub stars of th
 
 ### Weekly source check
 Every Monday, `.github/workflows/source-check.yml` re-reads all official pages cited in `data/free-facts.json` (`sources`) and compares them with the last saved copy. The copies are kept in the GitHub Actions cache, never committed: the workflow reads the repository (`contents: read`) and can only open issues (`issues: write`). GitHub README and docs links are read as the raw file, so stars and commits do not count as changes. When a line that mentions pricing, free tiers, cards, plans or licenses changed, or a source link answers 404, it opens an issue listing what each page now says and no longer says (page text in code formatting, so it can't @mention anyone; cut below GitHub's size limit); then update that tool's facts and `lastChecked`. It never edits a listing. Every run saves the new snapshots before opening the issue, and puts the full report in the run summary. Scheduled runs only happen once the workflow is on `main`; it can also be started by hand from the Actions tab.
-- Polite: it reads each host's `robots.txt` first and skips (and lists) pages it disallows, sends one request at a time per host, names itself `OpenOrbiaSourceCheck/1.0 (+https://openorbia.com/how-we-check/)`, and fetches nothing when the last saved run is under 6 days old, manual runs included. A Thursday run only restores the cache, because GitHub removes cache entries unused for 7 days.
+- Polite: it reads each host's `robots.txt` first and skips (and lists) pages it disallows, sends one request at a time per host, names itself `OpenOrbiaSourceCheck/1.0 (+https://www.openorbia.com/how-we-check/)`, and fetches nothing when the last saved run is under 6 days old, manual runs included. A Thursday run only restores the cache, because GitHub removes cache entries unused for 7 days.
 - Run it locally: `npm run check:sources` (saves snapshots to `.ops-cache/source-snapshots.json`, gitignored), `node scripts/check-sources.mjs --dry-run` (saves nothing), `--only <name>` for one tool.
 - Code: `lib/source-check.js` (tested in `test/source-check.test.js`) and `scripts/check-sources.mjs`. No dependencies and no API keys.
 

@@ -61,7 +61,7 @@ test('/verified-free/: the rules, the count from data, every qualifying tool lin
   assert.ok(html.includes('Nobody can pay for it'));
   assert.equal(verifiedResponse({ now: NOW }).status, 200);
   assert.ok(SLASH_PAGES.test('/verified-free'));
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/verified-free/</loc>'));
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/verified-free/</loc>'));
   assert.ok(footerHtml(2026).includes('<a href="/verified-free/">Verified Free standard</a>'));
 });
 

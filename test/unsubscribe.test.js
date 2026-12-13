@@ -18,7 +18,7 @@ const post = (url, body, type = 'application/x-www-form-urlencoded') => unsubscr
 test('the link from an email shows a confirm button and changes nothing (mail scanners open links)', async () => {
   const [first] = await rows();
   const url = await unsubscribeUrl(SECRET, first.id);
-  assert.match(url, /^https:\/\/openorbia\.com\/unsubscribe\/\?id=\d+&t=[0-9a-f]{32}$/);
+  assert.match(url, /^https:\/\/www\.openorbia\.com\/unsubscribe\/\?id=\d+&t=[0-9a-f]{32}$/);
   assert.ok(!url.includes('@'), 'no email address in the link');
   const res = await get(url);
   assert.equal(res.status, 200);
@@ -33,11 +33,11 @@ test('the link from an email shows a confirm button and changes nothing (mail sc
 test('pressing the button deletes that one signup, and pressing it again still says unsubscribed', async () => {
   const [first, second] = await rows();
   const t = await tokenFor(SECRET, first.id);
-  const res = await post('https://openorbia.com/unsubscribe/', new URLSearchParams({ id: String(first.id), t }).toString());
+  const res = await post('https://www.openorbia.com/unsubscribe/', new URLSearchParams({ id: String(first.id), t }).toString());
   assert.equal(res.status, 200);
   assert.match(await res.text(), /You’re <em>unsubscribed<\/em>/);
   assert.deepEqual((await rows()).map(r => r.email), [second.email], 'only that signup is gone');
-  assert.equal((await post('https://openorbia.com/unsubscribe/', new URLSearchParams({ id: String(first.id), t }).toString())).status, 200);
+  assert.equal((await post('https://www.openorbia.com/unsubscribe/', new URLSearchParams({ id: String(first.id), t }).toString())).status, 200);
 });
 
 test('a mail app\'s one-click unsubscribe (RFC 8058) works: it POSTs "List-Unsubscribe=One-Click" to the link itself', async () => {
@@ -51,8 +51,8 @@ test('a wrong, changed or missing token deletes nothing', async () => {
   const [first, second] = await rows();
   const good = await tokenFor(SECRET, first.id);
   for (const [id, t] of [[first.id, '0'.repeat(32)], [second.id, good], [first.id, good.slice(0, 31)], [first.id, ''], ['', good], ['1 OR 1=1', good]]) {
-    assert.equal((await post('https://openorbia.com/unsubscribe/', new URLSearchParams({ id: String(id), t }).toString())).status, 400, `${id}/${t}`);
-    assert.equal((await get(`https://openorbia.com/unsubscribe/?id=${encodeURIComponent(id)}&t=${t}`)).status, 400);
+    assert.equal((await post('https://www.openorbia.com/unsubscribe/', new URLSearchParams({ id: String(id), t }).toString())).status, 400, `${id}/${t}`);
+    assert.equal((await get(`https://www.openorbia.com/unsubscribe/?id=${encodeURIComponent(id)}&t=${t}`)).status, 400);
   }
   assert.equal((await rows()).length, 2);
 });
@@ -61,9 +61,9 @@ test('without the server secret no link is valid; without the database nothing i
   const [first] = await rows();
   const t = await tokenFor(SECRET, first.id);
   env = { DB: db };
-  assert.equal((await post('https://openorbia.com/unsubscribe/', new URLSearchParams({ id: String(first.id), t }).toString())).status, 400);
+  assert.equal((await post('https://www.openorbia.com/unsubscribe/', new URLSearchParams({ id: String(first.id), t }).toString())).status, 400);
   env = { VOTE_SECRET: SECRET };
-  assert.equal((await post('https://openorbia.com/unsubscribe/', new URLSearchParams({ id: String(first.id), t }).toString())).status, 503);
+  assert.equal((await post('https://www.openorbia.com/unsubscribe/', new URLSearchParams({ id: String(first.id), t }).toString())).status, 503);
   assert.equal((await rows()).length, 2);
 });
 

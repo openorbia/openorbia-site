@@ -27,7 +27,7 @@ test('without JavaScript: every button carries the Check OpenOrbia question, sho
 
 test('the Check OpenOrbia question sends the assistant to the site’s own pages and asks for quotes', () => {
   const q = aboutPrompt();
-  for (const url of ['https://openorbia.com/llms.txt', 'https://openorbia.com/how-we-check/', 'https://openorbia.com/how-voting-works/']) assert.ok(q.includes(url), url);
+  for (const url of ['https://www.openorbia.com/llms.txt', 'https://www.openorbia.com/how-we-check/', 'https://www.openorbia.com/how-voting-works/']) assert.ok(q.includes(url), url);
   assert.match(q, /Quote the pages/);
   assert.match(q, /can anyone pay/);
 });
@@ -35,7 +35,7 @@ test('the Check OpenOrbia question sends the assistant to the site’s own pages
 test('the Find me a free tool question: who, the task in the visitor’s words, tools from the list only', () => {
   const q = findPrompt('job', '  practicing   job interviews.  ');
   assert.ok(q.startsWith("I'm a job seeker. I want help with: practicing job interviews.\n"));
-  assert.ok(q.includes('https://openorbia.com/llms.txt'));
+  assert.ok(q.includes('https://www.openorbia.com/llms.txt'));
   assert.match(q, /recommend up to 3 tools from that list only/);
   assert.match(q, /If nothing on the list fits, say so/);
   assert.ok(findPrompt('', '').startsWith('I want free AI tools that fit my work.'), 'no picks: a general question');

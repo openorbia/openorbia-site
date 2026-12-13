@@ -1,8 +1,8 @@
 # Security policy
 
-This is the same text as https://openorbia.com/security/ (built from `lib/security.js`); a test keeps the two in step.
+This is the same text as https://www.openorbia.com/security/ (built from `lib/security.js`); a test keeps the two in step.
 
-OpenOrbia (https://openorbia.com) is a small, independent site. We take security reports seriously and will credit you if you want.
+OpenOrbia (https://www.openorbia.com) is a small, independent site. We take security reports seriously and will credit you if you want.
 
 ## Reporting a problem
 Please report security issues privately, not in a public issue:
@@ -24,4 +24,4 @@ Include what you found, where (URL or file), and how to reproduce it. We aim to 
   requests from other sites (it checks the Origin header), and keeps nothing but the rate-limit hash.
 
 ## Machine-readable contact details
-Our contact details are also in machine-readable form at https://openorbia.com/.well-known/security.txt.
+Our contact details are also in machine-readable form at https://www.openorbia.com/.well-known/security.txt.

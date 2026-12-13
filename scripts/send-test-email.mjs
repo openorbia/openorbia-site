@@ -11,7 +11,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { welcomeEmail, BREVO_URL, SENDER } from '../lib/email.js';
 
-const SAMPLE_UNSUBSCRIBE = `https://openorbia.com/unsubscribe/?id=0&t=${'0'.repeat(32)}`;
+const SAMPLE_UNSUBSCRIBE = `https://www.openorbia.com/unsubscribe/?id=0&t=${'0'.repeat(32)}`;
 const args = process.argv.slice(2);
 const email = welcomeEmail('reader', { unsubscribeUrl: SAMPLE_UNSUBSCRIBE });
 

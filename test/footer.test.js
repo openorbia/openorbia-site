@@ -93,7 +93,7 @@ test('the category topics (CATEGORY_LINKS, used by the category pages) are /tool
   const { parseFilters, matchesRow } = await import('../public/assets/launch-filters.js');
   for (const [label, q] of Object.values(CATEGORY_LINKS).flat()) {
     const href = `/tools/?q=${encodeURIComponent(q).replace(/%20/g, '+')}`;
-    const hits = ROWS.filter(r => matchesRow(r, parseFilters(new URL(href, 'https://openorbia.com').search)));
+    const hits = ROWS.filter(r => matchesRow(r, parseFilters(new URL(href, 'https://www.openorbia.com').search)));
     assert.ok(hits.length >= 1, `${label} (${q}) finds tools`);
   }
 });
@@ -112,7 +112,7 @@ test('every other link in the footer site map goes to a real page, and the conta
     if (href.startsWith('mailto:')) { assert.equal(href, `mailto:${CONTACT_EMAIL}`); continue; }
     if (href === 'https://github.com/openorbia/openorbia-site/discussions') continue; // Community (test/community.test.js)
     if (href === '/#join') continue;   // the newsletter form on the homepage
-    const path = new URL(href, 'https://openorbia.com').pathname;
+    const path = new URL(href, 'https://www.openorbia.com').pathname;
     assert.ok(pages[path] && existsSync(new URL(`../${pages[path]}`, import.meta.url)), href);
   }
   assert.equal(CONTACT_EMAIL, 'hello@openorbia.com');

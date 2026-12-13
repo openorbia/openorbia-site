@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /go/
 
-Sitemap: https://openorbia.com/sitemap.xml
+Sitemap: https://www.openorbia.com/sitemap.xml

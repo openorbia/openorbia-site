@@ -62,7 +62,7 @@ test('the signup: "Get Monday\'s launches", and the subscribed messages with and
 
 let db, env;
 beforeEach(() => { db = createDb(); env = { DB: db }; });
-const asJson = body => new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://openorbia.com' }, body: JSON.stringify(body) });
+const asJson = body => new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.openorbia.com' }, body: JSON.stringify(body) });
 const count = () => db.rows('SELECT COUNT(*) AS n FROM waitlist')[0].n;
 
 test('the API answers with the subscribed messages; the form and the waitlist table are unchanged', async () => {

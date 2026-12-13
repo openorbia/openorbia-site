@@ -59,7 +59,7 @@ test('the page: the rules, the public list, "Opening soon" until a plan is on sa
   const res = directoriesResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/directories/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/directories/">'));
   assert.ok(html.includes('Paying never changes anything on OpenOrbia.'));
   assert.ok(html.includes('Launching on OpenOrbia is free'));
   assert.ok(html.includes("we can't promise any site will list you"));
@@ -76,7 +76,7 @@ test('the page: the rules, the public list, "Opening soon" until a plan is on sa
 
 test('routing: function and middleware, slash redirect', () => {
   assert.ok(existsSync(new URL('../functions/directories/index.js', import.meta.url)) && existsSync(new URL('../functions/directories/_middleware.js', import.meta.url)));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/directories')).headers.get('location'), '/directories/');
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/directories')).headers.get('location'), '/directories/');
 });
 
 test('awesome lists: GitHub repositories, sourced, free, kept apart from the directory count, and shown on the page', () => {

@@ -21,13 +21,13 @@ test('llms.txt follows llmstxt.org: one H1, a blockquote summary, then H2 sectio
   assert.ok(t.startsWith('# OpenOrbia\n\n> '));
   assert.equal((t.match(/^# /gm) || []).length, 1);
   assert.deepEqual((t.match(/^## .+$/gm) || []), ['## Small businesses', '## Job seekers', '## Security teams', '## Pages', '## Optional']);
-  for (const line of t.split('\n').filter(l => l.startsWith('- ['))) assert.match(line, /^- \[[^\]]+\]\(https:\/\/openorbia\.com\/[a-z0-9\/-]*\)(: .+)?$/, line);
+  for (const line of t.split('\n').filter(l => l.startsWith('- ['))) assert.match(line, /^- \[[^\]]+\]\(https:\/\/www\.openorbia\.com\/[a-z0-9\/-]*\)(: .+)?$/, line);
 });
 
 test('every tool is in both files once, with its own license, setup, free tier and catch; nothing is guessed', () => {
   const short = llmsTxt(), full = llmsFullTxt();
   for (const t of TOOLS) {
-    const url = `https://openorbia.com/tool/${t.slug}/`;
+    const url = `https://www.openorbia.com/tool/${t.slug}/`;
     assert.equal(short.split(`(${url})`).length - 1, 1, t.slug);
     assert.equal(full.split(`- Page: ${url}\n`).length - 1, 1, t.slug);
     const line = short.split('\n').find(l => l.includes(`(${url})`));
@@ -45,7 +45,7 @@ test('both files say what the checks cover and that they are not a security audi
     assert.ok(t.includes(NOT_AN_AUDIT));
     assert.ok(t.includes('No ads. No paid placement. No affiliate links.'));
   }
-  assert.ok(llmsTxt().includes('https://openorbia.com/llms-full.txt') && llmsFullTxt().includes('https://openorbia.com/llms.txt'));
+  assert.ok(llmsTxt().includes('https://www.openorbia.com/llms-full.txt') && llmsFullTxt().includes('https://www.openorbia.com/llms.txt'));
 });
 
 test('the How we check page has a "What our checks don\'t cover" section, and every tool page says it is not a security audit', () => {

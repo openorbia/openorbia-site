@@ -141,11 +141,11 @@ test('/tools/ has the Setup and Runs free chips, keeps the filters in the URL, a
 test('/launch-list/ answers 301 to /tools/ with the same query, for any method, with or without the slash', async () => {
   const { onRequest } = await import('../functions/launch-list/index.js');
   for (const [from, to] of [['/launch-list/', '/tools/'], ['/launch-list', '/tools/'], ['/launch-list/?for=job&q=resume', '/tools/?for=job&q=resume'], ['/launch-list/?for=sec&setup=selfhost&free=0&sort=new', '/tools/?for=sec&setup=selfhost&free=0&sort=new']]) {
-    const res = onRequest({ request: new Request(`https://openorbia.com${from}`) });
+    const res = onRequest({ request: new Request(`https://www.openorbia.com${from}`) });
     assert.equal(res.status, 301, from);
     assert.equal(res.headers.get('location'), to, from);
   }
-  assert.equal(onRequest({ request: new Request('https://openorbia.com/launch-list/?q=x', { method: 'HEAD' }) }).status, 301);
+  assert.equal(onRequest({ request: new Request('https://www.openorbia.com/launch-list/?q=x', { method: 'HEAD' }) }).status, 301);
   assert.ok(existsSync(new URL('../functions/launch-list/_middleware.js', import.meta.url)), 'with the security headers');
   assert.ok(!existsSync(new URL('../public/launch-list/index.html', import.meta.url)) && !existsSync(new URL('../public/assets/launch-list.js', import.meta.url)), 'the old page and its script are gone');
 });

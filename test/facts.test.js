@@ -21,7 +21,7 @@ beforeEach(() => { db = createDb(); env = { DB: db, VOTE_SECRET: 'test-secret-01
 const render = async (facts) => {
   db = createDb(); env.DB = db;
   addLaunch(db, { slug: 't', name: 'T', launch_date: '2026-11-23', ...(facts === undefined ? {} : { facts: JSON.stringify(facts) }) });
-  const res = await launchResponse({ request: new Request('https://openorbia.com/launch/t/'), env, params: { slug: 't' }, now: AFTER });
+  const res = await launchResponse({ request: new Request('https://www.openorbia.com/launch/t/'), env, params: { slug: 't' }, now: AFTER });
   return res.text();
 };
 const good = (over = {}) => ({

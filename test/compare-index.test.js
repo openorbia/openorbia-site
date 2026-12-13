@@ -12,7 +12,7 @@ test('the page lists every tool with a tick box and a link to its page, plus the
   const res = compareIndexResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/compare/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/compare/">'));
   for (const t of TOOLS) assert.ok(html.includes(`value="${t.slug}"`) && html.includes(`href="/tool/${t.slug}/"`), t.slug);
   assert.ok(html.includes('href="/compare/open-webui-vs-librechat/"'));
   assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), 'no inline script');
@@ -35,7 +35,7 @@ test('the compare rows are the same for the browser and the server: ten rows (Pl
 
 test('/compare/ is in the sitemap and redirects to the trailing slash', () => {
   assert.ok(SLASH_PAGES.test('/compare'));
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/compare/</loc>'));
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/compare/</loc>'));
 });
 
 test('the picker script uses only tool facts: no network calls, no innerHTML', () => {

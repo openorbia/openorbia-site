@@ -55,7 +55,7 @@ test('each page: 200, canonical, breadcrumb and ItemList JSON-LD, every fact and
     const res = compareResponse({ params: { slug: c.slug } });
     assert.equal(res.status, 200, c.slug);
     const html = await res.text();
-    assert.ok(html.includes(`<link rel="canonical" href="https://openorbia.com/compare/${c.slug}/">`), c.slug);
+    assert.ok(html.includes(`<link rel="canonical" href="https://www.openorbia.com/compare/${c.slug}/">`), c.slug);
     assert.ok(html.includes('"@type":"BreadcrumbList"') && html.includes('"@type":"ItemList"'), c.slug);
     for (const t of c.tools) {
       assert.ok(html.includes(`href="/tool/${t.slug}/"`), `${c.slug} -> ${t.slug}`);
@@ -65,7 +65,7 @@ test('each page: 200, canonical, breadcrumb and ItemList JSON-LD, every fact and
     assert.ok(!/is the winner|best choice|we recommend|is better than/i.test(html), 'no winner is picked');
     assert.ok(html.includes("We don't pick a winner"));
     if (c.tools[0].category === 'sec') assert.ok(html.includes('Use it only where you are allowed to'), c.slug);
-    assert.ok(sitemapXml().includes(`<loc>https://openorbia.com/compare/${c.slug}/</loc>`), c.slug);
+    assert.ok(sitemapXml().includes(`<loc>https://www.openorbia.com/compare/${c.slug}/</loc>`), c.slug);
   }
   assert.deepEqual(COMPARE_PATHS, COMPARISONS.map(c => `/compare/${c.slug}/`));
 });
@@ -74,7 +74,7 @@ test('an unknown comparison is a noindex 404, and the address without a slash re
   const res = compareResponse({ params: { slug: 'ollama-vs-nothing' } });
   assert.equal(res.status, 404);
   assert.ok((await res.text()).includes('noindex'));
-  const r = canonicalRedirect(new Request('https://openorbia.com/compare/open-webui-vs-librechat'));
+  const r = canonicalRedirect(new Request('https://www.openorbia.com/compare/open-webui-vs-librechat'));
   assert.equal(r.status, 301);
   assert.equal(r.headers.get('location'), '/compare/open-webui-vs-librechat/');
 });

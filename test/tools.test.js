@@ -40,7 +40,7 @@ test('every tool page has the full picture: name, description, category, license
     assert.ok(textOf(html).includes(t.license), `${t.name}: license`);
     assert.ok(html.includes(`href="${t.github || t.website}" data-tool="${t.slug}"`), `${t.name}: the tool link is the real repo address (or the website of a closed-source tool), marked for counting`);
     assert.ok(!html.includes('/go/'), `${t.name}: no /go/ links on the page`);
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://openorbia\\.com/tool/${t.slug}/">`), `${t.name}: canonical`);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://www\\.openorbia\\.com/tool/${t.slug}/">`), `${t.name}: canonical`);
     // the whole Free facts box
     const f = t.facts;
     const box = get(html, /(<section class="ffacts"[\s\S]*?<\/section>)/);
@@ -156,7 +156,7 @@ test('/how-we-check/ explains the rules, every fact, the recheck cycle, "Not con
     'launch@openorbia.com', 'Built by Khaja Syed, OpenOrbia\'s founder', 'kept off the Launch Week leaderboard', 'Docs checked', 'Hands-on tested']) assert.ok(text.includes(t), t);
   assert.ok(html.includes('href="mailto:launch@openorbia.com"'));
   assert.equal((html.match(/<h1/g) || []).length, 1);
-  assert.match(html, /<link rel="canonical" href="https:\/\/openorbia\.com\/how-we-check\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.openorbia\.com\/how-we-check\/">/);
   assert.equal(howWeCheckResponse().status, 200);
 });
 
@@ -200,7 +200,7 @@ test('tool pages have FAQ structured data built only from their own facts', asyn
     assert.ok(ld && ld['@type'] === 'FAQPage' && ld.mainEntity.length >= 2, t.slug);
     assert.equal(html.split('<script type="application/ld+json">').length - 1, 3, `${t.slug}: breadcrumb, FAQ and software`);
     const app = toolSoftwareJsonLd(t);
-    assert.ok(app['@type'] === 'SoftwareApplication' && app.name === t.name && app.url === `https://openorbia.com/tool/${t.slug}/`, t.slug);
+    assert.ok(app['@type'] === 'SoftwareApplication' && app.name === t.name && app.url === `https://www.openorbia.com/tool/${t.slug}/`, t.slug);
     assert.ok(app.sameAs.every(u => u.startsWith('https://')) && !('offers' in app) && !('aggregateRating' in app), `${t.slug}: only official links, no price or rating`);
   }
 });

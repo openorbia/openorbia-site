@@ -69,7 +69,7 @@ test('the six task links are filtered or search URLs that each return results', 
   const links = [...tasks.matchAll(/<li><a href="(\/tools\/\?[^"]+)">([^<]+)<\/a><\/li>/g)].map(m => [m[1].replace(/&amp;/g, '&'), m[2]]);
   assert.deepEqual(links.map(l => l[1]), ['Transcribe meetings', 'Tailor a resume', 'Chat with documents', 'Automate small-business tasks', 'Triage security alerts', 'Test AI for vulnerabilities']);
   for (const [href, label] of links) {
-    const state = parseFilters(new URL(href, 'https://openorbia.com').search);
+    const state = parseFilters(new URL(href, 'https://www.openorbia.com').search);
     const hits = ROWS.filter(r => matchesRow(r, state));
     assert.ok(hits.length >= 1, `${label} returns results (${hits.length})`);
     assert.ok(state.q || state.for !== 'all', `${label} is filtered`);

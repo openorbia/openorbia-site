@@ -57,7 +57,7 @@ beforeEach(() => {
 const addVote = (slug, hash, at) => db.prepare('INSERT INTO votes (launch_slug, voter_hash, created_at) VALUES (?, ?, ?)').bind(slug, hash, at).run();
 const count = (sql, ...p) => db.rows(sql, ...p)[0].n;
 
-async function call(path, { method = 'GET', body, tok, headers = {}, host = 'https://openorbia.com', e = env, now = NOW } = {}) {
+async function call(path, { method = 'GET', body, tok, headers = {}, host = 'https://www.openorbia.com', e = env, now = NOW } = {}) {
   const h = new Headers(headers);
   if (tok !== null) h.set('Cf-Access-Jwt-Assertion', tok ?? await token());
   if (body !== undefined) {
@@ -72,7 +72,7 @@ async function call(path, { method = 'GET', body, tok, headers = {}, host = 'htt
 // ---- authorization ----
 
 test('a valid Access token for an allowlisted email is let in, and the email is read from the token', async () => {
-  const r = await authorizeAdmin(new Request('https://openorbia.com/admin/', { headers: { 'Cf-Access-Jwt-Assertion': await token() } }), env, { now: NOW, fetcher });
+  const r = await authorizeAdmin(new Request('https://www.openorbia.com/admin/', { headers: { 'Cf-Access-Jwt-Assertion': await token() } }), env, { now: NOW, fetcher });
   assert.deepEqual(r, { ok: true, email: ADMIN });
   assert.deepEqual([...adminEmails({ ADMIN_EMAILS: ' A@x.com ,, bad, b@y.org' })], ['a@x.com', 'b@y.org']);
 });
@@ -134,7 +134,7 @@ test('the local-development sign-in works only on localhost and only for an allo
   assert.equal((await call('me', { tok: null, e: dev, host: 'http://localhost:8788' })).json.email, ADMIN);
   assert.equal((await call('me', { tok: null, e: dev, host: 'http://127.0.0.1:8788' })).status, 200);
   // on any real host it is ignored, so a token is still required
-  for (const host of ['https://openorbia.com', 'https://pr-9.openorbia.pages.dev', 'https://localhost.evil.com']) {
+  for (const host of ['https://www.openorbia.com', 'https://pr-9.openorbia.pages.dev', 'https://localhost.evil.com']) {
     assert.equal((await call('me', { tok: null, e: dev, host })).status, 401, host);
   }
   assert.equal((await call('me', { tok: null, e: { ...env, ADMIN_DEV_EMAIL: 'x@y.com' }, host: 'http://localhost:8788' })).status, 403);
@@ -153,7 +153,7 @@ test('every admin endpoint refuses an unauthorized request, and nothing is writt
 });
 
 test('the Pages Function entry point goes through the same check', async () => {
-  const res = await apiEntry({ request: new Request('https://openorbia.com/api/admin/overview'), env });
+  const res = await apiEntry({ request: new Request('https://www.openorbia.com/api/admin/overview'), env });
   assert.equal(res.status, 401);
   assert.equal(res.headers.get('cache-control'), 'no-store');
 });
@@ -161,10 +161,10 @@ test('the Pages Function entry point goes through the same check', async () => {
 // ---- the page ----
 
 test('/admin/ draws the dashboard only for an admin, without inline scripts, and is never indexed or cached', async () => {
-  const denied = await adminPageResponse({ request: new Request('https://openorbia.com/admin/'), env, now: NOW, fetcher });
+  const denied = await adminPageResponse({ request: new Request('https://www.openorbia.com/admin/'), env, now: NOW, fetcher });
   assert.equal(denied.status, 401);
   assert.ok(!(await denied.text()).includes('admin.js'), 'the denied page loads no dashboard script');
-  const res = await adminPageResponse({ request: new Request('https://openorbia.com/admin/', { headers: { 'Cf-Access-Jwt-Assertion': await token() } }), env, now: NOW, fetcher });
+  const res = await adminPageResponse({ request: new Request('https://www.openorbia.com/admin/', { headers: { 'Cf-Access-Jwt-Assertion': await token() } }), env, now: NOW, fetcher });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('cache-control'), 'private, no-store');
   assert.match(res.headers.get('x-robots-tag'), /noindex/);
@@ -363,7 +363,7 @@ test('adjustments are validated: reason, whole number, limits, launch, and never
 test('changes only from the admin page (origin and CSRF checks), JSON only, bounded body, rate limited', async () => {
   const body = { slug: 'alpha-tool', delta: 1, reason: REASON };
   assert.equal((await adjust(body, { headers: { origin: 'https://evil.example' } })).status, 403);
-  assert.equal((await adjust(body, { headers: { origin: 'https://openorbia.com.evil.example' } })).status, 403);
+  assert.equal((await adjust(body, { headers: { origin: 'https://www.openorbia.com.evil.example' } })).status, 403);
   assert.equal((await adjust(body, { headers: { origin: 'null' } })).status, 403);
   assert.equal((await adjust(body, { headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
   assert.equal((await adjust(body, { headers: { 'sec-fetch-site': 'same-site' } })).status, 403);
@@ -373,7 +373,7 @@ test('changes only from the admin page (origin and CSRF checks), JSON only, boun
   assert.equal((await adjust('{not json')).status, 400);
   assert.equal((await adjust(JSON.stringify({ ...body, pad: 'x'.repeat(17000) }))).status, 400);
   // a POST without any Origin header is refused too
-  const request = new Request('https://openorbia.com/api/admin/adjustments', { method: 'POST', headers: { 'Cf-Access-Jwt-Assertion': await token(), 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const request = new Request('https://www.openorbia.com/api/admin/adjustments', { method: 'POST', headers: { 'Cf-Access-Jwt-Assertion': await token(), 'content-type': 'application/json' }, body: JSON.stringify(body) });
   assert.equal((await handleAdmin({ request, env, now: NOW, fetcher })).status, 403);
   // revert has the same guard
   assert.equal((await revert({ id: 1, reason: REASON }, { headers: { origin: 'https://evil.example' } })).status, 403);
@@ -443,7 +443,7 @@ test('a revert that would take a combined total below zero is refused', async ()
 test('the public site is untouched: votes, the leaderboard and the vote API behave exactly as before', async () => {
   const { handleVote } = await import('../lib/vote.js');
   await adjust({ slugs: ['alpha-tool', 'beta-tool'], delta: 40, reason: REASON });
-  const request = new Request('https://openorbia.com/api/vote', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.9', 'user-agent': 'T/1' }, body: JSON.stringify({ slug: 'alpha-tool' }) });
+  const request = new Request('https://www.openorbia.com/api/vote', { method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': '198.51.100.9', 'user-agent': 'T/1' }, body: JSON.stringify({ slug: 'alpha-tool' }) });
   const res = await (await handleVote({ request, env, now: NOW })).json();
   assert.deepEqual([res.ok, res.count], [true, 1], 'the vote API counts visitor votes only');
   assert.deepEqual((await listWeek(db, 1)).map(l => [l.slug, l.votes]), [['alpha-tool', 1], ['beta-tool', 0], ['gamma-tool', 0]]);

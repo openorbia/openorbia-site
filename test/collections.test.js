@@ -23,17 +23,17 @@ test('the self-hosted page: 200, canonical, breadcrumb and ItemList JSON-LD, a l
   const res = collectionResponse({ params: { slug: 'self-hosted' } });
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/collection/self-hosted/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/collection/self-hosted/">'));
   assert.ok(html.includes('"@type":"BreadcrumbList"') && html.includes('"@type":"ItemList"'));
   for (const t of collectionTools(selfHosted)) assert.ok(html.includes(`href="/tool/${t.slug}/"`), t.slug);
   assert.match(html, /<title>[^<]{20,65}<\/title>/);
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/collection/self-hosted/</loc>'));
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/collection/self-hosted/</loc>'));
   // the setup and audience pages joined on 2026-12-01 (website review, item 7)
   assert.deepEqual(COLLECTION_PATHS, ['/collection/self-hosted/', '/collection/no-install/', '/collection/desktop-apps/', '/collection/local-ai/', '/collection/small-businesses/', '/collection/job-seekers/', '/collection/security-teams/', '/collection/developers/', '/collection/researchers-and-writers/', '/collection/creators-and-marketers/']);
   assert.ok(html.includes('href="/best/free-self-hosted-ai-platforms/"'), 'links to the side-by-side /best/ page');
   assert.ok(!(await collectionResponse({ params: { slug: 'local-ai' } }).text()).includes('/best/free-self-hosted-ai-platforms/'), 'only the self-hosted page carries it');
   assert.equal(collectionResponse({ params: { slug: 'nope' } }).status, 404);
-  const r = canonicalRedirect(new Request('https://openorbia.com/collection/self-hosted'));
+  const r = canonicalRedirect(new Request('https://www.openorbia.com/collection/self-hosted'));
   assert.equal(r.status, 301);
   assert.equal(r.headers.get('location'), '/collection/self-hosted/');
 });
@@ -52,12 +52,12 @@ test('the free AI APIs page: 200, canonical, says Not confirmed where the source
   const res = freeApisResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/free-ai-apis/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/free-ai-apis/">'));
   assert.ok(html.includes(NOT_CONFIRMED));
   for (const a of [...FREE_APIS, ...NO_LONGER_FREE]) assert.ok(html.includes(`href="${a.url}"`), a.name);
   assert.ok(html.includes('href="/tool/ollama/"') && html.includes('href="/collection/self-hosted/"'));
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/free-ai-apis/</loc>'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/free-ai-apis')).headers.get('location'), '/free-ai-apis/');
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/free-ai-apis/</loc>'));
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/free-ai-apis')).headers.get('location'), '/free-ai-apis/');
 });
 
 // Added 2026-12-01: every setup and audience page answers 200, fits search results, lists only tools that match it, and is in the sitemap
@@ -72,7 +72,7 @@ test('the setup and audience pages: 200, a title and description that fit search
     const tools = collectionTools(c);
     assert.ok(tools.length > 0 && tools.every(c.match), c.slug);
     for (const t of tools) assert.ok(html.includes(`/tool/${t.slug}/`), `${c.slug}: ${t.slug}`);
-    assert.ok(map.includes(`https://openorbia.com/collection/${c.slug}/`), `${c.slug} in the sitemap`);
+    assert.ok(map.includes(`https://www.openorbia.com/collection/${c.slug}/`), `${c.slug} in the sitemap`);
     assert.equal(html.includes('Self-hosted AI, briefly'), c.slug === 'self-hosted', `${c.slug}: the self-hosted questions only on that page`);
     for (const o of COLLECTIONS) if (o !== c) assert.ok(html.includes(`<a href="/collection/${o.slug}/">`), `${c.slug} links to ${o.slug}`);
   }

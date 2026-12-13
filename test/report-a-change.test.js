@@ -7,7 +7,7 @@ import { contactResponse, reportTool } from '../lib/contact.js';
 import { renderFirstResult } from '../lib/first-result.js';
 
 const LINE = slug => `<p class="tool-note tool-report">Something changed or didn't work? <a href="/contact/?tool=${slug}">Report it</a></p>`;
-const contact = async query => (await contactResponse({ request: new Request(`https://openorbia.com/contact/${query}`) })).text();
+const contact = async query => (await contactResponse({ request: new Request(`https://www.openorbia.com/contact/${query}`) })).text();
 
 test('every tool page has the Report it line under the facts, and under the First useful result when there is one', () => {
   let withFirst = 0;

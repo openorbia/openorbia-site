@@ -20,13 +20,13 @@ const brevo = (status = 201, { throws = false } = {}) => async (url, init) => {
   return new Response(JSON.stringify({ messageId: 'x' }), { status });
 };
 // Requests as the homepage sends them: from our own origin, with a Turnstile token in the JSON (none on the no-JS form)
-const asJson = body => new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://openorbia.com' }, body: JSON.stringify({ turnstile: 'token-ok', ...body }) });
-const asForm = body => new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://openorbia.com' }, body: new URLSearchParams(body).toString() });
+const asJson = body => new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.openorbia.com' }, body: JSON.stringify({ turnstile: 'token-ok', ...body }) });
+const asForm = body => new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://www.openorbia.com' }, body: new URLSearchParams(body).toString() });
 // Fixed clocks for the three stages of the first launch week (Nov 23 to Nov 29, 2026, Central)
 const BEFORE = Date.parse('2026-11-20T18:00:00Z'), DURING = Date.parse('2026-11-25T18:00:00Z'), AFTER = Date.parse('2026-11-30T18:00:00Z');
 
 test('the welcome email: subject, preview text, and every section in both the HTML and the plain text', () => {
-  const e = welcomeEmail('reader', { now: BEFORE, unsubscribeUrl: 'https://openorbia.com/unsubscribe/?id=7&t=0123456789abcdef0123456789abcdef' });
+  const e = welcomeEmail('reader', { now: BEFORE, unsubscribeUrl: 'https://www.openorbia.com/unsubscribe/?id=7&t=0123456789abcdef0123456789abcdef' });
   assert.equal(e.subject, 'You’re in. OpenOrbia launches Nov 23');
   assert.equal(e.preview, 'Free AI tools, with the catch spelled out.');
   assert.match(e.html, /<div style="display:none;[^"]*">Free AI tools, with the catch spelled out\./, 'the preview text is the first thing in the body');
@@ -36,10 +36,10 @@ test('the welcome email: subject, preview text, and every section in both the HT
     assert.ok(e.html.includes(s), `html: ${s}`);
     assert.ok(e.text.includes(s), `text: ${s}`);
   }
-  assert.ok(e.html.includes('<a href="https://openorbia.com/" style="display:inline-block;padding:14px 28px;') && e.html.includes('>Browse the tools</a>'));
-  assert.ok(e.html.includes('<a href="https://openorbia.com/makers/"') && e.text.split(/\s+/).some(w => w === 'https://openorbia.com/makers/'));
-  assert.ok(e.html.includes('<a href="https://openorbia.com/unsubscribe/?id=7&amp;t=0123456789abcdef0123456789abcdef"') && e.html.includes('>Unsubscribe</a>'));
-  assert.ok(e.text.includes('Unsubscribe: https://openorbia.com/unsubscribe/?id=7&t=0123456789abcdef0123456789abcdef'));
+  assert.ok(e.html.includes('<a href="https://www.openorbia.com/" style="display:inline-block;padding:14px 28px;') && e.html.includes('>Browse the tools</a>'));
+  assert.ok(e.html.includes('<a href="https://www.openorbia.com/makers/"') && e.text.split(/\s+/).some(w => w === 'https://www.openorbia.com/makers/'));
+  assert.ok(e.html.includes('<a href="https://www.openorbia.com/unsubscribe/?id=7&amp;t=0123456789abcdef0123456789abcdef"') && e.html.includes('>Unsubscribe</a>'));
+  assert.ok(e.text.includes('Unsubscribe: https://www.openorbia.com/unsubscribe/?id=7&t=0123456789abcdef0123456789abcdef'));
 });
 
 test('the welcome email is email-safe: tables and inline styles, system fonts, no scripts, a solid fallback under every colour effect', () => {
@@ -72,13 +72,13 @@ test('without an unsubscribe link (no server secret) the email asks for a reply 
 test('the welcome email follows the launch week: lineup before it, "is live" with the vote link during it, results after it', () => {
   const live = welcomeEmail('reader', { now: DURING });
   assert.equal(live.subject, 'You’re in. Launch Week 1 is live');
-  for (const s of ['Launch Week 1 · live now', 'Launch Week 1 is live now: vote for the tools you like at https://openorbia.com/launches/ until Sunday, Nov 29, 2026 at 11:59 PM Central.',
+  for (const s of ['Launch Week 1 · live now', 'Launch Week 1 is live now: vote for the tools you like at https://www.openorbia.com/launches/ until Sunday, Nov 29, 2026 at 11:59 PM Central.',
     'After that: at most one email a week with new free tools.']) assert.ok(live.text.includes(s) && live.html.includes(s), s);
   assert.ok(!/The week before|launch day\. Vote|launches Nov 23/.test(live.text + live.html), 'no pre-launch wording once the week is live');
 
   const after = welcomeEmail('reader', { now: AFTER });
   assert.equal(after.subject, 'You’re in. New free AI tools every week');
-  assert.ok(after.text.includes('Launch Week 1 results: https://openorbia.com/launches/week-1/results/'));
+  assert.ok(after.text.includes('Launch Week 1 results: https://www.openorbia.com/launches/week-1/results/'));
   assert.ok(!/is live now|vote for the tools/.test(after.text), 'no vote request after voting closed');
 
   assert.equal(welcomeEmail('reader', { now: BEFORE }).subject, 'You’re in. OpenOrbia launches Nov 23');
@@ -108,7 +108,7 @@ test('with the server secret, each welcome email carries its own unsubscribe lin
   assert.equal(calls.length, 2);
   const links = calls.map(c => c.body.headers['List-Unsubscribe'].slice(1, -1));
   for (const [i, c] of calls.entries()) {
-    assert.match(links[i], /^https:\/\/openorbia\.com\/unsubscribe\/\?id=\d+&t=[0-9a-f]{32}$/);
+    assert.match(links[i], /^https:\/\/www\.openorbia\.com\/unsubscribe\/\?id=\d+&t=[0-9a-f]{32}$/);
     assert.equal(c.body.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
     assert.ok(c.body.textContent.includes(`Unsubscribe: ${links[i]}`));
   }
@@ -133,7 +133,7 @@ test('no welcome email without a passed Turnstile check: missing token, failed t
     if (url === SITEVERIFY_URL) return new Response(JSON.stringify({ success: false }), { status: 200 });
     calls.push({ url, init }); return new Response('{}', { status: 201 });
   };
-  const noToken = new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://openorbia.com' }, body: JSON.stringify({ email: 'n1@example.com', role: 'reader' }) });
+  const noToken = new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.openorbia.com' }, body: JSON.stringify({ email: 'n1@example.com', role: 'reader' }) });
   assert.equal((await handleWaitlist({ request: noToken, env, fetchImpl: brevo() })).status, 200);
   assert.equal((await handleWaitlist({ request: asJson({ email: 'n2@example.com', role: 'reader' }), env, fetchImpl: failing })).status, 200);
   assert.equal((await handleWaitlist({ request: asJson({ email: 'n3@example.com', role: 'reader' }), env: { DB: db, BREVO_API_KEY: KEY }, fetchImpl: brevo() })).status, 200);
@@ -274,6 +274,6 @@ test('the no-JavaScript form post (no token) logs no_token, and other outcomes l
   assert.deepEqual(signupLine(await logsFor({ email: 'twice@example.com' })), ['Waitlist signup: outcome=already turnstile=not_checked']);
   assert.deepEqual(signupLine(await logsFor({ email: 'not-an-email' })), ['Waitlist signup: outcome=bad_email turnstile=not_checked']);
   assert.deepEqual(signupLine(await logsFor({ email: 'bot@example.com', company: 'Acme' })), ['Waitlist signup: outcome=bot turnstile=not_checked']);
-  const foreign = new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.example' }, body: '{}' });
+  const foreign = new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.example' }, body: '{}' });
   assert.deepEqual(signupLine(await logsFor(null, { request: foreign })), ['Waitlist signup: outcome=forbidden turnstile=not_checked']);
 });

@@ -37,10 +37,10 @@ test('countsIn lists every count phrase for a person to check, once each', () =>
 });
 
 test('sitemapUrls reads every <loc>, decodes &amp;, and moves them onto a preview host', () => {
-  const live = sitemapUrls(sitemap, 'https://openorbia.com');
+  const live = sitemapUrls(sitemap, 'https://www.openorbia.com');
   assert.equal(live.length, 9);
-  assert.equal(live[0], 'https://openorbia.com/');
-  assert.ok(live.includes('https://openorbia.com/launch-list/?a=1&b=2'));
+  assert.equal(live[0], 'https://www.openorbia.com/');
+  assert.ok(live.includes('https://www.openorbia.com/launch-list/?a=1&b=2'));
   const preview = sitemapUrls(sitemap, 'https://pr-92.openorbia.pages.dev');
   assert.ok(preview.every(u => u.startsWith('https://pr-92.openorbia.pages.dev/')));
   assert.equal(preview[2], 'https://pr-92.openorbia.pages.dev/tool/ollama/');
@@ -90,7 +90,7 @@ test('npm run check:live is wired; the script defaults to openorbia.com and neve
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(pkg.scripts['check:live'], 'node scripts/check-live.mjs');
   const src = readFileSync(new URL('../scripts/check-live.mjs', import.meta.url), 'utf8');
-  assert.ok(src.includes("process.env.BASE_URL || 'https://openorbia.com'"));
+  assert.ok(src.includes("process.env.BASE_URL || 'https://www.openorbia.com'"));
   assert.ok(!/method:\s*'(?:POST|PUT|PATCH|DELETE)'/i.test(src));
   assert.deepEqual(PAGES, ['/', '/launches/', '/how-voting-works/', '/makers/', '/faq/', '/submit/']);
 });
