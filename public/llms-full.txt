@@ -771,6 +771,424 @@ Open video models that turn text or an image into a short video on your own GPU.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Wan-Video/Wan2.2#readme
 
+### Flowise
+
+Drag-and-drop builder for AI agents and LLM workflows.
+
+- Page: https://openorbia.com/tool/flowise/
+- Source code: https://github.com/FlowiseAI/Flowise
+- License: Apache-2.0 core
+- Free tier: Free self-hosted app (Apache-2.0 core); paid Flowise Cloud
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: A model provider you connect
+- The catch: Needs Node.js 20+ or Docker; code in the enterprise folder is under a commercial license
+- Helps you: Build an AI agent or chatbot workflow by dragging blocks
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/FlowiseAI/Flowise#readme, https://github.com/FlowiseAI/Flowise/blob/HEAD/LICENSE.md
+
+### Surya
+
+OCR, layout and table recognition for documents in 90+ languages.
+
+- Page: https://openorbia.com/tool/surya/
+- Source code: https://github.com/datalab-to/surya
+- License: Apache-2.0 (code)
+- Free tier: Free code; model weights free for personal use and startups under $5M
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: The model weights use a modified OpenRAIL-M license: bigger companies need a commercial license
+- Helps you: Turn scanned documents into text with layout and tables
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/datalab-to/surya#readme, https://github.com/datalab-to/surya/blob/HEAD/LICENSE
+
+### MinerU
+
+Turns PDFs, scans and Office files into AI-ready Markdown and structured data.
+
+- Page: https://openorbia.com/tool/mineru/
+- Source code: https://github.com/opendatalab/MinerU
+- License: Apache-2.0 + terms
+- Free tier: Free to run locally; free web demo
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Companies over $20M monthly revenue or 100M monthly users need a commercial license
+- Helps you: Convert PDFs and scanned documents to clean Markdown
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/opendatalab/MinerU#readme, https://github.com/opendatalab/MinerU/blob/HEAD/LICENSE.md
+
+### Vexa
+
+Meeting bots that join Google Meet, Teams and Zoom and transcribe in real time, self-hosted or in the cloud.
+
+- Page: https://openorbia.com/tool/vexa/
+- Source code: https://github.com/Vexa-ai/vexa
+- License: Apache-2.0
+- Free tier: Free self-hosted (Apache-2.0); cloud gives $2 free credit, no card
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Free Vexa transcription token, or your own GPU server
+- The catch: Self-hosting needs Docker and transcription: a free Vexa token, or your own GPU transcription unit
+- Helps you: Send a bot to a meeting and get a live transcript
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Vexa-ai/vexa#readme, https://github.com/Vexa-ai/vexa/blob/HEAD/LICENSE
+
+### Karakeep
+
+Self-hosted bookmark app that saves links, notes and images, and tags and summarizes them with AI.
+
+- Page: https://openorbia.com/tool/karakeep/
+- Source code: https://github.com/karakeep-app/karakeep
+- License: AGPL-3.0
+- Free tier: Free self-hosted (AGPL-3.0); paid managed cloud
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Ollama (free, local) or an OpenAI key
+- The catch: AI tagging and summaries need OpenAI or a local model through Ollama
+- Helps you: Save bookmarks and get them tagged and summarized automatically
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/karakeep-app/karakeep#readme, https://github.com/karakeep-app/karakeep/blob/HEAD/LICENSE
+
+### Fabric
+
+Command-line tool that runs ready-made AI prompt patterns for summarizing, writing and analysis.
+
+- Page: https://openorbia.com/tool/fabric/
+- Source code: https://github.com/danielmiessler/Fabric
+- License: MIT
+- Free tier: Free command-line tool (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Optional: Ollama (free, local) or a paid API like OpenAI
+- The catch: Needs an AI model: a provider API key, or a local model through Ollama
+- Helps you: Summarize or rewrite text with a ready-made AI prompt
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/danielmiessler/Fabric#readme, https://github.com/danielmiessler/Fabric/blob/HEAD/LICENSE
+
+### Nextcloud Assistant
+
+AI assistant inside Nextcloud that rewrites text and answers prompts, with a local model or a provider you choose.
+
+- Page: https://openorbia.com/tool/nextcloud-assistant/
+- Source code: https://github.com/nextcloud/assistant
+- License: AGPL-3.0
+- Free tier: Free Nextcloud app (AGPL-3.0)
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Local LLM app (free) or an OpenAI key
+- The catch: Needs your own Nextcloud server plus an AI backend app (local LLM, or the OpenAI/LocalAI integration)
+- Helps you: Rewrite text or answer prompts inside your own Nextcloud
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/nextcloud/assistant#readme, https://github.com/nextcloud/assistant/blob/HEAD/COPYING
+
+### Prompt Optimizer
+
+Rewrites and tests your AI prompts, and compares versions side by side.
+
+- Page: https://openorbia.com/tool/prompt-optimizer/
+- Source code: https://github.com/linshenkx/prompt-optimizer
+- License: AGPL-3.0
+- Free tier: Free web app or self-hosted (AGPL-3.0)
+- Card required: No
+- Your data: Runs on your computer (prompts go to your AI provider)
+- Setup: Browser, ready to use
+- Paid service: Required: An AI model API key, such as OpenAI or Gemini
+- The catch: Needs an API key for a model provider; app data stays in your browser
+- Helps you: Improve a prompt and compare the before and after
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/linshenkx/prompt-optimizer#readme, https://github.com/linshenkx/prompt-optimizer/blob/HEAD/LICENSE
+
+### Smart Connections
+
+Obsidian plugin that finds notes related to the one you are writing, using a built-in local AI model.
+
+- Page: https://openorbia.com/tool/smart-connections/
+- Source code: https://github.com/brianpetro/obsidian-smart-connections
+- License: Smart Plugins License
+- Free tier: Free plugin with a built-in local model; Pro plugins for supporters
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: Needs Obsidian; its license bars using the code in competing Obsidian products
+- Helps you: Find related notes in your Obsidian vault
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/brianpetro/obsidian-smart-connections#readme, https://github.com/brianpetro/obsidian-smart-connections/blob/HEAD/LICENSE
+
+### F5-TTS
+
+Reads text aloud in a voice cloned from a short sample.
+
+- Page: https://openorbia.com/tool/f5-tts/
+- Source code: https://github.com/SWivid/F5-TTS
+- License: MIT (code)
+- Free tier: Free code (MIT); pre-trained models for non-commercial use
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: The pre-trained models are CC-BY-NC (non-commercial only); you install PyTorch for your GPU first
+- Helps you: Generate speech in a cloned voice from a short sample
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/SWivid/F5-TTS#readme, https://github.com/SWivid/F5-TTS/blob/HEAD/LICENSE
+
+### DeepFilterNet
+
+Removes background noise from speech, in real time or from recordings.
+
+- Page: https://openorbia.com/tool/deepfilternet/
+- Source code: https://github.com/Rikorose/DeepFilterNet
+- License: MIT or Apache-2.0
+- Free tier: Free (MIT or Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: A command-line binary and Python library, with no app window
+- Helps you: Clean background noise out of a voice recording
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Rikorose/DeepFilterNet#readme, https://github.com/Rikorose/DeepFilterNet/blob/HEAD/LICENSE
+
+### ebook2audiobook
+
+Turns e-books into audiobooks with chapters and metadata, using local text-to-speech voices.
+
+- Page: https://openorbia.com/tool/ebook2audiobook/
+- Source code: https://github.com/DrewThomasson/ebook2audiobook
+- License: Apache-2.0
+- Free tier: Free (Apache-2.0); runs locally, in Docker or on free Google Colab
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Runs on CPU or GPU; check the minimum hardware requirements in the README
+- Helps you: Convert an e-book into an audiobook with chapters
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/DrewThomasson/ebook2audiobook#readme, https://github.com/DrewThomasson/ebook2audiobook/blob/HEAD/LICENSE
+
+### Ultimate Vocal Remover
+
+Desktop app that splits songs into vocals, instruments, drums and bass with AI models.
+
+- Page: https://openorbia.com/tool/ultimate-vocal-remover/
+- Source code: https://github.com/Anjok07/ultimatevocalremovergui
+- License: MIT
+- Free tier: Free desktop app (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: UVR6 is for 64-bit Windows 10/11 (Mac and Linux use v5.6); each model has its own license
+- Helps you: Separate the vocals from a song
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Anjok07/ultimatevocalremovergui#readme, https://github.com/Anjok07/ultimatevocalremovergui/blob/HEAD/LICENSE
+
+### LobeChat
+
+Self-hosted AI chat app that connects to 40+ model providers and local models.
+
+- Page: https://openorbia.com/tool/lobechat/
+- Source code: https://github.com/lobehub/lobe-chat
+- License: LobeHub Community License
+- Free tier: Free self-hosted; paid LobeHub Cloud
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Local models (free) or provider API keys
+- The catch: Distributing a modified version needs a commercial license; you connect your own models
+- Helps you: Chat with many AI models from one self-hosted app
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/lobehub/lobe-chat#readme, https://github.com/lobehub/lobe-chat/blob/HEAD/LICENSE
+
+### GPT Researcher
+
+Research agent that searches the web and your own documents and writes a detailed report.
+
+- Page: https://openorbia.com/tool/gpt-researcher/
+- Source code: https://github.com/assafelovic/gpt-researcher
+- License: Apache-2.0
+- Free tier: Free (Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Optional: OpenAI and Tavily keys, or a local OpenAI-compatible model
+- The catch: The default setup uses OpenAI and Tavily API keys; local models work through an OpenAI-compatible URL
+- Helps you: Get a detailed research report on a topic
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/assafelovic/gpt-researcher#readme, https://github.com/assafelovic/gpt-researcher/blob/HEAD/LICENSE
+
+### llama.cpp
+
+Runs open language models fast on your own CPU or GPU, with an OpenAI-compatible server.
+
+- Page: https://openorbia.com/tool/llama-cpp/
+- Source code: https://github.com/ggml-org/llama.cpp
+- License: MIT
+- Free tier: Free (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Command-line first: you choose GGUF models yourself (it can download them from Hugging Face)
+- Helps you: Run an open AI model on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/ggml-org/llama.cpp#readme, https://github.com/ggml-org/llama.cpp/blob/HEAD/LICENSE
+
+### Argos Translate
+
+Offline translation between many languages, as a Python library, command line or desktop app.
+
+- Page: https://openorbia.com/tool/argos-translate/
+- Source code: https://github.com/argosopentech/argos-translate
+- License: MIT
+- Free tier: Free (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: You install a language package for each language pair before translating
+- Helps you: Translate text between languages without internet
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/argosopentech/argos-translate#readme, https://github.com/argosopentech/argos-translate/blob/HEAD/LICENSE
+
+### 5ire
+
+Desktop AI assistant and MCP client that chats with many models and searches your own documents locally.
+
+- Page: https://openorbia.com/tool/5ire/
+- Source code: https://github.com/nanbingxyz/5ire
+- License: Apache-2.0
+- Free tier: Free desktop app (Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: Optional: Ollama (free, local) or a provider API key
+- The catch: Needs a model: a provider API key or a local model through Ollama; MCP tools need extra runtimes installed
+- Helps you: Chat with AI models and your own documents on your desktop
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/nanbingxyz/5ire#readme, https://github.com/nanbingxyz/5ire/blob/HEAD/LICENSE
+
+### VideoLingo
+
+Translates and subtitles videos, and can dub them with AI voices.
+
+- Page: https://openorbia.com/tool/videolingo/
+- Source code: https://github.com/Huanshere/VideoLingo
+- License: Apache-2.0
+- Free tier: Free (Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Required: An OpenAI-compatible LLM API key
+- The catch: Translation needs an OpenAI-compatible LLM API; dubbing can use free Edge TTS or GPT-SoVITS
+- Helps you: Add translated subtitles to a video
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Huanshere/VideoLingo#readme, https://github.com/Huanshere/VideoLingo/blob/HEAD/LICENSE
+
+### BabelDOC
+
+Translates PDFs, such as research papers, and keeps their layout.
+
+- Page: https://openorbia.com/tool/babeldoc/
+- Source code: https://github.com/funstory-ai/BabelDOC
+- License: AGPL-3.0
+- Free tier: Free command-line tool (AGPL-3.0); online service with a free quota
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Required: An OpenAI-compatible API key, such as OpenAI
+- The catch: Needs an OpenAI-compatible API key; the README points most people to the online service
+- Helps you: Translate a PDF and keep its layout
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/funstory-ai/BabelDOC#readme, https://github.com/funstory-ai/BabelDOC/blob/HEAD/LICENSE
+
+### withoutBG
+
+Removes image backgrounds on your computer with open weights, or through a paid cloud API.
+
+- Page: https://openorbia.com/tool/withoutbg/
+- Source code: https://github.com/withoutbg/withoutbg
+- License: Apache-2.0
+- Free tier: Free local open weights (Apache-2.0); paid cloud API
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: The first local run downloads about 1.5 GB of weights; the cloud API gives sharper hair and fur
+- Helps you: Remove the background from a photo
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/withoutbg/withoutbg#readme, https://github.com/withoutbg/withoutbg/blob/HEAD/LICENSE
+
+### KoboldCpp
+
+One-file app that runs AI models on your computer for chat, stories, images and more.
+
+- Page: https://openorbia.com/tool/koboldcpp/
+- Source code: https://github.com/LostRuins/koboldcpp
+- License: AGPL-3.0
+- Free tier: Free (AGPL-3.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: You download a GGUF model separately; get it only from the official page (fake KoboldCpp sites exist)
+- Helps you: Chat or write stories with an AI model on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/LostRuins/koboldcpp#readme, https://github.com/LostRuins/koboldcpp/blob/HEAD/LICENSE.md
+
 ## Job seekers
 
 ### career-ops
@@ -1688,6 +2106,63 @@ Python library to attack and defend machine learning models: evasion, poisoning,
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Trusted-AI/adversarial-robustness-toolbox#readme, https://github.com/Trusted-AI/adversarial-robustness-toolbox/blob/main/LICENSE
 
+### Picklescan
+
+Scans Python pickle files, such as downloaded PyTorch models, for code that could run when they load.
+
+- Page: https://openorbia.com/tool/picklescan/
+- Source code: https://github.com/mmaitre314/picklescan
+- License: MIT
+- Free tier: Free command-line scanner (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Covers pickle and PyTorch files; NumPy .npy files need numpy installed first
+- Helps you: Scan downloaded AI model files for malicious pickle code
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/mmaitre314/picklescan#readme, https://github.com/mmaitre314/picklescan/blob/HEAD/LICENSE
+
+### Detoxify
+
+Open models that score text for toxic language, such as insults, threats and identity attacks.
+
+- Page: https://openorbia.com/tool/detoxify/
+- Source code: https://github.com/unitaryai/detoxify
+- License: Apache-2.0
+- Free tier: Free Python library and models (Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: A Python library for developers; the model checkpoints download on first use
+- Helps you: Score comments or chat messages for toxic language
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/unitaryai/detoxify#readme, https://github.com/unitaryai/detoxify/blob/HEAD/LICENSE
+
+### TextAttack
+
+Python framework for adversarial attacks, data augmentation and training on NLP models.
+
+- Page: https://openorbia.com/tool/textattack/
+- Source code: https://github.com/QData/TextAttack
+- License: MIT
+- Free tier: Free Python framework (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: A research toolkit; a CUDA GPU is optional but makes attacks much faster
+- Helps you: Test how easily small text changes fool an NLP model
+- Local AI: Not listed
+- Facts checked against the docs: Dec 13, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/QData/TextAttack#readme, https://github.com/QData/TextAttack/blob/HEAD/LICENSE
+
 ## Pages
 
 - [How we check tools](https://openorbia.com/how-we-check/): listing rules, what each fact means, how often tools are rechecked, and what the checks don't cover
@@ -1696,12 +2171,12 @@ Python library to attack and defend machine learning models: evasion, poisoning,
 - [Free AI APIs](https://openorbia.com/free-ai-apis/): free tiers of AI model APIs, checked against each provider's own pages
 - [Guides](https://openorbia.com/guides/): comparisons, free AI APIs, local AI memory needs and free alternatives to paid tools, in one place
 - [Free AI resume builders](https://openorbia.com/best/free-ai-resume-builders/): 10 free tools for writing and tailoring a resume, side by side with the catch
-- [Free AI red-teaming and LLM testing tools](https://openorbia.com/best/free-ai-red-teaming-tools/): 8 free tools for testing AI apps for jailbreaks and other weaknesses, side by side with the catch
-- [Private AI chat assistants](https://openorbia.com/best/private-ai-chat-assistants/): 5 free tools for chatting with AI models in an app you control, side by side with the catch
-- [Free workflow automation software](https://openorbia.com/best/free-workflow-automation-software/): 3 free tools for automating tasks between your apps, side by side with the catch
+- [Free AI red-teaming and LLM testing tools](https://openorbia.com/best/free-ai-red-teaming-tools/): 9 free tools for testing AI apps for jailbreaks and other weaknesses, side by side with the catch
+- [Private AI chat assistants](https://openorbia.com/best/private-ai-chat-assistants/): 10 free tools for chatting with AI models in an app you control, side by side with the catch
+- [Free workflow automation software](https://openorbia.com/best/free-workflow-automation-software/): 4 free tools for automating tasks between your apps, side by side with the catch
 - [Free AI interview practice tools](https://openorbia.com/best/free-ai-interview-practice-tools/): 4 free tools for practicing for job interviews, side by side with the catch
-- [Free AI agent platforms](https://openorbia.com/best/free-ai-agent-platforms/): 5 free tools for building AI agents and apps, side by side with the catch
-- [Free self-hosted AI platforms](https://openorbia.com/best/free-self-hosted-ai-platforms/): 8 free tools for running AI chat, agents and workflows on your own server, side by side with the catch
+- [Free AI agent platforms](https://openorbia.com/best/free-ai-agent-platforms/): 7 free tools for building AI agents and apps, side by side with the catch
+- [Free self-hosted AI platforms](https://openorbia.com/best/free-self-hosted-ai-platforms/): 10 free tools for running AI chat, agents and workflows on your own server, side by side with the catch
 - [Free AI job search tools](https://openorbia.com/best/free-ai-job-search-tools/): 5 free tools for finding and tracking job openings, side by side with the catch
 - [Free SOC and alert triage tools](https://openorbia.com/best/free-soc-tools/): 3 free tools for running a security operations center and triaging alerts, side by side with the catch
 - [This week's launches](https://openorbia.com/launches/): Launch Week, new tools every Monday

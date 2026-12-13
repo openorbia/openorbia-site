@@ -1,7 +1,7 @@
 /* /tools/: the lit search bar and the tilting cards (lib/tools-page.js). Everything runs in the page: nothing typed is sent anywhere, and
    the form still submits to the server as before. Typing narrows the cards on screen at once; the placeholder types example tasks while
    the box is empty and unfocused; cards tilt toward a mouse. Reduced motion turns off the typing and the tilt; touch screens get no tilt. */
-import { searchWords } from './launch-filters.js?v=7009bc8634';
+import { searchWords } from './launch-filters.js?v=88625f9e8d';
 
 const input = document.getElementById('q');
 const live = document.getElementById('tp-live');

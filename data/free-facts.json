@@ -2194,5 +2194,580 @@
     "confidence": "medium",
     "category": "sec",
     "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "FlowiseAI/Flowise",
+    "name": "Flowise",
+    "freeTier": "Free self-hosted app (Apache-2.0 core); paid Flowise Cloud",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Needs Node.js 20+ or Docker; code in the enterprise folder is under a commercial license",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A model provider you connect"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/FlowiseAI/Flowise#readme",
+      "https://github.com/FlowiseAI/Flowise/blob/HEAD/LICENSE.md"
+    ],
+    "task": "Build an AI agent or chatbot workflow by dragging blocks",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "datalab-to/surya",
+    "name": "Surya",
+    "freeTier": "Free code; model weights free for personal use and startups under $5M",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The model weights use a modified OpenRAIL-M license: bigger companies need a commercial license",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (runs locally on vLLM or llama.cpp)"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/datalab-to/surya#readme",
+      "https://github.com/datalab-to/surya/blob/HEAD/LICENSE"
+    ],
+    "task": "Turn scanned documents into text with layout and tables",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "opendatalab/MinerU",
+    "name": "MinerU",
+    "freeTier": "Free to run locally; free web demo",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Companies over $20M monthly revenue or 100M monthly users need a commercial license",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (runs on CPU; a GPU speeds it up)"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/opendatalab/MinerU#readme",
+      "https://github.com/opendatalab/MinerU/blob/HEAD/LICENSE.md"
+    ],
+    "task": "Convert PDFs and scanned documents to clean Markdown",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Vexa-ai/vexa",
+    "name": "Vexa",
+    "freeTier": "Free self-hosted (Apache-2.0); cloud gives $2 free credit, no card",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Self-hosting needs Docker and transcription: a free Vexa token, or your own GPU transcription unit",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Free Vexa transcription token, or your own GPU server"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/Vexa-ai/vexa#readme",
+      "https://github.com/Vexa-ai/vexa/blob/HEAD/LICENSE"
+    ],
+    "task": "Send a bot to a meeting and get a live transcript",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "karakeep-app/karakeep",
+    "name": "Karakeep",
+    "freeTier": "Free self-hosted (AGPL-3.0); paid managed cloud",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "AI tagging and summaries need OpenAI or a local model through Ollama",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or an OpenAI key"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/karakeep-app/karakeep#readme",
+      "https://github.com/karakeep-app/karakeep/blob/HEAD/LICENSE"
+    ],
+    "task": "Save bookmarks and get them tagged and summarized automatically",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "danielmiessler/Fabric",
+    "name": "Fabric",
+    "freeTier": "Free command-line tool (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs an AI model: a provider API key, or a local model through Ollama",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or a paid API like OpenAI"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/danielmiessler/Fabric#readme",
+      "https://github.com/danielmiessler/Fabric/blob/HEAD/LICENSE"
+    ],
+    "task": "Summarize or rewrite text with a ready-made AI prompt",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "nextcloud/assistant",
+    "name": "Nextcloud Assistant",
+    "freeTier": "Free Nextcloud app (AGPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Needs your own Nextcloud server plus an AI backend app (local LLM, or the OpenAI/LocalAI integration)",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Local LLM app (free) or an OpenAI key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/nextcloud/assistant#readme",
+      "https://github.com/nextcloud/assistant/blob/HEAD/COPYING"
+    ],
+    "task": "Rewrite text or answer prompts inside your own Nextcloud",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "linshenkx/prompt-optimizer",
+    "name": "Prompt Optimizer",
+    "freeTier": "Free web app or self-hosted (AGPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (prompts go to your AI provider)",
+    "setup": "Browser, ready to use",
+    "catch": "Needs an API key for a model provider; app data stays in your browser",
+    "paidDeps": {
+      "level": "required",
+      "what": "An AI model API key, such as OpenAI or Gemini"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/linshenkx/prompt-optimizer#readme",
+      "https://github.com/linshenkx/prompt-optimizer/blob/HEAD/LICENSE"
+    ],
+    "task": "Improve a prompt and compare the before and after",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "brianpetro/obsidian-smart-connections",
+    "name": "Smart Connections",
+    "freeTier": "Free plugin with a built-in local model; Pro plugins for supporters",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs Obsidian; its license bars using the code in competing Obsidian products",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (ships with a local embedding model)"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://github.com/brianpetro/obsidian-smart-connections#readme",
+      "https://github.com/brianpetro/obsidian-smart-connections/blob/HEAD/LICENSE"
+    ],
+    "task": "Find related notes in your Obsidian vault",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "SWivid/F5-TTS",
+    "name": "F5-TTS",
+    "freeTier": "Free code (MIT); pre-trained models for non-commercial use",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The pre-trained models are CC-BY-NC (non-commercial only); you install PyTorch for your GPU first",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/SWivid/F5-TTS#readme",
+      "https://github.com/SWivid/F5-TTS/blob/HEAD/LICENSE"
+    ],
+    "task": "Generate speech in a cloned voice from a short sample",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Rikorose/DeepFilterNet",
+    "name": "DeepFilterNet",
+    "freeTier": "Free (MIT or Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "A command-line binary and Python library, with no app window",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Rikorose/DeepFilterNet#readme",
+      "https://github.com/Rikorose/DeepFilterNet/blob/HEAD/LICENSE"
+    ],
+    "task": "Clean background noise out of a voice recording",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "DrewThomasson/ebook2audiobook",
+    "name": "ebook2audiobook",
+    "freeTier": "Free (Apache-2.0); runs locally, in Docker or on free Google Colab",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Runs on CPU or GPU; check the minimum hardware requirements in the README",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/DrewThomasson/ebook2audiobook#readme",
+      "https://github.com/DrewThomasson/ebook2audiobook/blob/HEAD/LICENSE"
+    ],
+    "task": "Convert an e-book into an audiobook with chapters",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Anjok07/ultimatevocalremovergui",
+    "name": "Ultimate Vocal Remover",
+    "freeTier": "Free desktop app (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "UVR6 is for 64-bit Windows 10/11 (Mac and Linux use v5.6); each model has its own license",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Anjok07/ultimatevocalremovergui#readme",
+      "https://github.com/Anjok07/ultimatevocalremovergui/blob/HEAD/LICENSE"
+    ],
+    "task": "Separate the vocals from a song",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "lobehub/lobe-chat",
+    "name": "LobeChat",
+    "freeTier": "Free self-hosted; paid LobeHub Cloud",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Distributing a modified version needs a commercial license; you connect your own models",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Local models (free) or provider API keys"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/lobehub/lobe-chat#readme",
+      "https://github.com/lobehub/lobe-chat/blob/HEAD/LICENSE"
+    ],
+    "task": "Chat with many AI models from one self-hosted app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "assafelovic/gpt-researcher",
+    "name": "GPT Researcher",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The default setup uses OpenAI and Tavily API keys; local models work through an OpenAI-compatible URL",
+    "paidDeps": {
+      "level": "optional",
+      "what": "OpenAI and Tavily keys, or a local OpenAI-compatible model"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/assafelovic/gpt-researcher#readme",
+      "https://github.com/assafelovic/gpt-researcher/blob/HEAD/LICENSE"
+    ],
+    "task": "Get a detailed research report on a topic",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "ggml-org/llama.cpp",
+    "name": "llama.cpp",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Command-line first: you choose GGUF models yourself (it can download them from Hugging Face)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/ggml-org/llama.cpp#readme",
+      "https://github.com/ggml-org/llama.cpp/blob/HEAD/LICENSE"
+    ],
+    "task": "Run an open AI model on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "argosopentech/argos-translate",
+    "name": "Argos Translate",
+    "freeTier": "Free (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "You install a language package for each language pair before translating",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/argosopentech/argos-translate#readme",
+      "https://github.com/argosopentech/argos-translate/blob/HEAD/LICENSE"
+    ],
+    "task": "Translate text between languages without internet",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "nanbingxyz/5ire",
+    "name": "5ire",
+    "freeTier": "Free desktop app (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs a model: a provider API key or a local model through Ollama; MCP tools need extra runtimes installed",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Ollama (free, local) or a provider API key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/nanbingxyz/5ire#readme",
+      "https://github.com/nanbingxyz/5ire/blob/HEAD/LICENSE"
+    ],
+    "task": "Chat with AI models and your own documents on your desktop",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "Huanshere/VideoLingo",
+    "name": "VideoLingo",
+    "freeTier": "Free (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Translation needs an OpenAI-compatible LLM API; dubbing can use free Edge TTS or GPT-SoVITS",
+    "paidDeps": {
+      "level": "required",
+      "what": "An OpenAI-compatible LLM API key"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Huanshere/VideoLingo#readme",
+      "https://github.com/Huanshere/VideoLingo/blob/HEAD/LICENSE"
+    ],
+    "task": "Add translated subtitles to a video",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "funstory-ai/BabelDOC",
+    "name": "BabelDOC",
+    "freeTier": "Free command-line tool (AGPL-3.0); online service with a free quota",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs an OpenAI-compatible API key; the README points most people to the online service",
+    "paidDeps": {
+      "level": "required",
+      "what": "An OpenAI-compatible API key, such as OpenAI"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/funstory-ai/BabelDOC#readme",
+      "https://github.com/funstory-ai/BabelDOC/blob/HEAD/LICENSE"
+    ],
+    "task": "Translate a PDF and keep its layout",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "withoutbg/withoutbg",
+    "name": "withoutBG",
+    "freeTier": "Free local open weights (Apache-2.0); paid cloud API",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "The first local run downloads about 1.5 GB of weights; the cloud API gives sharper hair and fur",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (the cloud API is optional)"
+    },
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/withoutbg/withoutbg#readme",
+      "https://github.com/withoutbg/withoutbg/blob/HEAD/LICENSE"
+    ],
+    "task": "Remove the background from a photo",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "LostRuins/koboldcpp",
+    "name": "KoboldCpp",
+    "freeTier": "Free (AGPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "You download a GGUF model separately; get it only from the official page (fake KoboldCpp sites exist)",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/LostRuins/koboldcpp#readme",
+      "https://github.com/LostRuins/koboldcpp/blob/HEAD/LICENSE.md"
+    ],
+    "task": "Chat or write stories with an AI model on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "mmaitre314/picklescan",
+    "name": "Picklescan",
+    "freeTier": "Free command-line scanner (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Covers pickle and PyTorch files; NumPy .npy files need numpy installed first",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mmaitre314/picklescan#readme",
+      "https://github.com/mmaitre314/picklescan/blob/HEAD/LICENSE"
+    ],
+    "task": "Scan downloaded AI model files for malicious pickle code",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "unitaryai/detoxify",
+    "name": "Detoxify",
+    "freeTier": "Free Python library and models (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "A Python library for developers; the model checkpoints download on first use",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/unitaryai/detoxify#readme",
+      "https://github.com/unitaryai/detoxify/blob/HEAD/LICENSE"
+    ],
+    "task": "Score comments or chat messages for toxic language",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "QData/TextAttack",
+    "name": "TextAttack",
+    "freeTier": "Free Python framework (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "A research toolkit; a CUDA GPU is optional but makes attacks much faster",
+    "paidDeps": {
+      "level": "none",
+      "what": "None (OpenAI only for optional LLM features)"
+    },
+    "accessType": "free",
+    "sources": [
+      "https://github.com/QData/TextAttack#readme",
+      "https://github.com/QData/TextAttack/blob/HEAD/LICENSE"
+    ],
+    "task": "Test how easily small text changes fool an NLP model",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
   }
 ]
