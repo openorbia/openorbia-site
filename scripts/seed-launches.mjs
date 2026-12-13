@@ -130,14 +130,11 @@ if (opts.prune && toLoad.length === 0) {
   process.exit(1);
 }
 const sql = toSql(toLoad, { prune: opts.prune });
-if (opts.dryRun) {
-  console.log('\n-- SQL that would run --\n' + sql);
-  process.exit(0);
-}
-if (toLoad.length === 0 && !opts.prune) {
-  console.log('Nothing to load.');
-  process.exit(0);
-}
+// Print the last part, wait until all of it has been written, then exit. process.exit() straight after a large console.log drops
+// whatever has not reached a pipe yet (the dry run prints a few hundred KB), which cut the output short now and then.
+const finish = (text, code = 0) => new Promise(resolve => process.stdout.write(text + '\n', resolve)).then(() => process.exit(code));
+if (opts.dryRun) await finish('\n-- SQL that would run --\n' + sql);
+if (toLoad.length === 0 && !opts.prune) await finish('Nothing to load.');
 
 const out = join(root, '.wrangler', 'tmp', 'seed-launches.sql');
 mkdirSync(dirname(out), { recursive: true });
