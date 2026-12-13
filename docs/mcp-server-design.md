@@ -1,6 +1,6 @@
 # OpenOrbia MCP server: design
 
-Status: built as option A (`lib/mcp.js`, `functions/mcp/`, tests in `test/mcp.test.js`), live at `https://openorbia.com/mcp` once
+Status: built as option A (`lib/mcp.js`, `functions/mcp/`, tests in `test/mcp.test.js`), live at `https://www.openorbia.com/mcp` once
 deployed. It builds on the read-only Launch List API (`/api/tools.json`, documented at `/developers/`).
 
 ## Goal
@@ -24,7 +24,7 @@ filters (`public/assets/launch-filters.js`), so the agent and the site agree.
 
 **A. Remote server on the existing Cloudflare Pages project (recommended)**
 
-- One endpoint, for example `https://openorbia.com/mcp`, as a Pages Function using MCP's Streamable HTTP transport.
+- One endpoint, for example `https://www.openorbia.com/mcp`, as a Pages Function using MCP's Streamable HTTP transport.
 - It reads the same `TOOLS` module the site uses (no extra data copy) and the D1 database only for `this_weeks_launches`.
 - No auth, because the data is public; per-IP rate limiting with the existing `rate_limits` table and `lib/ratelimit.js`.
 - Pros: nothing to install for users; always the current facts. Cons: new public endpoint to watch; MCP library added to Functions.

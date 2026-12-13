@@ -37,7 +37,7 @@ test('what the page says about timing, ties and the founder\'s tools matches how
 });
 
 test('it is a normal page: 200 HTML, canonical, linked from the footer of every page, and has a route', async () => {
-  assert.match(html, /<link rel="canonical" href="https:\/\/openorbia\.com\/how-voting-works\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.openorbia\.com\/how-voting-works\/">/);
   const res = howVotingWorksResponse();
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);
@@ -62,7 +62,7 @@ test('the sitemap lists /how-voting-works/, /submit/ and /request/', async () =>
   const { sitemapXml, STATIC_PATHS } = await import('../lib/seo.js');
   for (const p of ['/how-voting-works/', '/submit/', '/request/']) {
     assert.ok(STATIC_PATHS.includes(p), p);
-    assert.ok(sitemapXml().includes(`<loc>https://openorbia.com${p}</loc>`), p);
+    assert.ok(sitemapXml().includes(`<loc>https://www.openorbia.com${p}</loc>`), p);
   }
 });
 

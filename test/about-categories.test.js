@@ -21,7 +21,7 @@ test('/about/: 200, canonical, the promise, the founder, the contact addresses a
   const res = aboutResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/about/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/about/">'));
   assert.match(html, /<title>About OpenOrbia[^<]*<\/title>/);
   assert.ok(html.includes('No ads. No paid placement. No affiliate links.'));
   assert.ok(html.includes('Khaja Syed') && html.includes('href="/how-we-check/"') && html.includes('href="/how-voting-works/"'));
@@ -32,19 +32,19 @@ test('/about/: 200, canonical, the promise, the founder, the contact addresses a
 });
 
 test('/categories/ redirects to /tools/ for good, keeping the filters, and is no longer in the sitemap or linked', () => {
-  for (const u of ['https://openorbia.com/categories/', 'https://openorbia.com/categories']) {
+  for (const u of ['https://www.openorbia.com/categories/', 'https://www.openorbia.com/categories']) {
     const res = categoriesRedirect(new Request(u));
     assert.equal(res.status, 301);
     assert.equal(res.headers.get('location'), '/tools/');
   }
-  assert.equal(categoriesRedirect(new Request('https://openorbia.com/categories/?for=job&q=resume')).headers.get('location'), '/tools/?for=job&q=resume');
+  assert.equal(categoriesRedirect(new Request('https://www.openorbia.com/categories/?for=job&q=resume')).headers.get('location'), '/tools/?for=job&q=resume');
   assert.ok(!sitemapXml().includes('/categories/'));
   for (const html of [renderAbout(), headerHtml(MARK), footerHtml(2026)]) assert.ok(!html.includes('href="/categories/"'));
 });
 
 test('/guides/: every guide, every free-alternatives page and comparisons, as cards', () => {
   const html = renderGuides();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/guides/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/guides/">'));
   for (const g of GUIDES) assert.ok(html.includes(`<a class="hub-card" href="${g.href}">`), g.href);
   for (const a of ALTERNATIVES) assert.ok(html.includes(`href="${alternativeHref(a)}"`), a.slug);
   assert.ok(html.includes('href="/compare/"'));
@@ -54,8 +54,8 @@ test('/guides/: every guide, every free-alternatives page and comparisons, as ca
 test('About and Guides: routes with security headers, slash redirects, in the sitemap, linked from the footer', () => {
   for (const [p, path] of [['about', '/about/'], ['guides', '/guides/']]) {
     assert.ok(route(p), `${p}: function and middleware`);
-    assert.equal(canonicalRedirect(new Request(`https://openorbia.com/${p}`)).headers.get('location'), path);
-    assert.ok(sitemapXml().includes(`<loc>https://openorbia.com${path}</loc>`), `${p}: sitemap`);
+    assert.equal(canonicalRedirect(new Request(`https://www.openorbia.com/${p}`)).headers.get('location'), path);
+    assert.ok(sitemapXml().includes(`<loc>https://www.openorbia.com${path}</loc>`), `${p}: sitemap`);
   }
   assert.ok(footerHtml(2026).includes('<a href="/about/">About OpenOrbia</a>'));
   assert.ok(footerHtml(2026).includes('<a href="/guides/">All guides</a>'));

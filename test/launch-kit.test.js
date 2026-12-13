@@ -32,7 +32,7 @@ test('the kit renders for a sample launch from D1: noindex, the launch link with
   assert.equal(res.headers.get('x-robots-tag'), 'noindex');
   const html = await res.text();
   assert.ok(html.includes('<meta name="robots" content="noindex">'));
-  assert.ok(html.includes('data-copy="https://openorbia.com/launch/sample-business-tool/"'));
+  assert.ok(html.includes('data-copy="https://www.openorbia.com/launch/sample-business-tool/"'));
   for (const h of ['Your launch link', 'Ready-to-post text', 'Badge', 'README snippet', 'Key dates']) assert.ok(html.includes(`>${h}</h2>`), h);
   assert.ok(html.includes('<a href="/launch/sample-business-tool/">Sample Business Tool</a>'), 'breadcrumb back to the launch');
 });
@@ -47,10 +47,10 @@ test('the X post fits in 280 characters with the link, even for a very long name
   for (const l of [SAMPLE, { ...SAMPLE, name: 'N'.repeat(120), tagline: 'word '.repeat(80), slug: 'a'.repeat(64) }]) {
     const x = xPost(l);
     assert.ok(x.length <= X_MAX, `${x.length}`);
-    assert.ok(x.includes('Launching today on OpenOrbia. Check it out: https://openorbia.com/launch/'));
-    assert.ok(x.endsWith(`https://openorbia.com/launch/${l.slug}/`));
+    assert.ok(x.includes('Launching today on OpenOrbia. Check it out: https://www.openorbia.com/launch/'));
+    assert.ok(x.endsWith(`https://www.openorbia.com/launch/${l.slug}/`));
   }
-  assert.equal(xPost(SAMPLE), 'Sample Business Tool: Placeholder entry for previewing a Small Business launch.\n\nLaunching today on OpenOrbia. Check it out: https://openorbia.com/launch/sample-business-tool/');
+  assert.equal(xPost(SAMPLE), 'Sample Business Tool: Placeholder entry for previewing a Small Business launch.\n\nLaunching today on OpenOrbia. Check it out: https://www.openorbia.com/launch/sample-business-tool/');
 });
 
 test('the LinkedIn post is 3 to 5 short lines: what it does, what is free, launch day, the link', () => {
@@ -60,7 +60,7 @@ test('the LinkedIn post is 3 to 5 short lines: what it does, what is free, launc
     'Sample Business Tool: Placeholder entry for previewing a Small Business launch.',
     'Free: Everything, self-hosted.',
     'It’s launching today on OpenOrbia.',
-    'Try it and tell me what you think: https://openorbia.com/launch/sample-business-tool/',
+    'Try it and tell me what you think: https://www.openorbia.com/launch/sample-business-tool/',
   ]);
   assert.equal(linkedInPost({ ...SAMPLE, facts: {} }).split('\n\n').length, 3, 'no free tier listed: that line is left out');
 });
@@ -82,7 +82,7 @@ test('every link in the kit is https or a path on this site, and the share links
   for (const [, href] of body.matchAll(/href="([^"]+)"/g)) assert.ok(href.startsWith('https://') || href.startsWith('/'), href);
   assert.ok(xShareUrl(SAMPLE).startsWith('https://twitter.com/intent/tweet?text='));
   assert.equal(decodeURIComponent(xShareUrl(SAMPLE).split('?text=')[1]), xPost(SAMPLE));
-  assert.equal(linkedInShareUrl(SAMPLE), 'https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fopenorbia.com%2Flaunch%2Fsample-business-tool%2F');
+  assert.equal(linkedInShareUrl(SAMPLE), 'https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.openorbia.com%2Flaunch%2Fsample-business-tool%2F');
   assert.ok(html.includes(`href="${esc(xShareUrl(SAMPLE))}" target="_blank" rel="noopener">Share on X ↗</a>`));
   assert.ok(html.includes(`href="${esc(linkedInShareUrl(SAMPLE))}" target="_blank" rel="noopener">Share on LinkedIn ↗</a>`));
 });
@@ -110,14 +110,14 @@ test('the badge follows the rule on /makers/: offered only once the launch is fe
   assert.ok(!before.includes('/badge/featured-dark.svg') && before.includes('Your badge snippets appear here then.'));
   for (const f of ['featured-dark.svg', 'featured-light.svg']) {
     assert.ok(existsSync(new URL(`../public/badge/${f}`, import.meta.url)), f);
-    assert.ok(after.includes(esc(`[![Featured on OpenOrbia](https://openorbia.com/badge/${f})](https://openorbia.com/launch/sample-business-tool/)`)), `${f}: markdown`);
-    assert.ok(after.includes(esc(`<a href="https://openorbia.com/launch/sample-business-tool/"><img src="https://openorbia.com/badge/${f}" alt="Featured on OpenOrbia" width="193" height="56"></a>`)), `${f}: html`);
+    assert.ok(after.includes(esc(`[![Featured on OpenOrbia](https://www.openorbia.com/badge/${f})](https://www.openorbia.com/launch/sample-business-tool/)`)), `${f}: markdown`);
+    assert.ok(after.includes(esc(`<a href="https://www.openorbia.com/launch/sample-business-tool/"><img src="https://www.openorbia.com/badge/${f}" alt="Featured on OpenOrbia" width="193" height="56"></a>`)), `${f}: html`);
   }
 });
 
 test('the README snippet is one line, with the badge in front once it is allowed', () => {
-  assert.equal(readmeLine(SAMPLE, BEFORE), 'Sample Business Tool is on OpenOrbia: [see the launch](https://openorbia.com/launch/sample-business-tool/).');
-  assert.ok(readmeLine(SAMPLE, AFTER).startsWith('[![Featured on OpenOrbia](https://openorbia.com/badge/featured-dark.svg)]'));
+  assert.equal(readmeLine(SAMPLE, BEFORE), 'Sample Business Tool is on OpenOrbia: [see the launch](https://www.openorbia.com/launch/sample-business-tool/).');
+  assert.ok(readmeLine(SAMPLE, AFTER).startsWith('[![Featured on OpenOrbia](https://www.openorbia.com/badge/featured-dark.svg)]'));
 });
 
 test('key dates come from lib/time.js: launch day, voting closes Sunday 11:59 PM Central, and the results page', () => {
@@ -125,7 +125,7 @@ test('key dates come from lib/time.js: launch day, voting closes Sunday 11:59 PM
   assert.ok(html.includes(`<b>Launch day:</b> ${dayLabelLong(launchOpensAt('2027-03-08'))}, 12:00 AM Central.`));
   assert.ok(html.includes(`<b>Voting closes:</b> ${dayLabelLong(launchClosesAt('2027-03-08'))}, 11:59 PM Central.`));
   assert.ok(dayLabelLong(launchClosesAt('2027-03-08')).startsWith('Sunday, Mar 14'));
-  assert.ok(html.includes('<a href="https://openorbia.com/launches/week-16/results/">Launch Week 16 results</a> (the final ranks appear when voting closes).'));
+  assert.ok(html.includes('<a href="https://www.openorbia.com/launches/week-16/results/">Launch Week 16 results</a> (the final ranks appear when voting closes).'));
   assert.ok(kit(ENDED).includes('Launch Week 1 results</a>.</li>'));
   assert.ok(!file('lib/launch-kit.js').includes('2026-11-'), 'no hard-coded dates');
 });

@@ -33,7 +33,7 @@ test('the page: each wanted item with its source, a launch link for makers and a
   const res = wantedResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/wanted/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/wanted/">'));
   for (const i of WANTED) {
     assert.ok(html.includes(i.title.replace(/&/g, '&amp;')), i.id);
     assert.ok(html.includes(`href="${requestHref(i).replace(/&/g, '&amp;')}"`), `${i.id} request link`);
@@ -64,7 +64,7 @@ test('/request/?task=&audience= fills empty fields with plain values only, cut t
 
 test('routing: trailing-slash redirect, sitemap, footer', () => {
   assert.ok(SLASH_PAGES.test('/wanted'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/wanted')).headers.get('location'), '/wanted/');
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/wanted/</loc>'));
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/wanted')).headers.get('location'), '/wanted/');
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/wanted/</loc>'));
   assert.ok(footerHtml(2026).includes('<a href="/wanted/">Free alternative wanted</a>'));
 });

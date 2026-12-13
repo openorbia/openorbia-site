@@ -7,7 +7,7 @@
 - "Not confirmed" means the official docs did not say; it is not a yes or a no.
 - Our checks cover the license, pricing, setup and where your data goes, read from each tool's official docs. They are not a security audit: we don't review a tool's code or dependencies for vulnerabilities or malware. Before you run a tool, especially one that installs with a script, downloads programs or model files, or scans and attacks systems, review it yourself and try it somewhere isolated first.
 - Tools are "Docs checked" unless marked "Hands-on tested", which OpenOrbia gives only to tools it has actually run.
-- Each tool page is the source of truth for its facts: https://openorbia.com/tool/<slug>/. The short index is https://openorbia.com/llms.txt.
+- Each tool page is the source of truth for its facts: https://www.openorbia.com/tool/<slug>/. The short index is https://www.openorbia.com/llms.txt.
 
 ## Small businesses
 
@@ -15,7 +15,7 @@
 
 Chat with your business documents in an AI app. Desktop or server; works with local models.
 
-- Page: https://openorbia.com/tool/anythingllm/
+- Page: https://www.openorbia.com/tool/anythingllm/
 - Source code: https://github.com/Mintplex-Labs/anything-llm
 - License: MIT
 - Free tier: Free desktop app or self-hosted Docker (MIT); paid hosted option
@@ -34,7 +34,7 @@ Chat with your business documents in an AI app. Desktop or server; works with lo
 
 Run open AI models on your own computer or server.
 
-- Page: https://openorbia.com/tool/ollama/
+- Page: https://www.openorbia.com/tool/ollama/
 - Source code: https://github.com/ollama/ollama
 - License: MIT
 - Free tier: Free & unlimited for local models (MIT); paid cloud optional
@@ -53,7 +53,7 @@ Run open AI models on your own computer or server.
 
 Automate business tasks with AI agents across 400+ apps.
 
-- Page: https://openorbia.com/tool/n8n/
+- Page: https://www.openorbia.com/tool/n8n/
 - Source code: https://github.com/n8n-io/n8n
 - License: Sustainable Use
 - Free tier: Free self-hosted Community Edition (fair-code license)
@@ -72,7 +72,7 @@ Automate business tasks with AI agents across 400+ apps.
 
 No-code automation with AI steps and agents.
 
-- Page: https://openorbia.com/tool/activepieces/
+- Page: https://www.openorbia.com/tool/activepieces/
 - Source code: https://github.com/activepieces/activepieces
 - License: MIT core
 - Free tier: Free self-hosted (MIT core); free cloud plan with 1,000 credits/mo
@@ -91,7 +91,7 @@ No-code automation with AI steps and agents.
 
 Self-hosted chat interface for local or cloud AI models. Works with Ollama.
 
-- Page: https://openorbia.com/tool/open-webui/
+- Page: https://www.openorbia.com/tool/open-webui/
 - Source code: https://github.com/open-webui/open-webui
 - License: Open WebUI License
 - Free tier: Self-hosted; Open WebUI License with a branding clause
@@ -110,7 +110,7 @@ Self-hosted chat interface for local or cloud AI models. Works with Ollama.
 
 Build an AI support chatbot on your own docs and embed it on your site.
 
-- Page: https://openorbia.com/tool/dify/
+- Page: https://www.openorbia.com/tool/dify/
 - Source code: https://github.com/langgenius/dify
 - License: Dify License
 - Free tier: Free self-hosted Community Edition; free cloud Sandbox (200 credits)
@@ -129,7 +129,7 @@ Build an AI support chatbot on your own docs and embed it on your site.
 
 Records, transcribes and summarizes meetings on your own laptop.
 
-- Page: https://openorbia.com/tool/meetily/
+- Page: https://www.openorbia.com/tool/meetily/
 - Source code: https://github.com/Zackriya-Solutions/meetily
 - License: MIT
 - Free tier: Free desktop app (MIT Community Edition); paid PRO separate
@@ -148,7 +148,7 @@ Records, transcribes and summarizes meetings on your own laptop.
 
 Schedule social media posts and write them with AI.
 
-- Page: https://openorbia.com/tool/postiz/
+- Page: https://www.openorbia.com/tool/postiz/
 - Source code: https://github.com/gitroomhq/postiz-app
 - License: AGPL-3.0
 - Free tier: Free when self-hosted (AGPL); paid cloud with 7-day trial
@@ -167,7 +167,7 @@ Schedule social media posts and write them with AI.
 
 AI email assistant that sorts your inbox and drafts replies.
 
-- Page: https://openorbia.com/tool/inbox-zero/
+- Page: https://www.openorbia.com/tool/inbox-zero/
 - Source code: https://github.com/elie222/inbox-zero
 - License: AGPL-3.0
 - Free tier: Free when self-hosted (AGPL)
@@ -186,7 +186,7 @@ AI email assistant that sorts your inbox and drafts replies.
 
 AI reads, tags and files your scanned receipts and invoices.
 
-- Page: https://openorbia.com/tool/paperless-gpt/
+- Page: https://www.openorbia.com/tool/paperless-gpt/
 - Source code: https://github.com/icereed/paperless-gpt
 - License: MIT
 - Free tier: Free and open source when self-hosted (MIT)
@@ -205,7 +205,7 @@ AI reads, tags and files your scanned receipts and invoices.
 
 Self-hosted AI search with cited sources. Formerly Perplexica.
 
-- Page: https://openorbia.com/tool/vane/
+- Page: https://www.openorbia.com/tool/vane/
 - Source code: https://github.com/ItzCrazyKns/Vane
 - License: MIT
 - Free tier: Free and open source when self-hosted (MIT)
@@ -224,7 +224,7 @@ Self-hosted AI search with cited sources. Formerly Perplexica.
 
 Self-hosted chat app for many AI models, with user accounts.
 
-- Page: https://openorbia.com/tool/librechat/
+- Page: https://www.openorbia.com/tool/librechat/
 - Source code: https://github.com/LibreChat-AI/LibreChat
 - License: MIT
 - Free tier: Open source (MIT license); you host it yourself
@@ -243,7 +243,7 @@ Self-hosted chat app for many AI models, with user accounts.
 
 Ask questions across large piles of PDFs, contracts and manuals.
 
-- Page: https://openorbia.com/tool/ragflow/
+- Page: https://www.openorbia.com/tool/ragflow/
 - Source code: https://github.com/infiniflow/ragflow
 - License: Apache-2.0
 - Free tier: Free when self-hosted (Apache-2.0)
@@ -262,7 +262,7 @@ Ask questions across large piles of PDFs, contracts and manuals.
 
 Offline desktop app for chatting with local AI models.
 
-- Page: https://openorbia.com/tool/jan/
+- Page: https://www.openorbia.com/tool/jan/
 - Source code: https://github.com/janhq/jan
 - License: Apache-2.0
 - Free tier: Free desktop app with offline local models
@@ -281,7 +281,7 @@ Offline desktop app for chatting with local AI models.
 
 Private, self-hosted NotebookLM alternative: chat with your documents, PDFs and web pages.
 
-- Page: https://openorbia.com/tool/open-notebook/
+- Page: https://www.openorbia.com/tool/open-notebook/
 - Source code: https://github.com/lfnovo/open-notebook
 - License: MIT
 - Free tier: Free & open source (MIT); you pay only for a cloud AI if you use one
@@ -300,7 +300,7 @@ Private, self-hosted NotebookLM alternative: chat with your documents, PDFs and 
 
 Build AI agents and automated workflows visually, then run them as an API or MCP server.
 
-- Page: https://openorbia.com/tool/langflow/
+- Page: https://www.openorbia.com/tool/langflow/
 - Source code: https://github.com/langflow-ai/langflow
 - License: MIT
 - Free tier: Free & open source (MIT); you pay only for a cloud AI model you connect
@@ -319,7 +319,7 @@ Build AI agents and automated workflows visually, then run them as an API or MCP
 
 Make AI images and video on your own computer with a node-based editor.
 
-- Page: https://openorbia.com/tool/comfyui/
+- Page: https://www.openorbia.com/tool/comfyui/
 - Source code: https://github.com/Comfy-Org/ComfyUI
 - License: GPL-3.0
 - Free tier: Free desktop app and local install (GPL-3.0); paid Comfy Cloud optional
@@ -338,7 +338,7 @@ Make AI images and video on your own computer with a node-based editor.
 
 Create and edit AI images on a canvas, in a local web app on your own computer.
 
-- Page: https://openorbia.com/tool/invokeai/
+- Page: https://www.openorbia.com/tool/invokeai/
 - Source code: https://github.com/invoke-ai/InvokeAI
 - License: Apache-2.0
 - Free tier: Free to use (Apache-2.0); installed with the free Invoke Launcher
@@ -357,7 +357,7 @@ Create and edit AI images on a canvas, in a local web app on your own computer.
 
 Generate, inpaint and extend images with AI inside the free Krita painting app.
 
-- Page: https://openorbia.com/tool/krita-ai-diffusion/
+- Page: https://www.openorbia.com/tool/krita-ai-diffusion/
 - Source code: https://github.com/Acly/krita-ai-diffusion
 - License: GPL-3.0
 - Free tier: Free plugin (GPL-3.0) with a local server it installs; paid cloud optional
@@ -376,7 +376,7 @@ Generate, inpaint and extend images with AI inside the free Krita painting app.
 
 Transcribe and translate audio offline on your computer, powered by Whisper.
 
-- Page: https://openorbia.com/tool/buzz/
+- Page: https://www.openorbia.com/tool/buzz/
 - Source code: https://github.com/chidiwilliams/buzz
 - License: MIT
 - Free tier: Free desktop app (MIT); transcribes offline on your computer
@@ -395,7 +395,7 @@ Transcribe and translate audio offline on your computer, powered by Whisper.
 
 Desktop app where a team of AI agents does your tasks.
 
-- Page: https://openorbia.com/tool/orkas/
+- Page: https://www.openorbia.com/tool/orkas/
 - Source code: https://github.com/Orkas-AI/Orkas
 - License: MIT
 - Free tier: Free app (MIT) with starter credits; your own key or local model after
@@ -414,7 +414,7 @@ Desktop app where a team of AI agents does your tasks.
 
 Open-source Windows browser with an optional AI chat sidebar.
 
-- Page: https://openorbia.com/tool/lastbrowser/
+- Page: https://www.openorbia.com/tool/lastbrowser/
 - Source code: https://github.com/Loggableim/lastbrowser
 - License: GPL-3.0
 - Free tier: Free browser (GPL-3.0); AI needs your own key or a local Ollama model
@@ -433,7 +433,7 @@ Open-source Windows browser with an optional AI chat sidebar.
 
 Schedule LinkedIn posts from your AI chat.
 
-- Page: https://openorbia.com/tool/chime-scheduler/
+- Page: https://www.openorbia.com/tool/chime-scheduler/
 - Source code: https://github.com/wednesday-solutions/chime-scheduler
 - License: Free-use license
 - Free tier: Free, up to 25 posts a day; works on Claude's free plan
@@ -452,7 +452,7 @@ Schedule LinkedIn posts from your AI chat.
 
 Claude Code plugin to audit and improve site SEO.
 
-- Page: https://openorbia.com/tool/akii-seo/
+- Page: https://www.openorbia.com/tool/akii-seo/
 - Source code: https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer
 - License: MIT
 - Free tier: Full plugin (MIT), no signup or usage cap
@@ -471,7 +471,7 @@ Claude Code plugin to audit and improve site SEO.
 
 Turns repeated decisions in AI agents into fast local code.
 
-- Page: https://openorbia.com/tool/alr/
+- Page: https://www.openorbia.com/tool/alr/
 - Source code: https://github.com/dilneiss/alr
 - License: MIT
 - Free tier: Free and open source (MIT)
@@ -490,7 +490,7 @@ Turns repeated decisions in AI agents into fast local code.
 
 Remove image backgrounds in your browser, with the AI running on your device.
 
-- Page: https://openorbia.com/tool/uvs-background-remover/
+- Page: https://www.openorbia.com/tool/uvs-background-remover/
 - Source code: Not published (closed source)
 - License: Proprietary (free to use)
 - Free tier: Free, no account; JPG, PNG or WebP up to 20 MB and 12 MP
@@ -509,7 +509,7 @@ Remove image backgrounds in your browser, with the AI running on your device.
 
 Chrome extension that drafts replies for X, Threads, Bluesky and Gmail.
 
-- Page: https://openorbia.com/tool/riffwise/
+- Page: https://www.openorbia.com/tool/riffwise/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 40 reply drafts a month, no card
@@ -528,7 +528,7 @@ Chrome extension that drafts replies for X, Threads, Bluesky and Gmail.
 
 Desktop app that records and transcribes your meetings without a bot joining the call, with AI summaries and chat. Formerly Hyprnote.
 
-- Page: https://openorbia.com/tool/anarlog/
+- Page: https://www.openorbia.com/tool/anarlog/
 - Source code: https://github.com/fastrepl/anarlog
 - License: MIT core
 - Free tier: Free desktop app (MIT community edition); hosted AI and sync are optional
@@ -547,7 +547,7 @@ Desktop app that records and transcribes your meetings without a bot joining the
 
 Thunderbird add-on that drafts replies to and summarizes emails in your inbox with AI, including local Ollama models.
 
-- Page: https://openorbia.com/tool/thunderai/
+- Page: https://www.openorbia.com/tool/thunderai/
 - Source code: https://github.com/micz/ThunderAI
 - License: GPL-3.0
 - Free tier: Free Thunderbird add-on (GPL-3.0); no API key needed with local Ollama
@@ -566,7 +566,7 @@ Thunderbird add-on that drafts replies to and summarizes emails in your inbox wi
 
 Self-hosted research assistant: search the web with a bundled SearXNG and get a written report from a local AI model.
 
-- Page: https://openorbia.com/tool/local-deep-research/
+- Page: https://www.openorbia.com/tool/local-deep-research/
 - Source code: https://github.com/LearningCircuit/local-deep-research
 - License: MIT
 - Free tier: Free and open source when self-hosted (MIT); no search API key needed
@@ -585,7 +585,7 @@ Self-hosted research assistant: search the web with a bundled SearXNG and get a 
 
 Self-hosted AI chat and agents that answer questions from your company documents.
 
-- Page: https://openorbia.com/tool/onyx/
+- Page: https://www.openorbia.com/tool/onyx/
 - Source code: https://github.com/onyx-dot-app/onyx
 - License: MIT core
 - Free tier: Free self-hosted Community Edition (MIT core); Enterprise features are paid
@@ -604,7 +604,7 @@ Self-hosted AI chat and agents that answer questions from your company documents
 
 Google DeepMind’s open Gemma 4 language models to download and run on your own computer.
 
-- Page: https://openorbia.com/tool/gemma-4/
+- Page: https://www.openorbia.com/tool/gemma-4/
 - Source code: https://github.com/google-deepmind/gemma
 - License: Apache-2.0
 - Free tier: Free open-weight models (Apache 2.0) to download and run yourself
@@ -623,7 +623,7 @@ Google DeepMind’s open Gemma 4 language models to download and run on your own
 
 OpenAI’s open-weight reasoning models, gpt-oss-20b and gpt-oss-120b, to run on your own computer.
 
-- Page: https://openorbia.com/tool/gpt-oss/
+- Page: https://www.openorbia.com/tool/gpt-oss/
 - Source code: https://github.com/openai/gpt-oss
 - License: Apache-2.0
 - Free tier: Free open-weight models (Apache 2.0): gpt-oss-20b and gpt-oss-120b
@@ -642,7 +642,7 @@ OpenAI’s open-weight reasoning models, gpt-oss-20b and gpt-oss-120b, to run on
 
 Alibaba Cloud’s open Qwen language and coding models (Qwen3.6, Qwen3 Coder) to run on your own computer.
 
-- Page: https://openorbia.com/tool/qwen3-coder/
+- Page: https://www.openorbia.com/tool/qwen3-coder/
 - Source code: https://github.com/QwenLM/Qwen3-Coder
 - License: Apache-2.0
 - Free tier: Free open-weight models (Apache 2.0) to download and run yourself
@@ -661,7 +661,7 @@ Alibaba Cloud’s open Qwen language and coding models (Qwen3.6, Qwen3 Coder) to
 
 OpenAI’s open-source speech-to-text, run on your own computer. Turns audio into text offline.
 
-- Page: https://openorbia.com/tool/whisper/
+- Page: https://www.openorbia.com/tool/whisper/
 - Source code: https://github.com/openai/whisper
 - License: MIT
 - Free tier: Free open-source speech-to-text (MIT) to run on your own computer
@@ -680,7 +680,7 @@ OpenAI’s open-source speech-to-text, run on your own computer. Turns audio int
 
 Fast text-to-speech that runs on your own computer. Turns text into spoken audio.
 
-- Page: https://openorbia.com/tool/piper/
+- Page: https://www.openorbia.com/tool/piper/
 - Source code: https://github.com/OHF-Voice/piper1-gpl
 - License: GPL-3.0
 - Free tier: Free open-source engine (GPL-3.0); voices are downloaded separately
@@ -699,7 +699,7 @@ Fast text-to-speech that runs on your own computer. Turns text into spoken audio
 
 Open music model: describe a song and it writes the music, on your own computer.
 
-- Page: https://openorbia.com/tool/ace-step/
+- Page: https://www.openorbia.com/tool/ace-step/
 - Source code: https://github.com/ACE-Music/ACE-Step-1.5
 - License: MIT
 - Free tier: Free open-source music model (MIT) to run on your own computer
@@ -718,7 +718,7 @@ Open music model: describe a song and it writes the music, on your own computer.
 
 Open video models that turn text or an image into a short video on your own GPU.
 
-- Page: https://openorbia.com/tool/wan-2-2/
+- Page: https://www.openorbia.com/tool/wan-2-2/
 - Source code: https://github.com/Wan-Video/Wan2.2
 - License: Apache-2.0
 - Free tier: Free open-weight video models (Apache-2.0) to run on your own computer
@@ -737,7 +737,7 @@ Open video models that turn text or an image into a short video on your own GPU.
 
 OCR, layout and table recognition for documents in 90+ languages.
 
-- Page: https://openorbia.com/tool/surya/
+- Page: https://www.openorbia.com/tool/surya/
 - Source code: https://github.com/datalab-to/surya
 - License: Apache-2.0 (code)
 - Free tier: Free code; model weights free for personal use and startups under $5M
@@ -756,7 +756,7 @@ OCR, layout and table recognition for documents in 90+ languages.
 
 Turns PDFs, scans and Office files into AI-ready Markdown and structured data.
 
-- Page: https://openorbia.com/tool/mineru/
+- Page: https://www.openorbia.com/tool/mineru/
 - Source code: https://github.com/opendatalab/MinerU
 - License: Apache-2.0 + terms
 - Free tier: Free to run locally; free web demo
@@ -775,7 +775,7 @@ Turns PDFs, scans and Office files into AI-ready Markdown and structured data.
 
 Meeting bots that join Google Meet, Teams and Zoom and transcribe in real time, self-hosted or in the cloud.
 
-- Page: https://openorbia.com/tool/vexa/
+- Page: https://www.openorbia.com/tool/vexa/
 - Source code: https://github.com/Vexa-ai/vexa
 - License: Apache-2.0
 - Free tier: Free self-hosted (Apache-2.0); cloud gives $2 free credit, no card
@@ -794,7 +794,7 @@ Meeting bots that join Google Meet, Teams and Zoom and transcribe in real time, 
 
 Self-hosted bookmark app that saves links, notes and images, and tags and summarizes them with AI.
 
-- Page: https://openorbia.com/tool/karakeep/
+- Page: https://www.openorbia.com/tool/karakeep/
 - Source code: https://github.com/karakeep-app/karakeep
 - License: AGPL-3.0
 - Free tier: Free self-hosted (AGPL-3.0); paid managed cloud
@@ -813,7 +813,7 @@ Self-hosted bookmark app that saves links, notes and images, and tags and summar
 
 Command-line tool that runs ready-made AI prompt patterns for summarizing, writing and analysis.
 
-- Page: https://openorbia.com/tool/fabric/
+- Page: https://www.openorbia.com/tool/fabric/
 - Source code: https://github.com/danielmiessler/Fabric
 - License: MIT
 - Free tier: Free command-line tool (MIT)
@@ -832,7 +832,7 @@ Command-line tool that runs ready-made AI prompt patterns for summarizing, writi
 
 AI assistant inside Nextcloud that rewrites text and answers prompts, with a local model or a provider you choose.
 
-- Page: https://openorbia.com/tool/nextcloud-assistant/
+- Page: https://www.openorbia.com/tool/nextcloud-assistant/
 - Source code: https://github.com/nextcloud/assistant
 - License: AGPL-3.0
 - Free tier: Free Nextcloud app (AGPL-3.0)
@@ -851,7 +851,7 @@ AI assistant inside Nextcloud that rewrites text and answers prompts, with a loc
 
 Rewrites and tests your AI prompts, and compares versions side by side.
 
-- Page: https://openorbia.com/tool/prompt-optimizer/
+- Page: https://www.openorbia.com/tool/prompt-optimizer/
 - Source code: https://github.com/linshenkx/prompt-optimizer
 - License: AGPL-3.0
 - Free tier: Free web app or self-hosted (AGPL-3.0)
@@ -870,7 +870,7 @@ Rewrites and tests your AI prompts, and compares versions side by side.
 
 Obsidian plugin that finds notes related to the one you are writing, using a built-in local AI model.
 
-- Page: https://openorbia.com/tool/smart-connections/
+- Page: https://www.openorbia.com/tool/smart-connections/
 - Source code: https://github.com/brianpetro/obsidian-smart-connections
 - License: Smart Plugins License
 - Free tier: Free plugin with a built-in local model; Pro plugins for supporters
@@ -889,7 +889,7 @@ Obsidian plugin that finds notes related to the one you are writing, using a bui
 
 Reads text aloud in a voice cloned from a short sample.
 
-- Page: https://openorbia.com/tool/f5-tts/
+- Page: https://www.openorbia.com/tool/f5-tts/
 - Source code: https://github.com/SWivid/F5-TTS
 - License: MIT (code)
 - Free tier: Free code (MIT); pre-trained models for non-commercial use
@@ -908,7 +908,7 @@ Reads text aloud in a voice cloned from a short sample.
 
 Removes background noise from speech, in real time or from recordings.
 
-- Page: https://openorbia.com/tool/deepfilternet/
+- Page: https://www.openorbia.com/tool/deepfilternet/
 - Source code: https://github.com/Rikorose/DeepFilterNet
 - License: MIT or Apache-2.0
 - Free tier: Free (MIT or Apache-2.0)
@@ -927,7 +927,7 @@ Removes background noise from speech, in real time or from recordings.
 
 Turns e-books into audiobooks with chapters and metadata, using local text-to-speech voices.
 
-- Page: https://openorbia.com/tool/ebook2audiobook/
+- Page: https://www.openorbia.com/tool/ebook2audiobook/
 - Source code: https://github.com/DrewThomasson/ebook2audiobook
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0); runs locally, in Docker or on free Google Colab
@@ -946,7 +946,7 @@ Turns e-books into audiobooks with chapters and metadata, using local text-to-sp
 
 Desktop app that splits songs into vocals, instruments, drums and bass with AI models.
 
-- Page: https://openorbia.com/tool/ultimate-vocal-remover/
+- Page: https://www.openorbia.com/tool/ultimate-vocal-remover/
 - Source code: https://github.com/Anjok07/ultimatevocalremovergui
 - License: MIT
 - Free tier: Free desktop app (MIT)
@@ -965,7 +965,7 @@ Desktop app that splits songs into vocals, instruments, drums and bass with AI m
 
 Self-hosted AI chat app that connects to 40+ model providers and local models.
 
-- Page: https://openorbia.com/tool/lobechat/
+- Page: https://www.openorbia.com/tool/lobechat/
 - Source code: https://github.com/lobehub/lobehub
 - License: LobeHub Community License
 - Free tier: Free self-hosted; paid LobeHub Cloud
@@ -984,7 +984,7 @@ Self-hosted AI chat app that connects to 40+ model providers and local models.
 
 Research agent that searches the web and your own documents and writes a detailed report.
 
-- Page: https://openorbia.com/tool/gpt-researcher/
+- Page: https://www.openorbia.com/tool/gpt-researcher/
 - Source code: https://github.com/assafelovic/gpt-researcher
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1003,7 +1003,7 @@ Research agent that searches the web and your own documents and writes a detaile
 
 Runs open language models fast on your own CPU or GPU, with an OpenAI-compatible server.
 
-- Page: https://openorbia.com/tool/llama-cpp/
+- Page: https://www.openorbia.com/tool/llama-cpp/
 - Source code: https://github.com/ggml-org/llama.cpp
 - License: MIT
 - Free tier: Free (MIT)
@@ -1022,7 +1022,7 @@ Runs open language models fast on your own CPU or GPU, with an OpenAI-compatible
 
 Offline translation between many languages, as a Python library, command line or desktop app.
 
-- Page: https://openorbia.com/tool/argos-translate/
+- Page: https://www.openorbia.com/tool/argos-translate/
 - Source code: https://github.com/argosopentech/argos-translate
 - License: MIT
 - Free tier: Free (MIT)
@@ -1041,7 +1041,7 @@ Offline translation between many languages, as a Python library, command line or
 
 Desktop AI assistant and MCP client that chats with many models and searches your own documents locally.
 
-- Page: https://openorbia.com/tool/5ire/
+- Page: https://www.openorbia.com/tool/5ire/
 - Source code: https://github.com/nanbingxyz/5ire
 - License: Apache-2.0
 - Free tier: Free desktop app (Apache-2.0)
@@ -1060,7 +1060,7 @@ Desktop AI assistant and MCP client that chats with many models and searches you
 
 Translates and subtitles videos, and can dub them with AI voices.
 
-- Page: https://openorbia.com/tool/videolingo/
+- Page: https://www.openorbia.com/tool/videolingo/
 - Source code: https://github.com/Huanshere/VideoLingo
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1079,7 +1079,7 @@ Translates and subtitles videos, and can dub them with AI voices.
 
 Translates PDFs, such as research papers, and keeps their layout.
 
-- Page: https://openorbia.com/tool/babeldoc/
+- Page: https://www.openorbia.com/tool/babeldoc/
 - Source code: https://github.com/funstory-ai/BabelDOC
 - License: AGPL-3.0
 - Free tier: Free command-line tool (AGPL-3.0); online service with a free quota
@@ -1098,7 +1098,7 @@ Translates PDFs, such as research papers, and keeps their layout.
 
 Removes image backgrounds on your computer with open weights, or through a paid cloud API.
 
-- Page: https://openorbia.com/tool/withoutbg/
+- Page: https://www.openorbia.com/tool/withoutbg/
 - Source code: https://github.com/withoutbg/withoutbg-python
 - License: Apache-2.0
 - Free tier: Free local open weights (Apache-2.0); paid cloud API
@@ -1117,7 +1117,7 @@ Removes image backgrounds on your computer with open weights, or through a paid 
 
 One-file app that runs AI models on your computer for chat, stories, images and more.
 
-- Page: https://openorbia.com/tool/koboldcpp/
+- Page: https://www.openorbia.com/tool/koboldcpp/
 - Source code: https://github.com/LostRuins/koboldcpp
 - License: AGPL-3.0
 - Free tier: Free (AGPL-3.0)
@@ -1136,7 +1136,7 @@ One-file app that runs AI models on your computer for chat, stories, images and 
 
 Desktop app for chatting with ChatGPT, Claude, local Ollama models and other AI models.
 
-- Page: https://openorbia.com/tool/chatbox/
+- Page: https://www.openorbia.com/tool/chatbox/
 - Source code: https://github.com/chatboxai/chatbox
 - License: GPL-3.0
 - Free tier: Free Community Edition desktop app (GPL-3.0)
@@ -1155,7 +1155,7 @@ Desktop app for chatting with ChatGPT, Claude, local Ollama models and other AI 
 
 Power-user AI chat web app that compares several models side by side (Beam) and keeps your data local.
 
-- Page: https://openorbia.com/tool/big-agi/
+- Page: https://www.openorbia.com/tool/big-agi/
 - Source code: https://github.com/enricoros/big-AGI
 - License: MIT
 - Free tier: Free open-source app and free hosted tier; Pro is $10.99/month
@@ -1174,7 +1174,7 @@ Power-user AI chat web app that compares several models side by side (Beam) and 
 
 Local-first AI agent desktop app with MCP tools, for cloud models and local Ollama models.
 
-- Page: https://openorbia.com/tool/deepchat/
+- Page: https://www.openorbia.com/tool/deepchat/
 - Source code: https://github.com/ThinkInAIXYZ/deepchat
 - License: Apache-2.0
 - Free tier: Free desktop app (Apache-2.0)
@@ -1193,7 +1193,7 @@ Local-first AI agent desktop app with MCP tools, for cloud models and local Olla
 
 Light, fast AI chat app for Claude, DeepSeek, GPT and Gemini, as a web app or small desktop client.
 
-- Page: https://openorbia.com/tool/nextchat/
+- Page: https://www.openorbia.com/tool/nextchat/
 - Source code: https://github.com/ChatGPTNextWeb/NextChat
 - License: MIT
 - Free tier: Free (MIT); one-click free deploy on Vercel
@@ -1212,7 +1212,7 @@ Light, fast AI chat app for Claude, DeepSeek, GPT and Gemini, as a web app or sm
 
 The open-source chat interface behind HuggingChat, for any OpenAI-compatible model API.
 
-- Page: https://openorbia.com/tool/hugging-face-chat-ui/
+- Page: https://www.openorbia.com/tool/hugging-face-chat-ui/
 - Source code: https://github.com/huggingface/chat-ui
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1231,7 +1231,7 @@ The open-source chat interface behind HuggingChat, for any OpenAI-compatible mod
 
 Linux app for managing and chatting with local AI models through Ollama, aimed at beginners.
 
-- Page: https://openorbia.com/tool/alpaca/
+- Page: https://www.openorbia.com/tool/alpaca/
 - Source code: https://github.com/Jeffser/Alpaca
 - License: GPL-3.0
 - Free tier: Free Linux app (GPL-3.0)
@@ -1250,7 +1250,7 @@ Linux app for managing and chatting with local AI models through Ollama, aimed a
 
 Linux AI assistant with voice, MCP tools and local models through llama.cpp or Ollama.
 
-- Page: https://openorbia.com/tool/newelle/
+- Page: https://www.openorbia.com/tool/newelle/
 - Source code: https://github.com/qwersyk/Newelle
 - License: GPL-3.0
 - Free tier: Free Linux app (GPL-3.0)
@@ -1269,7 +1269,7 @@ Linux AI assistant with voice, MCP tools and local models through llama.cpp or O
 
 Mac, iPhone and Vision Pro app for chatting with your own Ollama models.
 
-- Page: https://openorbia.com/tool/enchanted/
+- Page: https://www.openorbia.com/tool/enchanted/
 - Source code: https://github.com/gluonfield/enchanted
 - License: Apache-2.0
 - Free tier: Free app (Apache-2.0) on the App Store
@@ -1288,7 +1288,7 @@ Mac, iPhone and Vision Pro app for chatting with your own Ollama models.
 
 Desktop app for running local language models, with chat, vision, tools and an OpenAI-compatible API.
 
-- Page: https://openorbia.com/tool/text-generation-webui/
+- Page: https://www.openorbia.com/tool/text-generation-webui/
 - Source code: https://github.com/oobabooga/textgen
 - License: AGPL-3.0
 - Free tier: Free (AGPL-3.0), no telemetry
@@ -1307,7 +1307,7 @@ Desktop app for running local language models, with chat, vision, tools and an O
 
 Runs open models for chat, images, speech and video on your own machines, behind an OpenAI-compatible API.
 
-- Page: https://openorbia.com/tool/localai/
+- Page: https://www.openorbia.com/tool/localai/
 - Source code: https://github.com/mudler/LocalAI
 - License: MIT
 - Free tier: Free (MIT)
@@ -1326,7 +1326,7 @@ Runs open models for chat, images, speech and video on your own machines, behind
 
 Mozilla project that packs an AI model into one file you can run on most computers, with no install.
 
-- Page: https://openorbia.com/tool/llamafile/
+- Page: https://www.openorbia.com/tool/llamafile/
 - Source code: https://github.com/mozilla-ai/llamafile
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1345,7 +1345,7 @@ Mozilla project that packs an AI model into one file you can run on most compute
 
 Command-line tool and companion app that sets up a whole local AI stack: Ollama, llama.cpp, Open WebUI and more.
 
-- Page: https://openorbia.com/tool/harbor/
+- Page: https://www.openorbia.com/tool/harbor/
 - Source code: https://github.com/av/harbor
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1364,7 +1364,7 @@ Command-line tool and companion app that sets up a whole local AI stack: Ollama,
 
 Connects your computers into one AI cluster, so you can run models bigger than one device can hold.
 
-- Page: https://openorbia.com/tool/exo/
+- Page: https://www.openorbia.com/tool/exo/
 - Source code: https://github.com/exo-explore/exo
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1383,7 +1383,7 @@ Connects your computers into one AI cluster, so you can run models bigger than o
 
 Local AI server for chat, coding, speech and images on your own NPU and GPU, with OpenAI and Ollama APIs.
 
-- Page: https://openorbia.com/tool/lemonade/
+- Page: https://www.openorbia.com/tool/lemonade/
 - Source code: https://github.com/lemonade-sdk/lemonade
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1402,7 +1402,7 @@ Local AI server for chat, coding, speech and images on your own NPU and GPU, wit
 
 Runs AI models from any source in containers, picking the right GPU image for your machine.
 
-- Page: https://openorbia.com/tool/ramalama/
+- Page: https://www.openorbia.com/tool/ramalama/
 - Source code: https://github.com/containers/ramalama
 - License: MIT
 - Free tier: Free (MIT)
@@ -1421,7 +1421,7 @@ Runs AI models from any source in containers, picking the right GPU image for yo
 
 Minimal web interface for Ollama and OpenAI servers, with no sign-up and data kept in your browser.
 
-- Page: https://openorbia.com/tool/hollama/
+- Page: https://www.openorbia.com/tool/hollama/
 - Source code: https://github.com/fmaclen/hollama
 - License: MIT
 - Free tier: Free (MIT); web, macOS, Windows and Linux
@@ -1440,7 +1440,7 @@ Minimal web interface for Ollama and OpenAI servers, with no sign-up and data ke
 
 Apple’s Python package for running and fine-tuning language models on Apple silicon Macs.
 
-- Page: https://openorbia.com/tool/mlx-lm/
+- Page: https://www.openorbia.com/tool/mlx-lm/
 - Source code: https://github.com/ml-explore/mlx-lm
 - License: MIT
 - Free tier: Free Python package (MIT)
@@ -1459,7 +1459,7 @@ Apple’s Python package for running and fine-tuning language models on Apple si
 
 One-click installer that runs AI apps from public scripts on your own computer.
 
-- Page: https://openorbia.com/tool/pinokio/
+- Page: https://www.openorbia.com/tool/pinokio/
 - Source code: https://github.com/pinokiocomputer/pinokio
 - License: MIT
 - Free tier: Free (MIT)
@@ -1478,7 +1478,7 @@ One-click installer that runs AI apps from public scripts on your own computer.
 
 Simple, high-quality voice conversion app.
 
-- Page: https://openorbia.com/tool/applio/
+- Page: https://www.openorbia.com/tool/applio/
 - Source code: https://github.com/IAHispano/Applio
 - License: MIT
 - Free tier: Free (MIT code and model weights)
@@ -1497,7 +1497,7 @@ Simple, high-quality voice conversion app.
 
 Web app for few-shot voice cloning and text-to-speech.
 
-- Page: https://openorbia.com/tool/gpt-sovits/
+- Page: https://www.openorbia.com/tool/gpt-sovits/
 - Source code: https://github.com/RVC-Boss/GPT-SoVITS
 - License: MIT
 - Free tier: Free (MIT); Windows integrated package
@@ -1516,7 +1516,7 @@ Web app for few-shot voice cloning and text-to-speech.
 
 Multilingual text-to-speech and voice generation models with code to run them.
 
-- Page: https://openorbia.com/tool/cosyvoice/
+- Page: https://www.openorbia.com/tool/cosyvoice/
 - Source code: https://github.com/QwenAudio/CosyVoice
 - License: Apache-2.0
 - Free tier: Free code and models (Apache-2.0)
@@ -1535,7 +1535,7 @@ Multilingual text-to-speech and voice generation models with code to run them.
 
 Speech recognition toolkit for offline, streaming and edge use, with punctuation and speaker pipelines.
 
-- Page: https://openorbia.com/tool/funasr/
+- Page: https://www.openorbia.com/tool/funasr/
 - Source code: https://github.com/modelscope/FunASR
 - License: MIT
 - Free tier: Free (MIT); a free Colab notebook to try it
@@ -1554,7 +1554,7 @@ Speech recognition toolkit for offline, streaming and edge use, with punctuation
 
 Fast on-device speech recognition for voice apps, with no account or API key.
 
-- Page: https://openorbia.com/tool/moonshine/
+- Page: https://www.openorbia.com/tool/moonshine/
 - Source code: https://github.com/moonshine-ai/moonshine
 - License: MIT
 - Free tier: Free code and models (MIT, except a few legacy models)
@@ -1573,7 +1573,7 @@ Fast on-device speech recognition for voice apps, with no account or API key.
 
 Python toolkit that tells who spoke when in a recording (speaker diarization).
 
-- Page: https://openorbia.com/tool/pyannote-audio/
+- Page: https://www.openorbia.com/tool/pyannote-audio/
 - Source code: https://github.com/pyannote/pyannote-audio
 - License: MIT
 - Free tier: Free open-source models (MIT); paid pyannoteAI models with free credits
@@ -1592,7 +1592,7 @@ Python toolkit that tells who spoke when in a recording (speaker diarization).
 
 Deezer’s tool that splits music into vocals, drums, bass and other stems.
 
-- Page: https://openorbia.com/tool/spleeter/
+- Page: https://www.openorbia.com/tool/spleeter/
 - Source code: https://github.com/deezer/spleeter
 - License: MIT
 - Free tier: Free (MIT)
@@ -1611,7 +1611,7 @@ Deezer’s tool that splits music into vocals, drums, bass and other stems.
 
 Node-based app for chaining image tasks, such as AI upscaling, without writing code.
 
-- Page: https://openorbia.com/tool/chainner/
+- Page: https://www.openorbia.com/tool/chainner/
 - Source code: https://github.com/chaiNNer-org/chaiNNer
 - License: GPL-3.0
 - Free tier: Free desktop app (GPL-3.0)
@@ -1630,7 +1630,7 @@ Node-based app for chaining image tasks, such as AI upscaling, without writing c
 
 One-click install for making AI images with Stable Diffusion, no technical knowledge needed.
 
-- Page: https://openorbia.com/tool/easy-diffusion/
+- Page: https://www.openorbia.com/tool/easy-diffusion/
 - Source code: https://github.com/easydiffusion/easydiffusion
 - License: MIT + RAIL-M terms
 - Free tier: Free desktop install
@@ -1649,7 +1649,7 @@ One-click install for making AI images with Stable Diffusion, no technical knowl
 
 Web interface for generating and editing images and video with many diffusion models.
 
-- Page: https://openorbia.com/tool/sd-next/
+- Page: https://www.openorbia.com/tool/sd-next/
 - Source code: https://github.com/vladmandic/sdnext
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1668,7 +1668,7 @@ Web interface for generating and editing images and video with many diffusion mo
 
 Desktop manager that installs and updates image AI apps and shares models between them.
 
-- Page: https://openorbia.com/tool/stability-matrix/
+- Page: https://www.openorbia.com/tool/stability-matrix/
 - Source code: https://github.com/LykosAI/StabilityMatrix
 - License: AGPL-3.0
 - Free tier: Free desktop app (AGPL-3.0)
@@ -1687,7 +1687,7 @@ Desktop manager that installs and updates image AI apps and shares models betwee
 
 Image and video generation interface with power tools, for Stable Diffusion, Flux and other models.
 
-- Page: https://openorbia.com/tool/swarmui/
+- Page: https://www.openorbia.com/tool/swarmui/
 - Source code: https://github.com/mcmonkeyprojects/SwarmUI
 - License: MIT
 - Free tier: Free and open source (MIT)
@@ -1706,7 +1706,7 @@ Image and video generation interface with power tools, for Stable Diffusion, Flu
 
 Graphical app for training your own Stable Diffusion models and LoRAs.
 
-- Page: https://openorbia.com/tool/kohya-ss/
+- Page: https://www.openorbia.com/tool/kohya-ss/
 - Source code: https://github.com/bmaltais/kohya_ss
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0); runs locally or on Colab or Runpod
@@ -1725,7 +1725,7 @@ Graphical app for training your own Stable Diffusion models and LoRAs.
 
 All-in-one app for training diffusion image models.
 
-- Page: https://openorbia.com/tool/onetrainer/
+- Page: https://www.openorbia.com/tool/onetrainer/
 - Source code: https://github.com/Nerogar/OneTrainer
 - License: AGPL-3.0
 - Free tier: Free (AGPL-3.0)
@@ -1744,7 +1744,7 @@ All-in-one app for training diffusion image models.
 
 Training suite for image and video diffusion models on consumer hardware, with a GUI or CLI.
 
-- Page: https://openorbia.com/tool/ai-toolkit/
+- Page: https://www.openorbia.com/tool/ai-toolkit/
 - Source code: https://github.com/ostris/ai-toolkit
 - License: MIT
 - Free tier: Free (MIT)
@@ -1763,7 +1763,7 @@ Training suite for image and video diffusion models on consumer hardware, with a
 
 Open models that generate full songs with vocals from lyrics, plus instrumentals and covers.
 
-- Page: https://openorbia.com/tool/yue/
+- Page: https://www.openorbia.com/tool/yue/
 - Source code: https://github.com/multimodal-art-projection/YuE
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0); free online demo
@@ -1782,7 +1782,7 @@ Open models that generate full songs with vocals from lyrics, plus instrumentals
 
 Google Magenta’s open models that generate music live, as you play.
 
-- Page: https://openorbia.com/tool/magenta-realtime/
+- Page: https://www.openorbia.com/tool/magenta-realtime/
 - Source code: https://github.com/magenta/magenta-realtime
 - License: Apache-2.0
 - Free tier: Free open models (Apache-2.0)
@@ -1801,7 +1801,7 @@ Google Magenta’s open models that generate music live, as you play.
 
 Browser extension for AI translation and language learning, an open alternative to Immersive Translate.
 
-- Page: https://openorbia.com/tool/read-frog/
+- Page: https://www.openorbia.com/tool/read-frog/
 - Source code: https://github.com/mengxi-ream/read-frog
 - License: GPL-3.0
 - Free tier: Free extension (GPL-3.0); free AI voices for read-aloud
@@ -1820,7 +1820,7 @@ Browser extension for AI translation and language learning, an open alternative 
 
 AI answer engine that searches the web and answers with a generated interface.
 
-- Page: https://openorbia.com/tool/morphic/
+- Page: https://www.openorbia.com/tool/morphic/
 - Source code: https://github.com/miurla/morphic
 - License: Apache-2.0
 - Free tier: Free self-hosted (Apache-2.0)
@@ -1839,7 +1839,7 @@ AI answer engine that searches the web and answers with a generated interface.
 
 Answers questions from your PDFs and documents with citations.
 
-- Page: https://openorbia.com/tool/paperqa2/
+- Page: https://www.openorbia.com/tool/paperqa2/
 - Source code: https://github.com/Future-House/paper-qa
 - License: Apache-2.0
 - Free tier: Free Python package (Apache-2.0)
@@ -1858,7 +1858,7 @@ Answers questions from your PDFs and documents with citations.
 
 Platform for building AI agents that automate content, sales, research and recurring work.
 
-- Page: https://openorbia.com/tool/autogpt/
+- Page: https://www.openorbia.com/tool/autogpt/
 - Source code: https://github.com/Significant-Gravitas/AutoGPT
 - License: Polyform Shield + MIT
 - Free tier: Free to self-host; the hosted platform is paid
@@ -1877,7 +1877,7 @@ Platform for building AI agents that automate content, sales, research and recur
 
 AI agent with its own Linux workspace that researches, writes code and works with documents.
 
-- Page: https://openorbia.com/tool/agent-zero/
+- Page: https://www.openorbia.com/tool/agent-zero/
 - Source code: https://github.com/agent0ai/agent-zero
 - License: MIT
 - Free tier: Free (MIT); desktop launcher for Windows, macOS and Linux
@@ -1896,7 +1896,7 @@ AI agent with its own Linux workspace that researches, writes code and works wit
 
 Self-hosted, no-code platform for AI agents, assistants and automations that run on your hardware.
 
-- Page: https://openorbia.com/tool/localagi/
+- Page: https://www.openorbia.com/tool/localagi/
 - Source code: https://github.com/mudler/LocalAGI
 - License: MIT
 - Free tier: Free (MIT)
@@ -1915,7 +1915,7 @@ Self-hosted, no-code platform for AI agents, assistants and automations that run
 
 Terminal AI agent that runs commands on your computer, tuned to work well with low-cost models.
 
-- Page: https://openorbia.com/tool/open-interpreter/
+- Page: https://www.openorbia.com/tool/open-interpreter/
 - Source code: https://github.com/openinterpreter/openinterpreter
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -1934,7 +1934,7 @@ Terminal AI agent that runs commands on your computer, tuned to work well with l
 
 Open general-purpose AI agent that plans and carries out tasks, including in your browser.
 
-- Page: https://openorbia.com/tool/openmanus/
+- Page: https://www.openorbia.com/tool/openmanus/
 - Source code: https://github.com/FoundationAgents/OpenManus
 - License: MIT
 - Free tier: Free (MIT)
@@ -1953,7 +1953,7 @@ Open general-purpose AI agent that plans and carries out tasks, including in you
 
 Chrome extension with AI agents that browse websites and do tasks for you.
 
-- Page: https://openorbia.com/tool/nanobrowser/
+- Page: https://www.openorbia.com/tool/nanobrowser/
 - Source code: https://github.com/nanobrowser/nanobrowser
 - License: Apache-2.0
 - Free tier: Free extension (Apache-2.0); no subscription
@@ -1972,7 +1972,7 @@ Chrome extension with AI agents that browse websites and do tasks for you.
 
 Automates browser workflows with AI and computer vision instead of brittle scripts.
 
-- Page: https://openorbia.com/tool/skyvern/
+- Page: https://www.openorbia.com/tool/skyvern/
 - Source code: https://github.com/Skyvern-AI/skyvern
 - License: AGPL-3.0
 - Free tier: Free self-hosted (AGPL-3.0); paid Skyvern Cloud
@@ -1991,7 +1991,7 @@ Automates browser workflows with AI and computer vision instead of brittle scrip
 
 AI agents for financial analysis and equity research, as a desktop app, local web UI or CLI.
 
-- Page: https://openorbia.com/tool/finrobot/
+- Page: https://www.openorbia.com/tool/finrobot/
 - Source code: https://github.com/AI4Finance-Foundation/FinRobot
 - License: Apache-2.0
 - Free tier: Free (Apache-2.0)
@@ -2010,7 +2010,7 @@ AI agents for financial analysis and equity research, as a desktop app, local we
 
 Identifies bird species from their sounds in audio recordings.
 
-- Page: https://openorbia.com/tool/birdnet/
+- Page: https://www.openorbia.com/tool/birdnet/
 - Source code: https://github.com/birdnet-team/BirdNET-Analyzer
 - License: MIT (code)
 - Free tier: Free (MIT code; Apache-2.0 models)
@@ -2029,7 +2029,7 @@ Identifies bird species from their sounds in audio recordings.
 
 OpenAI's open-source coding agent that runs in your terminal and edits code in your project.
 
-- Page: https://openorbia.com/tool/codex-cli/
+- Page: https://www.openorbia.com/tool/codex-cli/
 - Source code: https://github.com/openai/codex
 - License: Apache-2.0
 - Free tier: Free open-source CLI (Apache-2.0); model use comes from your plan or key
@@ -2048,7 +2048,7 @@ OpenAI's open-source coding agent that runs in your terminal and edits code in y
 
 Open-source terminal coding agent tuned for Qwen models, that also works with other providers and local models.
 
-- Page: https://openorbia.com/tool/qwen-code/
+- Page: https://www.openorbia.com/tool/qwen-code/
 - Source code: https://github.com/QwenLM/qwen-code
 - License: Apache-2.0
 - Free tier: Free open-source CLI (Apache-2.0)
@@ -2067,7 +2067,7 @@ Open-source terminal coding agent tuned for Qwen models, that also works with ot
 
 Free VS Code extension for AI code completion and chat with local or hosted models.
 
-- Page: https://openorbia.com/tool/twinny/
+- Page: https://www.openorbia.com/tool/twinny/
 - Source code: https://github.com/twinnydotdev/twinny
 - License: MIT
 - Free tier: Free VS Code extension (MIT)
@@ -2086,7 +2086,7 @@ Free VS Code extension for AI code completion and chat with local or hosted mode
 
 Open-source AI code editor built on VS Code, using local models or the provider you choose.
 
-- Page: https://openorbia.com/tool/void/
+- Page: https://www.openorbia.com/tool/void/
 - Source code: https://github.com/voideditor/void
 - License: Apache-2.0
 - Free tier: Free open-source editor (Apache-2.0)
@@ -2105,7 +2105,7 @@ Open-source AI code editor built on VS Code, using local models or the provider 
 
 Fast open-source code editor with built-in AI chat, edits and agent features.
 
-- Page: https://openorbia.com/tool/zed/
+- Page: https://www.openorbia.com/tool/zed/
 - Source code: https://github.com/zed-industries/zed
 - License: GPL-3.0-or-later
 - Free tier: Free editor (GPL-3.0); hosted AI has a free plan with limits
@@ -2124,7 +2124,7 @@ Fast open-source code editor with built-in AI chat, edits and agent features.
 
 Open-source terminal with built-in AI chat, file previews and remote connections.
 
-- Page: https://openorbia.com/tool/wave-terminal/
+- Page: https://www.openorbia.com/tool/wave-terminal/
 - Source code: https://github.com/wavetermdev/waveterm
 - License: Apache-2.0
 - Free tier: Free open-source terminal (Apache-2.0)
@@ -2143,7 +2143,7 @@ Open-source terminal with built-in AI chat, file previews and remote connections
 
 Terminal AI coding agent from Charm that works with many model providers.
 
-- Page: https://openorbia.com/tool/crush/
+- Page: https://www.openorbia.com/tool/crush/
 - Source code: https://github.com/charmbracelet/crush
 - License: FSL-1.1-MIT
 - Free tier: Free to use (FSL-1.1, becomes MIT after two years)
@@ -2162,7 +2162,7 @@ Terminal AI coding agent from Charm that works with many model providers.
 
 Open-source version of Bolt that builds full-stack web apps from prompts, with the model you choose.
 
-- Page: https://openorbia.com/tool/bolt-diy/
+- Page: https://www.openorbia.com/tool/bolt-diy/
 - Source code: https://github.com/stackblitz-labs/bolt.diy
 - License: MIT
 - Free tier: Free open-source app (MIT)
@@ -2181,7 +2181,7 @@ Open-source version of Bolt that builds full-stack web apps from prompts, with t
 
 Local-first visual editor for designing React apps with AI, writing real code as you edit.
 
-- Page: https://openorbia.com/tool/onlook/
+- Page: https://www.openorbia.com/tool/onlook/
 - Source code: https://github.com/onlook-dev/onlook
 - License: Apache-2.0
 - Free tier: Free open-source app (Apache-2.0)
@@ -2200,7 +2200,7 @@ Local-first visual editor for designing React apps with AI, writing real code as
 
 Describe a user interface in words and see it rendered as HTML, then convert it to React or other frameworks.
 
-- Page: https://openorbia.com/tool/openui/
+- Page: https://www.openorbia.com/tool/openui/
 - Source code: https://github.com/wandb/openui
 - License: Apache-2.0
 - Free tier: Free open-source app (Apache-2.0)
@@ -2219,7 +2219,7 @@ Describe a user interface in words and see it rendered as HTML, then convert it 
 
 Turns screenshots, mockups and designs into HTML, Tailwind, React or Vue code using AI.
 
-- Page: https://openorbia.com/tool/screenshot-to-code/
+- Page: https://www.openorbia.com/tool/screenshot-to-code/
 - Source code: https://github.com/abi/screenshot-to-code
 - License: MIT
 - Free tier: Free open-source app (MIT); a paid hosted version exists
@@ -2238,7 +2238,7 @@ Turns screenshots, mockups and designs into HTML, Tailwind, React or Vue code us
 
 Open-source AI reviewer that describes, reviews and suggests fixes on pull requests.
 
-- Page: https://openorbia.com/tool/pr-agent/
+- Page: https://www.openorbia.com/tool/pr-agent/
 - Source code: https://github.com/The-PR-Agent/pr-agent
 - License: MIT
 - Free tier: Free open-source tool (MIT)
@@ -2257,7 +2257,7 @@ Open-source AI reviewer that describes, reviews and suggests fixes on pull reque
 
 Research agent that takes a GitHub issue and tries to fix it automatically with the language model you choose.
 
-- Page: https://openorbia.com/tool/swe-agent/
+- Page: https://www.openorbia.com/tool/swe-agent/
 - Source code: https://github.com/SWE-agent/SWE-agent
 - License: MIT
 - Free tier: Free open-source tool (MIT)
@@ -2276,7 +2276,7 @@ Research agent that takes a GitHub issue and tries to fix it automatically with 
 
 Command-line tool that answers questions and writes shell commands with AI.
 
-- Page: https://openorbia.com/tool/shell-gpt/
+- Page: https://www.openorbia.com/tool/shell-gpt/
 - Source code: https://github.com/TheR1D/shell_gpt
 - License: MIT
 - Free tier: Free open-source CLI (MIT)
@@ -2295,7 +2295,7 @@ Command-line tool that answers questions and writes shell commands with AI.
 
 Command-line tool and Python library for prompting many AI models, with plugins for local models.
 
-- Page: https://openorbia.com/tool/llm/
+- Page: https://www.openorbia.com/tool/llm/
 - Source code: https://github.com/simonw/llm
 - License: Apache-2.0
 - Free tier: Free open-source CLI (Apache-2.0)
@@ -2314,7 +2314,7 @@ Command-line tool and Python library for prompting many AI models, with plugins 
 
 Generates a browsable wiki with diagrams for any code repository using AI.
 
-- Page: https://openorbia.com/tool/deepwiki-open/
+- Page: https://www.openorbia.com/tool/deepwiki-open/
 - Source code: https://github.com/AsyncFuncAI/deepwiki-open
 - License: MIT
 - Free tier: Free open-source app (MIT)
@@ -2333,7 +2333,7 @@ Generates a browsable wiki with diagrams for any code repository using AI.
 
 Local gateway that lets Claude Code and other coding agents use the model providers you choose.
 
-- Page: https://openorbia.com/tool/claude-code-router/
+- Page: https://www.openorbia.com/tool/claude-code-router/
 - Source code: https://github.com/musistudio/claude-code-router
 - License: MIT
 - Free tier: Free open-source app (MIT)
@@ -2352,7 +2352,7 @@ Local gateway that lets Claude Code and other coding agents use the model provid
 
 MCP server that lets Claude and other AI clients run terminal commands and edit files on your computer.
 
-- Page: https://openorbia.com/tool/desktop-commander/
+- Page: https://www.openorbia.com/tool/desktop-commander/
 - Source code: https://github.com/wonderwhy-er/DesktopCommanderMCP
 - License: MIT
 - Free tier: Free open-source MCP server (MIT)
@@ -2371,7 +2371,7 @@ MCP server that lets Claude and other AI clients run terminal commands and edit 
 
 Microsoft MCP server that lets AI assistants control a web browser with Playwright.
 
-- Page: https://openorbia.com/tool/playwright-mcp/
+- Page: https://www.openorbia.com/tool/playwright-mcp/
 - Source code: https://github.com/microsoft/playwright-mcp
 - License: Apache-2.0
 - Free tier: Free open-source MCP server (Apache-2.0)
@@ -2390,7 +2390,7 @@ Microsoft MCP server that lets AI assistants control a web browser with Playwrig
 
 Open-source API layer for asking questions about your documents with local or self-hosted models.
 
-- Page: https://openorbia.com/tool/privategpt/
+- Page: https://www.openorbia.com/tool/privategpt/
 - Source code: https://github.com/zylon-ai/private-gpt
 - License: Apache-2.0
 - Free tier: Free open-source server (Apache-2.0)
@@ -2409,7 +2409,7 @@ Open-source API layer for asking questions about your documents with local or se
 
 Local question-answering system over files of many formats, from NetEase Youdao.
 
-- Page: https://openorbia.com/tool/qanything/
+- Page: https://www.openorbia.com/tool/qanything/
 - Source code: https://github.com/netease-youdao/QAnything
 - License: AGPL-3.0
 - Free tier: Free open-source app (AGPL-3.0)
@@ -2428,7 +2428,7 @@ Local question-answering system over files of many formats, from NetEase Youdao.
 
 Open-source engine that turns documents and images into searchable knowledge for AI answers.
 
-- Page: https://openorbia.com/tool/quivr/
+- Page: https://www.openorbia.com/tool/quivr/
 - Source code: https://github.com/The-Vibe-Company/quivr
 - License: MIT
 - Free tier: Free open-source engine (MIT)
@@ -2447,7 +2447,7 @@ Open-source engine that turns documents and images into searchable knowledge for
 
 Open-source platform for building knowledge-base chatbots and agents with RAG and workflows.
 
-- Page: https://openorbia.com/tool/maxkb/
+- Page: https://www.openorbia.com/tool/maxkb/
 - Source code: https://github.com/1Panel-dev/MaxKB
 - License: GPL-3.0
 - Free tier: Free Community Edition (GPL-3.0); paid editions exist
@@ -2466,7 +2466,7 @@ Open-source platform for building knowledge-base chatbots and agents with RAG an
 
 AI agent and knowledge-base builder with visual workflows, data processing and model calls.
 
-- Page: https://openorbia.com/tool/fastgpt/
+- Page: https://www.openorbia.com/tool/fastgpt/
 - Source code: https://github.com/labring/FastGPT
 - License: Apache-2.0 with conditions
 - Free tier: Free to self-host (Apache-2.0 with extra conditions); cloud plans exist
@@ -2485,7 +2485,7 @@ AI agent and knowledge-base builder with visual workflows, data processing and m
 
 Graph-based retrieval (RAG) for documents, with a web UI and server, from the University of Hong Kong.
 
-- Page: https://openorbia.com/tool/lightrag/
+- Page: https://www.openorbia.com/tool/lightrag/
 - Source code: https://github.com/HKUDS/LightRAG
 - License: MIT
 - Free tier: Free open-source library and server (MIT)
@@ -2504,7 +2504,7 @@ Graph-based retrieval (RAG) for documents, with a web UI and server, from the Un
 
 Microsoft pipeline that builds a knowledge graph from your text to answer questions over it.
 
-- Page: https://openorbia.com/tool/graphrag/
+- Page: https://www.openorbia.com/tool/graphrag/
 - Source code: https://github.com/microsoft/graphrag
 - License: MIT
 - Free tier: Free open-source library (MIT)
@@ -2523,7 +2523,7 @@ Microsoft pipeline that builds a knowledge graph from your text to answer questi
 
 All-in-one framework for semantic search, RAG and language model workflows.
 
-- Page: https://openorbia.com/tool/txtai/
+- Page: https://www.openorbia.com/tool/txtai/
 - Source code: https://github.com/neuml/txtai
 - License: Apache-2.0
 - Free tier: Free open-source library (Apache-2.0)
@@ -2542,7 +2542,7 @@ All-in-one framework for semantic search, RAG and language model workflows.
 
 AI-powered database client and SQL workspace for Windows, macOS and Linux.
 
-- Page: https://openorbia.com/tool/chat2db/
+- Page: https://www.openorbia.com/tool/chat2db/
 - Source code: https://github.com/OtterMind/Chat2DB
 - License: Chat2DB license (modified Apache-2.0)
 - Free tier: Free Community edition for personal and internal use
@@ -2561,7 +2561,7 @@ AI-powered database client and SQL workspace for Windows, macOS and Linux.
 
 Microsoft tool for exploring data and making charts by describing them to AI.
 
-- Page: https://openorbia.com/tool/data-formulator/
+- Page: https://www.openorbia.com/tool/data-formulator/
 - Source code: https://github.com/microsoft/data-formulator
 - License: MIT
 - Free tier: Free open-source app (MIT)
@@ -2580,7 +2580,7 @@ Microsoft tool for exploring data and making charts by describing them to AI.
 
 Open-source generative BI engine that lets AI agents answer business questions from your data with SQL.
 
-- Page: https://openorbia.com/tool/wrenai/
+- Page: https://www.openorbia.com/tool/wrenai/
 - Source code: https://github.com/Canner/WrenAI
 - License: Apache-2.0
 - Free tier: Free open-source engine (Apache-2.0); a paid cloud exists
@@ -2599,7 +2599,7 @@ Open-source generative BI engine that lets AI agents answer business questions f
 
 Turns websites into clean Markdown for AI, as a local binary, self-hosted server or cloud API.
 
-- Page: https://openorbia.com/tool/firecrawl/
+- Page: https://www.openorbia.com/tool/firecrawl/
 - Source code: https://github.com/firecrawl/firecrawl
 - License: AGPL-3.0
 - Free tier: Free self-hosted (AGPL-3.0); cloud gives 1,000 free credits a month
@@ -2618,7 +2618,7 @@ Turns websites into clean Markdown for AI, as a local binary, self-hosted server
 
 Converts any web page into text that AI models can read, through a free API or self-hosted server.
 
-- Page: https://openorbia.com/tool/jina-reader/
+- Page: https://www.openorbia.com/tool/jina-reader/
 - Source code: https://github.com/jina-ai/reader
 - License: Apache-2.0
 - Free tier: Free API with rate limits; free self-hosted Docker image
@@ -2637,7 +2637,7 @@ Converts any web page into text that AI models can read, through a free API or s
 
 Python library that scrapes websites and documents with AI, using cloud or local models.
 
-- Page: https://openorbia.com/tool/scrapegraphai/
+- Page: https://www.openorbia.com/tool/scrapegraphai/
 - Source code: https://github.com/ScrapeGraphAI/Scrapegraph-ai
 - License: MIT
 - Free tier: Free open-source library (MIT)
@@ -2656,7 +2656,7 @@ Python library that scrapes websites and documents with AI, using cloud or local
 
 Official JupyterLab extension that connects AI models and agents to your notebooks.
 
-- Page: https://openorbia.com/tool/jupyter-ai/
+- Page: https://www.openorbia.com/tool/jupyter-ai/
 - Source code: https://github.com/jupyterlab/jupyter-ai
 - License: BSD-3-Clause
 - Free tier: Free open-source extension (BSD-3-Clause)
@@ -2675,7 +2675,7 @@ Official JupyterLab extension that connects AI models and agents to your noteboo
 
 Open-source version of the Coze AI agent builder, with visual workflows, plugins and knowledge bases.
 
-- Page: https://openorbia.com/tool/coze-studio/
+- Page: https://www.openorbia.com/tool/coze-studio/
 - Source code: https://github.com/coze-dev/coze-studio
 - License: Apache-2.0
 - Free tier: Free open-source platform (Apache-2.0)
@@ -2694,7 +2694,7 @@ Open-source version of the Coze AI agent builder, with visual workflows, plugins
 
 Python framework for teams of AI agents that work together on tasks.
 
-- Page: https://openorbia.com/tool/crewai/
+- Page: https://www.openorbia.com/tool/crewai/
 - Source code: https://github.com/crewAIInc/crewAI
 - License: MIT
 - Free tier: Free open-source framework (MIT); paid enterprise platform exists
@@ -2713,7 +2713,7 @@ Python framework for teams of AI agents that work together on tasks.
 
 Platform for building AI agents with long-term memory, run locally or self-hosted.
 
-- Page: https://openorbia.com/tool/letta/
+- Page: https://www.openorbia.com/tool/letta/
 - Source code: https://github.com/letta-ai/letta
 - License: Apache-2.0
 - Free tier: Free open-source server (Apache-2.0); paid Letta Cloud exists
@@ -2732,7 +2732,7 @@ Platform for building AI agents with long-term memory, run locally or self-hoste
 
 Memory layer that lets AI assistants and agents remember users across conversations.
 
-- Page: https://openorbia.com/tool/mem0/
+- Page: https://www.openorbia.com/tool/mem0/
 - Source code: https://github.com/mem0ai/mem0
 - License: Apache-2.0
 - Free tier: Free library and self-hosted server (Apache-2.0); paid cloud exists
@@ -2751,7 +2751,7 @@ Memory layer that lets AI assistants and agents remember users across conversati
 
 Framework for browser automation where AI follows plain-language steps and pulls out data.
 
-- Page: https://openorbia.com/tool/stagehand/
+- Page: https://www.openorbia.com/tool/stagehand/
 - Source code: https://github.com/browserbase/stagehand
 - License: MIT
 - Free tier: Free open-source framework (MIT); Browserbase cloud browsers are paid
@@ -2770,7 +2770,7 @@ Framework for browser automation where AI follows plain-language steps and pulls
 
 Framework and runtime for building AI agents and running them as services in your own cloud.
 
-- Page: https://openorbia.com/tool/agno/
+- Page: https://www.openorbia.com/tool/agno/
 - Source code: https://github.com/agno-agi/agno
 - License: Apache-2.0
 - Free tier: Free open-source framework (Apache-2.0)
@@ -2789,7 +2789,7 @@ Framework and runtime for building AI agents and running them as services in you
 
 Open-source framework for multi-agent systems and agent research.
 
-- Page: https://openorbia.com/tool/camel/
+- Page: https://www.openorbia.com/tool/camel/
 - Source code: https://github.com/camel-ai/camel
 - License: Apache-2.0
 - Free tier: Free open-source framework (Apache-2.0)
@@ -2808,7 +2808,7 @@ Open-source framework for multi-agent systems and agent research.
 
 TypeScript framework for AI agents, workflows and RAG, with model routing to 40+ providers.
 
-- Page: https://openorbia.com/tool/mastra/
+- Page: https://www.openorbia.com/tool/mastra/
 - Source code: https://github.com/mastra-ai/mastra
 - License: Apache-2.0
 - Free tier: Free open-source core (Apache-2.0); enterprise parts are source-available
@@ -2827,7 +2827,7 @@ TypeScript framework for AI agents, workflows and RAG, with model routing to 40+
 
 Lightweight Python framework for multi-agent workflows that works with OpenAI and other models.
 
-- Page: https://openorbia.com/tool/openai-agents-sdk/
+- Page: https://www.openorbia.com/tool/openai-agents-sdk/
 - Source code: https://github.com/openai/openai-agents-python
 - License: MIT
 - Free tier: Free open-source SDK (MIT)
@@ -2846,7 +2846,7 @@ Lightweight Python framework for multi-agent workflows that works with OpenAI an
 
 Builds knowledge graphs that change over time, as memory for AI agents, from Zep.
 
-- Page: https://openorbia.com/tool/graphiti/
+- Page: https://www.openorbia.com/tool/graphiti/
 - Source code: https://github.com/getzep/graphiti
 - License: Apache-2.0
 - Free tier: Free open-source library (Apache-2.0); paid Zep cloud exists
@@ -2865,7 +2865,7 @@ Builds knowledge graphs that change over time, as memory for AI agents, from Zep
 
 Open-source platform for tracing, evaluating and monitoring LLM apps and agents.
 
-- Page: https://openorbia.com/tool/langfuse/
+- Page: https://www.openorbia.com/tool/langfuse/
 - Source code: https://github.com/langfuse/langfuse
 - License: MIT
 - Free tier: Free self-hosted (MIT core); cloud free tier, no card required
@@ -2884,7 +2884,7 @@ Open-source platform for tracing, evaluating and monitoring LLM apps and agents.
 
 Desktop app and library for building AI tasks with evals, synthetic data, fine-tuning and RAG.
 
-- Page: https://openorbia.com/tool/kiln/
+- Page: https://www.openorbia.com/tool/kiln/
 - Source code: https://github.com/Kiln-AI/Kiln
 - License: Source-available app; MIT library
 - Free tier: Free desktop app for individuals; MIT-licensed library
@@ -2903,7 +2903,7 @@ Desktop app and library for building AI tasks with evals, synthetic data, fine-t
 
 Fine-tune 100+ open language models through a web UI or command line.
 
-- Page: https://openorbia.com/tool/llama-factory/
+- Page: https://www.openorbia.com/tool/llama-factory/
 - Source code: https://github.com/hiyouga/LlamaFactory
 - License: Apache-2.0
 - Free tier: Free open-source tool (Apache-2.0)
@@ -2922,7 +2922,7 @@ Fine-tune 100+ open language models through a web UI or command line.
 
 Fine-tune and run open models faster with less memory, with a desktop app and Python library.
 
-- Page: https://openorbia.com/tool/unsloth/
+- Page: https://www.openorbia.com/tool/unsloth/
 - Source code: https://github.com/unslothai/unsloth
 - License: Apache-2.0
 - Free tier: Free open-source (Apache-2.0 core; Studio UI is AGPL-3.0)
@@ -2941,7 +2941,7 @@ Fine-tune and run open models faster with less memory, with a desktop app and Py
 
 Microsoft research model that generates 3D assets from a text or image prompt.
 
-- Page: https://openorbia.com/tool/trellis/
+- Page: https://www.openorbia.com/tool/trellis/
 - Source code: https://github.com/microsoft/TRELLIS
 - License: MIT
 - Free tier: Free open-source code and models (MIT)
@@ -2960,7 +2960,7 @@ Microsoft research model that generates 3D assets from a text or image prompt.
 
 Library and command-line tool for object detection, segmentation and tracking with YOLO models.
 
-- Page: https://openorbia.com/tool/ultralytics-yolo/
+- Page: https://www.openorbia.com/tool/ultralytics-yolo/
 - Source code: https://github.com/ultralytics/ultralytics
 - License: AGPL-3.0
 - Free tier: Free under AGPL-3.0; an Enterprise License is sold for closed products
@@ -2979,7 +2979,7 @@ Library and command-line tool for object detection, segmentation and tracking wi
 
 Small open vision and voice models that see, hear and talk, and run on phones and laptops.
 
-- Page: https://openorbia.com/tool/minicpm-v/
+- Page: https://www.openorbia.com/tool/minicpm-v/
 - Source code: https://github.com/OpenBMB/MiniCPM-V
 - License: Apache-2.0
 - Free tier: Free open models (Apache-2.0 code; separate model license)
@@ -2998,7 +2998,7 @@ Small open vision and voice models that see, hear and talk, and run on phones an
 
 Framework for building realtime voice AI agents that listen, talk and see.
 
-- Page: https://openorbia.com/tool/livekit-agents/
+- Page: https://www.openorbia.com/tool/livekit-agents/
 - Source code: https://github.com/livekit/agents
 - License: Apache-2.0
 - Free tier: Free open-source framework (Apache-2.0); LiveKit Cloud is paid beyond free use
@@ -3017,7 +3017,7 @@ Framework for building realtime voice AI agents that listen, talk and see.
 
 Build AI coworkers by chatting, share them with your team, and talk to them in Slack, WhatsApp or Telegram.
 
-- Page: https://openorbia.com/tool/agenta/
+- Page: https://www.openorbia.com/tool/agenta/
 - Source code: https://github.com/Agenta-AI/agenta
 - License: MIT
 - Free tier: Free self-hosted (MIT core); a cloud version exists
@@ -3036,7 +3036,7 @@ Build AI coworkers by chatting, share them with your team, and talk to them in S
 
 React components for building AI chat interfaces, with support for many model providers.
 
-- Page: https://openorbia.com/tool/assistant-ui/
+- Page: https://www.openorbia.com/tool/assistant-ui/
 - Source code: https://github.com/assistant-ui/assistant-ui
 - License: MIT
 - Free tier: Free open-source library (MIT); optional paid Assistant Cloud
@@ -3055,7 +3055,7 @@ React components for building AI chat interfaces, with support for many model pr
 
 Framework for adding AI copilots and agents to React and other web apps.
 
-- Page: https://openorbia.com/tool/copilotkit/
+- Page: https://www.openorbia.com/tool/copilotkit/
 - Source code: https://github.com/CopilotKit/CopilotKit
 - License: MIT
 - Free tier: Free open-source framework (MIT); Intelligence add-on has a free plan
@@ -3074,7 +3074,7 @@ Framework for adding AI copilots and agents to React and other web apps.
 
 Stanford framework for programming language models with modules and optimizers, not hand-written prompts.
 
-- Page: https://openorbia.com/tool/dspy/
+- Page: https://www.openorbia.com/tool/dspy/
 - Source code: https://github.com/stanfordnlp/dspy
 - License: MIT
 - Free tier: Free open-source library (MIT)
@@ -3093,7 +3093,7 @@ Stanford framework for programming language models with modules and optimizers, 
 
 Open-source Python framework for building LLM apps, search and RAG pipelines.
 
-- Page: https://openorbia.com/tool/haystack/
+- Page: https://www.openorbia.com/tool/haystack/
 - Source code: https://github.com/deepset-ai/haystack
 - License: Apache-2.0
 - Free tier: Free open-source framework (Apache-2.0); paid enterprise platform exists
@@ -3112,7 +3112,7 @@ Open-source Python framework for building LLM apps, search and RAG pipelines.
 
 Framework for building agents and LLM apps from interoperable components and integrations.
 
-- Page: https://openorbia.com/tool/langchain/
+- Page: https://www.openorbia.com/tool/langchain/
 - Source code: https://github.com/langchain-ai/langchain
 - License: MIT
 - Free tier: Free open-source framework (MIT); LangSmith is a separate paid service
@@ -3131,7 +3131,7 @@ Framework for building agents and LLM apps from interoperable components and int
 
 Low-level framework for building stateful, multi-step AI agents.
 
-- Page: https://openorbia.com/tool/langgraph/
+- Page: https://www.openorbia.com/tool/langgraph/
 - Source code: https://github.com/langchain-ai/langgraph
 - License: MIT
 - Free tier: Free open-source library (MIT); paid hosting platform exists
@@ -3150,7 +3150,7 @@ Low-level framework for building stateful, multi-step AI agents.
 
 Open-source framework for building agentic apps over your documents and data.
 
-- Page: https://openorbia.com/tool/llamaindex/
+- Page: https://www.openorbia.com/tool/llamaindex/
 - Source code: https://github.com/run-llama/llama_index
 - License: MIT
 - Free tier: Free open-source framework (MIT); LlamaParse is a paid service
@@ -3169,7 +3169,7 @@ Open-source framework for building agentic apps over your documents and data.
 
 Python library that gets structured, validated data out of language models.
 
-- Page: https://openorbia.com/tool/instructor/
+- Page: https://www.openorbia.com/tool/instructor/
 - Source code: https://github.com/567-labs/instructor
 - License: MIT
 - Free tier: Free open-source library (MIT)
@@ -3188,7 +3188,7 @@ Python library that gets structured, validated data out of language models.
 
 Library that makes language models produce output in a fixed structure, such as JSON.
 
-- Page: https://openorbia.com/tool/outlines/
+- Page: https://www.openorbia.com/tool/outlines/
 - Source code: https://github.com/dottxt-ai/outlines
 - License: Apache-2.0
 - Free tier: Free open-source library (Apache-2.0)
@@ -3207,7 +3207,7 @@ Library that makes language models produce output in a fixed structure, such as 
 
 Python library for extracting structured data and running typed tasks with language models.
 
-- Page: https://openorbia.com/tool/marvin/
+- Page: https://www.openorbia.com/tool/marvin/
 - Source code: https://github.com/PrefectHQ/marvin
 - License: Apache-2.0
 - Free tier: Free open-source library (Apache-2.0)
@@ -3226,7 +3226,7 @@ Python library for extracting structured data and running typed tasks with langu
 
 Microsoft SDK for building AI agents and multi-agent systems in Python, .NET and Java.
 
-- Page: https://openorbia.com/tool/semantic-kernel/
+- Page: https://www.openorbia.com/tool/semantic-kernel/
 - Source code: https://github.com/microsoft/semantic-kernel
 - License: MIT
 - Free tier: Free open-source SDK (MIT)
@@ -3245,7 +3245,7 @@ Microsoft SDK for building AI agents and multi-agent systems in Python, .NET and
 
 TypeScript library for building AI features, agents and chat apps with many model providers.
 
-- Page: https://openorbia.com/tool/vercel-ai-sdk/
+- Page: https://www.openorbia.com/tool/vercel-ai-sdk/
 - Source code: https://github.com/vercel/ai
 - License: Apache-2.0
 - Free tier: Free open-source library (Apache-2.0)
@@ -3264,7 +3264,7 @@ TypeScript library for building AI features, agents and chat apps with many mode
 
 Python framework for building MCP servers and clients that connect AI to tools and data.
 
-- Page: https://openorbia.com/tool/fastmcp/
+- Page: https://www.openorbia.com/tool/fastmcp/
 - Source code: https://github.com/PrefectHQ/fastmcp
 - License: Apache-2.0
 - Free tier: Free open-source framework (Apache-2.0)
@@ -3283,7 +3283,7 @@ Python framework for building MCP servers and clients that connect AI to tools a
 
 Toolkit for building, testing and connecting to MCP servers and AI app extensions.
 
-- Page: https://openorbia.com/tool/mcp-use/
+- Page: https://www.openorbia.com/tool/mcp-use/
 - Source code: https://github.com/mcp-use/mcp-use
 - License: MIT
 - Free tier: Free open-source toolkit (MIT)
@@ -3302,7 +3302,7 @@ Toolkit for building, testing and connecting to MCP servers and AI app extension
 
 Gives coding agents IDE-like tools to find and edit code by symbol, through MCP.
 
-- Page: https://openorbia.com/tool/serena/
+- Page: https://www.openorbia.com/tool/serena/
 - Source code: https://github.com/oraios/serena
 - License: MIT
 - Free tier: Free open-source toolkit (MIT); optional paid JetBrains plugin
@@ -3321,7 +3321,7 @@ Gives coding agents IDE-like tools to find and edit code by symbol, through MCP.
 
 Open-source tool for tracing, evaluating and troubleshooting LLM apps and agents.
 
-- Page: https://openorbia.com/tool/arize-phoenix/
+- Page: https://www.openorbia.com/tool/arize-phoenix/
 - Source code: https://github.com/Arize-ai/phoenix
 - License: Elastic-2.0
 - Free tier: Free to self-host (Elastic License 2.0)
@@ -3340,7 +3340,7 @@ Open-source tool for tracing, evaluating and troubleshooting LLM apps and agents
 
 Open-source observability and AI gateway that logs and routes your LLM requests.
 
-- Page: https://openorbia.com/tool/helicone/
+- Page: https://www.openorbia.com/tool/helicone/
 - Source code: https://github.com/Helicone/helicone
 - License: Apache-2.0
 - Free tier: Cloud free tier of 10,000 requests a month, no card; free to self-host
@@ -3359,7 +3359,7 @@ Open-source observability and AI gateway that logs and routes your LLM requests.
 
 Open-source observability platform for AI agents, with tracing and evals.
 
-- Page: https://openorbia.com/tool/laminar/
+- Page: https://www.openorbia.com/tool/laminar/
 - Source code: https://github.com/lmnr-ai/lmnr
 - License: Apache-2.0
 - Free tier: Free to self-host (Apache-2.0); managed platform exists
@@ -3378,7 +3378,7 @@ Open-source observability platform for AI agents, with tracing and evals.
 
 OpenTelemetry extensions that trace calls to LLM providers and vector databases.
 
-- Page: https://openorbia.com/tool/openllmetry/
+- Page: https://www.openorbia.com/tool/openllmetry/
 - Source code: https://github.com/traceloop/openllmetry
 - License: Apache-2.0
 - Free tier: Free open-source SDK (Apache-2.0)
@@ -3397,7 +3397,7 @@ OpenTelemetry extensions that trace calls to LLM providers and vector databases.
 
 Open-source LLMOps platform for managing prompts and watching AI costs and errors.
 
-- Page: https://openorbia.com/tool/pezzo/
+- Page: https://www.openorbia.com/tool/pezzo/
 - Source code: https://github.com/pezzolabs/pezzo
 - License: Apache-2.0
 - Free tier: Free to self-host (Apache-2.0)
@@ -3416,7 +3416,7 @@ Open-source LLMOps platform for managing prompts and watching AI costs and error
 
 Library for measuring how well RAG and LLM apps answer, with test data generation.
 
-- Page: https://openorbia.com/tool/ragas/
+- Page: https://www.openorbia.com/tool/ragas/
 - Source code: https://github.com/vibrantlabsai/ragas
 - License: Apache-2.0
 - Free tier: Free open-source library (Apache-2.0)
@@ -3435,7 +3435,7 @@ Library for measuring how well RAG and LLM apps answer, with test data generatio
 
 EleutherAI tool for running standard benchmarks on language models.
 
-- Page: https://openorbia.com/tool/lm-evaluation-harness/
+- Page: https://www.openorbia.com/tool/lm-evaluation-harness/
 - Source code: https://github.com/EleutherAI/lm-evaluation-harness
 - License: MIT
 - Free tier: Free open-source tool (MIT)
@@ -3454,7 +3454,7 @@ EleutherAI tool for running standard benchmarks on language models.
 
 Desktop app that compares local models, prompts and settings side by side with Ollama.
 
-- Page: https://openorbia.com/tool/ollama-grid-search/
+- Page: https://www.openorbia.com/tool/ollama-grid-search/
 - Source code: https://github.com/dezoito/ollama-grid-search
 - License: MIT
 - Free tier: Free desktop app (MIT)
@@ -3473,7 +3473,7 @@ Desktop app that compares local models, prompts and settings side by side with O
 
 Self-hosted AI gateway that calls 100+ LLM providers through one OpenAI-style API.
 
-- Page: https://openorbia.com/tool/litellm/
+- Page: https://www.openorbia.com/tool/litellm/
 - Source code: https://github.com/BerriAI/litellm
 - License: MIT
 - Free tier: Free open-source gateway (MIT core); enterprise features are paid
@@ -3492,7 +3492,7 @@ Self-hosted AI gateway that calls 100+ LLM providers through one OpenAI-style AP
 
 High-throughput engine for serving language models through an OpenAI-compatible API.
 
-- Page: https://openorbia.com/tool/vllm/
+- Page: https://www.openorbia.com/tool/vllm/
 - Source code: https://github.com/vllm-project/vllm
 - License: Apache-2.0
 - Free tier: Free open-source server (Apache-2.0)
@@ -3511,7 +3511,7 @@ High-throughput engine for serving language models through an OpenAI-compatible 
 
 Fast inference framework for serving language, vision and diffusion models.
 
-- Page: https://openorbia.com/tool/sglang/
+- Page: https://www.openorbia.com/tool/sglang/
 - Source code: https://github.com/sgl-project/sglang
 - License: Apache-2.0
 - Free tier: Free open-source server (Apache-2.0)
@@ -3530,7 +3530,7 @@ Fast inference framework for serving language, vision and diffusion models.
 
 Fast Rust engine for running open language models locally, with OpenAI and Anthropic-style APIs.
 
-- Page: https://openorbia.com/tool/mistral-rs/
+- Page: https://www.openorbia.com/tool/mistral-rs/
 - Source code: https://github.com/EricLBuehler/mistral.rs
 - License: MIT
 - Free tier: Free open-source engine (MIT)
@@ -3549,7 +3549,7 @@ Fast Rust engine for running open language models locally, with OpenAI and Anthr
 
 Inference engine for Hugging Face models with OpenAI and Anthropic-style APIs, formerly Aphrodite Engine.
 
-- Page: https://openorbia.com/tool/sonar-aphrodite-engine/
+- Page: https://www.openorbia.com/tool/sonar-aphrodite-engine/
 - Source code: https://github.com/dphnAI/sonar
 - License: AGPL-3.0
 - Free tier: Free open-source engine (AGPL-3.0)
@@ -3568,7 +3568,7 @@ Inference engine for Hugging Face models with OpenAI and Anthropic-style APIs, f
 
 OpenAI-compatible server for running ExLlama models on your own GPU.
 
-- Page: https://openorbia.com/tool/tabbyapi/
+- Page: https://www.openorbia.com/tool/tabbyapi/
 - Source code: https://github.com/theroyallab/tabbyAPI
 - License: AGPL-3.0
 - Free tier: Free open-source server (AGPL-3.0)
@@ -3587,7 +3587,7 @@ OpenAI-compatible server for running ExLlama models on your own GPU.
 
 Open-source, OpenAI-compatible server for building AI apps with any model, formerly Llama Stack.
 
-- Page: https://openorbia.com/tool/ogx-llama-stack/
+- Page: https://www.openorbia.com/tool/ogx-llama-stack/
 - Source code: https://github.com/ogx-ai/ogx
 - License: MIT
 - Free tier: Free open-source server (MIT)
@@ -3606,7 +3606,7 @@ Open-source, OpenAI-compatible server for building AI apps with any model, forme
 
 Compiler and engine that runs language models on GPUs, phones and in the browser.
 
-- Page: https://openorbia.com/tool/mlc-llm/
+- Page: https://www.openorbia.com/tool/mlc-llm/
 - Source code: https://github.com/mlc-ai/mlc-llm
 - License: Apache-2.0
 - Free tier: Free open-source engine (Apache-2.0)
@@ -3625,7 +3625,7 @@ Compiler and engine that runs language models on GPUs, phones and in the browser
 
 Runs language models inside your web browser with WebGPU, with no server.
 
-- Page: https://openorbia.com/tool/webllm/
+- Page: https://www.openorbia.com/tool/webllm/
 - Source code: https://github.com/mlc-ai/web-llm
 - License: Apache-2.0
 - Free tier: Free open-source library (Apache-2.0)
@@ -3644,7 +3644,7 @@ Runs language models inside your web browser with WebGPU, with no server.
 
 Hugging Face library that runs AI models directly in the browser or Node.js.
 
-- Page: https://openorbia.com/tool/transformers-js/
+- Page: https://www.openorbia.com/tool/transformers-js/
 - Source code: https://github.com/huggingface/transformers.js
 - License: Apache-2.0
 - Free tier: Free open-source library (Apache-2.0)
@@ -3663,7 +3663,7 @@ Hugging Face library that runs AI models directly in the browser or Node.js.
 
 Free open-source framework for fine-tuning and post-training language models.
 
-- Page: https://openorbia.com/tool/axolotl/
+- Page: https://www.openorbia.com/tool/axolotl/
 - Source code: https://github.com/axolotl-ai-cloud/axolotl
 - License: Apache-2.0
 - Free tier: Free open-source framework (Apache-2.0)
@@ -3682,7 +3682,7 @@ Free open-source framework for fine-tuning and post-training language models.
 
 OpenAI's AI chat app, with a free plan for everyday questions, writing and files.
 
-- Page: https://openorbia.com/tool/chatgpt/
+- Page: https://www.openorbia.com/tool/chatgpt/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan: unlimited text chats; uploads, images and voice limited
@@ -3701,7 +3701,7 @@ OpenAI's AI chat app, with a free plan for everyday questions, writing and files
 
 Anthropic's AI chat app, with a free plan on web, desktop and mobile.
 
-- Page: https://openorbia.com/tool/claude/
+- Page: https://www.openorbia.com/tool/claude/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan with limited use every 5 hours and every week
@@ -3720,7 +3720,7 @@ Anthropic's AI chat app, with a free plan on web, desktop and mobile.
 
 Google's AI chat app, free with a Google account.
 
-- Page: https://openorbia.com/tool/gemini/
+- Page: https://www.openorbia.com/tool/gemini/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free with a Google Account; includes 15 GB of Google cloud storage
@@ -3739,7 +3739,7 @@ Google's AI chat app, free with a Google account.
 
 xAI's AI chat app, with a free plan that also covers some Grok Build coding requests.
 
-- Page: https://openorbia.com/tool/grok/
+- Page: https://www.openorbia.com/tool/grok/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan with limited chat requests
@@ -3758,7 +3758,7 @@ xAI's AI chat app, with a free plan that also covers some Grok Build coding requ
 
 Microsoft's AI assistant, free when you sign in with a Microsoft account.
 
-- Page: https://openorbia.com/tool/microsoft-copilot/
+- Page: https://www.openorbia.com/tool/microsoft-copilot/
 - Source code: Not published (closed source)
 - License: Proprietary (free to use)
 - Free tier: Free with a signed-in Microsoft account
@@ -3777,7 +3777,7 @@ Microsoft's AI assistant, free when you sign in with a Microsoft account.
 
 Mistral AI's chat assistant, with a free plan on web and mobile.
 
-- Page: https://openorbia.com/tool/le-chat/
+- Page: https://www.openorbia.com/tool/le-chat/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan: limited messages, web searches and coding sessions
@@ -3796,7 +3796,7 @@ Mistral AI's chat assistant, with a free plan on web and mobile.
 
 Proton's AI assistant, with a free plan and no card needed.
 
-- Page: https://openorbia.com/tool/lumo/
+- Page: https://www.openorbia.com/tool/lumo/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan: limited messages and chat history; no card
@@ -3815,7 +3815,7 @@ Proton's AI assistant, with a free plan and no card needed.
 
 DuckDuckGo's free AI chat, which anonymizes your chats before they reach the AI model.
 
-- Page: https://openorbia.com/tool/duck-ai/
+- Page: https://www.openorbia.com/tool/duck-ai/
 - Source code: Not published (closed source)
 - License: Proprietary (free to use)
 - Free tier: Free to use in the browser
@@ -3834,7 +3834,7 @@ DuckDuckGo's free AI chat, which anonymizes your chats before they reach the AI 
 
 Hugging Face's chat app for open-source AI models.
 
-- Page: https://openorbia.com/tool/huggingchat/
+- Page: https://www.openorbia.com/tool/huggingchat/
 - Source code: Not published (closed source)
 - License: Proprietary (free to use)
 - Free tier: Free chat with open-source models in the browser
@@ -3853,7 +3853,7 @@ Hugging Face's chat app for open-source AI models.
 
 Coding agent with a free Hobby plan when you bring your own model access.
 
-- Page: https://openorbia.com/tool/amp/
+- Page: https://www.openorbia.com/tool/amp/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Hobby plan, no monthly fee; use your own AI subscription or API key
@@ -3872,7 +3872,7 @@ Coding agent with a free Hobby plan when you bring your own model access.
 
 AI code editor, formerly Windsurf, with a free plan.
 
-- Page: https://openorbia.com/tool/devin-desktop/
+- Page: https://www.openorbia.com/tool/devin-desktop/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan: a light agent quota, limited models, unlimited inline edits
@@ -3891,7 +3891,7 @@ AI code editor, formerly Windsurf, with a free plan.
 
 AI code editor and coding agent, formerly Cursor, now part of xAI's Grok plans.
 
-- Page: https://openorbia.com/tool/grok-build/
+- Page: https://www.openorbia.com/tool/grok-build/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Grok free plan includes limited Grok Build agent requests
@@ -3910,7 +3910,7 @@ AI code editor and coding agent, formerly Cursor, now part of xAI's Grok plans.
 
 Google's coding agent that works on your GitHub repository in the background.
 
-- Page: https://openorbia.com/tool/jules/
+- Page: https://www.openorbia.com/tool/jules/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 15 tasks a day, 3 at a time
@@ -3929,7 +3929,7 @@ Google's coding agent that works on your GitHub repository in the background.
 
 AI code editor that plans work from written specs, with a free plan.
 
-- Page: https://openorbia.com/tool/kiro/
+- Page: https://www.openorbia.com/tool/kiro/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 50 credits a month on open-weight models and Claude Sonnet 4.5
@@ -3948,7 +3948,7 @@ AI code editor that plans work from written specs, with a free plan.
 
 AWS's AI coding assistant for editors and the command line, with a free tier.
 
-- Page: https://openorbia.com/tool/amazon-q-developer/
+- Page: https://www.openorbia.com/tool/amazon-q-developer/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 50 agentic requests a month; 1,000 lines a month for Java upgrades
@@ -3967,7 +3967,7 @@ AWS's AI coding assistant for editors and the command line, with a free tier.
 
 Build and host web apps by describing them in a chat.
 
-- Page: https://openorbia.com/tool/bolt-new/
+- Page: https://www.openorbia.com/tool/bolt-new/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 1M tokens a month, 300K a day (about 3 prompts)
@@ -3986,7 +3986,7 @@ Build and host web apps by describing them in a chat.
 
 Build web apps by describing them in a chat, with a free plan.
 
-- Page: https://openorbia.com/tool/lovable/
+- Page: https://www.openorbia.com/tool/lovable/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan with credit grants and 5 lovable.app sites; no card
@@ -4005,7 +4005,7 @@ Build web apps by describing them in a chat, with a free plan.
 
 Vercel's AI app and interface builder, with a free plan.
 
-- Page: https://openorbia.com/tool/v0/
+- Page: https://www.openorbia.com/tool/v0/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: $5 of one-time credits for new users; 7 messages a day
@@ -4024,7 +4024,7 @@ Vercel's AI app and interface builder, with a free plan.
 
 One API for hundreds of AI models, including free models.
 
-- Page: https://openorbia.com/tool/openrouter/
+- Page: https://www.openorbia.com/tool/openrouter/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 25+ free models, 50 requests a day
@@ -4043,7 +4043,7 @@ One API for hundreds of AI models, including free models.
 
 Google's playground and API key page for Gemini models, with a free tier.
 
-- Page: https://openorbia.com/tool/google-ai-studio/
+- Page: https://www.openorbia.com/tool/google-ai-studio/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free tier of the Gemini API with limits; some models excluded
@@ -4062,7 +4062,7 @@ Google's playground and API key page for Gemini models, with a free tier.
 
 Run open AI models on Cloudflare's network, with a daily free allowance.
 
-- Page: https://openorbia.com/tool/cloudflare-workers-ai/
+- Page: https://www.openorbia.com/tool/cloudflare-workers-ai/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 10,000 Neurons a day at no charge
@@ -4081,7 +4081,7 @@ Run open AI models on Cloudflare's network, with a daily free allowance.
 
 Build AI chat agents for support and sales, with a free plan.
 
-- Page: https://openorbia.com/tool/botpress/
+- Page: https://www.openorbia.com/tool/botpress/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 100 conversations a month, 3 seats, 3 AI agents
@@ -4100,7 +4100,7 @@ Build AI chat agents for support and sales, with a free plan.
 
 Browser automation for sales and research tasks, with free monthly credits.
 
-- Page: https://openorbia.com/tool/bardeen/
+- Page: https://www.openorbia.com/tool/bardeen/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 100 free credits a month; imports and exports cost no credits
@@ -4119,7 +4119,7 @@ Browser automation for sales and research tasks, with free monthly credits.
 
 Browser extension that chats about the page you are on and automates web tasks.
 
-- Page: https://openorbia.com/tool/harpa/
+- Page: https://www.openorbia.com/tool/harpa/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 25 power messages a month, 3 commands, 3 automations
@@ -4138,7 +4138,7 @@ Browser extension that chats about the page you are on and automates web tasks.
 
 Highlight web pages, PDFs and videos, and get AI summaries.
 
-- Page: https://openorbia.com/tool/glasp/
+- Page: https://www.openorbia.com/tool/glasp/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Unlimited highlights, 3 YouTube summaries a day; no card
@@ -4157,7 +4157,7 @@ Highlight web pages, PDFs and videos, and get AI summaries.
 
 Edit video and audio by editing the transcript, with AI tools.
 
-- Page: https://openorbia.com/tool/descript/
+- Page: https://www.openorbia.com/tool/descript/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 60 media minutes a month; no card
@@ -4176,7 +4176,7 @@ Edit video and audio by editing the transcript, with AI tools.
 
 AI voices for text to speech, speech to text and sound effects.
 
-- Page: https://openorbia.com/tool/elevenlabs/
+- Page: https://www.openorbia.com/tool/elevenlabs/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 10k credits a month, 3 Studio projects
@@ -4195,7 +4195,7 @@ AI voices for text to speech, speech to text and sound effects.
 
 AI audio leveling and noise reduction for podcasts and recordings.
 
-- Page: https://openorbia.com/tool/auphonic/
+- Page: https://www.openorbia.com/tool/auphonic/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 2 hours of audio a month
@@ -4214,7 +4214,7 @@ AI audio leveling and noise reduction for podcasts and recordings.
 
 Mac app that transcribes audio on your computer with Whisper models.
 
-- Page: https://openorbia.com/tool/macwhisper/
+- Page: https://www.openorbia.com/tool/macwhisper/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: MacWhisper Free: transcribe audio files on your Mac
@@ -4233,7 +4233,7 @@ Mac app that transcribes audio on your computer with Whisper models.
 
 Meeting notes app that records, transcribes and summarizes calls.
 
-- Page: https://openorbia.com/tool/otter/
+- Page: https://www.openorbia.com/tool/otter/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Basic plan, free forever, with AI meeting summaries
@@ -4252,7 +4252,7 @@ Meeting notes app that records, transcribes and summarizes calls.
 
 AI meeting recorder that writes summaries of your calls.
 
-- Page: https://openorbia.com/tool/meetgeek/
+- Page: https://www.openorbia.com/tool/meetgeek/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 3 hours of recording a month, basic AI summaries
@@ -4271,7 +4271,7 @@ AI meeting recorder that writes summaries of your calls.
 
 Meeting summaries and transcripts across video calls, with a free plan.
 
-- Page: https://openorbia.com/tool/read-ai/
+- Page: https://www.openorbia.com/tool/read-ai/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 5 meeting transcripts a month; no card
@@ -4290,7 +4290,7 @@ Meeting summaries and transcripts across video calls, with a free plan.
 
 Browser extension for live meeting transcripts and AI notes.
 
-- Page: https://openorbia.com/tool/tactiq/
+- Page: https://www.openorbia.com/tool/tactiq/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 10 transcripts and 5 AI credits a month; no card
@@ -4309,7 +4309,7 @@ Browser extension for live meeting transcripts and AI notes.
 
 Mac meeting recorder that transcribes on your device.
 
-- Page: https://openorbia.com/tool/quill-meetings/
+- Page: https://www.openorbia.com/tool/quill-meetings/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Unlimited recordings and transcripts kept on your device
@@ -4328,7 +4328,7 @@ Mac meeting recorder that transcribes on your device.
 
 Notes and meeting agent that turns calls into organized notes.
 
-- Page: https://openorbia.com/tool/tana/
+- Page: https://www.openorbia.com/tool/tana/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free forever: unlimited meetings (fair use), 30 days of history
@@ -4347,7 +4347,7 @@ Notes and meeting agent that turns calls into organized notes.
 
 Turns text into diagrams and visuals for slides and documents.
 
-- Page: https://openorbia.com/tool/napkin/
+- Page: https://www.openorbia.com/tool/napkin/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 500 AI credits a week, unlimited PNG and PDF export
@@ -4366,7 +4366,7 @@ Turns text into diagrams and visuals for slides and documents.
 
 Design app screens and wireframes from text with AI.
 
-- Page: https://openorbia.com/tool/uizard/
+- Page: https://www.openorbia.com/tool/uizard/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 3 AI generations a month, 2 projects
@@ -4385,7 +4385,7 @@ Design app screens and wireframes from text with AI.
 
 AI image tools: background removal, cleanup, upscaling and relighting.
 
-- Page: https://openorbia.com/tool/clipdrop/
+- Page: https://www.openorbia.com/tool/clipdrop/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 20 uses a day each of background removal, cleanup, upscaling
@@ -4404,7 +4404,7 @@ AI image tools: background removal, cleanup, upscaling and relighting.
 
 Remove unwanted objects and people from photos.
 
-- Page: https://openorbia.com/tool/cleanup-pictures/
+- Page: https://www.openorbia.com/tool/cleanup-pictures/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Unlimited images, exported at up to 720px
@@ -4423,7 +4423,7 @@ Remove unwanted objects and people from photos.
 
 AI image and video generation, with real-time models and a daily free allowance.
 
-- Page: https://openorbia.com/tool/krea/
+- Page: https://www.openorbia.com/tool/krea/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 100 units a day; no card
@@ -4442,7 +4442,7 @@ AI image and video generation, with real-time models and a daily free allowance.
 
 Image generation app for Mac, iPhone and iPad that runs models on your device.
 
-- Page: https://openorbia.com/tool/draw-things/
+- Page: https://www.openorbia.com/tool/draw-things/
 - Source code: Not published (closed source)
 - License: Proprietary (free to use)
 - Free tier: Free Edition: generate images on your device
@@ -4461,7 +4461,7 @@ Image generation app for Mac, iPhone and iPad that runs models on your device.
 
 AI music composer for soundtracks and background music.
 
-- Page: https://openorbia.com/tool/aiva/
+- Page: https://www.openorbia.com/tool/aiva/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 3 downloads a month, tracks up to 3 minutes; no card
@@ -4480,7 +4480,7 @@ AI music composer for soundtracks and background music.
 
 AI music generator for videos and podcasts.
 
-- Page: https://openorbia.com/tool/mubert/
+- Page: https://www.openorbia.com/tool/mubert/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 25 tracks a month, 5 MP3 downloads a month
@@ -4499,7 +4499,7 @@ AI music generator for videos and podcasts.
 
 Google's song generator, formerly Riffusion, with daily free credits.
 
-- Page: https://openorbia.com/tool/google-flow-music/
+- Page: https://www.openorbia.com/tool/google-flow-music/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Daily top-up credits, 2 generations at a time; no card
@@ -4518,7 +4518,7 @@ Google's song generator, formerly Riffusion, with daily free credits.
 
 Moonshot AI's chat assistant for long documents and agent tasks, with a free plan.
 
-- Page: https://openorbia.com/tool/kimi/
+- Page: https://www.openorbia.com/tool/kimi/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan, $0
@@ -4537,7 +4537,7 @@ Moonshot AI's chat assistant for long documents and agent tasks, with a free pla
 
 AI assistant built into the Brave browser.
 
-- Page: https://openorbia.com/tool/brave-leo/
+- Page: https://www.openorbia.com/tool/brave-leo/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free to use in the Brave browser
@@ -4556,7 +4556,7 @@ AI assistant built into the Brave browser.
 
 Desktop app to download and run open AI models on your computer, with an agent called Bionic.
 
-- Page: https://openorbia.com/tool/lm-studio/
+- Page: https://www.openorbia.com/tool/lm-studio/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free: run local models, the Bionic agent, offline voice transcription
@@ -4575,7 +4575,7 @@ Desktop app to download and run open AI models on your computer, with an agent c
 
 Desktop chat app for local and online AI models, with a free plan.
 
-- Page: https://openorbia.com/tool/msty-studio/
+- Page: https://www.openorbia.com/tool/msty-studio/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free forever: core desktop features, local and online models
@@ -4594,7 +4594,7 @@ Desktop chat app for local and online AI models, with a free plan.
 
 Fast AI model API, with a free plan that has per-model rate limits.
 
-- Page: https://openorbia.com/tool/groq/
+- Page: https://www.openorbia.com/tool/groq/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan with per-model limits on requests and tokens
@@ -4613,7 +4613,7 @@ Fast AI model API, with a free plan that has per-model rate limits.
 
 NVIDIA's hosted AI models, with free inference endpoints to try.
 
-- Page: https://openorbia.com/tool/nvidia-api-catalog/
+- Page: https://www.openorbia.com/tool/nvidia-api-catalog/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free endpoints for 34 models
@@ -4632,7 +4632,7 @@ NVIDIA's hosted AI models, with free inference endpoints to try.
 
 Web search API built for AI apps and agents.
 
-- Page: https://openorbia.com/tool/exa/
+- Page: https://www.openorbia.com/tool/exa/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: $10 of credits a month (about 2,500 Lite searches), no payment method
@@ -4651,7 +4651,7 @@ Web search API built for AI apps and agents.
 
 Search API for AI agents.
 
-- Page: https://openorbia.com/tool/tavily/
+- Page: https://www.openorbia.com/tool/tavily/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 1,000 API credits a month; no card
@@ -4670,7 +4670,7 @@ Search API for AI agents.
 
 Web search API for AI apps, free to try through MCP without an account.
 
-- Page: https://openorbia.com/tool/you-com-search-api/
+- Page: https://www.openorbia.com/tool/you-com-search-api/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 100 web search queries a day through MCP; no API key or account
@@ -4689,7 +4689,7 @@ Web search API for AI apps, free to try through MCP without an account.
 
 Build and host apps by describing them to an AI agent.
 
-- Page: https://openorbia.com/tool/replit/
+- Page: https://www.openorbia.com/tool/replit/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free plan with Free Mode, which builds without token costs
@@ -4708,7 +4708,7 @@ Build and host apps by describing them to an AI agent.
 
 AI search engine that answers with sources, in many languages.
 
-- Page: https://openorbia.com/tool/felo/
+- Page: https://www.openorbia.com/tool/felo/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free forever: unlimited search, 3 file analyses a day; no card
@@ -4727,7 +4727,7 @@ AI search engine that answers with sources, in many languages.
 
 Chat with PDFs and documents and get answers from them.
 
-- Page: https://openorbia.com/tool/askyourpdf/
+- Page: https://www.openorbia.com/tool/askyourpdf/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 50 questions and 1 document a day, up to 100 pages
@@ -4746,7 +4746,7 @@ Chat with PDFs and documents and get answers from them.
 
 Chat with PDF files to summarize them and answer questions.
 
-- Page: https://openorbia.com/tool/chatpdf/
+- Page: https://www.openorbia.com/tool/chatpdf/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free to use, no sign-up needed
@@ -4765,7 +4765,7 @@ Chat with PDF files to summarize them and answer questions.
 
 Chat with PDFs and get answers with citations.
 
-- Page: https://openorbia.com/tool/humata/
+- Page: https://www.openorbia.com/tool/humata/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 60 pages a month; no card
@@ -4784,7 +4784,7 @@ Chat with PDFs and get answers with citations.
 
 AI calendar that schedules focus time, habits and meetings around each other.
 
-- Page: https://openorbia.com/tool/reclaim/
+- Page: https://www.openorbia.com/tool/reclaim/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Lite, free forever: focus time, habits, 1 calendar, 1 week ahead
@@ -4803,7 +4803,7 @@ AI calendar that schedules focus time, habits and meetings around each other.
 
 Meeting transcription and AI summaries, with a free plan.
 
-- Page: https://openorbia.com/tool/notta/
+- Page: https://www.openorbia.com/tool/notta/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 120 minutes a month, 3 minutes per conversation, 10 AI summaries
@@ -4822,7 +4822,7 @@ Meeting transcription and AI summaries, with a free plan.
 
 Text-to-speech reader for documents and web pages.
 
-- Page: https://openorbia.com/tool/natural-reader/
+- Page: https://www.openorbia.com/tool/natural-reader/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free forever plan; no card
@@ -4841,7 +4841,7 @@ Text-to-speech reader for documents and web pages.
 
 Adobe's AI tools for cleaning up recorded speech, with a free account.
 
-- Page: https://openorbia.com/tool/adobe-podcast/
+- Page: https://www.openorbia.com/tool/adobe-podcast/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Enhance Speech with a free Adobe account
@@ -4860,7 +4860,7 @@ Adobe's AI tools for cleaning up recorded speech, with a free account.
 
 Separate vocals and instruments in a song, and practice with the parts.
 
-- Page: https://openorbia.com/tool/moises/
+- Page: https://www.openorbia.com/tool/moises/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free tier with a limited number of uploads a month
@@ -4879,7 +4879,7 @@ Separate vocals and instruments in a song, and practice with the parts.
 
 Song generator that makes music from a text prompt.
 
-- Page: https://openorbia.com/tool/suno/
+- Page: https://www.openorbia.com/tool/suno/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 50 song credits a day on the free models
@@ -4898,7 +4898,7 @@ Song generator that makes music from a text prompt.
 
 Song generator with a free daily quota.
 
-- Page: https://openorbia.com/tool/udio/
+- Page: https://www.openorbia.com/tool/udio/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 10 credits a day, 100 a month, 3 full songs a day; no card
@@ -4917,7 +4917,7 @@ Song generator with a free daily quota.
 
 Separates vocals from music in the browser.
 
-- Page: https://openorbia.com/tool/vocal-remover/
+- Page: https://www.openorbia.com/tool/vocal-remover/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free use up to 10 minutes of audio
@@ -4936,7 +4936,7 @@ Separates vocals from music in the browser.
 
 AI image and vector graphics generator for brand assets.
 
-- Page: https://openorbia.com/tool/recraft/
+- Page: https://www.openorbia.com/tool/recraft/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 3 generations per style a day, 3 uploads a day
@@ -4955,7 +4955,7 @@ AI image and vector graphics generator for brand assets.
 
 AI graphic design for logos, posters and social posts.
 
-- Page: https://openorbia.com/tool/playground/
+- Page: https://www.openorbia.com/tool/playground/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Up to 5 images every 3 hours, with commercial use
@@ -4974,7 +4974,7 @@ AI graphic design for logos, posters and social posts.
 
 Browser extension that shows web pages side by side with a translation.
 
-- Page: https://openorbia.com/tool/immersive-translate/
+- Page: https://www.openorbia.com/tool/immersive-translate/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free to use, with a daily limit on translation requests
@@ -4993,7 +4993,7 @@ Browser extension that shows web pages side by side with a translation.
 
 Writing assistant that checks spelling, grammar and tone.
 
-- Page: https://openorbia.com/tool/grammarly/
+- Page: https://www.openorbia.com/tool/grammarly/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Spelling, grammar and tone checks, 100 AI prompts
@@ -5012,7 +5012,7 @@ Writing assistant that checks spelling, grammar and tone.
 
 Rewrites sentences and summarizes text as you write.
 
-- Page: https://openorbia.com/tool/wordtune/
+- Page: https://www.openorbia.com/tool/wordtune/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 10 rewrites a day, 3 summaries a month, unlimited grammar checks
@@ -5031,7 +5031,7 @@ Rewrites sentences and summarizes text as you write.
 
 Chat assistant for the Qwen AI models, free to use.
 
-- Page: https://openorbia.com/tool/qwen-chat/
+- Page: https://www.openorbia.com/tool/qwen-chat/
 - Source code: Not published (closed source)
 - License: Proprietary (free to use)
 - Free tier: Free to use
@@ -5050,7 +5050,7 @@ Chat assistant for the Qwen AI models, free to use.
 
 Google's research notebook, formerly NotebookLM: chat with your sources and make audio overviews.
 
-- Page: https://openorbia.com/tool/gemini-notebook/
+- Page: https://www.openorbia.com/tool/gemini-notebook/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Standard limits for chat, slides and audio overviews; 50 sources per notebook
@@ -5069,7 +5069,7 @@ Google's research notebook, formerly NotebookLM: chat with your sources and make
 
 Hosted Jupyter notebooks with free access to GPUs and TPUs.
 
-- Page: https://openorbia.com/tool/google-colab/
+- Page: https://www.openorbia.com/tool/google-colab/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free of charge, including GPUs and TPUs when available
@@ -5088,7 +5088,7 @@ Hosted Jupyter notebooks with free access to GPUs and TPUs.
 
 Lets your AI agent run terminal commands on a teammate's computer, once they approve.
 
-- Page: https://openorbia.com/tool/agenterm/
+- Page: https://www.openorbia.com/tool/agenterm/
 - Source code: https://github.com/Heming9/agenterm
 - License: Apache-2.0
 - Free tier: Free to self-host (Apache-2.0); the hosted preview is free too
@@ -5107,7 +5107,7 @@ Lets your AI agent run terminal commands on a teammate's computer, once they app
 
 Keeps a record of project decisions that your AI coding agent can look up later.
 
-- Page: https://openorbia.com/tool/selvedge/
+- Page: https://www.openorbia.com/tool/selvedge/
 - Source code: https://github.com/masondelan/selvedge
 - License: MIT
 - Free tier: Everything: local MCP server and CLI (MIT), no account or API key
@@ -5126,7 +5126,7 @@ Keeps a record of project decisions that your AI coding agent can look up later.
 
 Self-hosted AI gateway: one OpenAI- or Anthropic-compatible API with budgets and request logs.
 
-- Page: https://openorbia.com/tool/kaeso/
+- Page: https://www.openorbia.com/tool/kaeso/
 - Source code: https://github.com/logicplanes/kaeso
 - License: MIT
 - Free tier: Everything: self-hosted gateway (MIT), no paid edition
@@ -5145,7 +5145,7 @@ Self-hosted AI gateway: one OpenAI- or Anthropic-compatible API with budgets and
 
 Offline Windows AI assistant, in Russian, for chat, documents, photos and meeting notes.
 
-- Page: https://openorbia.com/tool/ostum-desktop/
+- Page: https://www.openorbia.com/tool/ostum-desktop/
 - Source code: https://github.com/Ranis2023/ostum-desktop
 - License: MIT
 - Free tier: Free desktop app (MIT) with local chat; no account
@@ -5166,7 +5166,7 @@ Offline Windows AI assistant, in Russian, for chat, documents, photos and meetin
 
 AI agent that scans job boards, scores your fit, tailors your CV and letters, and tracks your pipeline.
 
-- Page: https://openorbia.com/tool/career-ops/
+- Page: https://www.openorbia.com/tool/career-ops/
 - Source code: https://github.com/career-ops-hq/career-ops
 - License: MIT
 - Free tier: Free (MIT); runs inside an AI coding CLI on your machine
@@ -5185,7 +5185,7 @@ AI agent that scans job boards, scores your fit, tailors your CV and letters, an
 
 Scores your resume against a job post, then tailors it and drafts a cover letter.
 
-- Page: https://openorbia.com/tool/resume-matcher/
+- Page: https://www.openorbia.com/tool/resume-matcher/
 - Source code: https://github.com/srbhr/Resume-Matcher
 - License: Apache-2.0
 - Free tier: Free when self-hosted (Apache-2.0)
@@ -5204,7 +5204,7 @@ Scores your resume against a job post, then tailors it and drafts a cover letter
 
 Open-source resume builder with optional AI writing help.
 
-- Page: https://openorbia.com/tool/reactive-resume/
+- Page: https://www.openorbia.com/tool/reactive-resume/
 - Source code: https://github.com/reactive-resume/reactive-resume
 - License: MIT
 - Free tier: All resume features free at rxresu.me; MIT self-host too
@@ -5223,7 +5223,7 @@ Open-source resume builder with optional AI writing help.
 
 Self-hosted job application tracker with AI resume review and fit scoring.
 
-- Page: https://openorbia.com/tool/jobsync/
+- Page: https://www.openorbia.com/tool/jobsync/
 - Source code: https://github.com/Gsync/jobsync
 - License: MIT
 - Free tier: Free when self-hosted (MIT)
@@ -5242,7 +5242,7 @@ Self-hosted job application tracker with AI resume review and fit scoring.
 
 Self-hosted job search pipeline: find jobs, AI-score them 0–100, tailor your resume.
 
-- Page: https://openorbia.com/tool/jobops/
+- Page: https://www.openorbia.com/tool/jobops/
 - Source code: https://github.com/DaKheera47/job-ops
 - License: AGPL + Commons Clause
 - Free tier: Free when self-hosted; hosted cloud is paid
@@ -5261,7 +5261,7 @@ Self-hosted job search pipeline: find jobs, AI-score them 0–100, tailor your r
 
 Voice AI mock interviewer built from your CV and the job description.
 
-- Page: https://openorbia.com/tool/deepinterview/
+- Page: https://www.openorbia.com/tool/deepinterview/
 - Source code: https://github.com/ngoanpv/DeepInterview
 - License: Apache-2.0
 - Free tier: Free when self-hosted (Apache-2.0)
@@ -5280,7 +5280,7 @@ Voice AI mock interviewer built from your CV and the job description.
 
 Rewrites and enhances your resume with AI.
 
-- Page: https://openorbia.com/tool/resullme/
+- Page: https://www.openorbia.com/tool/resullme/
 - Source code: https://github.com/IvanIsCoding/ResuLLMe
 - License: MIT
 - Free tier: Free when self-hosted (MIT); public demo available
@@ -5299,7 +5299,7 @@ Rewrites and enhances your resume with AI.
 
 Tailors your resume and skills to a specific job description.
 
-- Page: https://openorbia.com/tool/myresumo/
+- Page: https://www.openorbia.com/tool/myresumo/
 - Source code: https://github.com/AnalyticAce/myresumo
 - License: MIT
 - Free tier: Free when self-hosted (MIT)
@@ -5318,7 +5318,7 @@ Tailors your resume and skills to a specific job description.
 
 Self-hosted voice trainer for technical interviews with real-time scoring.
 
-- Page: https://openorbia.com/tool/grillkit/
+- Page: https://www.openorbia.com/tool/grillkit/
 - Source code: https://github.com/Forkfield/grillkit
 - License: Apache-2.0
 - Free tier: Free when self-hosted (Apache-2.0)
@@ -5337,7 +5337,7 @@ Self-hosted voice trainer for technical interviews with real-time scoring.
 
 Voice interview simulator with command-line and web modes.
 
-- Page: https://openorbia.com/tool/interview-coach/
+- Page: https://www.openorbia.com/tool/interview-coach/
 - Source code: https://github.com/J3rry320/interview-coach
 - License: MIT
 - Free tier: Free command-line tool with a local web dashboard
@@ -5356,7 +5356,7 @@ Voice interview simulator with command-line and web modes.
 
 Chrome extension that scores your LinkedIn profile and suggests AI improvements.
 
-- Page: https://openorbia.com/tool/elevateli/
+- Page: https://www.openorbia.com/tool/elevateli/
 - Source code: https://github.com/prPMDev/elevateli
 - License: MIT
 - Free tier: MIT-licensed Chrome extension, no account; AI use billed by your provider
@@ -5375,7 +5375,7 @@ Chrome extension that scores your LinkedIn profile and suggests AI improvements.
 
 Finds jobs straight from company hiring systems (Greenhouse, Lever, Ashby) for your AI assistant.
 
-- Page: https://openorbia.com/tool/jobsync-service/
+- Page: https://www.openorbia.com/tool/jobsync-service/
 - Source code: https://github.com/mayank-glitch-cpu/JobSync-Service
 - License: MIT
 - Free tier: Free code (MIT); you deploy it yourself
@@ -5394,7 +5394,7 @@ Finds jobs straight from company hiring systems (Greenhouse, Lever, Ashby) for y
 
 Voice mock interview based on your resume and the job description.
 
-- Page: https://openorbia.com/tool/abhyas/
+- Page: https://www.openorbia.com/tool/abhyas/
 - Source code: https://github.com/Samyak9109/Abhyas
 - License: MIT
 - Free tier: Free (MIT); runs in your browser, data stays on your device
@@ -5413,7 +5413,7 @@ Voice mock interview based on your resume and the job description.
 
 Turns Claude Code into a job search assistant: search, scoring, CV and interview prep.
 
-- Page: https://openorbia.com/tool/ai-job-search/
+- Page: https://www.openorbia.com/tool/ai-job-search/
 - Source code: https://github.com/ai-job-search-dev/ai-job-search
 - License: MIT
 - Free tier: Free framework (MIT) you fork and run locally
@@ -5432,7 +5432,7 @@ Turns Claude Code into a job search assistant: search, scoring, CV and interview
 
 Desktop app that finds jobs, scores them against your resume and writes tailored cover letters and resumes.
 
-- Page: https://openorbia.com/tool/ai-job-hunter/
+- Page: https://www.openorbia.com/tool/ai-job-hunter/
 - Source code: https://github.com/saeedkolivand/ai-job-hunter-app
 - License: Apache-2.0
 - Free tier: Free and open source; runs offline with Ollama or uses your own API key
@@ -5451,7 +5451,7 @@ Desktop app that finds jobs, scores them against your resume and writes tailored
 
 Prompt that keeps AI resume edits true to your facts.
 
-- Page: https://openorbia.com/tool/resume-claim-guard/
+- Page: https://www.openorbia.com/tool/resume-claim-guard/
 - Source code: https://github.com/korey2028-prog/resume-claim-guard
 - License: MIT
 - Free tier: Everything: prompt and skill files (MIT)
@@ -5470,7 +5470,7 @@ Prompt that keeps AI resume edits true to your facts.
 
 Self-hosted job application assistant that drafts a tailored resume and cover letter for each job you paste and tracks your applications.
 
-- Page: https://openorbia.com/tool/dossier/
+- Page: https://www.openorbia.com/tool/dossier/
 - Source code: https://github.com/AienTech/dossier
 - License: AGPL-3.0
 - Free tier: Free and self-hosted (AGPL-3.0); no plans or tiers
@@ -5489,7 +5489,7 @@ Self-hosted job application assistant that drafts a tailored resume and cover le
 
 Daily job search for Germany that scores each job 0–100 against your CV (resume) and writes a tailored CV and cover letter, with mock interview practice and an applications board.
 
-- Page: https://openorbia.com/tool/stellenpilot/
+- Page: https://www.openorbia.com/tool/stellenpilot/
 - Source code: https://github.com/srvskr1/stellenpilot
 - License: MIT
 - Free tier: Free and local (MIT), no account; built-in local AI model
@@ -5508,7 +5508,7 @@ Daily job search for Germany that scores each job 0–100 against your CV (resum
 
 Local resume workbench: edit and export your resume, track job applications, practice mock interviews and generate tailored resumes with AI.
 
-- Page: https://openorbia.com/tool/resumeforge/
+- Page: https://www.openorbia.com/tool/resumeforge/
 - Source code: https://github.com/magicapple123/ResumeForge
 - License: Apache-2.0
 - Free tier: Free app (Apache-2.0), no account; matching and exports need no AI model
@@ -5527,7 +5527,7 @@ Local resume workbench: edit and export your resume, track job applications, pra
 
 Finds live job postings from public APIs and RSS, scores your resume, drafts cover letters, prepares interview questions and tracks your applications.
 
-- Page: https://openorbia.com/tool/applypack/
+- Page: https://www.openorbia.com/tool/applypack/
 - Source code: https://github.com/applypack/applypack
 - License: MIT
 - Free tier: Free (MIT); no accounts, no subscription, no telemetry
@@ -5546,7 +5546,7 @@ Finds live job postings from public APIs and RSS, scores your resume, drafts cov
 
 Mock interviews for tech roles on a local Ollama model: spoken questions, follow-ups and a scored report quoting your answers; can use your resume.
 
-- Page: https://openorbia.com/tool/local-ai-interviewer/
+- Page: https://www.openorbia.com/tool/local-ai-interviewer/
 - Source code: https://github.com/Yuvakunaal/local-ai-interviewer
 - License: MIT
 - Free tier: Free (MIT), no account and no API key; runs on local Ollama
@@ -5565,7 +5565,7 @@ Mock interviews for tech roles on a local Ollama model: spoken questions, follow
 
 Job search tools: LinkedIn review, application tracker and resume builder.
 
-- Page: https://openorbia.com/tool/careerflow/
+- Page: https://www.openorbia.com/tool/careerflow/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Basic plan: LinkedIn review, limited tracker, autofill and resume builder
@@ -5584,7 +5584,7 @@ Job search tools: LinkedIn review, application tracker and resume builder.
 
 AI mock interviews with instant feedback.
 
-- Page: https://openorbia.com/tool/huru/
+- Page: https://www.openorbia.com/tool/huru/
 - Source code: Not published (closed source)
 - License: Proprietary (free to use)
 - Free tier: Free: unlimited mock interviews and AI feedback reports
@@ -5603,7 +5603,7 @@ AI mock interviews with instant feedback.
 
 Finds job openings and sends applications for you.
 
-- Page: https://openorbia.com/tool/loopcv/
+- Page: https://www.openorbia.com/tool/loopcv/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 1 job search, 10 applications a month, 2 AI CV checks
@@ -5622,7 +5622,7 @@ Finds job openings and sends applications for you.
 
 Job tracker and resume builder with keyword matching.
 
-- Page: https://openorbia.com/tool/teal/
+- Page: https://www.openorbia.com/tool/teal/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free forever job tracker and resume builder; no card
@@ -5641,7 +5641,7 @@ Job tracker and resume builder with keyword matching.
 
 Checks your resume against a job description for ATS keywords.
 
-- Page: https://openorbia.com/tool/jobscan/
+- Page: https://www.openorbia.com/tool/jobscan/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: 5 resume scans a month, job tracker and resume builder
@@ -5660,7 +5660,7 @@ Checks your resume against a job description for ATS keywords.
 
 Scores your resume and LinkedIn profile and suggests line-by-line fixes.
 
-- Page: https://openorbia.com/tool/resume-worded/
+- Page: https://www.openorbia.com/tool/resume-worded/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free resume review with a score and line-by-line feedback
@@ -5679,7 +5679,7 @@ Scores your resume and LinkedIn profile and suggests line-by-line fixes.
 
 Browser extension that fills in job applications from your profile.
 
-- Page: https://openorbia.com/tool/simplify-copilot/
+- Page: https://www.openorbia.com/tool/simplify-copilot/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Free autofill with no limit, plus a job tracker
@@ -5698,7 +5698,7 @@ Browser extension that fills in job applications from your profile.
 
 AI coach for interview, speaking and pitch practice.
 
-- Page: https://openorbia.com/tool/yoodli/
+- Page: https://www.openorbia.com/tool/yoodli/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Individuals can start free; no card
@@ -5719,7 +5719,7 @@ AI coach for interview, speaking and pitch practice.
 
 Scans AI chatbots and LLM apps for jailbreaks, prompt injection and data leaks.
 
-- Page: https://openorbia.com/tool/garak/
+- Page: https://www.openorbia.com/tool/garak/
 - Source code: https://github.com/NVIDIA/garak
 - License: Apache-2.0
 - Free tier: Free command-line scanner (Apache-2.0)
@@ -5738,7 +5738,7 @@ Scans AI chatbots and LLM apps for jailbreaks, prompt injection and data leaks.
 
 Tests and red-teams AI apps, agents and RAG for vulnerabilities.
 
-- Page: https://openorbia.com/tool/promptfoo/
+- Page: https://www.openorbia.com/tool/promptfoo/
 - Source code: https://github.com/promptfoo/promptfoo
 - License: MIT
 - Free tier: Free CLI (MIT); red teaming capped at 10k probes/month
@@ -5757,7 +5757,7 @@ Tests and red-teams AI apps, agents and RAG for vulnerabilities.
 
 Microsoft's open framework for red-teaming generative AI systems.
 
-- Page: https://openorbia.com/tool/pyrit/
+- Page: https://www.openorbia.com/tool/pyrit/
 - Source code: https://github.com/microsoft/PyRIT
 - License: MIT
 - Free tier: Free Python library (MIT)
@@ -5776,7 +5776,7 @@ Microsoft's open framework for red-teaming generative AI systems.
 
 Security automation (SOAR) platform built around AI agents for SOC teams.
 
-- Page: https://openorbia.com/tool/tracecat/
+- Page: https://www.openorbia.com/tool/tracecat/
 - Source code: https://github.com/TracecatHQ/tracecat
 - License: AGPL-3.0
 - Free tier: Free self-hosted (AGPL): 1 workspace, unlimited workflows
@@ -5795,7 +5795,7 @@ Security automation (SOAR) platform built around AI agents for SOC teams.
 
 AI agents that find and confirm vulnerabilities in your apps.
 
-- Page: https://openorbia.com/tool/strix/
+- Page: https://www.openorbia.com/tool/strix/
 - Source code: https://github.com/usestrix/strix
 - License: Apache-2.0
 - Free tier: Free command-line tool (Apache-2.0)
@@ -5814,7 +5814,7 @@ AI agents that find and confirm vulnerabilities in your apps.
 
 AI penetration testing assistant from published security research.
 
-- Page: https://openorbia.com/tool/pentestgpt/
+- Page: https://www.openorbia.com/tool/pentestgpt/
 - Source code: https://github.com/GreyDGL/PentestGPT
 - License: MIT
 - Free tier: Free (MIT); run locally or in Docker
@@ -5833,7 +5833,7 @@ AI penetration testing assistant from published security research.
 
 Self-hosted multi-agent system for automated pentests on systems you are authorized to test.
 
-- Page: https://openorbia.com/tool/pentagi/
+- Page: https://www.openorbia.com/tool/pentagi/
 - Source code: https://github.com/vxcontrol/pentagi
 - License: MIT
 - Free tier: Free when self-hosted with Docker (MIT)
@@ -5852,7 +5852,7 @@ Self-hosted multi-agent system for automated pentests on systems you are authori
 
 Add programmable safety rules to AI chatbots.
 
-- Page: https://openorbia.com/tool/nemo-guardrails/
+- Page: https://www.openorbia.com/tool/nemo-guardrails/
 - Source code: https://github.com/NVIDIA-NeMo/Guardrails
 - License: Apache-2.0
 - Free tier: Free Python library (Apache-2.0)
@@ -5871,7 +5871,7 @@ Add programmable safety rules to AI chatbots.
 
 AI SOC platform for alert triage and investigation with your own LLM.
 
-- Page: https://openorbia.com/tool/vigil/
+- Page: https://www.openorbia.com/tool/vigil/
 - Source code: https://github.com/Vigil-SOC/vigil
 - License: Apache-2.0
 - Free tier: Free when self-hosted with Docker (Apache-2.0)
@@ -5890,7 +5890,7 @@ AI SOC platform for alert triage and investigation with your own LLM.
 
 AI agent that pentests web apps and APIs.
 
-- Page: https://openorbia.com/tool/shannon/
+- Page: https://www.openorbia.com/tool/shannon/
 - Source code: https://github.com/KeygraphHQ/shannon
 - License: AGPL-3.0
 - Free tier: Free CLI (AGPL); you pay only your own AI costs
@@ -5909,7 +5909,7 @@ AI agent that pentests web apps and APIs.
 
 Meta's AI safety models, prompt-injection detection and security benchmarks.
 
-- Page: https://openorbia.com/tool/purplellama/
+- Page: https://www.openorbia.com/tool/purplellama/
 - Source code: https://github.com/meta-llama/PurpleLlama
 - License: Llama Community License
 - Free tier: Evals and CodeShield: MIT. Llama Guard, Prompt Guard: Llama Community licenses
@@ -5928,7 +5928,7 @@ Meta's AI safety models, prompt-injection detection and security benchmarks.
 
 Self-hosted AI SOC: alert merging, AI triage and MITRE ATT&CK investigations.
 
-- Page: https://openorbia.com/tool/aisoc/
+- Page: https://www.openorbia.com/tool/aisoc/
 - Source code: https://github.com/beenuar/AiSOC
 - License: AGPL-3.0
 - Free tier: Open source and self-hostable (AGPL-3.0); runs without an API key
@@ -5947,7 +5947,7 @@ Self-hosted AI SOC: alert merging, AI triage and MITRE ATT&CK investigations.
 
 Connects AI agents to 150+ existing security tools through MCP.
 
-- Page: https://openorbia.com/tool/hexstrike-ai/
+- Page: https://www.openorbia.com/tool/hexstrike-ai/
 - Source code: https://github.com/0x4m4/hexstrike-ai
 - License: MIT
 - Free tier: Free MCP server (MIT)
@@ -5966,7 +5966,7 @@ Connects AI agents to 150+ existing security tools through MCP.
 
 SOC analyst training simulator with an optional local AI Triage Copilot: alert summaries, MITRE ATT&CK mapping and next steps.
 
-- Page: https://openorbia.com/tool/soc-range/
+- Page: https://www.openorbia.com/tool/soc-range/
 - Source code: https://github.com/Khaja-syed-786/soc-range
 - License: MIT
 - Free tier: Free (MIT); runs locally with Node.js or Docker
@@ -5986,7 +5986,7 @@ SOC analyst training simulator with an optional local AI Triage Copilot: alert s
 
 AI assistant for pentest operators. Works with local models.
 
-- Page: https://openorbia.com/tool/nebula/
+- Page: https://www.openorbia.com/tool/nebula/
 - Source code: https://github.com/berylliumsec/nebula
 - License: BSD-2-Clause
 - Free tier: Free desktop app (BSD-2)
@@ -6005,7 +6005,7 @@ AI assistant for pentest operators. Works with local models.
 
 Scan your AI app or LLM endpoint with jailbreak and prompt-injection test datasets.
 
-- Page: https://openorbia.com/tool/agentic-security/
+- Page: https://www.openorbia.com/tool/agentic-security/
 - Source code: https://github.com/msoedov/agentic_security
 - License: Apache-2.0
 - Free tier: Free & open source (Apache 2.0); no SaaS, no account
@@ -6024,7 +6024,7 @@ Scan your AI app or LLM endpoint with jailbreak and prompt-injection test datase
 
 Approves or blocks risky actions by AI coding agents.
 
-- Page: https://openorbia.com/tool/hol-guard/
+- Page: https://www.openorbia.com/tool/hol-guard/
 - Source code: https://github.com/hashgraph-online/hol-guard
 - License: Apache-2.0
 - Free tier: Guard Local: full local protection on one machine (Apache-2.0)
@@ -6043,7 +6043,7 @@ Approves or blocks risky actions by AI coding agents.
 
 See what your AI coding agents did on your Mac, with each risky action explained.
 
-- Page: https://openorbia.com/tool/excellent-for-mac/
+- Page: https://www.openorbia.com/tool/excellent-for-mac/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Manual scans and findings history, no account; a year of agent logs kept
@@ -6062,7 +6062,7 @@ See what your AI coding agents did on your Mac, with each risky action explained
 
 AI security code review for your own codebase, from Arm's Product Security Team; can use local models through Ollama.
 
-- Page: https://openorbia.com/tool/metis/
+- Page: https://www.openorbia.com/tool/metis/
 - Source code: https://github.com/arm/metis
 - License: Apache-2.0
 - Free tier: Free & open source (Apache-2.0); local models via Ollama need no paid API
@@ -6081,7 +6081,7 @@ AI security code review for your own codebase, from Arm's Product Security Team;
 
 Scans the MCP servers your AI apps use for threats such as malicious or poisoned tools, with a YARA analyzer that needs no key.
 
-- Page: https://openorbia.com/tool/cisco-mcp-scanner/
+- Page: https://www.openorbia.com/tool/cisco-mcp-scanner/
 - Source code: https://github.com/cisco-ai-defense/mcp-scanner
 - License: Apache-2.0
 - Free tier: Free & open source CLI (Apache-2.0); YARA scanning needs no API key
@@ -6100,7 +6100,7 @@ Scans the MCP servers your AI apps use for threats such as malicious or poisoned
 
 Builds prompt-injection test datasets and runs them against your own LLM app or guardrails, for systems you are authorized to test.
 
-- Page: https://openorbia.com/tool/spikee/
+- Page: https://www.openorbia.com/tool/spikee/
 - Source code: https://github.com/ReversecLabs/spikee
 - License: Apache-2.0
 - Free tier: Free & open source (Apache-2.0); basic judges run locally with no LLM
@@ -6119,7 +6119,7 @@ Builds prompt-injection test datasets and runs them against your own LLM app or 
 
 A Go tool inspired by garak that jailbreak-tests LLMs, including local Ollama models, on systems you are authorized to test.
 
-- Page: https://openorbia.com/tool/augustus/
+- Page: https://www.openorbia.com/tool/augustus/
 - Source code: https://github.com/praetorian-inc/augustus
 - License: Apache-2.0
 - Free tier: Free & open source (Apache-2.0); scans local Ollama models with no API key
@@ -6138,7 +6138,7 @@ A Go tool inspired by garak that jailbreak-tests LLMs, including local Ollama mo
 
 Scans LLM apps and agents for vulnerabilities and quality problems, and tests them with checks.
 
-- Page: https://openorbia.com/tool/giskard/
+- Page: https://www.openorbia.com/tool/giskard/
 - Source code: https://github.com/Giskard-AI/giskard-oss
 - License: Apache-2.0
 - Free tier: Free Python library (Apache-2.0)
@@ -6157,7 +6157,7 @@ Scans LLM apps and agents for vulnerabilities and quality problems, and tests th
 
 Finds and masks personal data (PII) in text and images.
 
-- Page: https://openorbia.com/tool/presidio/
+- Page: https://www.openorbia.com/tool/presidio/
 - Source code: https://github.com/data-privacy-stack/presidio
 - License: MIT
 - Free tier: Free Python libraries and Docker images (MIT)
@@ -6176,7 +6176,7 @@ Finds and masks personal data (PII) in text and images.
 
 The UK AI Security Institute’s framework for evaluating LLMs and agents, with 200+ ready-made evals.
 
-- Page: https://openorbia.com/tool/inspect-ai/
+- Page: https://www.openorbia.com/tool/inspect-ai/
 - Source code: https://github.com/UKGovernmentBEIS/inspect_ai
 - License: MIT
 - Free tier: Free framework and CLI (MIT)
@@ -6195,7 +6195,7 @@ The UK AI Security Institute’s framework for evaluating LLMs and agents, with 
 
 IBM’s open models that judge prompts and AI responses for risks like jailbreaks, harm and ungrounded answers.
 
-- Page: https://openorbia.com/tool/granite-guardian/
+- Page: https://www.openorbia.com/tool/granite-guardian/
 - Source code: https://github.com/ibm-granite/granite-guardian
 - License: Apache-2.0
 - Free tier: Free open-weight models (Apache-2.0)
@@ -6214,7 +6214,7 @@ IBM’s open models that judge prompts and AI responses for risks like jailbreak
 
 Python library to attack and defend machine learning models: evasion, poisoning, extraction and inference.
 
-- Page: https://openorbia.com/tool/adversarial-robustness-toolbox/
+- Page: https://www.openorbia.com/tool/adversarial-robustness-toolbox/
 - Source code: https://github.com/Trusted-AI/adversarial-robustness-toolbox
 - License: MIT
 - Free tier: Free Python library (MIT)
@@ -6233,7 +6233,7 @@ Python library to attack and defend machine learning models: evasion, poisoning,
 
 Scans Python pickle files, such as downloaded PyTorch models, for code that could run when they load.
 
-- Page: https://openorbia.com/tool/picklescan/
+- Page: https://www.openorbia.com/tool/picklescan/
 - Source code: https://github.com/mmaitre314/picklescan
 - License: MIT
 - Free tier: Free command-line scanner (MIT)
@@ -6252,7 +6252,7 @@ Scans Python pickle files, such as downloaded PyTorch models, for code that coul
 
 Open models that score text for toxic language, such as insults, threats and identity attacks.
 
-- Page: https://openorbia.com/tool/detoxify/
+- Page: https://www.openorbia.com/tool/detoxify/
 - Source code: https://github.com/unitaryai/detoxify
 - License: Apache-2.0
 - Free tier: Free Python library and models (Apache-2.0)
@@ -6271,7 +6271,7 @@ Open models that score text for toxic language, such as insults, threats and ide
 
 Python framework for adversarial attacks, data augmentation and training on NLP models.
 
-- Page: https://openorbia.com/tool/textattack/
+- Page: https://www.openorbia.com/tool/textattack/
 - Source code: https://github.com/QData/TextAttack
 - License: MIT
 - Free tier: Free Python framework (MIT)
@@ -6290,7 +6290,7 @@ Python framework for adversarial attacks, data augmentation and training on NLP 
 
 MCP server that lets AI assistants use Ghidra's reverse engineering tools to analyze programs.
 
-- Page: https://openorbia.com/tool/ghidramcp/
+- Page: https://www.openorbia.com/tool/ghidramcp/
 - Source code: https://github.com/LaurieWired/GhidraMCP
 - License: Apache-2.0
 - Free tier: Free open-source plugin (Apache-2.0); Ghidra itself is free
@@ -6309,7 +6309,7 @@ MCP server that lets AI assistants use Ghidra's reverse engineering tools to ana
 
 Code and cloud security scanning with AI autofixes, free for small teams.
 
-- Page: https://openorbia.com/tool/aikido/
+- Page: https://www.openorbia.com/tool/aikido/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
 - Free tier: Developer plan, free forever for 2 users; no card
@@ -6326,24 +6326,24 @@ Code and cloud security scanning with AI autofixes, free for small teams.
 
 ## Pages
 
-- [How we check tools](https://openorbia.com/how-we-check/): listing rules, what each fact means, how often tools are rechecked, and what the checks don't cover
-- [All tools](https://openorbia.com/tools/): every listed tool, filterable by audience, setup, open source and local AI
-- [Self-hosted AI tools](https://openorbia.com/collection/self-hosted/): tools you run on your own server or computer
-- [Free AI APIs](https://openorbia.com/free-ai-apis/): free tiers of AI model APIs, checked against each provider's own pages
-- [Guides](https://openorbia.com/guides/): comparisons, free AI APIs, local AI memory needs and free alternatives to paid tools, in one place
-- [Free AI resume builders](https://openorbia.com/best/free-ai-resume-builders/): 10 free tools for writing and tailoring a resume, side by side with the catch
-- [Free AI red-teaming and LLM testing tools](https://openorbia.com/best/free-ai-red-teaming-tools/): 9 free tools for testing AI apps for jailbreaks and other weaknesses, side by side with the catch
-- [Private AI chat assistants](https://openorbia.com/best/private-ai-chat-assistants/): 10 free tools for chatting with AI models in an app you control, side by side with the catch
-- [Free workflow automation software](https://openorbia.com/best/free-workflow-automation-software/): 10 free tools for automating tasks between your apps, side by side with the catch
-- [Free AI interview practice tools](https://openorbia.com/best/free-ai-interview-practice-tools/): 7 free tools for practicing for job interviews, side by side with the catch
-- [Free AI agent platforms](https://openorbia.com/best/free-ai-agent-platforms/): 10 free tools for building AI agents and apps, side by side with the catch
-- [Free self-hosted AI platforms](https://openorbia.com/best/free-self-hosted-ai-platforms/): 10 free tools for running AI chat, agents and workflows on your own server, side by side with the catch
-- [Free AI job search tools](https://openorbia.com/best/free-ai-job-search-tools/): 6 free tools for finding and tracking job openings, side by side with the catch
-- [Free SOC and alert triage tools](https://openorbia.com/best/free-soc-tools/): 3 free tools for running a security operations center and triaging alerts, side by side with the catch
-- [This week's launches](https://openorbia.com/launches/): Launch Week, new tools every Monday
-- [Tools API](https://openorbia.com/developers/): every tool and its checked facts as read-only JSON, at https://openorbia.com/api/tools.json
+- [How we check tools](https://www.openorbia.com/how-we-check/): listing rules, what each fact means, how often tools are rechecked, and what the checks don't cover
+- [All tools](https://www.openorbia.com/tools/): every listed tool, filterable by audience, setup, open source and local AI
+- [Self-hosted AI tools](https://www.openorbia.com/collection/self-hosted/): tools you run on your own server or computer
+- [Free AI APIs](https://www.openorbia.com/free-ai-apis/): free tiers of AI model APIs, checked against each provider's own pages
+- [Guides](https://www.openorbia.com/guides/): comparisons, free AI APIs, local AI memory needs and free alternatives to paid tools, in one place
+- [Free AI resume builders](https://www.openorbia.com/best/free-ai-resume-builders/): 10 free tools for writing and tailoring a resume, side by side with the catch
+- [Free AI red-teaming and LLM testing tools](https://www.openorbia.com/best/free-ai-red-teaming-tools/): 9 free tools for testing AI apps for jailbreaks and other weaknesses, side by side with the catch
+- [Private AI chat assistants](https://www.openorbia.com/best/private-ai-chat-assistants/): 10 free tools for chatting with AI models in an app you control, side by side with the catch
+- [Free workflow automation software](https://www.openorbia.com/best/free-workflow-automation-software/): 10 free tools for automating tasks between your apps, side by side with the catch
+- [Free AI interview practice tools](https://www.openorbia.com/best/free-ai-interview-practice-tools/): 7 free tools for practicing for job interviews, side by side with the catch
+- [Free AI agent platforms](https://www.openorbia.com/best/free-ai-agent-platforms/): 10 free tools for building AI agents and apps, side by side with the catch
+- [Free self-hosted AI platforms](https://www.openorbia.com/best/free-self-hosted-ai-platforms/): 10 free tools for running AI chat, agents and workflows on your own server, side by side with the catch
+- [Free AI job search tools](https://www.openorbia.com/best/free-ai-job-search-tools/): 6 free tools for finding and tracking job openings, side by side with the catch
+- [Free SOC and alert triage tools](https://www.openorbia.com/best/free-soc-tools/): 3 free tools for running a security operations center and triaging alerts, side by side with the catch
+- [This week's launches](https://www.openorbia.com/launches/): Launch Week, new tools every Monday
+- [Tools API](https://www.openorbia.com/developers/): every tool and its checked facts as read-only JSON, at https://www.openorbia.com/api/tools.json
 
 ## Optional
 
-- [For makers](https://openorbia.com/makers/): how to submit and launch a tool
-- [FAQ](https://openorbia.com/faq/)
+- [For makers](https://www.openorbia.com/makers/): how to submit and launch a tool
+- [FAQ](https://www.openorbia.com/faq/)

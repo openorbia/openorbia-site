@@ -24,7 +24,7 @@ test('every category page has its own title, description and canonical, one h1, 
     const title = meta(html, /<title>([^<]+)<\/title>/), desc = meta(html, /<meta name="description" content="([^"]+)"/);
     assert.ok(title && !titles.has(title), `${path}: unique title`); titles.add(title);
     assert.ok(desc && !descs.has(desc) && desc.length <= 170, `${path}: unique description, short enough for results`); descs.add(desc);
-    assert.equal(meta(html, /<link rel="canonical" href="([^"]+)"/), `https://openorbia.com${path}`);
+    assert.equal(meta(html, /<link rel="canonical" href="([^"]+)"/), `https://www.openorbia.com${path}`);
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${path}: one h1`);
     assert.doesNotMatch(html, /noindex/);
     assert.match(html, /<meta property="og:title"/);

@@ -14,7 +14,7 @@ const file = new URL('../data/stars.json', import.meta.url);
 let previous = {};
 try { previous = JSON.parse(readFileSync(file, 'utf8')).stars || {}; } catch { /* first run */ }
 
-const headers = { accept: 'application/vnd.github+json', 'user-agent': 'openorbia-site fetch-stars (+https://openorbia.com/how-we-check/)' };
+const headers = { accept: 'application/vnd.github+json', 'user-agent': 'openorbia-site fetch-stars (+https://www.openorbia.com/how-we-check/)' };
 if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
 const stars = {}, kept = [];

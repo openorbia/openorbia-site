@@ -90,6 +90,6 @@ test('/api/free-ai-index.json: the version history as open JSON', async () => {
 test('routes: trailing-slash redirects, the sitemap and the footer', () => {
   for (const p of ['/free-ai-index', '/free-ai-index/changes', '/free-ai-index/2026-11']) assert.ok(SLASH_PAGES.test(p), p);
   const xml = sitemapXml();
-  for (const p of ['/free-ai-index/', '/free-ai-index/changes/', '/free-ai-index/2026-10/']) assert.ok(xml.includes(`<loc>https://openorbia.com${p}</loc>`), p);
+  for (const p of ['/free-ai-index/', '/free-ai-index/changes/', '/free-ai-index/2026-10/']) assert.ok(xml.includes(`<loc>https://www.openorbia.com${p}</loc>`), p);
   assert.ok(footerHtml(2026).includes('<a href="/free-ai-index/">Free AI Index</a>'));
 });

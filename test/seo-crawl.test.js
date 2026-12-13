@@ -9,27 +9,27 @@ const run = (url, method = 'GET') => onRequest({ request: new Request(url, { met
 
 test('a page address without its trailing slash gets a permanent redirect to the canonical address, query kept', async () => {
   for (const [from, to] of [
-    ['https://openorbia.com/faq', '/faq/'],
-    ['https://openorbia.com/tool/ollama', '/tool/ollama/'],
-    ['https://openorbia.com/launches', '/launches/'],
-    ['https://openorbia.com/category/careers', '/category/careers/'],
-    ['https://openorbia.com/launch/some-tool/kit', '/launch/some-tool/kit/'],
-    ['https://openorbia.com/contact?tool=ollama', '/contact/?tool=ollama'],
+    ['https://www.openorbia.com/faq', '/faq/'],
+    ['https://www.openorbia.com/tool/ollama', '/tool/ollama/'],
+    ['https://www.openorbia.com/launches', '/launches/'],
+    ['https://www.openorbia.com/category/careers', '/category/careers/'],
+    ['https://www.openorbia.com/launch/some-tool/kit', '/launch/some-tool/kit/'],
+    ['https://www.openorbia.com/contact?tool=ollama', '/contact/?tool=ollama'],
   ]) {
     const res = await run(from);
     assert.equal(res.status, 301, from);
     assert.equal(res.headers.get('location'), to, from);
     assert.ok(res.headers.get('content-security-policy'), `${from}: the redirect still carries the security headers`);
   }
-  assert.equal((await run('https://openorbia.com/tool/ollama', 'HEAD')).status, 301);
+  assert.equal((await run('https://www.openorbia.com/tool/ollama', 'HEAD')).status, 301);
 });
 
 test('the redirect leaves alone the canonical addresses, form posts, the API, outbound links and files', async () => {
-  for (const url of ['https://openorbia.com/faq/', 'https://openorbia.com/tool/ollama/', 'https://openorbia.com/api/vote', 'https://openorbia.com/api/launches',
-    'https://openorbia.com/go/ollama', 'https://openorbia.com/sitemap.xml', 'https://openorbia.com/launches/2026-11-23/results', 'https://openorbia.com/unsubscribe']) {
+  for (const url of ['https://www.openorbia.com/faq/', 'https://www.openorbia.com/tool/ollama/', 'https://www.openorbia.com/api/vote', 'https://www.openorbia.com/api/launches',
+    'https://www.openorbia.com/go/ollama', 'https://www.openorbia.com/sitemap.xml', 'https://www.openorbia.com/launches/2026-11-23/results', 'https://www.openorbia.com/unsubscribe']) {
     assert.equal(canonicalRedirect(new Request(url)), null, url);
   }
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/submit', { method: 'POST', body: 'x' })), null, 'a POST is never redirected');
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/submit', { method: 'POST', body: 'x' })), null, 'a POST is never redirected');
   assert.equal(canonicalRedirect(undefined), null);
   assert.ok(!SLASH_PAGES.test('/api'), 'never the API');
 });
@@ -37,7 +37,7 @@ test('the redirect leaves alone the canonical addresses, form posts, the API, ou
 test('pages.dev and preview copies say noindex; openorbia.com does not', async () => {
   assert.equal((await run('https://openorbia.pages.dev/tool/ollama/')).headers.get('x-robots-tag'), 'noindex');
   assert.equal((await run('https://launch-day.openorbia.pages.dev/faq/')).headers.get('x-robots-tag'), 'noindex');
-  assert.equal((await run('https://openorbia.com/tool/ollama/')).headers.get('x-robots-tag'), null);
+  assert.equal((await run('https://www.openorbia.com/tool/ollama/')).headers.get('x-robots-tag'), null);
   assert.equal((await run('https://www.openorbia.com/faq/')).headers.get('x-robots-tag'), null, 'www is handled by a redirect rule in Cloudflare, not noindex');
   assert.ok(isPagesDev('openorbia.pages.dev') && !isPagesDev('openorbia.com') && !isPagesDev('notpages.dev.example.com'));
 });
@@ -65,9 +65,9 @@ test('/tools/ carries CollectionPage + ItemList structured data for every tool, 
   assert.ok(m);
   const ld = JSON.parse(m[1]);
   assert.deepEqual(ld, toolsJsonLd());
-  assert.equal(ld.url, 'https://openorbia.com/tools/');
+  assert.equal(ld.url, 'https://www.openorbia.com/tools/');
   assert.equal(ld.mainEntity.numberOfItems, TOOLS.length);
-  assert.deepEqual(ld.mainEntity.itemListElement.map(i => i.url), [...html.matchAll(/<h2><a href="(\/tool\/[a-z0-9-]+\/)">/g)].map(x => `https://openorbia.com${x[1]}`));
+  assert.deepEqual(ld.mainEntity.itemListElement.map(i => i.url), [...html.matchAll(/<h2><a href="(\/tool\/[a-z0-9-]+\/)">/g)].map(x => `https://www.openorbia.com${x[1]}`));
   assert.ok(!renderToolsPage('?for=job').includes('"@type":"CollectionPage"'));
 });
 

@@ -61,7 +61,7 @@ test('IP addresses are refused in every spelling, IPv4 and IPv6', () => {
 test('localhost, single-label, internal and reserved hosts, wildcard-DNS services and openorbia.com itself are refused', () => {
   for (const link of ['https://localhost/', 'https://LOCALHOST./', 'https://app.localhost/', 'https://intranet/', 'https://printer.local/', 'https://db.internal/',
     'https://router.lan/', 'https://nas.home.arpa/', 'https://x.corp/', 'https://site.test/', 'https://a.invalid/', 'https://hidden.onion/',
-    'https://127.0.0.1.nip.io/', 'https://10.0.0.1.sslip.io/', 'https://foo.localtest.me/', 'https://lvh.me/', 'https://openorbia.com/', 'https://www.openorbia.com/api/lookup',
+    'https://127.0.0.1.nip.io/', 'https://10.0.0.1.sslip.io/', 'https://foo.localtest.me/', 'https://lvh.me/', 'https://www.openorbia.com/', 'https://www.openorbia.com/api/lookup',
     'https://openorbia.pages.dev/', 'https://bad_host.com/', 'https://-bad.com/', 'https://a.123/']) {
     assert.ok(checkTarget(link).error, link);
   }
@@ -241,7 +241,7 @@ test('a page that is not HTML, or answers an error, is refused; a network failur
 
 // ---- the endpoint ----
 
-const ask = (body, { origin = 'https://openorbia.com', ip = '1.1.1.1', type = 'application/json', raw } = {}) => new Request('https://openorbia.com/api/lookup', {
+const ask = (body, { origin = 'https://www.openorbia.com', ip = '1.1.1.1', type = 'application/json', raw } = {}) => new Request('https://www.openorbia.com/api/lookup', {
   method: 'POST', body: raw ?? JSON.stringify(body), headers: { 'content-type': type, ...(origin ? { origin } : {}), 'cf-connecting-ip': ip, 'user-agent': `UA-${ip}` },
 });
 const env = () => ({ DB: createDb(), VOTE_SECRET: 'test-secret' });

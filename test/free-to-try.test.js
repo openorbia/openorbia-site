@@ -27,11 +27,11 @@ test('the page: 200, canonical, explains the rule and links back to the free lis
   const res = freeToTryResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/free-to-try/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/free-to-try/">'));
   assert.ok(html.includes('href="/tools/"') && html.includes('href="/launches/"'));
   assert.ok(html.includes('not in the weekly launches or the voting'));
   assert.match(html, /<title>[^<]{20,70}<\/title>/);
-  const inSitemap = sitemapXml().includes('<loc>https://openorbia.com/free-to-try/</loc>');
+  const inSitemap = sitemapXml().includes('<loc>https://www.openorbia.com/free-to-try/</loc>');
   if (TRIALS.length) {
     assert.ok(!html.includes('name="robots" content="noindex"'));
     assert.ok(inSitemap);
@@ -41,7 +41,7 @@ test('the page: 200, canonical, explains the rule and links back to the free lis
     assert.ok(!inSitemap);
     assert.deepEqual(FREE_TO_TRY_PATHS, []);
   }
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/free-to-try')).headers.get('location'), '/free-to-try/');
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/free-to-try')).headers.get('location'), '/free-to-try/');
 });
 
 test('a listed tool shows its trial on the card, and says Not confirmed where the source is silent', () => {

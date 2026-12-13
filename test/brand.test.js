@@ -89,8 +89,8 @@ test('/makers/ shows both badges with copy-paste Markdown and HTML that link to 
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   for (const b of BADGES) {
     const width = Math.round(Number(svgOf(b.file).match(/<svg [^>]*width="([\d.]+)"/)[1]));
-    assert.equal(b.markdown, `[![Featured on OpenOrbia](https://openorbia.com/badge/${b.file})](https://openorbia.com/)`);
-    assert.equal(b.html, `<a href="https://openorbia.com/"><img src="https://openorbia.com/badge/${b.file}" alt="Featured on OpenOrbia" width="${width}" height="56"></a>`);
+    assert.equal(b.markdown, `[![Featured on OpenOrbia](https://www.openorbia.com/badge/${b.file})](https://www.openorbia.com/)`);
+    assert.equal(b.html, `<a href="https://www.openorbia.com/"><img src="https://www.openorbia.com/badge/${b.file}" alt="Featured on OpenOrbia" width="${width}" height="56"></a>`);
     assert.ok(html.includes(`<code>${esc(b.markdown)}</code>`) && html.includes(`<code>${esc(b.html)}</code>`), `${b.key}: snippets on the page`);
     assert.ok(html.includes(`data-copy="${esc(b.markdown)}"`) && html.includes(`data-copy="${esc(b.html)}"`), `${b.key}: copy buttons`);
     assert.ok(html.includes(`<img src="/badge/${b.file}" alt="Featured on OpenOrbia badge, ${b.key} version" width="${width}" height="56">`), `${b.key}: preview`);

@@ -64,7 +64,7 @@ test('the page: the picker, each stated need with its quote and source, the tool
   const res = willItRunResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/will-it-run/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/will-it-run/">'));
   for (const g of RAM_CHOICES) assert.ok(html.includes(`<input type="radio" name="ram" value="${g}"`), `${g} GB`);
   for (const n of RAM_NEEDS) assert.ok(html.includes(`href="${n.source}"`) && html.includes(`href="/tool/${n.slug}/"`), n.slug);
   const silent = html.slice(html.indexOf('id="wir-silent-h"'));
@@ -78,7 +78,7 @@ test('the page: the picker, each stated need with its quote and source, the tool
 
 test('routing: trailing-slash redirect, sitemap, footer', () => {
   assert.ok(SLASH_PAGES.test('/will-it-run'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/will-it-run')).headers.get('location'), '/will-it-run/');
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/will-it-run/</loc>'));
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/will-it-run')).headers.get('location'), '/will-it-run/');
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/will-it-run/</loc>'));
   assert.ok(footerHtml(2026).includes('<a href="/will-it-run/">Will it run on my PC?</a>'));
 });

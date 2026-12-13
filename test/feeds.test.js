@@ -10,7 +10,7 @@ import { sitemapXml } from '../lib/seo.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
 import { createDb, addLaunch } from './helpers/d1.js';
 
-const get = (path, env = {}, now) => feedResponse({ params: { file: path.split('/').pop().split('?')[0] }, request: new Request(`https://openorbia.com/feeds/${path}`), env, now });
+const get = (path, env = {}, now) => feedResponse({ params: { file: path.split('/').pop().split('?')[0] }, request: new Request(`https://www.openorbia.com/feeds/${path}`), env, now });
 
 test('the Launch List feed has the same tools as the Launch List with the same filters, newest check first, every one dated', () => {
   for (const q of ['', '?for=sec', '?local=1', '?os=1', '?for=job&setup=browser', '?free=0', '?q=resume']) {
@@ -21,15 +21,15 @@ test('the Launch List feed has the same tools as the Launch List with the same f
     assert.ok(items.every(x => /^\d{4}-\d{2}-\d{2}T00:00:00Z$/.test(x.date)));
   }
   const all = toolItems('');
-  assert.ok(!all.some(x => needsPaidService(TOOLS.find(t => `https://openorbia.com/tool/${t.slug}/` === x.url).facts)), 'runs-free view by default');
+  assert.ok(!all.some(x => needsPaidService(TOOLS.find(t => `https://www.openorbia.com/tool/${t.slug}/` === x.url).facts)), 'runs-free view by default');
   // with more run-free tools than FEED_LIMIT both views are capped, so check that ?free=0 really adds the paid-service tools
-  assert.ok(toolItems('?free=0').some(x => needsPaidService(TOOLS.find(t => `https://openorbia.com/tool/${t.slug}/` === x.url).facts)));
+  assert.ok(toolItems('?free=0').some(x => needsPaidService(TOOLS.find(t => `https://www.openorbia.com/tool/${t.slug}/` === x.url).facts)));
 });
 
 test('a Launch List item says only what the tool page says: description, free tier, card, catch and the check date', () => {
   const t = TOOLS.find(x => x.slug === 'ollama');
   const item = toolItems('?q=ollama').find(x => x.title === 'Ollama');
-  assert.equal(item.url, 'https://openorbia.com/tool/ollama/');
+  assert.equal(item.url, 'https://www.openorbia.com/tool/ollama/');
   assert.ok(item.summary.startsWith(t.description));
   assert.ok(item.summary.includes(`Free tier: ${t.facts.freeTier}`) && item.summary.includes(`The catch: ${t.facts.catch}`));
   assert.ok(item.summary.includes('Card required: No'));
@@ -42,7 +42,7 @@ test('the Atom feed is well formed, self-linked with only the filters it underst
   assert.match(res.headers.get('content-type'), /^application\/atom\+xml/);
   const xml = await res.text();
   assert.ok(xml.startsWith('<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'));
-  assert.ok(xml.includes('<link rel="self" type="application/atom+xml" href="https://openorbia.com/feeds/tools.xml?for=sec"/>'));
+  assert.ok(xml.includes('<link rel="self" type="application/atom+xml" href="https://www.openorbia.com/feeds/tools.xml?for=sec"/>'));
   assert.ok(xml.includes('<title>OpenOrbia free AI tools: Security teams</title>'));
   assert.ok(!xml.includes('<x>') && !xml.includes('junk'));
   assert.equal((xml.match(/<entry>/g) || []).length, toolItems('?for=sec').length);
@@ -56,8 +56,8 @@ test('the JSON feed is JSON Feed 1.1 with the same items as the Atom feed', asyn
   assert.match(res.headers.get('content-type'), /^application\/feed\+json/);
   const f = JSON.parse(await res.text());
   assert.equal(f.version, 'https://jsonfeed.org/version/1.1');
-  assert.equal(f.feed_url, 'https://openorbia.com/feeds/tools.json?local=1');
-  assert.equal(f.home_page_url, 'https://openorbia.com/tools/?local=1&free=1', 'the page with the same tools: the feed runs free by default, /tools/ only with free=1');
+  assert.equal(f.feed_url, 'https://www.openorbia.com/feeds/tools.json?local=1');
+  assert.equal(f.home_page_url, 'https://www.openorbia.com/tools/?local=1&free=1', 'the page with the same tools: the feed runs free by default, /tools/ only with free=1');
   assert.deepEqual(f.items.map(i => i.url), toolItems('?local=1').map(i => i.url));
   assert.ok(f.items.every(i => i.id && i.title && i.content_text && i.date_modified));
 });
@@ -72,10 +72,10 @@ test('the Launch Week feed lists a launch only once its lineup is announced, new
   assert.deepEqual(before.items, [], 'nothing before the first lineup is announced');
   const f = JSON.parse(await (await get('launches.json', { DB: db }, now)).text());
   assert.deepEqual(f.items.map(i => i.title), ['Next Tool', 'Job Tool', 'Old Tool']);
-  assert.equal(f.items[0].url, 'https://openorbia.com/launch/next-tool/');
+  assert.equal(f.items[0].url, 'https://www.openorbia.com/launch/next-tool/');
   const sec = JSON.parse(await (await get('launches.json?for=sec', { DB: db }, now)).text());
   assert.deepEqual(sec.items.map(i => i.title), ['Next Tool', 'Old Tool']);
-  assert.equal(sec.feed_url, 'https://openorbia.com/feeds/launches.json?for=sec');
+  assert.equal(sec.feed_url, 'https://www.openorbia.com/feeds/launches.json?for=sec');
   assert.deepEqual(launchItems([{ slug: 'x', name: 'X', launch_date: 'not a date' }], now), []);
 });
 
@@ -86,20 +86,20 @@ test('without a database the Launch Week feed is still a valid, empty feed; unkn
   assert.ok(xml.includes('<feed xmlns="http://www.w3.org/2005/Atom">') && !xml.includes('<entry>'));
   assert.ok(xml.includes('<updated>2026-01-01T00:00:00Z</updated>'));
   for (const f of ['tools.rss', 'secrets.json', '..%2Ftools.xml', 'tools.xml.bak']) {
-    assert.equal((await feedResponse({ params: { file: f }, request: new Request('https://openorbia.com/feeds/x'), env: {} })).status, 404, f);
+    assert.equal((await feedResponse({ params: { file: f }, request: new Request('https://www.openorbia.com/feeds/x'), env: {} })).status, 404, f);
   }
 });
 
 test('the /feeds/ page links every example feed, is in the sitemap and the developer hub, and every page points feed readers to the feeds', async () => {
   const html = await feedsPageResponse().text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/feeds/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/feeds/">'));
   for (const [, name, q] of FEED_EXAMPLES) for (const kind of ['xml', 'json']) assert.ok(html.includes(`href="/feeds/${name}.${kind}${q.replace(/&/g, '&amp;')}"`), `${name}.${kind}${q}`);
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/feeds/</loc>'));
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/feeds/</loc>'));
   const { renderDevelopers } = await import('../lib/developers.js');   // linked from the developer hub since 2026-12-02 (not the footer)
   assert.ok(renderDevelopers().includes('<a class="hub-card" href="/feeds/">'), 'developer hub link');
   const page = layout({ title: 't', description: 'd', path: '/faq/', body: '' });
   assert.ok(page.includes('<link rel="alternate" type="application/atom+xml" title="OpenOrbia Launch Week" href="/feeds/launches.xml">'));
   assert.ok(page.includes('<link rel="alternate" type="application/atom+xml" title="OpenOrbia free AI tools" href="/feeds/tools.xml">'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/feeds')).headers.get('location'), '/feeds/');
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/feeds/tools.xml')), null, 'feed files are never redirected');
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/feeds')).headers.get('location'), '/feeds/');
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/feeds/tools.xml')), null, 'feed files are never redirected');
 });

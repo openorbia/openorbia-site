@@ -37,7 +37,7 @@ test('the page shows those numbers, the tool count from the Launch List, $0 from
   assert.ok(html.includes('Since Tuesday, Nov 10, 2026'));
   assert.ok(html.includes('<b>Visitors:</b> Not counted on this page.') && html.includes('Cloudflare Web Analytics'));
   assert.ok(!/ollama|jan\b/i.test(html.slice(html.indexOf('<main'), html.indexOf('</main>'))), 'no per-tool click counts');
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/stats/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/stats/">'));
 });
 
 test('if the database cannot be read, the page still loads, says so, and is not cached', async () => {
@@ -54,8 +54,8 @@ test('if the database cannot be read, the page still loads, says so, and is not 
 
 test('routing: trailing-slash redirect, in the sitemap and the footer, and no number typed into the page code', () => {
   assert.ok(SLASH_PAGES.test('/stats'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/stats')).headers.get('location'), '/stats/');
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/stats/</loc>'));
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/stats')).headers.get('location'), '/stats/');
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/stats/</loc>'));
   assert.ok(footerHtml(2026).includes('<a href="/stats/">Open stats</a>'));
   const src = readFileSync(new URL('../lib/stats.js', import.meta.url), 'utf8');
   assert.ok(!/stat-n">\d/.test(src), 'every shown number comes from a variable');

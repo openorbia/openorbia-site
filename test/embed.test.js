@@ -11,7 +11,7 @@ import { sitemapXml } from '../lib/seo.js';
 import { footerHtml } from '../lib/footer.js';
 
 const stars = JSON.parse(readFileSync(new URL('../data/stars.json', import.meta.url), 'utf8')).stars;
-const run = async (path, status = 200) => embedHeaders({ request: new Request(`https://openorbia.com${path}`), next: async () => new Response('x', { status }) });
+const run = async (path, status = 200) => embedHeaders({ request: new Request(`https://www.openorbia.com${path}`), next: async () => new Response('x', { status }) });
 
 test('framing: only the three widget pages drop frame-ancestors none and X-Frame-Options; everything else is unchanged', async () => {
   assert.equal(EMBED_CSP, CSP.replace("frame-ancestors 'none'", 'frame-ancestors *'));
@@ -55,10 +55,10 @@ test('the widget page: facts from the tool data, links in a new tab, no script, 
     const html = renderWidget(a);
     assert.ok(!/<script/i.test(html), `${a}: no script at all`);
     assert.ok(html.includes('<meta name="robots" content="noindex">'));
-    assert.ok(html.includes(`<link rel="canonical" href="https://openorbia.com/tools/?for=${a}">`));
+    assert.ok(html.includes(`<link rel="canonical" href="https://www.openorbia.com/tools/?for=${a}">`));
     for (const t of embedTools(a)) {
       const f = Object.fromEntries(factRows(t.facts).map(r => [r.key, r.value]));
-      assert.ok(html.includes(`<a href="https://openorbia.com/tool/${t.slug}/" target="_blank" rel="noopener">`), t.slug);
+      assert.ok(html.includes(`<a href="https://www.openorbia.com/tool/${t.slug}/" target="_blank" rel="noopener">`), t.slug);
       assert.ok(html.includes(String(f.freeTier || 'Not confirmed').replace(/&/g, '&amp;').replace(/</g, '&lt;')), `${t.slug} free tier`);
     }
     const res = embedResponse({ params: { audience: a } });
@@ -71,14 +71,14 @@ test('/embed/: the snippet for each audience with a plain link next to the ifram
   const html = renderEmbedIndex();
   for (const a of AUDIENCES) {
     const s = snippet(a);
-    assert.ok(s.startsWith(`<iframe src="https://openorbia.com/embed/${a}/" title="Free AI tools for `) && s.includes('loading="lazy"'));
-    assert.ok(s.includes(`<p><a href="https://openorbia.com/tools/?for=${a}">`), 'a real link for the host page, outside the iframe');
+    assert.ok(s.startsWith(`<iframe src="https://www.openorbia.com/embed/${a}/" title="Free AI tools for `) && s.includes('loading="lazy"'));
+    assert.ok(s.includes(`<p><a href="https://www.openorbia.com/tools/?for=${a}">`), 'a real link for the host page, outside the iframe');
     assert.ok(html.includes(`data-copy="${s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')}"`), `${a} copy button`);
   }
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/embed/">'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/embed/">'));
   assert.ok(SLASH_PAGES.test('/embed') && SLASH_PAGES.test('/embed/job'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/embed/job')).headers.get('location'), '/embed/job/');
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/embed/</loc>'));
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/embed/job')).headers.get('location'), '/embed/job/');
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/embed/</loc>'));
   assert.ok(!sitemapXml().includes('/embed/job/'), 'the widget pages are noindex and stay out');
   assert.ok(footerHtml(2026).includes('<a href="/embed/">Embed on your blog</a>'));
 });

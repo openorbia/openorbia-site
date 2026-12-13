@@ -22,7 +22,7 @@ test('robots.txt allows everything and links to the sitemap', () => {
   const t = readFileSync(new URL('public/robots.txt', root), 'utf8');
   assert.match(t, /^User-agent: \*$/m);
   assert.match(t, /^Allow: \/$/m);
-  assert.match(t, /^Sitemap: https:\/\/openorbia\.com\/sitemap\.xml$/m);
+  assert.match(t, /^Sitemap: https:\/\/www\.openorbia\.com\/sitemap\.xml$/m);
   // /go/ is for email and newsletter links, so crawlers are asked to stay out of it; nothing else is disallowed
   assert.deepEqual(t.split('\n').filter(l => l.startsWith('Disallow:')), ['Disallow: /go/']);
 });
@@ -37,8 +37,8 @@ test('the sitemap lists the fixed pages and every announced launch, and nothing 
   assert.match(res.headers.get('content-type'), /application\/xml/);
   const xml = await res.text();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.ok(locs.includes('https://openorbia.com/makers/'));
-  assert.deepEqual(locs, [...STATIC_PATHS, ...CATEGORY_PATHS, ...COLLECTION_PATHS, ...COMPARE_PATHS, ...ALTERNATIVE_PATHS, ...BEST_PATHS, ...DIRECTORY_PATHS, ...reportPaths(), ...TOOL_PATHS, '/launch/alpha-tool/', '/launch/zeta-tool/'].map(p => `https://openorbia.com${p}`));
+  assert.ok(locs.includes('https://www.openorbia.com/makers/'));
+  assert.deepEqual(locs, [...STATIC_PATHS, ...CATEGORY_PATHS, ...COLLECTION_PATHS, ...COMPARE_PATHS, ...ALTERNATIVE_PATHS, ...BEST_PATHS, ...DIRECTORY_PATHS, ...reportPaths(), ...TOOL_PATHS, '/launch/alpha-tool/', '/launch/zeta-tool/'].map(p => `https://www.openorbia.com${p}`));
   assert.ok(!xml.includes('404'));
 });
 
@@ -53,7 +53,7 @@ test('the sitemap still lists the fixed pages when the database is unavailable',
 const meta = (html, re) => (html.match(re) || [])[1];
 const pages = async () => {
   addLaunch(db, { slug: 't', name: 'Tool T', launch_date: '2026-11-23' });
-  const get = path => new Request(`https://openorbia.com${path}`);
+  const get = path => new Request(`https://www.openorbia.com${path}`);
   const launch = await (await launchResponse({ request: get('/launch/t/'), env, params: { slug: 't' }, now: AFTER })).text();
   const board = await (await leaderboardResponse({ request: get('/launches/'), env, now: AFTER })).text();
   const file = f => readFileSync(new URL(f, root), 'utf8');
@@ -66,7 +66,7 @@ test('every indexable page has its own title, description and a canonical URL fo
   for (const [path, html] of Object.entries(all)) {
     const title = meta(html, /<title>([^<]+)<\/title>/), desc = meta(html, /<meta name="description" content="([^"]+)"/);
     assert.ok(title && desc, `${path}: title and description`);
-    assert.equal(meta(html, /<link rel="canonical" href="([^"]+)"/), `https://openorbia.com${path}`, `${path}: canonical`);
+    assert.equal(meta(html, /<link rel="canonical" href="([^"]+)"/), `https://www.openorbia.com${path}`, `${path}: canonical`);
     assert.ok(!titles.has(title), `${path}: duplicate title`); titles.add(title);
     assert.ok(!descs.has(desc), `${path}: duplicate description`); descs.add(desc);
     assert.ok(!/noindex/.test(html), `${path}: indexable`);
@@ -80,7 +80,7 @@ test('the 404 page is not indexed', () => {
 
 test('compare, alternatives, category and collection pages get a lastmod from their newest checked tool, and only a real one', () => {
   const xml = sitemapXml();
-  const lm = p => { const tag = '<loc>https://openorbia.com' + p + '</loc>', at = xml.indexOf(tag) + tag.length; return xml.slice(at).startsWith('<lastmod>') ? xml.slice(at + 9, at + 19) : undefined; };
+  const lm = p => { const tag = '<loc>https://www.openorbia.com' + p + '</loc>', at = xml.indexOf(tag) + tag.length; return xml.slice(at).startsWith('<lastmod>') ? xml.slice(at + 9, at + 19) : undefined; };
   const c = COMPARE_PATHS[0];
   const slugs = c.replace(/^\/compare\/|\/$/g, '').split('-vs-');
   const dates = slugs.map(s => toolBySlug(s)).map(t => t.facts.lastChecked).filter(Boolean).sort();

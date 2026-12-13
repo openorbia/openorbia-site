@@ -79,7 +79,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: production
-      url: https://openorbia.com
+      url: https://www.openorbia.com
     concurrency:
       group: deploy-production
       cancel-in-progress: false # never cut a production deploy off halfway
@@ -135,4 +135,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          gh issue create --title "Live check failed after the deploy of $(date -u +%F)" --body "A read-only check of https://openorbia.com failed after a production deploy. The details are in the run: $RUN_URL"
+          gh issue create --title "Live check failed after the deploy of $(date -u +%F)" --body "A read-only check of https://www.openorbia.com failed after a production deploy. The details are in the run: $RUN_URL"

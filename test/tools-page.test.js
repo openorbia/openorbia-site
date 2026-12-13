@@ -9,14 +9,14 @@ import { sitemapXml } from '../lib/seo.js';
 const cards = html => [...html.matchAll(/<li class="tp-card">[\s\S]*?<h2><a href="\/tool\/([a-z0-9-]+)\/">/g)].map(m => m[1]);
 
 test('/tools/ lists every tool by default, paid-service ones labeled, with one big search and the chips', async () => {
-  const res = toolsPageResponse({ request: new Request('https://openorbia.com/tools/') });
+  const res = toolsPageResponse({ request: new Request('https://www.openorbia.com/tools/') });
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.equal(cards(html).length, TOOLS.length);
   assert.ok(html.includes('<form class="tp-search" action="/tools/" method="get" role="search">'));
   assert.ok(html.includes('<h1>Find your <em>AI tool</em></h1>'));
   for (const t of TOOLS.filter(t => needsPaidService(t.facts))) assert.ok(html.slice(html.indexOf(`href="/tool/${t.slug}/"`)).split('</li>')[0].includes('Needs paid service'), t.slug);
-  assert.ok(sitemapXml().includes('https://openorbia.com/tools/'));
+  assert.ok(sitemapXml().includes('https://www.openorbia.com/tools/'));
   assert.ok(!html.includes('noindex'), 'the plain page is indexable');
 });
 
@@ -57,7 +57,7 @@ test('pricing and category filters: every tool has one status, the statuses add 
 // Added 2026-12-02 (site audit): finished Launch Weeks' results pages are in the sitemap, and long comparison titles fit 60 characters
 test('the sitemap lists finished weeks\' results pages, and every comparison title fits search results', async () => {
   const { sitemapXml } = await import('../lib/seo.js');
-  assert.ok(sitemapXml([], [1, 2]).includes('<loc>https://openorbia.com/launches/week-1/results/</loc>'));
+  assert.ok(sitemapXml([], [1, 2]).includes('<loc>https://www.openorbia.com/launches/week-1/results/</loc>'));
   assert.ok(!sitemapXml([], []).includes('/results/'), 'no results page before a week has closed');
   const { COMPARISONS, compareTitle } = await import('../lib/compare.js');
   for (const c of COMPARISONS) assert.ok(compareTitle(c).length <= 60, compareTitle(c));

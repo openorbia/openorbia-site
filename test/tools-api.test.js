@@ -36,7 +36,7 @@ test('every fact is the tool page\'s own value; unknown stays unknown; tested on
     assert.equal(a.facts.card_required, ['yes', 'no'].includes(t.facts.cardRequired) ? t.facts.cardRequired : 'not_confirmed', t.slug);
     assert.equal(a.facts.hands_on_tested !== null, isTested(t.facts), t.slug);
     assert.equal(a.built_by_openorbia_founder, !!t.founder, t.slug);
-    assert.equal(a.url, `https://openorbia.com/tool/${t.slug}/`);
+    assert.equal(a.url, `https://www.openorbia.com/tool/${t.slug}/`);
     for (const u of a.facts.sources) assert.match(u, /^https:\/\//);
   }
   assert.ok(toolsApiBody().tools.some(t => t.facts.card_required === 'not_confirmed'), 'unknown cards are reported as not_confirmed');
@@ -51,15 +51,15 @@ test('/developers/: 200, canonical, the endpoint linked, a real sample, in the s
   const res = developersResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/developers/">'));
-  assert.ok(html.includes('<a href="/api/tools.json">https://openorbia.com/api/tools.json</a>'));
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/developers/">'));
+  assert.ok(html.includes('<a href="/api/tools.json">https://www.openorbia.com/api/tools.json</a>'));
   assert.ok(html.includes('&quot;slug&quot;: &quot;ollama&quot;'), 'the sample is a real tool from the API');
   assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/.test(html), 'no inline script');
   assert.ok(SLASH_PAGES.test('/developers'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/developers')).headers.get('location'), '/developers/');
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/developers/</loc>'));
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/developers')).headers.get('location'), '/developers/');
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/developers/</loc>'));
   assert.ok(footerHtml(2026).includes('<a href="/developers/">For developers</a>'));
-  assert.ok(llmsTxt().includes('https://openorbia.com/api/tools.json'));
+  assert.ok(llmsTxt().includes('https://www.openorbia.com/api/tools.json'));
 });
 
 test('the MCP server is built as the founder decided, and the design doc records the decisions', () => {

@@ -72,9 +72,9 @@ test('the Hall of Fame lists each closed week’s top 3 per category, links the 
   for (const s of ['a', 'b', 'c', 'e']) assert.ok(html.includes(`href="/launch/${s}/"`), s);
   assert.ok(!html.includes('href="/launch/d/"'), '4th place is not in the Hall of Fame');
   assert.ok(html.includes('href="/launches/week-1/results/"'));
-  assert.ok(html.includes('<link rel="canonical" href="https://openorbia.com/hall-of-fame/">'));
-  assert.ok(sitemapXml().includes('<loc>https://openorbia.com/hall-of-fame/</loc>'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/hall-of-fame')).headers.get('location'), '/hall-of-fame/');
+  assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/hall-of-fame/">'));
+  assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/hall-of-fame/</loc>'));
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/hall-of-fame')).headers.get('location'), '/hall-of-fame/');
 });
 
 test('the Hall of Fame says when each week closed, read off the enforced instant, and its ranks and upvotes come from the votes table', async () => {

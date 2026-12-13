@@ -55,7 +55,7 @@ test('pages are grouped by host, so each host gets one request at a time', () =>
 });
 
 test('the user agent names the check and its page, and no person', () => {
-  assert.equal(USER_AGENT, 'OpenOrbiaSourceCheck/1.0 (+https://openorbia.com/how-we-check/)');
+  assert.equal(USER_AGENT, 'OpenOrbiaSourceCheck/1.0 (+https://www.openorbia.com/how-we-check/)');
   assert.ok(!/Mozilla/.test(readFileSync(join(root, 'scripts/check-sources.mjs'), 'utf8')));
 });
 

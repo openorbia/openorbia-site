@@ -9,7 +9,7 @@ import { MIGRATIONS } from '../lib/migrations.js';
 import { createDb } from './helpers/d1.js';
 
 const NOW = Date.parse('2026-11-01T18:00:00Z');
-const ORIGIN = 'https://openorbia.com';
+const ORIGIN = 'https://www.openorbia.com';
 
 // a stand-in for fetch: Turnstile accepts the token "good", Brevo accepts everything; every call is recorded
 function stubFetch({ turnstile = 'ok' } = {}) {
@@ -34,7 +34,7 @@ const submission = (over = {}) => ({
 });
 const question = (over = {}) => ({ task: 'Transcribe my team meetings', audience: 'biz', no_install: true, no_card: true, runs_locally: false, email: '', publish_ok: 'yes', turnstile: 'good', ...over });
 
-const post = (path, body, { origin = ORIGIN, ip = '1.1.1.1', type = 'application/json', raw } = {}) => new Request(`https://openorbia.com${path}`, {
+const post = (path, body, { origin = ORIGIN, ip = '1.1.1.1', type = 'application/json', raw } = {}) => new Request(`https://www.openorbia.com${path}`, {
   method: 'POST', body: raw ?? JSON.stringify(body),
   headers: { 'content-type': type, ...(origin ? { origin } : {}), 'cf-connecting-ip': ip, 'user-agent': `UA-${ip}` },
 });

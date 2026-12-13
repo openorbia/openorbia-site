@@ -42,10 +42,10 @@ test('the page: 200, canonical, ItemList JSON-LD in page order, unknown slugs 40
     const res = alternativeResponse({ params: { slug: a.slug } });
     assert.equal(res.status, 200);
     const html = await res.text();
-    assert.ok(html.includes(`<link rel="canonical" href="https://openorbia.com/alternatives/${a.slug}/">`));
+    assert.ok(html.includes(`<link rel="canonical" href="https://www.openorbia.com/alternatives/${a.slug}/">`));
     assert.ok(html.includes(`<title>Free alternatives to ${escHtml(a.paid)}, checked | OpenOrbia</title>`));
     const list = jsonLdOf(html)['@graph'].find(n => n['@type'] === 'ItemList');
-    assert.deepEqual(list.itemListElement.map(i => i.url), a.tools.map(t => `https://openorbia.com/tool/${t.slug}/`));
+    assert.deepEqual(list.itemListElement.map(i => i.url), a.tools.map(t => `https://www.openorbia.com/tool/${t.slug}/`));
     assert.equal(list.numberOfItems, a.tools.length);
     assert.deepEqual(altJsonLd(a), jsonLdOf(html));
     const desc = html.match(/<meta name="description" content="([^"]*)"/)[1];
@@ -60,8 +60,8 @@ test('routing: trailing-slash redirect, in the sitemap, and linked from each lis
   const xml = sitemapXml();
   for (const p of ALTERNATIVE_PATHS) {
     assert.ok(SLASH_PAGES.test(p.slice(0, -1)), p);
-    assert.equal(canonicalRedirect(new Request(`https://openorbia.com${p.slice(0, -1)}`)).headers.get('location'), p);
-    assert.ok(xml.includes(`<loc>https://openorbia.com${p}</loc>`), p);
+    assert.equal(canonicalRedirect(new Request(`https://www.openorbia.com${p.slice(0, -1)}`)).headers.get('location'), p);
+    assert.ok(xml.includes(`<loc>https://www.openorbia.com${p}</loc>`), p);
   }
   for (const a of ALTERNATIVES) for (const t of a.tools) {
     assert.ok(renderTool(t).includes(`<a href="/alternatives/${a.slug}/">Free alternatives to ${escHtml(a.paid)}</a>`), `${t.slug} links ${a.slug}`);

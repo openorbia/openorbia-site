@@ -201,14 +201,14 @@ for (const n of [1, 2]) {
     const env = { DB: db, VOTE_SECRET: 'test-secret-0123456789abcdef' };
     const names = ['Only Tool', 'Second Tool'].slice(0, n);
     names.forEach((name, i) => addLaunch(db, { slug: slugFor(name), name, tagline: `What ${name} does`, category: ['sec', 'job'][i], launch_date: '2026-11-23' }));
-    const html = await (await leaderboardResponse({ request: new Request('https://openorbia.com/launches/'), env, now: BEFORE })).text();
+    const html = await (await leaderboardResponse({ request: new Request('https://www.openorbia.com/launches/'), env, now: BEFORE })).text();
     const list = (html.match(/<ol class="lboard"[\s\S]*?<\/ol>/) || [''])[0];
     const items = [...list.matchAll(/<li\b/g)].length;
     assert.equal(items, n, 'one row per seeded launch');
     for (const name of names) assert.ok(list.includes(name), name);
     assert.ok(!/sample/i.test(list), 'nothing made up');
     assert.match(html, new RegExp(`${n} free AI tool${n === 1 ? ' launches' : 's launch'} on Monday, Nov 23, 2026`));
-    const api = await (await launchesApiResponse({ request: new Request('https://openorbia.com/api/launches'), env, now: BEFORE })).json();
+    const api = await (await launchesApiResponse({ request: new Request('https://www.openorbia.com/api/launches'), env, now: BEFORE })).json();
     assert.equal(api.total, n);
   });
 }

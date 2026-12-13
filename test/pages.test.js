@@ -21,7 +21,7 @@ beforeEach(() => {
   env = { DB: db, VOTE_SECRET: SECRET };
 });
 
-const req = (path, headers = {}) => new Request(`https://openorbia.com${path}`, { headers });
+const req = (path, headers = {}) => new Request(`https://www.openorbia.com${path}`, { headers });
 const page = async (res) => ({ status: res.status, html: await res.text(), headers: res.headers });
 const seedThree = () => {
   addLaunch(db, { slug: 'zeta-tool', name: 'Zeta Tool', category: 'sec', license: 'AGPL-3.0', launch_date: '2026-11-23' });
@@ -29,7 +29,7 @@ const seedThree = () => {
   addLaunch(db, { slug: 'mid-tool', name: 'Mid Tool', category: 'biz', launch_date: '2026-11-23' });
 };
 async function castVote(slug, who, now = AFTER) {
-  const request = new Request('https://openorbia.com/api/vote', {
+  const request = new Request('https://www.openorbia.com/api/vote', {
     method: 'POST', headers: { 'content-type': 'application/json', 'cf-connecting-ip': who, 'user-agent': `UA-${who}` }, body: JSON.stringify({ slug }),
   });
   const res = await handleVote({ request, env, now });
@@ -56,9 +56,9 @@ test('a launch page shows everything: logo, tagline, screenshots, description, l
   assert.match(html, /<a href="https:\/\/social\.example\/@mia"[^>]*>Mastodon<\/a>/);
   assert.match(html, /class="pill">Maker</);
   assert.ok(html.indexOf('<h2 id="c-h">Discussion</h2>') > html.indexOf('About Full Tool'), 'the maker story comes after the description, as the first comment');
-  assert.match(html, /<link rel="canonical" href="https:\/\/openorbia\.com\/launch\/full-tool\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.openorbia\.com\/launch\/full-tool\/">/);
   assert.match(html, /<title>Full Tool: Does everything \| OpenOrbia<\/title>/);
-  assert.match(html, /property="og:image" content="https:\/\/openorbia\.com\/launches\/full-tool\/a\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/www\.openorbia\.com\/launches\/full-tool\/a\.png"/);
   assert.ok(html.includes(`<script src="${asset('launch.js')}" defer></script>`));
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
 });
@@ -113,7 +113,7 @@ test('the upvote button: closed before launch day, ready after, voted once this 
   assert.match(ready, /data-state="ready" aria-pressed="false">/);
   assert.match(ready, /data-count>0</);
 
-  await handleVote({ request: new Request('https://openorbia.com/api/vote', { method: 'POST', headers: { 'content-type': 'application/json', ...who }, body: '{"slug":"vote-tool"}' }), env, now: AFTER });
+  await handleVote({ request: new Request('https://www.openorbia.com/api/vote', { method: 'POST', headers: { 'content-type': 'application/json', ...who }, body: '{"slug":"vote-tool"}' }), env, now: AFTER });
   const voted = await render(AFTER, who);
   assert.match(voted, /data-state="voted" aria-pressed="true">/);
   assert.match(voted, /data-count>1</);
@@ -235,7 +235,7 @@ test('nothing scheduled yet, before launch day: the Launch Week 1 intro', async 
   assert.match(html, /<a class="btn ghost" href="\/tools\/">Browse all tools<\/a>/);
   assert.match(html, /<a class="btn pri" href="\/#join">Launch your tool<\/a>/);
   assert.match(html, /<title>Launch Week 1 \| OpenOrbia<\/title>/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/openorbia\.com\/launches\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/www\.openorbia\.com\/launches\/">/);
   assert.ok(!text.includes('Nothing has been scheduled'));
   assert.ok(!html.includes('lrow'), 'no launch cards, and no maker names, are shown');
   assert.equal(html.match(/makers confirmed/gi), null, 'no makers line (removed 2026-11-19)');

@@ -57,7 +57,7 @@ test('the page: 200, canonical, every field labelled and described, the Google s
   const res = utmBuilderResponse();
   assert.equal(res.status, 200);
   const html = await res.text();
-  assert.ok(html.includes(`<link rel="canonical" href="https://openorbia.com${PATH}">`));
+  assert.ok(html.includes(`<link rel="canonical" href="https://www.openorbia.com${PATH}">`));
   assert.ok(html.includes('<label for="utm-url">') && html.includes('id="utm-url" name="url" required'));
   for (const f of FIELDS) {
     assert.ok(html.includes(`<label for="${f.name}">`) && html.includes(`id="${f.name}" name="${f.name}"`), f.name);
@@ -74,8 +74,8 @@ test('the page: 200, canonical, every field labelled and described, the Google s
 
 test('routing: trailing-slash redirect, in the sitemap, linked from the makers page and the footer, fits 320px', async () => {
   assert.ok(SLASH_PAGES.test('/tools/utm-builder'));
-  assert.equal(canonicalRedirect(new Request('https://openorbia.com/tools/utm-builder')).headers.get('location'), PATH);
-  assert.ok(sitemapXml().includes(`<loc>https://openorbia.com${PATH}</loc>`));
+  assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/tools/utm-builder')).headers.get('location'), PATH);
+  assert.ok(sitemapXml().includes(`<loc>https://www.openorbia.com${PATH}</loc>`));
   const { renderMakers } = await import('../lib/makers.js');
   assert.ok(renderMakers().includes(`<a href="${PATH}">UTM link builder</a>`));
   assert.ok(footerHtml(2026).includes(`<a href="${PATH}">UTM link builder</a>`));

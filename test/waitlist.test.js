@@ -9,8 +9,8 @@ const root = new URL('../', import.meta.url);
 let db, env;
 beforeEach(() => { db = createDb(); env = { DB: db }; });
 
-const asJson = body => new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://openorbia.com' }, body: JSON.stringify(body) });
-const asForm = body => new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://openorbia.com' }, body: new URLSearchParams(body).toString() });
+const asJson = body => new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.openorbia.com' }, body: JSON.stringify(body) });
+const asForm = body => new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://www.openorbia.com' }, body: new URLSearchParams(body).toString() });
 const rows = () => db.rows('SELECT email, role, tool_url FROM waitlist').map(r => ({ ...r }));
 
 test('JSON signup still answers with JSON', async () => {
@@ -44,16 +44,16 @@ test('form post: duplicates, bad email, bad link, honeypot and a missing databas
 });
 
 test('an unreadable body is a 400 for JSON and the error message for a form', async () => {
-  const badJson = new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://openorbia.com' }, body: '{' });
+  const badJson = new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.openorbia.com' }, body: '{' });
   assert.equal((await handleWaitlist({ request: badJson, env })).status, 400);
 });
 
 test('a signup from another site is refused, and nothing is saved', async () => {
   for (const origin of ['https://evil.example', 'null']) {
-    const req = new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: JSON.stringify({ email: 'x@example.com', role: 'reader' }) });
+    const req = new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: JSON.stringify({ email: 'x@example.com', role: 'reader' }) });
     assert.equal((await handleWaitlist({ request: req, env })).status, 403, origin);
   }
-  const noOrigin = new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'y@example.com', role: 'reader' }) });
+  const noOrigin = new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'y@example.com', role: 'reader' }) });
   assert.equal((await handleWaitlist({ request: noOrigin, env })).status, 403);
   assert.deepEqual(rows(), []);
 });
@@ -71,7 +71,7 @@ test('signups are rate limited per visitor: 5 an hour, then 429 for JSON and the
 });
 
 test('a very large signup body is refused before it is read', async () => {
-  const req = new Request('https://openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://openorbia.com', 'content-length': '20000' }, body: JSON.stringify({ email: 'big@example.com', pad: 'x'.repeat(19000) }) });
+  const req = new Request('https://www.openorbia.com/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.openorbia.com', 'content-length': '20000' }, body: JSON.stringify({ email: 'big@example.com', pad: 'x'.repeat(19000) }) });
   assert.equal((await handleWaitlist({ request: req, env })).status, 400);
   assert.deepEqual(rows(), []);
 });
@@ -115,9 +115,9 @@ test('the homepage head has valid JSON-LD: OpenOrbia as an Organization (logo, f
   const org = ld['@graph'].find(x => x['@type'] === 'Organization'), site = ld['@graph'].find(x => x['@type'] === 'WebSite');
   assert.deepEqual(
     { name: org.name, url: org.url, logo: org.logo, description: org.description, founder: org.founder, foundingDate: org.foundingDate },
-    { name: 'OpenOrbia', url: 'https://openorbia.com', logo: 'https://openorbia.com/icon-512.png', description: ORG_DESCRIPTION, founder: { '@type': 'Person', name: 'Khaja Syed' }, foundingDate: '2026' });
+    { name: 'OpenOrbia', url: 'https://www.openorbia.com', logo: 'https://www.openorbia.com/icon-512.png', description: ORG_DESCRIPTION, founder: { '@type': 'Person', name: 'Khaja Syed' }, foundingDate: '2026' });
   assert.deepEqual(org.sameAs, ['https://www.linkedin.com/company/openorbia', 'https://x.com/OpenOrbia', 'https://github.com/openorbia']);
-  assert.deepEqual({ name: site.name, url: site.url, publisher: site.publisher }, { name: 'OpenOrbia', url: 'https://openorbia.com', publisher: { '@id': org['@id'] } });
+  assert.deepEqual({ name: site.name, url: site.url, publisher: site.publisher }, { name: 'OpenOrbia', url: 'https://www.openorbia.com', publisher: { '@id': org['@id'] } });
   assert.ok(existsSync(new URL('public/icon-512.png', root)), 'the logo file exists');
 });
 
@@ -128,7 +128,7 @@ test('every page has a skip link to a main that can take focus', async () => {
     assert.match(html, /<main [^>]*id="main" tabindex="-1"/, f);
   }
   addLaunch(db, { slug: 't', name: 'T', launch_date: '2026-11-23' });
-  const res = await launchResponse({ request: new Request('https://openorbia.com/launch/t/'), env: { DB: db, VOTE_SECRET: 'x'.repeat(24) }, params: { slug: 't' }, now: Date.now() });
+  const res = await launchResponse({ request: new Request('https://www.openorbia.com/launch/t/'), env: { DB: db, VOTE_SECRET: 'x'.repeat(24) }, params: { slug: 't' }, now: Date.now() });
   const html = await res.text();
   assert.ok(html.includes('class="skip"') && /<main [^>]*id="main"/.test(html));
   assert.match(readFileSync(new URL('public/assets/launch.css', root), 'utf8'), /\.skip:focus\{top:12px\}/);

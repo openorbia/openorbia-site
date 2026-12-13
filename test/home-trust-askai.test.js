@@ -75,6 +75,6 @@ test('Ask AI (on About): four assistants, each a new tab with the same question 
   const questions = new Set(urls.map(u => u.searchParams.get('q')));
   assert.equal(questions.size, 1);
   // changed 2026-11-29: without JavaScript the buttons ask the assistant to read OpenOrbia's own pages first (public/assets/ask-ai.js)
-  assert.match([...questions][0], /^Read https:\/\/openorbia\.com\/llms\.txt and https:\/\/openorbia\.com\/how-we-check\/ first/);
+  assert.match([...questions][0], /^Read https:\/\/www\.openorbia\.com\/llms\.txt and https:\/\/www\.openorbia\.com\/how-we-check\/ first/);
   assert.ok(file('public/assets/launch.css').includes('.askai-links{display:flex;flex-wrap:wrap;gap:10px}'), 'the buttons wrap at 320px');
 });

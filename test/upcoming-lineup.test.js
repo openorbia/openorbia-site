@@ -11,7 +11,7 @@ import { createDb, addLaunch } from './helpers/d1.js';
 
 const ANNOUNCE = lineupAnnouncedAt('2026-11-23');   // Wednesday, Nov 18, 12:00 AM Central
 const BEFORE = ANNOUNCE - 3600 * 1000, AFTER = ANNOUNCE + 3600 * 1000;
-const req = path => new Request(`https://openorbia.com${path}`);
+const req = path => new Request(`https://www.openorbia.com${path}`);
 let db, env;
 beforeEach(() => {
   db = createDb(); env = { DB: db, VOTE_SECRET: 'test-secret-0123456789abcdef' };
