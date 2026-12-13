@@ -1,6 +1,7 @@
 /* /tools/: the lit search bar and the tilting cards (lib/tools-page.js). Everything runs in the page: nothing typed is sent anywhere, and
    the form still submits to the server as before. Typing narrows the cards on screen at once; the placeholder types example tasks while
-   the box is empty and unfocused; cards tilt toward a mouse. Reduced motion turns off the typing and the tilt; touch screens get no tilt. */
+   the box is empty and unfocused; cards tilt toward a mouse. A sentence is read as filters by the server when Search is pressed
+   (lib/understand.js), so the live hint says so. Reduced motion turns off the typing and the tilt; touch screens get no tilt. */
 import { searchWords } from './launch-filters.js?v=8b44b11b4f';
 
 const input = document.getElementById('q');
@@ -25,6 +26,7 @@ if (input && grid) {
     cards.forEach((c, i) => { c.hidden = !hit[i]; if (hit[i]) shown++; });
     const b = n => Object.assign(document.createElement('b'), { textContent: String(n) });
     if (!shown) live.replaceChildren('No tool matches. Press Search, or ask for a free setup.');
+    else if (!exact && words.length >= 3) live.replaceChildren('Press Search to have your sentence read as filters. Until then, the ', b(shown), shown === 1 ? ' closest match.' : ' closest matches.');
     else if (!exact) live.replaceChildren('No tool has every word. Showing the ', b(shown), shown === 1 ? ' closest match.' : ' closest matches.');
     else live.replaceChildren('Scanning ', b(total), ' tools: ', b(shown), shown === 1 ? ' match' : ' matches');
   };
