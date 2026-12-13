@@ -114,7 +114,7 @@ const factsFile = JSON.parse(readFileSync(new URL('data/free-facts.json', root),
 
 test('the list: every row has valid Free facts (allowed values only, no testedBy)', () => {
   const { rows } = listRows();
-  assert.equal(rows.length, 301);   // Twenty removed 2026-11-11; Open Notebook, Langflow, Agentic Security added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01; 5 security tools (Giskard, Presidio, Inspect AI, Granite Guardian, Adversarial Robustness Toolbox) added 2026-12-13; 25 candidate tools (batch 2) added 2026-12-13; 50 candidate tools (batch 3) added 2026-12-13; 50 candidate tools (batch 4) added 2026-12-13; 40 candidate tools (batch 5) added 2026-12-13; 48 website-only tools (batch 6) added 2026-12-13
+  assert.equal(rows.length, 333);   // Twenty removed 2026-11-11; Open Notebook, Langflow, Agentic Security added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01; 5 security tools (Giskard, Presidio, Inspect AI, Granite Guardian, Adversarial Robustness Toolbox) added 2026-12-13; 25 candidate tools (batch 2) added 2026-12-13; 50 candidate tools (batch 3) added 2026-12-13; 50 candidate tools (batch 4) added 2026-12-13; 40 candidate tools (batch 5) added 2026-12-13; 48 website-only tools (batch 6) added 2026-12-13; 32 website-only tools (batch 7) added 2026-12-13
   const allowed = ['freeTier', 'cardRequired', 'dataLocation', 'setup', 'catch', 'lastChecked', 'paidDeps', 'accessType', 'sources', 'task', 'level', 'featureOnHomepage', 'firstResult'];
   for (const r of rows) {
     const f = r[8];
@@ -197,8 +197,8 @@ test('cardRequired "unknown" is valid: "Not confirmed yet" on launch pages, "Not
   const unknown = rows.filter(r => r[8].cardRequired === 'unknown').map(r => r[0]).sort();
   // Reactive Resume: its README and docs say "no paid tier" but neither states whether a card is needed (re-checked 2026-11-14)
   // Orkas: its README says the packaged app signs you in with 500 free credits, but not whether a card is needed (checked 2026-11-30)
-  // 22 website-only tools (batch 6, 2026-12-13): their vendor pages do not say whether the free plan asks for a card
-  assert.deepEqual([...unknown], ['Amazon Q Developer', 'Auphonic', 'Bardeen', 'Bolt.new', 'Botpress', 'Careerflow', 'Cleanup.pictures', 'Clipdrop', 'Devin Desktop', 'ElevenLabs', 'Grok', 'Grok Build', 'HuggingChat', 'Huru', 'Jules', 'Le Chat', 'LoopCV', 'Mubert', 'Napkin', 'Orkas', 'Otter', 'Reactive Resume', 'Uizard', 'v0']);
+  // 22 website-only tools (batch 6) and 19 (batch 7), 2026-12-13: their vendor pages do not say whether the free plan asks for a card
+  assert.deepEqual([...unknown], ['Adobe Podcast', 'Amazon Q Developer', 'AskYourPDF', 'Auphonic', 'Bardeen', 'Bolt.new', 'Botpress', 'Brave Leo', 'Careerflow', 'ChatPDF', 'Cleanup.pictures', 'Clipdrop', 'Devin Desktop', 'ElevenLabs', 'Grammarly', 'Grok', 'Grok Build', 'Groq', 'HuggingChat', 'Huru', 'Immersive Translate', 'Jobscan', 'Jules', 'Kimi', 'LM Studio', 'Le Chat', 'LoopCV', 'Moises', 'Msty Studio', 'Mubert', 'NVIDIA API Catalog', 'Napkin', 'Orkas', 'Otter', 'Reactive Resume', 'Recraft', 'Replit', 'Resume Worded', 'Simplify Copilot', 'Suno', 'Uizard', 'Vocal Remover', 'v0']);
 });
 
 test('the list: AI Job Hunter is a Job Seekers row with the exact facts, also in the data file', () => {

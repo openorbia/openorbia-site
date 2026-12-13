@@ -7047,5 +7047,709 @@
     "confidence": "medium",
     "category": "job",
     "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:kimi.com",
+    "name": "Kimi",
+    "freeTier": "Free plan, $0",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Moonshot AI)",
+    "setup": "Browser, ready to use",
+    "catch": "The pricing page lists the free plan's limits in Chinese only; agent tasks and projects are capped",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Plus, Pro, Max or Ultra plans, from $180 a year"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.kimi.com/membership/pricing"
+    ],
+    "task": "Ask questions about long documents in a chat",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:brave.com/leo",
+    "name": "Brave Leo",
+    "freeTier": "Free to use in the Brave browser",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Desktop app",
+    "catch": "Works inside the Brave browser only; more models and higher limits need Leo Premium",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Leo Premium for more models and faster replies"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://brave.com/leo/"
+    ],
+    "task": "Summarize the page you are reading and ask questions about it",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:lmstudio.ai",
+    "name": "LM Studio",
+    "freeTier": "Free: run local models, the Bionic agent, offline voice transcription",
+    "cardRequired": "unknown",
+    "dataLocation": "Runs on your computer (cloud models only on paid plans)",
+    "setup": "Desktop app",
+    "catch": "Local models need a capable computer; web search is limited on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Bionic+, $20 a month, for hosted open models and web search"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://lmstudio.ai/pricing"
+    ],
+    "task": "Run an open AI model on your own computer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:msty.ai",
+    "name": "Msty Studio",
+    "freeTier": "Free forever: core desktop features, local and online models",
+    "cardRequired": "unknown",
+    "dataLocation": "Runs on your computer (online models if you add them)",
+    "setup": "Desktop app",
+    "catch": "Studio Web and advanced features need a paid Aurum license",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Aurum, $149 a year, or $349 one-time"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://msty.ai/pricing"
+    ],
+    "task": "Chat with local and online AI models in one app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:console.groq.com",
+    "name": "Groq",
+    "freeTier": "Free plan with per-model limits on requests and tokens",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Groq)",
+    "setup": "Browser, ready to use",
+    "catch": "Free limits are per model, per minute and per day; heavy use hits 429 errors",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Developer plan for higher limits and batch processing"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://console.groq.com/docs/rate-limits"
+    ],
+    "task": "Call fast open AI models from your app",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:build.nvidia.com",
+    "name": "NVIDIA API Catalog",
+    "freeTier": "Free endpoints for 34 models",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (NVIDIA)",
+    "setup": "Browser, ready to use",
+    "catch": "Only models marked Free Endpoint are free; the page does not state usage limits",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Partner endpoints for other models"
+    },
+    "accessType": "not-confirmed",
+    "sources": [
+      "https://build.nvidia.com/models"
+    ],
+    "task": "Try hosted open AI models through an API",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:exa.ai",
+    "name": "Exa",
+    "freeTier": "$10 of credits a month (about 2,500 Lite searches), no payment method",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Needs some coding to use the API; more searches are pay-as-you-go",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pay as you go, from $4 per 1,000 searches"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://exa.ai/pricing"
+    ],
+    "task": "Give an AI app live web search results",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:tavily.com",
+    "name": "Tavily",
+    "freeTier": "1,000 API credits a month; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Needs some coding to use the API",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pay as you go, $0.008 a credit, or monthly plans"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.tavily.com/pricing"
+    ],
+    "task": "Give an AI agent web search results",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:you.com",
+    "name": "You.com Search API",
+    "freeTier": "100 web search queries a day through MCP; no API key or account",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The free queries work through MCP only; production use needs a paid API key",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pay as you go for production use"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://you.com/pricing/web-search-apis"
+    ],
+    "task": "Add web search to an AI assistant through MCP",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:replit.com",
+    "name": "Replit",
+    "freeTier": "Free plan with Free Mode, which builds without token costs",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free Mode use is limited; more powerful models and more projects need Core",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Core, $20 a month, for more Free Mode hours and stronger models"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://replit.com/pricing"
+    ],
+    "task": "Build a web app by describing it",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:felo.ai",
+    "name": "Felo",
+    "freeTier": "Free forever: unlimited search, 3 file analyses a day; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Advanced models are limited, and slides, agents and the API are not on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro plans for advanced models and workspace tools"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://felo.ai/en/pricing"
+    ],
+    "task": "Search the web and get an answer with sources",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:askyourpdf.com",
+    "name": "AskYourPDF",
+    "freeTier": "50 questions and 1 document a day, up to 100 pages",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "One new document a day and a 15MB upload limit on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Premium, $11.99 a month billed yearly"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://askyourpdf.com/pricing"
+    ],
+    "task": "Ask questions about a PDF",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:chatpdf.com",
+    "name": "ChatPDF",
+    "freeTier": "Free to use, no sign-up needed",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The pricing page did not load, so the free plan's limits are not confirmed",
+    "paidDeps": {
+      "level": "optional",
+      "what": "ChatPDF Plus for more use"
+    },
+    "accessType": "not-confirmed",
+    "sources": [
+      "https://www.chatpdf.com/"
+    ],
+    "task": "Summarize a PDF and ask questions about it",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:humata.ai",
+    "name": "Humata",
+    "freeTier": "60 pages a month; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Basic features only; more pages need a paid plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Expert, $9.99 a month, for 500 pages"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.humata.ai/pricing"
+    ],
+    "task": "Ask questions about a PDF",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:reclaim.ai",
+    "name": "Reclaim",
+    "freeTier": "Lite, free forever: focus time, habits, 1 calendar, 1 week ahead",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Schedules only one week ahead and syncs one calendar on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Starter, $10 a month per seat"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://reclaim.ai/pricing"
+    ],
+    "task": "Block focus time and habits on your calendar",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:notta.ai",
+    "name": "Notta",
+    "freeTier": "120 minutes a month, 3 minutes per conversation, 10 AI summaries",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Each free transcription stops at 3 minutes",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro plans for longer transcriptions"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.notta.ai/en/pricing"
+    ],
+    "task": "Transcribe and summarize a short call",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:naturalreaders.com",
+    "name": "Natural Reader",
+    "freeTier": "Free forever plan; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The pricing page did not load, so the free plan's limits are not confirmed",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans for more voices and features"
+    },
+    "accessType": "not-confirmed",
+    "sources": [
+      "https://www.naturalreaders.com/"
+    ],
+    "task": "Listen to a document read aloud",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:podcast.adobe.com",
+    "name": "Adobe Podcast",
+    "freeTier": "Enhance Speech with a free Adobe account",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (Adobe)",
+    "setup": "Browser, ready to use",
+    "catch": "The free account's limits are not stated; longer files and more hours need Adobe Firefly Pro",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Adobe Firefly Pro plan for Adobe Podcast Premium"
+    },
+    "accessType": "not-confirmed",
+    "sources": [
+      "https://podcast.adobe.com/en/enhance"
+    ],
+    "task": "Make a voice recording sound like a studio recording",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:moises.ai",
+    "name": "Moises",
+    "freeTier": "Free tier with a limited number of uploads a month",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The free tier covers only a select set of features",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans for more uploads and features"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://moises.ai/"
+    ],
+    "task": "Split a song into vocals, drums and other parts",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:suno.com",
+    "name": "Suno",
+    "freeTier": "50 song credits a day on the free models",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "No commercial rights on the free plan, and no monthly song downloads",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro plan for the newer models and commercial rights"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://suno.com/pricing"
+    ],
+    "task": "Make a song from a text prompt",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:udio.com",
+    "name": "Udio",
+    "freeTier": "10 credits a day, 100 a month, 3 full songs a day; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Unused credits do not roll over",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Standard, $10 a month"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.udio.com/pricing"
+    ],
+    "task": "Make a song from a text prompt",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:vocalremover.org",
+    "name": "Vocal Remover",
+    "freeTier": "Free use up to 10 minutes of audio",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free processing is capped at 10 minutes and uses the slower queue",
+    "paidDeps": {
+      "level": "optional",
+      "what": "US$12.95 a month for 500 minutes"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://vocalremover.org/pricing"
+    ],
+    "task": "Remove the vocals from a song",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:recraft.ai",
+    "name": "Recraft",
+    "freeTier": "3 generations per style a day, 3 uploads a day",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free images are public and for personal use only, with no commercial use",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Basic, $10 a month billed yearly, for 1,000 credits"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.recraft.ai/pricing"
+    ],
+    "task": "Make a logo or vector graphic from a prompt",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:playground.com",
+    "name": "Playground",
+    "freeTier": "Up to 5 images every 3 hours, with commercial use",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Generation is slower at peak times, and you wait after hitting the limit",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro for 75 images every 3 hours"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://playgroundai.com/design/pricing"
+    ],
+    "task": "Design a social post or poster from a prompt",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:immersivetranslate.com",
+    "name": "Immersive Translate",
+    "freeTier": "Free to use, with a daily limit on translation requests",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Free users have daily request limits that the page does not quantify",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid membership for higher limits"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://immersivetranslate.com/en/pricing/"
+    ],
+    "task": "Read a web page in two languages side by side",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:grammarly.com",
+    "name": "Grammarly",
+    "freeTier": "Spelling, grammar and tone checks, 100 AI prompts",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Rewrites and advanced suggestions need Pro",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Pro, $12 a month"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.grammarly.com/plans"
+    ],
+    "task": "Fix spelling and grammar as you write",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:wordtune.com",
+    "name": "Wordtune",
+    "freeTier": "10 rewrites a day, 3 summaries a month, unlimited grammar checks",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Ten rewrites a day on the free plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Advanced, $6.99 a month billed yearly"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://wordtune.com/plans"
+    ],
+    "task": "Rewrite a sentence to sound clearer",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "biz",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:jobscan.co",
+    "name": "Jobscan",
+    "freeTier": "5 resume scans a month, job tracker and resume builder",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Five scans a month; AI cover letters and unlimited scans need a paid plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans from $29.98 a month, billed quarterly"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://app.jobscan.co/plan"
+    ],
+    "task": "Compare your resume with a job description",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:resumeworded.com",
+    "name": "Resume Worded",
+    "freeTier": "Free resume review with a score and line-by-line feedback",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "AutoFix rewrites and the full toolkit need a paid plan; its pricing page did not load",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plan for AutoFix and the full toolkit"
+    },
+    "accessType": "not-confirmed",
+    "sources": [
+      "https://resumeworded.com/"
+    ],
+    "task": "Get your resume scored with line-by-line feedback",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:simplify.jobs",
+    "name": "Simplify Copilot",
+    "freeTier": "Free autofill with no limit, plus a job tracker",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Works on supported job sites; you review each answer and submit it yourself",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Autopilot, which submits applications for you (price not checked)"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://simplify.jobs/copilot"
+    ],
+    "task": "Fill in job applications automatically",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:yoodli.ai",
+    "name": "Yoodli",
+    "freeTier": "Individuals can start free; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The free plan's limits are on a separate page that was not checked",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Individual plans for more practice"
+    },
+    "accessType": "not-confirmed",
+    "sources": [
+      "https://yoodli.ai/pricing"
+    ],
+    "task": "Practice interview answers and get feedback",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "job",
+    "lastChecked": "2026-12-13"
+  },
+  {
+    "repo": "web:aikido.dev",
+    "name": "Aikido",
+    "freeTier": "Developer plan, free forever for 2 users; no card",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Connects to your code repositories and cloud accounts; more users need a paid plan",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid plans for more users and features"
+    },
+    "accessType": "freemium",
+    "sources": [
+      "https://www.aikido.dev/pricing"
+    ],
+    "task": "Scan your code for vulnerable dependencies and leaked secrets",
+    "level": "basic",
+    "confidence": "medium",
+    "category": "sec",
+    "lastChecked": "2026-12-13"
   }
 ]
