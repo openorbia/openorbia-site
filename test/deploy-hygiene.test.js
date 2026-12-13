@@ -63,3 +63,16 @@ test('the seed script adds the samples (images only in test/fixtures) only when 
   assert.match(live.stderr, /Refusing --include-samples: samples never go to the live database \(openorbia-db\)/);
   assert.ok(readFileSync(join(root, 'data', 'launches.samples.json'), 'utf8').includes('test/fixtures/launches/<slug>/'));
 });
+
+test('the seed dry run always prints all of its output, even through a pipe (it used to exit before a large output was written)', () => {
+  const run = () => spawnSync(process.execPath, [join(root, 'scripts', 'seed-launches.mjs'), '--remote', '--db', 'openorbia-db-preview', '--include-samples', '--dry-run'], { cwd: root, encoding: 'utf8' });
+  const sizes = new Set();
+  for (let i = 0; i < 8; i++) {
+    const r = run();
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /sample-business-tool[\s\S]*-- SQL that would run --[\s\S]*;\n+$/);
+    sizes.add(r.stdout.length);
+  }
+  assert.equal(sizes.size, 1, 'the same output every time');
+  assert.ok(!/console\.log\('\\n-- SQL that would run --[^\n]*\n\s*process\.exit/.test(readFileSync(join(root, 'scripts', 'seed-launches.mjs'), 'utf8')));
+});
