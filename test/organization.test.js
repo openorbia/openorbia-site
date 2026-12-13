@@ -1,0 +1,39 @@
+// The homepage, the About page and llms.txt describe OpenOrbia the same way (lib/organization.js), so search engines and AI
+// assistants never see two versions of the organization.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { ORGANIZATION, WEBSITE } from '../lib/organization.js';
+import { aboutJsonLd } from '../lib/about.js';
+import { llmsTxt, llmsFullTxt } from '../lib/llms.js';
+import { TOOLS } from '../public/assets/tools.js';
+
+const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+const homeGraph = () => {
+  const m = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'the homepage has JSON-LD');
+  return JSON.parse(m[1])['@graph'];
+};
+
+test('the homepage Organization and WebSite match lib/organization.js', () => {
+  const graph = homeGraph();
+  assert.deepEqual(graph.find(n => n['@type'] === 'Organization'), ORGANIZATION);
+  assert.deepEqual(graph.find(n => n['@type'] === 'WebSite'), WEBSITE);
+});
+
+test('the About page defines the organization it is about', () => {
+  const graph = aboutJsonLd()['@graph'];
+  const page = graph.find(n => n['@type'] === 'AboutPage');
+  assert.equal(page.mainEntity['@id'], ORGANIZATION['@id']);
+  assert.deepEqual(graph.find(n => n['@type'] === 'Organization'), ORGANIZATION);
+  assert.deepEqual(graph.find(n => n['@type'] === 'WebSite'), WEBSITE);
+});
+
+test('llms.txt and llms-full.txt carry the About OpenOrbia profile with the live tool count', () => {
+  for (const txt of [llmsTxt(), llmsFullTxt()]) {
+    assert.ok(txt.includes('\nAbout OpenOrbia:\n'), 'the profile sits above the H2 sections');
+    assert.ok(txt.includes(`- Tools listed: ${TOOLS.length},`), 'the count comes from the Launch List');
+    assert.ok(txt.includes(`- Founder: ${ORGANIZATION.founder.name}`));
+    assert.match(txt, /https:\/\/www\.openorbia\.com\/api\/tools\.json/);
+  }
+});
