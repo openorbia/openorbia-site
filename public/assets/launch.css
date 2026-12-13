@@ -153,6 +153,8 @@ html:not(.nav-js) .mm:focus-within>.mm-panel{display:block}
 .m-search{display:none}
 @media (max-width:960px){.m-search{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;margin-right:8px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}.m-search:hover{border-color:var(--blue-l)}}
 @media (max-width:560px){.m-search{position:absolute;top:0;right:124px;margin:0}}
+@media (max-width:560px){header .brand{font-size:clamp(17px,calc((100vw - 220px)/6.9),28px);gap:.3em}header .brand svg{width:1.55em;height:1.55em}}
+@media (max-width:360px){.nav .links>.btn{padding:9px 10px;font-size:13px}.m-search{right:104px;width:40px;height:40px}header .brand{font-size:clamp(17px,calc((100vw - 196px)/6.9),28px)}}
 
 /* shared pieces */
 .badge{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(127,231,255,.3);background:rgba(127,231,255,.06);padding:6px 12px;border-radius:999px}
