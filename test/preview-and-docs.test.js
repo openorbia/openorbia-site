@@ -85,7 +85,7 @@ test('docs-only pass: claims no official page states are gone from the catches a
 });
 
 test('docs-only pass: every row still has valid, sourced facts that match the data file', () => {
-  assert.equal(data.length, 83);   // 3 tools added 2026-11-19; 4 creator tools added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01
+  assert.equal(data.length, 113);   // 3 tools added 2026-11-19; 4 creator tools added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01; 5 security tools (Giskard, Presidio, Inspect AI, Granite Guardian, Adversarial Robustness Toolbox) added 2026-12-13; 25 candidate tools (batch 2) added 2026-12-13
   for (const e of data) {
     assert.ok(e.sources.length >= 1 && e.sources.length <= 3 && e.sources.every(u => u.startsWith('https://')), `${e.name}: sources`);
     assert.ok(e.freeTier.length <= 80 && e.catch.length <= CATCH_MAX, `${e.name}: lengths`);

@@ -14,7 +14,7 @@ const factsFile = JSON.parse(readFileSync(new URL('../data/free-facts.json', imp
 const byRepo = new Map(factsFile.map(x => [x.repo.toLowerCase(), x]));
 
 test('every row has an allowed accessType that matches the data file', () => {
-  assert.equal(ROWS.length, 83);
+  assert.equal(ROWS.length, 113);
   for (const r of ROWS) {
     const f = r[8], x = byRepo.get(r[1].toLowerCase());
     assert.ok(ACCESS_TYPES.includes(f.accessType), `${r[0]}: accessType "${f.accessType}"`);

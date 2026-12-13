@@ -1,10 +1,10 @@
 // /compare/ (lib/compare-index.js): the filters ("what do you need?") and the side-by-side table for the tools the visitor ticks.
 // Only the facts already on each tool are used (tools.js, compare-rows.js); nothing is scored, nothing is sent anywhere. The ticked
 // tools go in the address (?tools=a,b) so a comparison can be shared. A file of its own: the Content Security Policy forbids inline scripts.
-import { toolBySlug } from './tools.js?v=3348509cc5';
+import { toolBySlug } from './tools.js?v=c248df032e';
 import { compareRows } from './compare-rows.js?v=977d7e042a';
 import { formatChecked } from './facts.js?v=3513624924';
-import { launchAction } from './launch-action.js?v=c0d6ec2932';
+import { launchAction } from './launch-action.js?v=94425bfb9a';
 
 const MAX = 4;
 const list = document.getElementById('cmpx-list');

@@ -20,7 +20,7 @@ const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').repl
 
 test('there is one tool per Launch List row, each with its own URL-safe slug', () => {
   assert.equal(TOOLS.length, ROWS.length);
-  assert.equal(TOOLS.length, 83);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01
+  assert.equal(TOOLS.length, 113);   // 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01; 5 security tools (Giskard, Presidio, Inspect AI, Granite Guardian, Adversarial Robustness Toolbox) added 2026-12-13; 25 candidate tools (batch 2) added 2026-12-13
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length);
   for (const t of TOOLS) assert.match(t.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, t.name);
   assert.equal(slugOf('Open WebUI'), 'open-webui');
@@ -101,7 +101,8 @@ test('Alternatives: up to three tools from the same category that share a topic,
 test('Alternatives follow the job, not the category: Jan suggests other local chat apps, never Twenty (a CRM)', () => {
   const jan = alternatives(toolBySlug('jan')).map(a => a.slug);
   assert.ok(!jan.includes('twenty'));
-  assert.deepEqual(jan, ['anythingllm', 'ollama', 'open-webui']);
+  // changed 2026-12-13: batch 2 added local chat apps after Jan in the list, so they come first (same topics, list order)
+  assert.deepEqual(jan, ['nextcloud-assistant', 'lobechat', '5ire']);
   // Twenty (a CRM, AI not its core) was removed from the Launch List on 2026-11-11
   assert.equal(toolBySlug('twenty'), null);
   // changed 2026-12-01: Chime Scheduler (LinkedIn posts from your AI chat) joined, so Postiz now has one peer; a tool with no peer
