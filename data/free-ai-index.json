@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "4141bb8e",
+ "toolsHash": "ac157690",
  "entries": [
   {
    "date": "2026-10-30",
@@ -1106,6 +1106,202 @@
      "name": "BirdNET"
     },
     {
+     "slug": "codex-cli",
+     "name": "Codex CLI"
+    },
+    {
+     "slug": "qwen-code",
+     "name": "Qwen Code"
+    },
+    {
+     "slug": "tabby",
+     "name": "Tabby"
+    },
+    {
+     "slug": "twinny",
+     "name": "Twinny"
+    },
+    {
+     "slug": "void",
+     "name": "Void"
+    },
+    {
+     "slug": "zed",
+     "name": "Zed"
+    },
+    {
+     "slug": "wave-terminal",
+     "name": "Wave Terminal"
+    },
+    {
+     "slug": "crush",
+     "name": "Crush"
+    },
+    {
+     "slug": "bolt-diy",
+     "name": "bolt.diy"
+    },
+    {
+     "slug": "onlook",
+     "name": "Onlook"
+    },
+    {
+     "slug": "openui",
+     "name": "OpenUI"
+    },
+    {
+     "slug": "screenshot-to-code",
+     "name": "screenshot-to-code"
+    },
+    {
+     "slug": "pr-agent",
+     "name": "PR-Agent"
+    },
+    {
+     "slug": "swe-agent",
+     "name": "SWE-agent"
+    },
+    {
+     "slug": "shell-gpt",
+     "name": "Shell GPT"
+    },
+    {
+     "slug": "llm",
+     "name": "LLM"
+    },
+    {
+     "slug": "deepwiki-open",
+     "name": "DeepWiki-Open"
+    },
+    {
+     "slug": "claude-code-router",
+     "name": "Claude Code Router"
+    },
+    {
+     "slug": "desktop-commander",
+     "name": "Desktop Commander"
+    },
+    {
+     "slug": "playwright-mcp",
+     "name": "Playwright MCP"
+    },
+    {
+     "slug": "privategpt",
+     "name": "PrivateGPT"
+    },
+    {
+     "slug": "qanything",
+     "name": "QAnything"
+    },
+    {
+     "slug": "quivr",
+     "name": "Quivr"
+    },
+    {
+     "slug": "maxkb",
+     "name": "MaxKB"
+    },
+    {
+     "slug": "fastgpt",
+     "name": "FastGPT"
+    },
+    {
+     "slug": "lightrag",
+     "name": "LightRAG"
+    },
+    {
+     "slug": "graphrag",
+     "name": "GraphRAG"
+    },
+    {
+     "slug": "txtai",
+     "name": "txtai"
+    },
+    {
+     "slug": "chat2db",
+     "name": "Chat2DB"
+    },
+    {
+     "slug": "data-formulator",
+     "name": "Data Formulator"
+    },
+    {
+     "slug": "wrenai",
+     "name": "WrenAI"
+    },
+    {
+     "slug": "firecrawl",
+     "name": "Firecrawl"
+    },
+    {
+     "slug": "jina-reader",
+     "name": "Jina Reader"
+    },
+    {
+     "slug": "scrapegraphai",
+     "name": "ScrapeGraphAI"
+    },
+    {
+     "slug": "jupyter-ai",
+     "name": "Jupyter AI"
+    },
+    {
+     "slug": "coze-studio",
+     "name": "Coze Studio"
+    },
+    {
+     "slug": "crewai",
+     "name": "CrewAI"
+    },
+    {
+     "slug": "letta",
+     "name": "Letta"
+    },
+    {
+     "slug": "mem0",
+     "name": "Mem0"
+    },
+    {
+     "slug": "stagehand",
+     "name": "Stagehand"
+    },
+    {
+     "slug": "agno",
+     "name": "Agno"
+    },
+    {
+     "slug": "camel",
+     "name": "CAMEL"
+    },
+    {
+     "slug": "mastra",
+     "name": "Mastra"
+    },
+    {
+     "slug": "openai-agents-sdk",
+     "name": "OpenAI Agents SDK"
+    },
+    {
+     "slug": "graphiti",
+     "name": "Graphiti"
+    },
+    {
+     "slug": "langfuse",
+     "name": "Langfuse"
+    },
+    {
+     "slug": "kiln",
+     "name": "Kiln"
+    },
+    {
+     "slug": "llama-factory",
+     "name": "LLaMA-Factory"
+    },
+    {
+     "slug": "unsloth",
+     "name": "Unsloth"
+    },
+    {
      "slug": "giskard",
      "name": "Giskard"
     },
@@ -1136,32 +1332,36 @@
     {
      "slug": "textattack",
      "name": "TextAttack"
+    },
+    {
+     "slug": "ghidramcp",
+     "name": "GhidraMCP"
     }
    ],
    "removed": [],
    "changed": [],
    "rechecked": 0,
    "counts": {
-    "tools": 163,
+    "tools": 213,
     "audiences": {
-     "biz": 112,
+     "biz": 161,
      "job": 21,
-     "sec": 30
+     "sec": 31
     },
     "card": {
-     "no": 159,
+     "no": 209,
      "yes": 2,
      "notConfirmed": 2
     },
     "paidService": {
-     "none": 79,
-     "optional": 74,
-     "required": 10,
+     "none": 86,
+     "optional": 104,
+     "required": 23,
      "notStated": 0
     },
-    "localAI": 133,
-    "openSource": 149,
-    "checkedWithin3Months": 163
+    "localAI": 163,
+    "openSource": 195,
+    "checkedWithin3Months": 213
    }
   }
  ]
