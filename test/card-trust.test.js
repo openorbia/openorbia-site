@@ -12,6 +12,9 @@ test('checked-ago words and colours: fresh up to a month, aging up to 3 months, 
   const now = at('2026-12-14');
   assert.deepEqual(checkedAgo('2026-12-14', now), { days: 0, words: 'today', level: 'fresh' });
   assert.equal(checkedAgo('2026-12-13', now).words, 'yesterday');
+  // whatever the hour: a check on the 13th is "yesterday" from 00:00 to 23:59 UTC on the 14th
+  for (const t of ['2026-12-14T00:00:00Z', '2026-12-14T06:25:00Z', '2026-12-14T23:59:59Z']) assert.equal(checkedAgo('2026-12-13', Date.parse(t)).words, 'yesterday', t);
+  assert.equal(checkedAgo('2026-12-14', Date.parse('2026-12-14T00:00:01Z')).words, 'today');
   assert.equal(checkedAgo('2026-12-05', now).words, '9 days ago');
   assert.equal(checkedAgo('2026-11-23', now).words, '3 weeks ago');
   assert.equal(checkedAgo('2026-11-13', now).level, 'fresh');
@@ -45,4 +48,19 @@ test('the badge goes when a tool’s check grows older than 3 months, and the la
 test('the founder’s own tools never get the badge, and the label keeps saying "Docs checked", never "tested"', () => {
   for (const t of TOOLS.filter(x => x.founder)) assert.ok(!toolCard(t).includes('class="tp-vf"'), t.slug);
   for (const t of TOOLS) assert.ok(!/tp-chk[^<]*tested/i.test(toolCard(t)), t.slug);
+});
+
+// 2026-12-14: the category and collection pages called tools.map(toolCard), which passed the index and the array as `why` and `now`,
+// so every card there read "Docs checked NaN months ago" and lost its Verified Free badge.
+test('every page that lists cards shows a real age and the badge: no NaN, whatever arguments the card gets', async () => {
+  const { MAIN_CATEGORIES, renderCategory } = await import('../lib/categories.js');
+  const { COLLECTIONS, renderCollection } = await import('../lib/collections.js');
+  const pages = [...MAIN_CATEGORIES.map(renderCategory), ...COLLECTIONS.map(renderCollection)];
+  for (const html of pages) {
+    assert.ok(!/NaN|undefined/.test(html.match(/<ul class="tp-grid">[\s\S]*<\/ul>/)?.[0] || ''), 'no NaN or undefined in the cards');
+    assert.match(html, /Docs checked <time datetime="\d{4}-\d{2}-\d{2}"[^>]*>(today|yesterday|\d+ (days|weeks|months) ago)<\/time>/);
+  }
+  assert.ok(pages.some(h => h.includes('class="tp-vf"')), 'the Verified Free badge shows on these pages too');
+  const t = TOOLS.find(x => verifiedFree(x).ok);
+  assert.equal([t].map(toolCard)[0], toolCard(t), 'called through map, the card is the same as called directly');
 });
