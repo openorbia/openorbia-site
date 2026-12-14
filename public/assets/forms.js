@@ -38,14 +38,18 @@
   const tokenNow = () => { const t = form.querySelector('[name="cf-turnstile-response"]'); return t ? t.value : ''; };
   const waitForToken = () => new Promise(done => { let tries = 0; const poll = () => { const v = tokenNow(); if (v || ++tries >= 75) return done(v); setTimeout(poll, 200); }; poll(); });
 
-  // The celebration when a form is sent: the planet lifts off with a shockwave, a burst of stars and a checkmark, then the message and a
-  // Done button. A dialog: focus moves to Done, Escape or Done closes it and focus goes back to the form. With motion turned down,
+  // The celebration when a form is sent: a neon power grid lights up, lightning cracks out from the planet as it lifts off with a
+  // shockwave, stars burst and a checkmark draws itself, then the message and a Done button. A dialog: focus moves to Done, Escape or Done closes it and focus goes back to the form. With motion turned down,
   // nothing flies: the same message simply appears. Android phones get a short buzz; iPhone browsers don't allow it.
   const celebrate = (title, text) => {
     const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wrap = document.createElement('div');
     wrap.className = 'yay';
     wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'yay-h');
+    // the power grid: a neon floor in perspective that rushes toward you, with a surge running along its lines
+    const grid = document.createElement('div'); grid.className = 'yay-grid'; grid.setAttribute('aria-hidden', 'true');
+    const horizon = document.createElement('div'); horizon.className = 'yay-horizon'; horizon.setAttribute('aria-hidden', 'true');
+    wrap.append(grid, horizon);
     const stage = document.createElement('div'); stage.className = 'yay-stage'; stage.setAttribute('aria-hidden', 'true');
     for (const c of ['yay-wave', 'yay-wave yay-wave2', 'yay-planet', 'yay-ring', 'yay-moon']) { const i = document.createElement('i'); i.className = c; stage.append(i); }
     if (!still) {
@@ -57,6 +61,25 @@
         i.style.setProperty('--t', `${Math.round(Math.random() * 160)}ms`);
         stage.append(i);
       }
+    }
+    // lightning: jagged bolts crack out from the planet in two strikes, then flicker away
+    if (!still) {
+      const NS = 'http://www.w3.org/2000/svg';
+      const bolts = document.createElementNS(NS, 'svg');
+      bolts.setAttribute('class', 'yay-bolts'); bolts.setAttribute('viewBox', '0 0 440 440');
+      for (let n = 0; n < 8; n++) {
+        const angle = (Math.PI * 2 * n) / 8 + (Math.random() - 0.5) * 0.5;
+        const pts = [];
+        for (let r = 48, k = 0; r <= 210; r += 18 + Math.random() * 14, k++) {
+          const wobble = k ? (Math.random() - 0.5) * 0.36 : 0;
+          pts.push(`${(220 + Math.cos(angle + wobble) * r).toFixed(1)},${(220 + Math.sin(angle + wobble) * r).toFixed(1)}`);
+        }
+        const bolt = document.createElementNS(NS, 'polyline');
+        bolt.setAttribute('points', pts.join(' '));
+        bolt.setAttribute('class', n % 2 ? 'yay-bolt yay-bolt2' : 'yay-bolt');
+        bolts.append(bolt);
+      }
+      stage.append(bolts);
     }
     const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     check.setAttribute('class', 'yay-check'); check.setAttribute('viewBox', '0 0 52 52');
