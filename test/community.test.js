@@ -27,11 +27,12 @@ test('while Community is off, no page links to the Discussions', () => {
   assert.ok(!renderContact().includes('>Community</a>') && !renderPrivacy().includes('<b>Community.</b>'));
 });
 
-test('while Community is off, every tool page sends install questions to /contact/', () => {
+test('while Community is off, every tool page sends install questions to its "Stuck?" card, which opens /request/ for that tool', () => {
   for (const t of TOOLS) {
     const html = renderTool(t);
-    const line = html.slice(html.indexOf('<p class="tool-note tool-help">'));
-    assert.ok(line.startsWith('<p class="tool-note tool-help">Stuck setting up ') && line.includes('<a href="/contact/">Contact us</a>'), t.slug);
+    assert.equal((html.match(/<aside class="stuck" aria-labelledby="stuck-h">/g) || []).length, 1, t.slug);
+    assert.ok(html.includes(`href="/request/?tool=${t.slug}#form"`), t.slug);
+    assert.ok(!html.includes('Community Q&amp;A'), t.slug);
   }
 });
 

@@ -931,3 +931,42 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
   .best-table td>div{min-width:0;overflow-wrap:anywhere}
   .best-table td::before{content:attr(data-label);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 }
+
+/* "Stuck?" help card on tool pages (lib/stuck-help.js). A small planet with a tilted orbit and a moon, in CSS only, beside a glassy
+   card that leans toward the pointer on hover. With motion turned down, nothing spins or tilts. */
+.stuck{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;margin:22px 0;padding:22px 24px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(91,124,255,.16),rgba(160,123,255,.08) 45%,rgba(127,231,255,.06)),var(--surface);border:1px solid rgba(143,166,255,.3);
+  box-shadow:0 18px 50px -24px rgba(91,124,255,.55),inset 0 1px 0 rgba(255,255,255,.06);transform:perspective(900px) rotateX(0) rotateY(0);transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s;isolation:isolate;overflow:hidden}
+.stuck::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--stuck-a,0deg),transparent 0 70%,rgba(127,231,255,.8),rgba(160,123,255,.8),transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+.stuck:hover{transform:perspective(900px) rotateX(3deg) rotateY(-5deg) translateY(-3px);border-color:rgba(159,178,255,.55);box-shadow:0 28px 60px -24px rgba(91,124,255,.75),inset 0 1px 0 rgba(255,255,255,.08)}
+.stuck-orb{position:relative;width:120px;height:120px;transform-style:preserve-3d;transform:translateZ(30px)}
+.stuck-orb i{position:absolute;display:block;border-radius:50%}
+.stuck-glow{inset:6px;background:radial-gradient(circle,rgba(91,124,255,.45),transparent 65%);filter:blur(10px)}
+.stuck-planet{inset:30px;background:radial-gradient(circle at 34% 30%,#c9d6ff,#7d93ff 38%,#5b5fe0 70%,#2a2c7a);box-shadow:inset -8px -10px 18px rgba(10,12,40,.6),0 0 26px rgba(124,147,255,.55)}
+.stuck-ring{inset:20px 4px;border:3px solid rgba(127,231,255,.85);border-left-color:transparent;border-bottom-color:rgba(127,231,255,.35);transform:rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 14px rgba(127,231,255,.5)}
+.stuck-moon{width:12px;height:12px;top:14px;right:18px;background:radial-gradient(circle at 35% 35%,#fff6c2,#ffd84d 60%,#d49a00);box-shadow:0 0 14px rgba(255,216,77,.9)}
+.stuck-body{transform:translateZ(18px);min-width:0}
+.stuck-kicker{margin:0 0 4px;font:600 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.stuck h2{margin:0 0 8px;font-size:clamp(20px,2.4vw,24px);line-height:1.2;color:var(--ink)}
+.stuck-body>p{margin:0 0 14px;color:#c9d2ee;max-width:60ch}
+.stuck-btn{box-shadow:0 10px 30px -10px rgba(91,124,255,.9)}
+.stuck-btn span{transition:transform .3s}
+.stuck-btn:hover span,.stuck-btn:focus-visible span{transform:translateX(4px)}
+.stuck-body>p.stuck-fine{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  @property --stuck-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+  .stuck::before{animation:stuck-edge 6s linear infinite}
+  .stuck-ring{animation:stuck-orbit 9s linear infinite}
+  .stuck-moon{animation:stuck-bob 4.5s ease-in-out infinite}
+  .stuck-planet{animation:stuck-bob 6s ease-in-out infinite}
+}
+@keyframes stuck-edge{to{--stuck-a:360deg}}
+@keyframes stuck-orbit{to{transform:rotateX(68deg) rotateZ(342deg)}}
+@keyframes stuck-bob{50%{translate:0 -4px}}
+@media (prefers-reduced-motion:reduce){.stuck,.stuck:hover{transform:none;transition:none}.stuck-btn span{transition:none}}
+@media (max-width:560px){.stuck{grid-template-columns:1fr;justify-items:start;padding:20px 18px;gap:6px}.stuck-orb{width:84px;height:84px;margin:-6px 0 0 -6px}
+  .stuck-planet{inset:21px}.stuck-ring{inset:14px 2px}.stuck-moon{top:9px;right:12px;width:9px;height:9px}.stuck:hover{transform:none}}
+/* /request/ opened from a "Stuck?" card: which tool and step it is about */
+.stuck-from{margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(91,124,255,.08);color:#c9d2ee}
