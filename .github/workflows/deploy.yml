@@ -108,10 +108,12 @@ jobs:
     permissions:
       contents: read
       issues: write
+      actions: read # to find the commit of the last successful deploy, for IndexNow
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # IndexNow compares this sitemap with the last deployed commit's
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
@@ -128,6 +130,22 @@ jobs:
       - name: Add the audit to the run summary
         if: ${{ !cancelled() }}
         run: cat "$RUNNER_TEMP/audit.md" >> "$GITHUB_STEP_SUMMARY" || true
+      # IndexNow (scripts/indexnow.mjs): once the live site passes, tell search engines which pages were added, removed or rechecked
+      # since the last successful deploy. Only changed pages, as IndexNow asks. A refusal is shown in the run but never fails it: this
+      # is a hint to search engines, not a check of the site.
+      - name: Tell search engines which pages changed (IndexNow)
+        if: ${{ success() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          base=$(gh run list --workflow deploy.yml --branch main --status success --limit 20 --json databaseId,headSha \
+            --jq "[.[] | select(.databaseId != ${RUN_ID})][0].headSha // empty")
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}"; then echo "No earlier successful deploy found; nothing sent."; exit 0; fi
+          git worktree add --detach "$RUNNER_TEMP/base" "$base"
+          node scripts/indexnow.mjs --base "$RUNNER_TEMP/base"
       - name: Open an issue when the live site fails a check
         if: ${{ failure() }}
         env:

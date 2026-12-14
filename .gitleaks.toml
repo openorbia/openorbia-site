@@ -2,10 +2,13 @@
 [extend]
 useDefault = true
 
-# Only exact, known-fake test values go here; never a whole folder, so a real secret pasted into a test is still caught.
+# Only exact, known-fake test values (and the public IndexNow key) go here; never a whole folder, so a real secret pasted into a test is still caught.
 [allowlist]
 description = "Fake secrets used by the tests"
 regexes = [
   '''^test-secret-0123456789abcdef$''',
   '''^the-voting-secret-0123456789$''', # test/email.test.js, test/unsubscribe.test.js: a fake VOTE_SECRET
+  # Not a secret: the IndexNow key is public by design (search engines read it at https://www.openorbia.com/<key>.txt, see
+  # scripts/indexnow.mjs). Only this exact value; a different key would need its own line here.
+  '''f8b3cb3aaa890ae4f9e4878502e18bc3''',
 ]
