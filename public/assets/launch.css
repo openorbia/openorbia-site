@@ -516,7 +516,11 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .first-result p,.first-result li{overflow-wrap:anywhere}
 .first-result .fr-lead{font-size:17px;color:var(--ink)}
 .fr-list,.fr-steps{margin:0 0 12px;padding-left:22px;color:#c9d2ee;max-width:72ch;display:grid;gap:6px}
-.fr-steps li::marker{color:var(--blue-l);font:600 14px var(--mono)}
+/* The step numbers are drawn here, not by the list marker: iPhone Safari drew the marker over the tick box (a list item whose label is a
+   flex row). A fixed-width column, so every number and box lines up the same in every browser. */
+.fr-steps{list-style:none;padding-left:0;counter-reset:fr-step}
+.fr-steps li{counter-increment:fr-step}
+.fr-steps .fr-tick::before{content:counter(fr-step) ".";flex:none;width:18px;color:var(--blue-l);font:600 14px/24px var(--mono);text-align:right}
 .first-result .fr-check{margin:16px 0 0;font-size:14px;color:var(--muted)}
 .fr-label{color:var(--green);font-weight:600}
 .fr-steps code{font:500 .88em/1.5 var(--mono);color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere;word-break:break-word;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -618,7 +622,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .fr-steps .fr-tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0;max-width:100%}
 .fr-steps .fr-tick input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#62e3a8;cursor:pointer}
 .fr-steps .fr-tick span{min-width:0;overflow-wrap:anywhere}
-.fr-steps .fr-copy{margin:6px 0 0 30px;display:block}
+.fr-steps .fr-copy{margin:6px 0 0 58px;display:block}
 .fr-steps li.fr-done .fr-tick span{color:var(--muted)}
 .fr-progress{margin:0 0 12px;font:600 14px var(--mono);color:#62e3a8}
 
