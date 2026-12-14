@@ -1,0 +1,23 @@
+# Manual only: submit every page in the sitemap to IndexNow (scripts/indexnow.mjs --all). For a site-wide change such as the move to
+# www.openorbia.com; IndexNow's FAQ allows submitting all URLs "after a migration or redesign". Every deploy already submits the pages
+# that changed, so this is rarely needed. GitHub -> Actions -> IndexNow: submit every page -> Run workflow.
+name: 'IndexNow: submit every page'
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - run: node scripts/indexnow.mjs --all
