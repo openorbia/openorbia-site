@@ -124,3 +124,15 @@ test('a question with no email still reaches the inbox, and Reply goes to OpenOr
 test('the tool used in these tests is a real listed tool', () => {
   assert.ok(toolBySlug(withSteps.slug) && toolBySlug(without.slug));
 });
+
+test('a sent form celebrates in a dialog with a Done button, and nothing flies when motion is turned down', () => {
+  const js = readFileSync(new URL('../public/assets/forms.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8');
+  assert.ok(js.includes("celebrate(form.dataset.kind === 'submit' ? 'Tool submitted!' : 'Question sent!'"));
+  assert.ok(js.includes("wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true')"));
+  assert.ok(js.includes("matchMedia('(prefers-reduced-motion: reduce)')") && js.includes('if (!still) {'));
+  assert.ok(js.includes("if (ev.key === 'Escape') close();"));
+  assert.ok(js.includes("grid.className = 'yay-grid'") && js.includes("bolts.setAttribute('class', 'yay-bolts')"), 'the power grid and the lightning');
+  assert.ok(js.indexOf("bolts.setAttribute('class', 'yay-bolts')") > js.indexOf('if (!still) {'), 'no lightning with motion turned down');
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.yay,\.yay\.yay-out,\.yay-card,\.yay-planet,\.yay-ring,\.yay-moon,\.yay-wave,\.yay-grid,\.yay-grid::after,\.yay-horizon\{animation:none\}/);
+});

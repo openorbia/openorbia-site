@@ -970,3 +970,59 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
   .stuck-planet{inset:21px}.stuck-ring{inset:14px 2px}.stuck-moon{top:9px;right:12px;width:9px;height:9px}.stuck:hover{transform:none}}
 /* /request/ opened from a "Stuck?" card: which tool and step it is about */
 .stuck-from{margin:0 0 14px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(91,124,255,.08);color:#c9d2ee}
+
+/* The celebration when /submit/ or /request/ is sent (public/assets/forms.js): the planet lifts off with two shockwaves, 28 stars burst
+   out, a checkmark draws itself, then the card with the message. With motion turned down only the card appears. */
+.yay{position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;align-content:center;gap:4px;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(40,48,110,.82),rgba(5,7,15,.94) 70%);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:yay-in .3s ease-out both}
+.yay.yay-out{animation:yay-out .25s ease-in both}
+.yay-stage{position:relative;width:200px;height:200px}
+.yay-stage i{position:absolute;display:block;border-radius:50%;left:50%;top:50%}
+.yay-planet{width:84px;height:84px;margin:-42px 0 0 -42px;background:radial-gradient(circle at 34% 30%,#d9e2ff,#7d93ff 38%,#5b5fe0 70%,#2a2c7a);
+  box-shadow:inset -10px -12px 22px rgba(10,12,40,.6),0 0 40px rgba(124,147,255,.8);animation:yay-lift .9s cubic-bezier(.2,1.4,.4,1) both}
+.yay-ring{width:150px;height:150px;margin:-75px 0 0 -75px;border:4px solid rgba(127,231,255,.9);border-left-color:transparent;border-bottom-color:rgba(127,231,255,.35);
+  box-shadow:0 0 18px rgba(127,231,255,.6);transform:rotateX(70deg) rotateZ(-18deg);animation:yay-spin 1.4s cubic-bezier(.2,.8,.2,1) both}
+.yay-moon{width:16px;height:16px;margin:-8px 0 0 -8px;background:radial-gradient(circle at 35% 35%,#fff6c2,#ffd84d 60%,#d49a00);box-shadow:0 0 18px rgba(255,216,77,.95);
+  animation:yay-moon 1.4s cubic-bezier(.2,.8,.2,1) both}
+.yay-wave{width:90px;height:90px;margin:-45px 0 0 -45px;border:2px solid rgba(159,178,255,.9);animation:yay-wave .9s ease-out .15s both}
+.yay-wave2{border-color:rgba(127,231,255,.7);animation-delay:.35s}
+.yay-star{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#eef2ff;box-shadow:0 0 10px #9fb2ff;opacity:0;animation:yay-burst 1s cubic-bezier(.1,.8,.3,1) calc(.2s + var(--t,0ms)) both}
+.yay-gold{background:#ffd84d;box-shadow:0 0 10px #ffd84d}.yay-cyan{background:#7fe7ff;box-shadow:0 0 10px #7fe7ff}
+.yay-check{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+.yay-check path{stroke-dasharray:40;stroke-dashoffset:40;animation:yay-draw .45s ease-out .55s forwards}
+.yay-card{max-width:420px;text-align:center;padding:18px 22px 22px;border-radius:16px;border:1px solid rgba(143,166,255,.28);background:rgba(8,10,28,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 20px 50px -20px rgba(91,124,255,.6);animation:yay-rise .5s cubic-bezier(.2,.8,.2,1) .5s both}
+.yay-card h2{margin:8px 0 6px;font-size:clamp(26px,5vw,34px);background:linear-gradient(90deg,#eef2ff,#9fb2ff 55%,#a07bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.yay-card p{margin:0 0 18px;color:#c9d2ee}
+.yay-card .btn{min-width:140px}
+@keyframes yay-in{from{opacity:0}}
+@keyframes yay-out{to{opacity:0}}
+@keyframes yay-lift{0%{transform:translateY(60px) scale(.4);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes yay-spin{0%{transform:rotateX(70deg) rotateZ(-200deg) scale(.3);opacity:0}100%{transform:rotateX(70deg) rotateZ(-18deg)}}
+@keyframes yay-moon{0%{transform:translate(0,0) scale(.2);opacity:0}100%{transform:translate(58px,-50px)}}
+@keyframes yay-wave{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.6);opacity:0}}
+@keyframes yay-burst{0%{transform:rotate(var(--a)) translateX(0) scale(.4);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scale(1);opacity:0}}
+@keyframes yay-draw{to{stroke-dashoffset:0}}
+@keyframes yay-rise{from{transform:translateY(14px);opacity:0}}
+.yay-grid{position:absolute;left:-60%;right:-60%;bottom:-6%;height:58%;pointer-events:none;
+  background-image:linear-gradient(rgba(127,231,255,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(160,123,255,.55) 2px,transparent 2px);background-size:64px 64px;
+  transform:perspective(380px) rotateX(64deg);transform-origin:50% 0;filter:drop-shadow(0 0 6px rgba(127,231,255,.6));
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 75%,transparent);
+  animation:yay-grid-on .7s ease-out both,yay-grid-run .9s linear .2s infinite}
+.yay-grid::after{content:"";position:absolute;left:0;right:0;top:-12%;height:12%;background:linear-gradient(transparent,rgba(127,231,255,.95),rgba(255,255,255,.9),rgba(160,123,255,.8),transparent);
+  mix-blend-mode:screen;animation:yay-surge 1.1s cubic-bezier(.4,0,.2,1) .35s infinite}
+.yay-horizon{position:absolute;left:0;right:0;top:42%;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#7fe7ff 20%,#fff 50%,#a07bff 80%,transparent);
+  box-shadow:0 0 18px 4px rgba(127,231,255,.55),0 0 60px 10px rgba(160,123,255,.35);animation:yay-horizon .6s ease-out both}
+.yay-stage,.yay-card{position:relative;z-index:1}
+.yay-bolts{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px 0 0 -220px;overflow:visible;pointer-events:none}
+.yay-bolt{fill:none;stroke:#e9fbff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;opacity:0;
+  filter:drop-shadow(0 0 4px #7fe7ff) drop-shadow(0 0 10px #5b7cff);animation:yay-zap .75s steps(1,end) .12s both,yay-draw-bolt .18s ease-out .12s both}
+.yay-bolt2{stroke:#f1e6ff;filter:drop-shadow(0 0 4px #a07bff) drop-shadow(0 0 10px #a07bff);animation-delay:.55s,.55s}
+@keyframes yay-grid-on{from{opacity:0;transform:perspective(380px) rotateX(64deg) scaleY(.2)}}
+@keyframes yay-grid-run{to{background-position:0 64px,0 0}}
+@keyframes yay-surge{0%{top:-12%;opacity:0}12%{opacity:1}100%{top:100%;opacity:.2}}
+@keyframes yay-horizon{from{transform:scaleX(0);opacity:0}}
+@keyframes yay-draw-bolt{to{stroke-dashoffset:0}}
+@keyframes yay-zap{0%{opacity:1}12%{opacity:.25}20%{opacity:1}34%{opacity:.5}44%{opacity:1}70%{opacity:.35}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.yay,.yay.yay-out,.yay-card,.yay-planet,.yay-ring,.yay-moon,.yay-wave,.yay-grid,.yay-grid::after,.yay-horizon{animation:none}.yay-wave,.yay-grid::after{display:none}
+  .yay-moon{transform:translate(58px,-50px)}.yay-check path{animation:none;stroke-dashoffset:0}}
