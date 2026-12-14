@@ -78,3 +78,11 @@ test('the count, the remembered ticks, and a browser that blocks storage', () =>
 test('nothing leaves the browser', () => {
   for (const banned of ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'innerHTML', 'document.cookie']) assert.ok(!script.includes(banned), banned);
 });
+
+test('step numbers are drawn in their own column, not by the list marker that iPhone Safari drew over the tick box', () => {
+  const css = readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8');
+  assert.ok(!/\.fr-steps li::marker/.test(css), 'no ::marker on the steps');
+  assert.match(css, /\.fr-steps\{list-style:none;padding-left:0;counter-reset:fr-step\}/);
+  assert.match(css, /\.fr-steps li\{counter-increment:fr-step\}/);
+  assert.match(css, /\.fr-steps \.fr-tick::before\{content:counter\(fr-step\) "\.";flex:none;width:18px;/);
+});
