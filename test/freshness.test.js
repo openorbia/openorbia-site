@@ -15,7 +15,12 @@ const by = repo => data.find(e => e.repo === repo);
 // the Launch List's "checked <Month Year>" note retired with the page (2026-12-02); each /tools/ card shows its own check date
 test('every card on /tools/ shows the day its docs were checked, from the data', () => {
   const html = renderToolsPage();
-  for (const t of TOOLS) assert.ok(html.split(`<a href="/tool/${t.slug}/">`)[1].split('</li>')[0].includes(`Docs checked ${formatChecked(t.facts.lastChecked)}`), t.slug);
+  // shown as "Docs checked 9 days ago"; the exact day stays in the <time> element and in the screen-reader text
+  for (const t of TOOLS) {
+    const card = html.split(`<a href="/tool/${t.slug}/">`)[1].split('</li>')[0];
+    assert.ok(card.includes(`Docs checked <time datetime="${t.facts.lastChecked}" title="${formatChecked(t.facts.lastChecked)}">`), t.slug);
+    assert.ok(card.includes(`<span class="sr-only"> (${formatChecked(t.facts.lastChecked)})</span>`), t.slug);
+  }
 });
 
 test('every row was checked on or after the Nov 14 re-check, in the data file and on the list', () => {
