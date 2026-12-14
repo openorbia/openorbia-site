@@ -47,7 +47,7 @@ test('the FAQ answers who founded OpenOrbia and whether it has an API, in its st
   assert.ok(qs.find(q => q.name === 'Is OpenOrbia free?'));
 });
 
-test("the founder's published articles are on the About page and in llms.txt, each with its real link", async () => {
+test('every "Featured in" article is on the About page and in llms.txt, with its real link', async () => {
   const { PRESS } = await import('../lib/press.js');
   const { renderAbout } = await import('../lib/about.js');
   const about = renderAbout();
