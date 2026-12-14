@@ -38,6 +38,46 @@
   const tokenNow = () => { const t = form.querySelector('[name="cf-turnstile-response"]'); return t ? t.value : ''; };
   const waitForToken = () => new Promise(done => { let tries = 0; const poll = () => { const v = tokenNow(); if (v || ++tries >= 75) return done(v); setTimeout(poll, 200); }; poll(); });
 
+  // The celebration when a form is sent: the planet lifts off with a shockwave, a burst of stars and a checkmark, then the message and a
+  // Done button. A dialog: focus moves to Done, Escape or Done closes it and focus goes back to the form. With motion turned down,
+  // nothing flies: the same message simply appears. Android phones get a short buzz; iPhone browsers don't allow it.
+  const celebrate = (title, text) => {
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wrap = document.createElement('div');
+    wrap.className = 'yay';
+    wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'yay-h');
+    const stage = document.createElement('div'); stage.className = 'yay-stage'; stage.setAttribute('aria-hidden', 'true');
+    for (const c of ['yay-wave', 'yay-wave yay-wave2', 'yay-planet', 'yay-ring', 'yay-moon']) { const i = document.createElement('i'); i.className = c; stage.append(i); }
+    if (!still) {
+      for (let n = 0; n < 28; n++) {
+        const i = document.createElement('i');
+        i.className = `yay-star${n % 3 === 0 ? ' yay-gold' : n % 3 === 1 ? ' yay-cyan' : ''}`;
+        i.style.setProperty('--a', `${Math.round((360 / 28) * n + Math.random() * 10)}deg`);
+        i.style.setProperty('--d', `${Math.round(90 + Math.random() * 110)}px`);
+        i.style.setProperty('--t', `${Math.round(Math.random() * 160)}ms`);
+        stage.append(i);
+      }
+    }
+    const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    check.setAttribute('class', 'yay-check'); check.setAttribute('viewBox', '0 0 52 52');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M14 27l8 8 16-18');
+    check.append(path); stage.append(check);
+    const card = document.createElement('div'); card.className = 'yay-card';
+    const h = document.createElement('h2'); h.id = 'yay-h'; h.textContent = title;
+    const p = document.createElement('p'); p.textContent = text;
+    const done = document.createElement('button'); done.type = 'button'; done.className = 'btn pri'; done.textContent = 'Done';
+    card.append(h, p, done);
+    wrap.append(stage, card);
+    const close = () => { wrap.classList.add('yay-out'); document.removeEventListener('keydown', onKey); setTimeout(() => wrap.remove(), still ? 0 : 250); btn.focus(); };
+    const onKey = ev => { if (ev.key === 'Escape') close(); if (ev.key === 'Tab') { ev.preventDefault(); done.focus(); } };
+    done.addEventListener('click', close);
+    wrap.addEventListener('click', ev => { if (ev.target === wrap) close(); });
+    document.addEventListener('keydown', onKey);
+    document.body.append(wrap);
+    done.focus({ preventScroll: true });
+    if (!still && navigator.vibrate) { try { navigator.vibrate([30, 40, 60]); } catch { /* not allowed: fine */ } }
+  };
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     clearErrors(); say('');
@@ -64,6 +104,7 @@
         form.reset(); resetCheck();
         say(out.message || 'Thanks, we got it.', true);
         msg.scrollIntoView({ block: 'nearest' });
+        celebrate(form.dataset.kind === 'submit' ? 'Tool submitted!' : 'Question sent!', out.message || 'Thanks, we got it.');
       } else {
         resetCheck(); // a token works once
         if (out.field) showError(out.field, out.error); else say(out.error || 'Something went wrong. Please try again.', false);
