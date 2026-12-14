@@ -10,8 +10,13 @@ const pinned = y => { for (const [, ref] of y.matchAll(/uses: [^@\s]+@(\S+)/g)) 
 
 const page = (over = {}) => ({ url: 'https://www.openorbia.com/a/', status: 200, title: 'A | OpenOrbia', desc: 'About a thing.', canonical: 'https://www.openorbia.com/a/', h1: 1, og: true, noAlt: 0, links: [], imgs: [], ...over });
 
-test('there is no CodeQL workflow: code scanning is not available on this private repository, so it could only fail', () => {
-  assert.ok(!existsSync(new URL('../.github/workflows/codeql.yml', import.meta.url)));
+test('CodeQL runs on every pull request as "Analyze JavaScript", the check the main ruleset requires (public since 2026-12-14)', () => {
+  assert.ok(existsSync(new URL('../.github/workflows/codeql.yml', import.meta.url)));
+  const y = wf('codeql.yml');
+  assert.match(y, /^\s+pull_request:/m);
+  assert.match(y, /name: Analyze JavaScript/);
+  assert.match(y, /^permissions:\n\s+contents: read/m);
+  pinned(y);
 });
 
 test('the audit reads a page like a person would, and fails on the problems that matter but only notes the rest', () => {

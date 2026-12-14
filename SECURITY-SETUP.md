@@ -41,7 +41,7 @@ Settings → Advanced Security (or "Code security"):
 - [ ] Private vulnerability reporting: **Enable** (possible since the repository went public on 2026-12-14; until it is switched on, SECURITY.md and security.txt point to email only)
 - [ ] Dependabot alerts: **Enable**; Dependabot security updates: **Enable**
 - [ ] Secret scanning: **Enable**; Push protection: **Enable** (blocks a push that contains a known key format)
-- [ ] Code scanning: free since the repository went public, but there is no CodeQL workflow (it was removed while the repository was private); until one is added, the tests and the secret scan are the automated checks
+- [x] Code scanning: `.github/workflows/codeql.yml` ("Analyze JavaScript") runs on every pull request, on main and weekly, free since the repository went public. It is a required check in the ruleset above, so it must keep running
 
 Settings → Actions → General:
 - [ ] Workflow permissions: **Read repository contents** (the workflows ask for more only where needed)
