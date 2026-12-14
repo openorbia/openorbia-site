@@ -46,3 +46,17 @@ test('the FAQ answers who founded OpenOrbia and whether it has an API, in its st
   assert.ok(qs.find(q => q.name === 'Does OpenOrbia have an API?'));
   assert.ok(qs.find(q => q.name === 'Is OpenOrbia free?'));
 });
+
+test("the founder's published articles are on the About page and in llms.txt, each with its real link", async () => {
+  const { PRESS } = await import('../lib/press.js');
+  const { renderAbout } = await import('../lib/about.js');
+  const about = renderAbout();
+  assert.ok(PRESS.length >= 1);
+  for (const a of PRESS) {
+    assert.match(a.url, /^https:\/\/[^/]+\/.+/);
+    assert.match(a.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(a.by, ORGANIZATION.founder.name);
+    assert.ok(about.includes(`href="${a.url}" rel="noopener" target="_blank"`), a.url);
+    assert.ok(llmsTxt().includes(a.url) && llmsFullTxt().includes(a.url), a.url);
+  }
+});
