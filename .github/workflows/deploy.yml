@@ -5,7 +5,7 @@
 #   Push to main (a merged pull request) -> production, automatically (the founder's decision, 2026-12-03). Merging is therefore the approval:
 #                                              main only changes through a pull request, and nothing is merged without the founder's say-so.
 #                                              Run workflow (workflow_dispatch) on main still works, to redeploy by hand. The production
-#                                              environment has no required reviewer (not available on this private repository's plan).
+#                                              environment has no required reviewer, on purpose (removed 2026-12-14, when the repository went public).
 #                                              (README.md, "Deploy to production".) Tests run first in the same job.
 #
 # Tests run first in the same job, so nothing deploys that fails them, and the Verify job reads the live site afterwards and opens an issue

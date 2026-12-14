@@ -23,7 +23,7 @@ Use only the OpenOrbia accounts (the openorbia GitHub account and the personal C
 
 ## 3. GitHub environments (deploy approvals)
 - [ ] Settings → Environments → New environment `production`:
-  - Required reviewers are not available on this private repository's plan, so the gate is the pull request: since 2026-12-03 the Deploy workflow deploys production on every push to main (a merged pull request) after the tests, so main must stay protected and nothing is merged without your say-so (README.md, "Deploy to production"). If the plan ever changes, add **openorbia** or a second account as a required reviewer as well.
+  - Required reviewers: **none**, on purpose. The gate is the pull request: since 2026-12-03 the Deploy workflow deploys production on every push to main (a merged pull request) after the tests, so main must stay protected and nothing is merged without your say-so (README.md, "Deploy to production"). The repository went public on 2026-12-14, which makes required reviewers available; an old reviewer rule came back into force then and was removed the same day to keep automatic deploys.
   - Deployment branches and tags: **Selected branches → main** only.
 - [ ] Settings → Environments → New environment `preview` (no reviewers needed).
 
@@ -38,10 +38,10 @@ Result: no person or agent can push to main directly, and every change runs the 
 
 ## 5. GitHub security features (free on public repos)
 Settings → Advanced Security (or "Code security"):
-- [ ] Private vulnerability reporting: **Enable** (only reachable once the repository is public; until then SECURITY.md and security.txt point to email only)
+- [ ] Private vulnerability reporting: **Enable** (possible since the repository went public on 2026-12-14; until it is switched on, SECURITY.md and security.txt point to email only)
 - [ ] Dependabot alerts: **Enable**; Dependabot security updates: **Enable**
 - [ ] Secret scanning: **Enable**; Push protection: **Enable** (blocks a push that contains a known key format)
-- [ ] Code scanning: not available on a private repository without GitHub Advanced Security, so there is no CodeQL workflow; the tests and the secret scan are the automated checks
+- [x] Code scanning: `.github/workflows/codeql.yml` ("Analyze JavaScript") runs on every pull request, on main and weekly, free since the repository went public. It is a required check in the ruleset above, so it must keep running
 
 Settings → Actions → General:
 - [ ] Workflow permissions: **Read repository contents** (the workflows ask for more only where needed)
