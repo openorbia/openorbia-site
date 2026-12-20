@@ -2061,11 +2061,11 @@
       "video_url": null,
       "launch_week": 2,
       "launch_date": "2026-11-30",
-      "lastChecked": "2026-11-30",
+      "lastChecked": "2026-12-20",
       "slug": "chime-scheduler",
       "name": "Chime Scheduler",
-      "tagline": "Schedule LinkedIn posts from your AI chat",
-      "description": "A hosted MCP server that lets Claude, ChatGPT and other AI assistants schedule and publish LinkedIn posts.\n\nIt helps you write a post in chat, say when it should go out, and have it posted on your profile at that time.",
+      "tagline": "Schedule posts to 15 social networks from your AI chat",
+      "description": "A hosted MCP server that lets ChatGPT, Claude and other AI apps schedule and publish posts on LinkedIn, X, YouTube, Pinterest, Google Business Profile, Bluesky, Mastodon, WordPress, Hashnode, Dev.to, Slack, Discord, Telegram, Nostr and Lemmy.\n\nWrite a post in chat, say when it should go out, and it is posted on your own profiles and channels at that time. One message can send a post to several networks and accounts.",
       "category": "biz",
       "repo_url": "https://github.com/wednesday-solutions/chime-scheduler",
       "website_url": "https://schedule.getchime.co/",
@@ -2097,14 +2097,14 @@
       ],
       "maker_story": "We kept writing LinkedIn posts with Claude and then copying them into a scheduler. Chime Scheduler removes that step: the assistant that wrote the post schedules it. We made it free so more people use it alongside Chime, our LinkedIn engagement product.",
       "license": "Proprietary (free-use license)",
-      "freeTier": "Free, up to 25 posts a day; works on Claude's free plan",
+      "freeTier": "Free on 14 of 15 networks, no post cap; X posts cost a few cents",
       "cardRequired": "no",
-      "dataLocation": "Vendor cloud (stores your LinkedIn sign-in and posts)",
+      "dataLocation": "Vendor cloud (stores your network sign-ins and posts)",
       "setup": "Browser, ready to use",
-      "catch": "Personal LinkedIn profiles only; ChatGPT needs a paid plan; sign in to LinkedIn again every 60 days; not open source",
+      "catch": "X posts cost 5¢, or 75¢ with a link, from prepaid credit; Pinterest needs a business account; not open source",
       "paidDeps": {
         "level": "optional",
-        "what": "ChatGPT Plus or higher, only if you use ChatGPT"
+        "what": "Prepaid credit, only for posts to X"
       },
       "duplicateNote": "Added to the Launch List on 2026-12-01 after its Launch Week 2 launch, so it stays listed after its week."
     },
