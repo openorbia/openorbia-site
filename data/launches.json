@@ -9072,6 +9072,186 @@
         "what": "Nothing paid is needed. Models run locally."
       },
       "lastChecked": "2026-12-11"
+    },
+    {
+      "slug": "quipx",
+      "name": "Quipx",
+      "tagline": "Test that AI support agents refund once, not twice",
+      "description": "Quipx tests AI support refund workflows before release. It compares the approval, the Stripe Sandbox receipts and the support ticket to check that a workflow refunds the approved amount exactly once.\n\nIt runs as a Node.js command-line tool or in GitHub Actions, and its quickstart uses synthetic data, so it needs no Stripe key to try.",
+      "category": "biz",
+      "repo_url": "https://github.com/midhun00mc-a11y/quipx",
+      "website_url": null,
+      "logo_url": "/launches/quipx/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/quipx/shot-1.png",
+          "alt": "Quipx GitHub Actions summary failing: a retried refund issued two $20 Stripe Sandbox refunds, $40 in total"
+        },
+        {
+          "src": "/launches/quipx/shot-2.png",
+          "alt": "Quipx GitHub Actions summary passing after the fix: one $20 refund on retry and six passing checks"
+        },
+        {
+          "src": "/launches/quipx/shot-3.png",
+          "alt": "Quipx README, Quickstart section: Node.js 20 or newer and the demo, init and check commands"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Midhun M",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/midhun00mc-a11y"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source (Apache-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (real checks read your Stripe Sandbox)",
+      "setup": "Install & self-host",
+      "catch": "A new project (v0.1.0). Checking real refunds needs a Stripe Sandbox key and a test charge; the quickstart uses synthetic data.",
+      "paidDeps": {
+        "level": "none"
+      },
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "slug": "aigov-core",
+      "name": "AIGov Core",
+      "tagline": "Verify AI agent evidence and audit decisions",
+      "description": "AIGov Core is a self-hostable audit runtime for AI agents and ML workflows. It records structured evidence, applies your governance rules and derives a VALID, INVALID or BLOCKED verdict, with a hash chain you can verify offline.\n\nIt connects through an HTTP API, a Python SDK and CLI, GitHub Action patterns and a local MCP bridge.",
+      "category": "sec",
+      "repo_url": "https://github.com/AIGovDev/aigov-core",
+      "website_url": "https://govbase.dev",
+      "logo_url": "/launches/aigov-core/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/aigov-core/shot-1.png",
+          "alt": "AIGov Core demo title card: governance before execution, a reproducible Core-backed smolagents run"
+        },
+        {
+          "src": "/launches/aigov-core/shot-2.png",
+          "alt": "AIGov Core README overview: an open-source runtime for recording and verifying governance decisions made by AI systems"
+        },
+        {
+          "src": "/launches/aigov-core/shot-3.png",
+          "alt": "AIGov Core README, Try it locally: Docker Compose, a health check and the sample event commands"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Monika Dvořáčková",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/MonikaDvorackova"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source to self-host (AGPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Developer setup: Docker Compose, curl and Python 3. A separate hosted platform is not part of this listing. It does not prove legal compliance.",
+      "paidDeps": {
+        "level": "none"
+      },
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "slug": "suparagent",
+      "name": "Suparagent",
+      "tagline": "Open-source workspace for teams of AI coworker agents",
+      "description": "Suparagent lets you create named AI agents, give each one a job and a workspace, and have them work together on real tasks. Conversations, memory, routines and approvals stay in one place, and you choose how much an agent may do before it asks.\n\nRun the desktop app from source or host the server yourself; the hosted service is a separate product.",
+      "category": "biz",
+      "repo_url": "https://github.com/Anil-matcha/suparagent",
+      "website_url": "https://suparagent.ai",
+      "logo_url": "/launches/suparagent/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/suparagent/shot-1.png",
+          "alt": "Suparagent README overview: a workspace for AI coworkers, with the bring-your-own-engine note and contents"
+        },
+        {
+          "src": "/launches/suparagent/shot-2.png",
+          "alt": "Suparagent README, Quick start: Node.js 22, uv and an engine, the three setup commands and first-launch steps"
+        },
+        {
+          "src": "/launches/suparagent/shot-3.png",
+          "alt": "Suparagent workflow diagram: a request goes to a team lead agent who delegates to researcher and editor agents"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Suparagent team",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Anil-matcha"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source (Apache-2.0); bring your own AI engine",
+      "dataLocation": "Runs on your computer (prompts go to the AI engine you pick)",
+      "setup": "Install & self-host",
+      "catch": "Experimental and changing fast. Needs Node.js 22+, uv and an AI engine; hosted engines cost money, a local one such as Ollama is free.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Agents need an AI engine. Hosted engines and API keys cost money; a local engine such as Ollama or LM Studio is free."
+      },
+      "lastChecked": "2026-12-20"
+    },
+    {
+      "slug": "flowguard",
+      "name": "FlowGuard",
+      "tagline": "Catch AI coding agents breaking rules your tests miss",
+      "description": "FlowGuard runs inside pytest and Vitest and reports when an AI coding agent changes one marked copy of a rule but not the other, adds a silent fallback, breaks a field write rule or contradicts a recorded decision.\n\nIt runs locally and also reports which checks did not run or could not be verified.",
+      "category": "biz",
+      "repo_url": "https://github.com/liuyingxuvka/FlowGuard",
+      "website_url": null,
+      "logo_url": "/launches/flowguard/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/flowguard/shot-1.png",
+          "alt": "FlowGuard README overview: give your coding AI a record of what you agreed; local checks, MIT open source"
+        },
+        {
+          "src": "/launches/flowguard/shot-2.png",
+          "alt": "FlowGuard README example: two copies of a late fee rule, marked so FlowGuard can compare them"
+        },
+        {
+          "src": "/launches/flowguard/shot-3.png",
+          "alt": "FlowGuard README table: four risks ordinary tests can miss and what FlowGuard checks for each"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Yingxu Liu",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/liuyingxuvka"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 5,
+      "launch_date": "2026-12-21",
+      "freeTier": "Free and open source (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "A Python developer tool installed from GitHub with pip. Setup edits test and CI files, so try it on a copy of your project first.",
+      "paidDeps": {
+        "level": "none"
+      },
+      "lastChecked": "2026-12-20"
     }
   ]
 }
