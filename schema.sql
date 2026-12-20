@@ -102,6 +102,20 @@ CREATE TABLE IF NOT EXISTS requests (
   created_at   TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- "Did this work for you?" on tool pages (POST /api/feedback, lib/feedback.js). One answer per visitor per tool: visitor_hash is an HMAC
+-- of the network address and browser with the server secret and the tool's slug, so neither is stored and answering again changes the
+-- answer instead of adding one. A note is shown on the tool page only after an admin sets status to 'approved' at /admin/#feedback.
+CREATE TABLE IF NOT EXISTS tool_feedback (
+  slug          TEXT NOT NULL,
+  visitor_hash  TEXT NOT NULL,
+  outcome       TEXT NOT NULL CHECK (outcome IN ('worked','stuck')),
+  note          TEXT NOT NULL DEFAULT '',
+  status        TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new','approved','hidden')),
+  created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at    TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (slug, visitor_hash)
+);
+
 -- Admin vote adjustments (/admin/, lib/admin-api.js). Kept apart from votes on purpose: visitor votes are never inserted, changed or
 -- deleted by an admin, and the public pages keep counting the votes table only. Every row says who made it, when and why. A mistake is
 -- undone by marking the row reverted (with its own reason), never by deleting it. No foreign key, so the record outlives a launch.
