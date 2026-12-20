@@ -9348,6 +9348,52 @@
         "what": "None"
       },
       "lastChecked": "2026-12-20"
+    },
+    {
+      "slug": "dropslop",
+      "name": "DropSlop",
+      "tagline": "Marks the phrases that make your writing read as AI-written",
+      "description": "Paste a draft, such as an email, LinkedIn post, cover letter or press release, and DropSlop marks the sentences and stock phrases that read as machine-made. A rewrite tool suggests plainer wording without inventing names, numbers or quotes.\n\nIt also works in Chrome, Firefox and Google Docs. Treat a mark as a signal, not proof that a person used AI.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://dropslop.ai/",
+      "logo_url": "/launches/dropslop/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/dropslop/shot-1.jpg",
+          "alt": "DropSlop checker: paste a draft to see which sentences read as AI-written"
+        },
+        {
+          "src": "/launches/dropslop/shot-2.jpg",
+          "alt": "DropSlop apps for Chrome, Google Docs, WordPress and Edge"
+        },
+        {
+          "src": "/launches/dropslop/shot-3.jpg",
+          "alt": "DropSlop press-release checker, free for up to 600 words before sign-up"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Dan Tynski",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://dropslop.ai/"
+        }
+      ],
+      "maker_story": "",
+      "license": "Proprietary (free plan)",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "3 checks a day with no account; free account: 50,000 words a month, no card",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (rewrites also go to a rented GPU and an outside AI model)",
+      "setup": "Browser, ready to use",
+      "catch": "A mark is a signal, not proof; rewrites go to a rented GPU and an outside AI model; the Docs add-on isn't offered in the EEA, UK or Switzerland.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-20"
     }
   ]
 }
