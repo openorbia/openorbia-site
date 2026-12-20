@@ -444,20 +444,20 @@ Open-source Windows browser with an optional AI chat sidebar.
 
 ### Chime Scheduler
 
-Schedule LinkedIn posts from your AI chat.
+Schedule posts to LinkedIn, X and 13 more networks from your AI chat.
 
 - Page: https://www.openorbia.com/tool/chime-scheduler/
 - Source code: https://github.com/wednesday-solutions/chime-scheduler
 - License: Free-use license
-- Free tier: Free, up to 25 posts a day; works on Claude's free plan
+- Free tier: Free on 14 of 15 networks, no post cap; X posts cost a few cents
 - Card required: No
-- Your data: Vendor cloud (stores your LinkedIn sign-in and posts)
+- Your data: Vendor cloud (stores your network sign-ins and posts)
 - Setup: Browser, ready to use
-- Paid service: Optional: ChatGPT Plus or higher, only if you use ChatGPT
-- The catch: Personal LinkedIn profiles only; ChatGPT needs a paid plan; sign in to LinkedIn again every 60 days; not open source
-- Helps you: Write a LinkedIn post in your AI chat and schedule it to publish later
+- Paid service: Optional: Prepaid credit, only for posts to X
+- The catch: X posts cost 5¢, or 75¢ with a link, from prepaid credit; Pinterest needs a business account; not open source
+- Helps you: Write a post in your AI chat and schedule it on LinkedIn, X or Bluesky
 - Local AI: Not listed
-- Facts checked against the docs: Nov 30, 2026
+- Facts checked against the docs: Dec 20, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/wednesday-solutions/chime-scheduler#readme, https://schedule.getchime.co/, https://schedule.getchime.co/pricing
 
