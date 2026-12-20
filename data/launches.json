@@ -9252,6 +9252,56 @@
         "level": "none"
       },
       "lastChecked": "2026-12-20"
+    },
+    {
+      "slug": "listingbrain",
+      "name": "ListingBrain",
+      "tagline": "Amazon gallery images and A+ modules from one photo",
+      "description": "ListingBrain turns one product photo into a set of Amazon listing visuals: 7 gallery images and 5 matching A+ Content modules. You can regenerate a single image without redoing the whole set.\n\nThe free Studio uses a basic image model that places your real product into simpler AI backgrounds. Review every image before you upload it to Amazon.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://listingbrain.app",
+      "logo_url": "/launches/listingbrain/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/listingbrain/shot-1.jpg",
+          "alt": "ListingBrain home page: one product photo becomes 7 gallery images and 5 A+ modules"
+        },
+        {
+          "src": "/launches/listingbrain/shot-2.jpg",
+          "alt": "ListingBrain Free Studio, step 1: drop a product photo and enter the product name and verified features"
+        },
+        {
+          "src": "/launches/listingbrain/shot-3.jpg",
+          "alt": "Example set of 7 Amazon gallery images for a sample vehicle tracker"
+        },
+        {
+          "src": "/launches/listingbrain/shot-4.jpg",
+          "alt": "Example A+ Content modules, and the Free Studio offer of one free listing per day"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Denis Balavac",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://listingbrain.app"
+        }
+      ],
+      "maker_story": "",
+      "license": "Proprietary (free plan)",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "1 listing a day (7 images + 5 A+ modules), basic model, no card",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (Cloudflare; the free model runs on Cloudflare Workers AI)",
+      "setup": "Browser, ready to use",
+      "catch": "Needs Google sign-in; the free model makes simpler backgrounds than Pro. Some image links never expire: avoid confidential products.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-20"
     }
   ]
 }
