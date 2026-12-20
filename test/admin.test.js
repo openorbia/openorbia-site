@@ -502,3 +502,49 @@ test('a vote_adjustments table from before batch_id gets the column, and its row
   assert.ok(cols(d, 'vote_adjustments').some(c => c.name === 'batch_id'));
   assert.equal(d.prepare('SELECT COUNT(*) AS n FROM vote_adjustments').get().n, 1);
 });
+
+// ---- "Did this work for you?" notes (added 2026-12-20) ----
+
+const addFeedback = (slug, hash, outcome, note, status = 'new') => db.prepare("INSERT INTO tool_feedback (slug, visitor_hash, outcome, note, status) VALUES (?, ?, ?, ?, ?)").bind(slug, hash, outcome, note, status).run();
+
+test('feedback: the list shows notes by status and the answers per tool', async () => {
+  addFeedback('ollama', 'h1', 'worked', 'Needs 8 GB of RAM');
+  addFeedback('ollama', 'h2', 'stuck', '');
+  addFeedback('ollama', 'h3', 'worked', 'Approved note', 'approved');
+  addFeedback('jan', 'h4', 'stuck', 'Hidden note', 'hidden');
+  let r = await call('feedback');
+  assert.equal(r.status, 200);
+  assert.equal(r.json.status, 'new');
+  assert.deepEqual(r.json.notes.map(n => n.note), ['Needs 8 GB of RAM']);
+  assert.ok(!('visitor_hash' in r.json.notes[0]));
+  assert.deepEqual(r.json.tools.find(t => t.slug === 'ollama'), { slug: 'ollama', worked: 2, stuck: 1, waiting: 1 });
+  r = await call('feedback?status=approved');
+  assert.deepEqual(r.json.notes.map(n => n.note), ['Approved note']);
+  r = await call('feedback?status=nonsense');
+  assert.equal(r.json.status, 'new');
+});
+
+test('feedback: approving or hiding a note changes its status and writes the audit log in the same step', async () => {
+  addFeedback('ollama', 'h1', 'worked', 'Needs 8 GB of RAM');
+  const id = db.rows("SELECT rowid AS id FROM tool_feedback")[0].id;
+  let r = await call('feedback/status', { method: 'POST', body: { id, status: 'approved' } });
+  assert.equal(r.status, 200);
+  assert.equal(db.rows('SELECT status FROM tool_feedback')[0].status, 'approved');
+  const [entry] = db.rows("SELECT * FROM admin_audit_log WHERE action = 'feedback.status'");
+  assert.equal(entry.admin_email, ADMIN); assert.equal(entry.target, 'ollama');
+  assert.deepEqual(JSON.parse(entry.details), { id, from: 'new', to: 'approved' });
+  r = await call('feedback/status', { method: 'POST', body: { id, status: 'hidden' } });
+  assert.equal(db.rows('SELECT status FROM tool_feedback')[0].status, 'hidden');
+  assert.equal((await call('feedback/status', { method: 'POST', body: { id, status: 'shown' } })).status, 400);
+  assert.equal((await call('feedback/status', { method: 'POST', body: { id: 999, status: 'hidden' } })).status, 404);
+  assert.equal((await call('feedback/status', { method: 'POST', body: { id: '1', status: 'hidden' } })).status, 400);
+  assert.equal((await call('feedback/status', { method: 'POST', body: { id, status: 'approved' }, headers: { origin: 'https://evil.example' } })).status, 403);
+  assert.equal((await call('feedback/status', { method: 'POST', body: { id, status: 'approved' }, tok: null })).status, 401);
+});
+
+test('feedback: before the migration the list says the table is missing instead of failing', async () => {
+  db.sql('DROP TABLE tool_feedback');
+  const r = await call('feedback');
+  assert.equal(r.status, 200);
+  assert.equal(r.json.missing, true);
+});

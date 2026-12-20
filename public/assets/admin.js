@@ -34,7 +34,7 @@ const toDate = s => (s ? new Date(/[zZ]$/.test(s) ? s : `${String(s).replace(' '
 const when = s => { const d = toDate(s); return d && !Number.isNaN(d.getTime()) ? d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—'; };
 const timeCell = s => h('td', { title: s ? `${s} UTC` : null, text: when(s) });
 
-function setView(...nodes) { view.replaceChildren(...nodes); }
+function setView(...nodes) { view.replaceChildren(...nodes.filter(Boolean)); }
 const loading = (msg = 'Loading…') => h('div', { class: 'adm-loading', role: 'status', text: msg });
 const errorBox = (msg, retry) => h('div', { class: 'adm-error', role: 'alert' }, msg, retry ? [' ', h('button', { class: 'adm-btn ghost small', type: 'button', onclick: retry, text: 'Try again' })] : null);
 
@@ -471,6 +471,40 @@ async function adjustView() {
   );
 }
 
+// "Did this work for you?" notes (lib/feedback.js): a note shows on its tool page only once it is approved here
+const feedbackState = { status: 'new' };
+async function feedbackView() {
+  const d = await api(`feedback?status=${feedbackState.status}`);
+  const pick = h('select', { 'aria-label': 'Which notes', onchange: e => { feedbackState.status = e.target.value; route(); } },
+    [['new', 'Waiting for review'], ['approved', 'Approved (shown)'], ['hidden', 'Hidden']].map(([v, t]) => h('option', { value: v, selected: v === d.status, text: t })));
+  const act = (r, status, text, cls = 'ghost') => h('button', { class: `adm-btn ${cls} small`, type: 'button', text, onclick: async e => {
+    e.target.disabled = true;
+    try { await api('feedback/status', { method: 'POST', body: { id: r.id, status } }); route(); }
+    catch (err) { e.target.disabled = false; e.target.closest('td').append(h('span', { class: 'note', text: ` ${err.message}` })); }
+  } });
+  const notes = table([
+    { key: 'updated_at', label: 'When', render: r => timeCell(r.updated_at) },
+    { key: 'slug', label: 'Tool', render: r => h('td', {}, h('a', { href: `/tool/${encodeURIComponent(r.slug)}/`, target: '_blank', rel: 'noopener', text: r.slug })) },
+    { key: 'outcome', label: 'Answer', render: r => (r.outcome === 'worked' ? 'Got it working' : 'Got stuck') },
+    { key: 'note', label: 'Note', wrap: true },
+    { key: 'actions', label: '', nosort: true, render: r => h('td', {},
+      r.status !== 'approved' ? act(r, 'approved', 'Approve', '') : null, ' ',
+      r.status !== 'hidden' ? act(r, 'hidden', 'Hide', 'danger') : null) },
+  ], d.notes, { search: r => `${r.slug} ${r.note}`, empty: 'No notes here.' });
+  const tools = table([
+    { key: 'slug', label: 'Tool', render: r => h('td', {}, h('a', { href: `/tool/${encodeURIComponent(r.slug)}/`, target: '_blank', rel: 'noopener', text: r.slug })) },
+    { key: 'worked', label: 'Got it working', num: true, render: r => fmt(r.worked) },
+    { key: 'stuck', label: 'Got stuck', num: true, render: r => fmt(r.stuck) },
+    { key: 'waiting', label: 'Notes waiting', num: true, render: r => fmt(r.waiting) },
+  ], d.tools, { search: r => r.slug, empty: 'No answers yet.' });
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The tool_feedback table is not in the database yet. Run npm run db:migrate:remote.' }) : null,
+    h('div', { class: 'callout', text: 'A note shows on its tool page only after you approve it. Approve notes that help someone set the tool up; hide anything else. Every change is in the audit log.' }),
+    panel('Notes', notes, h('div', { class: 'filters' }, pick)),
+    panel('Answers per tool', tools),
+  );
+}
+
 async function auditView() {
   const d = await api('audit?limit=500');
   setView(panel('Audit log (append-only)', activityTable(d.entries)));
@@ -478,8 +512,8 @@ async function auditView() {
 
 // ---- router ----
 
-const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, audit: auditView };
+const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {
