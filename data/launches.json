@@ -9302,6 +9302,52 @@
         "what": "None"
       },
       "lastChecked": "2026-12-20"
+    },
+    {
+      "slug": "vamiguard",
+      "name": "VamiGuard",
+      "tagline": "Masks personal data and keys in your AI prompts, locally",
+      "description": "VamiGuard is a Chrome and Edge extension that checks what you type into ChatGPT, Claude, Copilot, Gemini, Grok and DeepSeek before you send it. It finds email addresses, card and IBAN numbers, API keys, passwords and your own custom words, and swaps them for placeholders like <TOKEN_1>. When the answer comes back, it puts the real values back in so the code still works.\n\nDetection runs locally in your browser. The free plan is for one person; the paid Professional plan adds an admin console for teams.",
+      "category": "sec",
+      "repo_url": null,
+      "website_url": "https://vamiguard.com/",
+      "logo_url": "/launches/vamiguard/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/vamiguard/shot-1.jpg",
+          "alt": "VamiGuard home page: a local data-loss check for ChatGPT, Claude and Copilot in Chrome and Edge"
+        },
+        {
+          "src": "/launches/vamiguard/shot-2.jpg",
+          "alt": "What VamiGuard detects, and how it redacts on send and restores the real values on receive"
+        },
+        {
+          "src": "/launches/vamiguard/shot-3.jpg",
+          "alt": "VamiGuard plans: Free for one person, Professional at 1.25 euros per user per month, Enterprise custom"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Valeri Milke (VamiSec GmbH)",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://vamiguard.com/"
+        }
+      ],
+      "maker_story": "",
+      "license": "Proprietary (free plan)",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free forever for one person, all detection, no card",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (in your browser)",
+      "setup": "Browser, ready to use",
+      "catch": "Chrome and Edge only, web chats only (desktop apps and API coming soon); team admin console is paid.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-20"
     }
   ]
 }
