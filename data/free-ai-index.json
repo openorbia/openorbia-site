@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "d5e1984f",
+ "toolsHash": "d1fc4bfb",
  "entries": [
   {
    "date": "2026-10-30",
@@ -1862,6 +1862,57 @@
     }
    ],
    "rechecked": 3,
+   "counts": {
+    "tools": 332,
+    "audiences": {
+     "biz": 271,
+     "job": 29,
+     "sec": 32
+    },
+    "card": {
+     "no": 284,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 104,
+     "optional": 198,
+     "required": 30,
+     "notStated": 0
+    },
+    "localAI": 190,
+    "openSource": 230,
+    "checkedWithin3Months": 332
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "chime-scheduler",
+     "name": "Chime Scheduler",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free, up to 25 posts a day; works on Claude's free plan",
+       "to": "Free on 14 of 15 networks, no post cap; X posts cost a few cents"
+      },
+      {
+       "field": "dataLocation",
+       "from": "Vendor cloud (stores your LinkedIn sign-in and posts)",
+       "to": "Vendor cloud (stores your network sign-ins and posts)"
+      },
+      {
+       "field": "catch",
+       "from": "Personal LinkedIn profiles only; ChatGPT needs a paid plan; sign in to LinkedIn again every 60 days; not open source",
+       "to": "X posts cost 5¢, or 75¢ with a link, from prepaid credit; Pinterest needs a business account; not open source"
+      }
+     ]
+    }
+   ],
+   "rechecked": 1,
    "counts": {
     "tools": 332,
     "audiences": {
