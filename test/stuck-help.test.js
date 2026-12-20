@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { stuckCard, stuckPrefill, stuckTask, stuckHref } from '../lib/stuck-help.js';
 import { renderRequest } from '../lib/form-pages.js';
 import { renderTool } from '../lib/tool-pages.js';
-import { handleRequest, LIMITS } from '../lib/forms.js';
+import { handleRequest, checkRequest, LIMITS } from '../lib/forms.js';
 import { requestNoticeEmail, BREVO_URL } from '../lib/email.js';
 import { SITEVERIFY_URL } from '../lib/turnstile.js';
 import { CONTACT_EMAIL } from '../lib/footer.js';
@@ -135,4 +135,19 @@ test('a sent form celebrates in a dialog with a Done button, and nothing flies w
   assert.ok(js.includes("grid.className = 'yay-grid'") && js.includes("bolts.setAttribute('class', 'yay-bolts')"), 'the power grid and the lightning');
   assert.ok(js.indexOf("bolts.setAttribute('class', 'yay-bolts')") > js.indexOf('if (!still) {'), 'no lightning with motion turned down');
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.yay,\.yay\.yay-out,\.yay-card,\.yay-planet,\.yay-ring,\.yay-moon,\.yay-wave,\.yay-grid,\.yay-grid::after,\.yay-horizon\{animation:none\}/);
+});
+
+test('a "Stuck?" question sent with nothing after "What happened:" is refused, and asks for the missing part', () => {
+  const tool = TOOLS.find(t => t.facts && t.facts.firstResult && t.facts.firstResult.steps && t.facts.firstResult.steps.length);
+  const base = { audience: 'other', publish_ok: 'no' };
+  for (const step of [0, 1]) {
+    const prefill = stuckTask(stuckPrefill(`/request/?tool=${tool.slug}${step ? '&step=1' : ''}`));
+    const empty = checkRequest({ ...base, task: prefill });
+    assert.equal(empty.error, 'task');
+    assert.match(empty.message, /What happened/);
+    assert.equal(checkRequest({ ...base, task: `${prefill}   \n` }).error, 'task', 'spaces after it count as nothing');
+    const filled = checkRequest({ ...base, task: `${prefill}the install command says permission denied` });
+    assert.equal(filled.error, undefined);
+  }
+  assert.equal(checkRequest({ ...base, task: 'Transcribe meetings without the cloud' }).error, undefined, 'an ordinary request is unchanged');
 });
