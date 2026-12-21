@@ -9394,6 +9394,2356 @@
         "what": "None"
       },
       "lastChecked": "2026-12-20"
+    },
+    {
+      "slug": "chatwoot",
+      "name": "Chatwoot",
+      "tagline": "Open-source support inbox for chat, email and social",
+      "description": "Chatwoot is a shared inbox for customer conversations from website live chat, email, WhatsApp, Facebook, Instagram and more.\n\nThe self-hosted edition can draft and improve replies with OpenAI when you add your own key.",
+      "category": "biz",
+      "repo_url": "https://github.com/chatwoot/chatwoot",
+      "website_url": "https://www.chatwoot.com",
+      "logo_url": "/launches/chatwoot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/chatwoot/shot-1.jpg",
+          "alt": "Chatwoot README on GitHub, overview"
+        },
+        {
+          "src": "/launches/chatwoot/shot-2.jpg",
+          "alt": "Chatwoot README on GitHub, features section"
+        },
+        {
+          "src": "/launches/chatwoot/shot-3.jpg",
+          "alt": "Chatwoot README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Chatwoot",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/chatwoot"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT (enterprise folder under a separate license)",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free self-hosted edition (MIT core); hosted cloud has paid plans",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Captain, the AI agent, is a premium feature; the free edition's OpenAI reply help needs your own key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own OpenAI API key for AI reply help; Captain needs a paid plan"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "zammad",
+      "name": "Zammad",
+      "tagline": "Open-source helpdesk with AI from the provider you choose",
+      "description": "Zammad is a helpdesk and ticketing system for email, chat, phone, and social channels.\n\nIts AI features can use a provider you set up, including local Ollama, OpenAI, Anthropic, Mistral or Azure.",
+      "category": "biz",
+      "repo_url": "https://github.com/zammad/zammad",
+      "website_url": "https://zammad.org",
+      "logo_url": "/launches/zammad/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/zammad/shot-1.jpg",
+          "alt": "Zammad README on GitHub, overview"
+        },
+        {
+          "src": "/launches/zammad/shot-2.jpg",
+          "alt": "Zammad README on GitHub, features section"
+        },
+        {
+          "src": "/launches/zammad/shot-3.jpg",
+          "alt": "Zammad README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Zammad",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zammad"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI features need a provider you set up (local Ollama, OpenAI, Anthropic and others); the hosted cloud is paid.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A paid AI provider key, unless you use local Ollama"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "typebot",
+      "name": "Typebot",
+      "tagline": "Visual chatbot builder with drag-and-drop blocks and AI",
+      "description": "Typebot lets you build chat forms and chatbots with a visual flow editor and embed them on your site.\n\nAn OpenAI block can add AI answers to a flow with your own key.",
+      "category": "biz",
+      "repo_url": "https://github.com/baptisteArno/typebot.io",
+      "website_url": "https://typebot.io",
+      "logo_url": "/launches/typebot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/typebot/shot-1.jpg",
+          "alt": "Typebot README on GitHub, overview"
+        },
+        {
+          "src": "/launches/typebot/shot-2.jpg",
+          "alt": "Typebot README on GitHub, features section"
+        },
+        {
+          "src": "/launches/typebot/shot-3.jpg",
+          "alt": "Typebot README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Baptiste Arnaud",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/baptisteArno"
+        }
+      ],
+      "maker_story": "",
+      "license": "FSL-1.1-Apache-2.0 (Functional Source License)",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free to self-host; an official hosted cloud is also offered",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Source-available (FSL), not open source: no competing commercial use until a release turns Apache-2.0 two years on. AI blocks need your own key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own OpenAI or other model key for AI blocks"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "twenty",
+      "name": "Twenty",
+      "tagline": "Open-source CRM you can self-host, with AI on your own key",
+      "description": "Twenty is an open-source CRM for companies, people and deals, with custom objects, views and workflows.\n\nSelf-hosted, its AI works with your own OpenAI, Anthropic, Google, Mistral or xAI key.",
+      "category": "biz",
+      "repo_url": "https://github.com/twentyhq/twenty",
+      "website_url": "https://twenty.com",
+      "logo_url": "/launches/twenty/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/twenty/shot-1.jpg",
+          "alt": "Twenty app builder with front-end component code"
+        },
+        {
+          "src": "/launches/twenty/shot-2.jpg",
+          "alt": "Twenty data model, logic and layout tools"
+        },
+        {
+          "src": "/launches/twenty/shot-3.jpg",
+          "alt": "Twenty company record with a custom layout"
+        },
+        {
+          "src": "/launches/twenty/shot-4.jpg",
+          "alt": "Twenty README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Twenty",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/twentyhq"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free to self-host (AGPL-3.0); hosted cloud is paid",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Self-hosted AI needs your own model key; custom and local models are free only up to 25 seats.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own AI provider key for AI features"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "grist",
+      "name": "Grist",
+      "tagline": "Open-source spreadsheet-database with AI formula help",
+      "description": "Grist is a spreadsheet with database structure: typed columns, linked tables, Python formulas and access rules.\n\nThe open-source core includes an AI Formula Assistant that works with your own OpenAI-compatible key.",
+      "category": "biz",
+      "repo_url": "https://github.com/gristlabs/grist-core",
+      "website_url": "https://www.getgrist.com",
+      "logo_url": "/launches/grist/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/grist/shot-1.jpg",
+          "alt": "Grist README on GitHub, overview"
+        },
+        {
+          "src": "/launches/grist/shot-2.jpg",
+          "alt": "Grist README on GitHub, features section"
+        },
+        {
+          "src": "/launches/grist/shot-3.jpg",
+          "alt": "Grist README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Grist Labs",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/gristlabs"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (Apache-2.0); self-host or use the free hosted tier",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "The AI Formula Assistant needs your own OpenAI-compatible key; the newer Grist Assistant is in the paid edition.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own OpenAI-compatible key for the formula assistant"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "discourse",
+      "name": "Discourse",
+      "tagline": "Open-source community forum with a bundled AI plugin",
+      "description": "Discourse is forum software for communities and customer support, with categories, search and moderation tools.\n\nIts bundled AI plugin adds summaries, related topics, translation and helpers using the model provider you configure.",
+      "category": "biz",
+      "repo_url": "https://github.com/discourse/discourse",
+      "website_url": "https://www.discourse.org",
+      "logo_url": "/launches/discourse/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/discourse/shot-1.jpg",
+          "alt": "Discourse README on GitHub, overview"
+        },
+        {
+          "src": "/launches/discourse/shot-2.jpg",
+          "alt": "Discourse README on GitHub, features section"
+        },
+        {
+          "src": "/launches/discourse/shot-3.jpg",
+          "alt": "Discourse README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Discourse",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/discourse"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-2.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free to self-host (GPL-2.0); official hosting is also offered",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI features need a model provider you configure and pay for (or a self-hosted model); running a server takes some work.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A model provider for the AI plugin"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "onlyoffice-docs",
+      "name": "ONLYOFFICE Docs",
+      "tagline": "Self-hosted office suite with AI tools that use any model",
+      "description": "ONLYOFFICE Docs is an online editor for documents, spreadsheets, presentations and PDFs that you run on your own server.\n\nIn the open-source edition, AI tools can be added separately and connected to any model, including local ones.",
+      "category": "biz",
+      "repo_url": "https://github.com/ONLYOFFICE/DocumentServer",
+      "website_url": "https://www.onlyoffice.com",
+      "logo_url": "/launches/onlyoffice-docs/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/onlyoffice-docs/shot-1.jpg",
+          "alt": "ONLYOFFICE Docs README on GitHub, overview"
+        },
+        {
+          "src": "/launches/onlyoffice-docs/shot-2.jpg",
+          "alt": "ONLYOFFICE Docs README on GitHub, features section"
+        },
+        {
+          "src": "/launches/onlyoffice-docs/shot-3.jpg",
+          "alt": "ONLYOFFICE Docs README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Ascensio System (ONLYOFFICE)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ONLYOFFICE"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Community edition free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI tools are installed separately and need a model you connect; the Enterprise edition and its extra features are paid.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A model provider, unless you run a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "immich",
+      "name": "Immich",
+      "tagline": "Self-hosted photo and video backup with local AI search",
+      "description": "Immich backs up photos and videos from your phone to your own server, with a timeline, albums and sharing.\n\nIts machine-learning service runs face recognition and smart search on your own hardware.",
+      "category": "biz",
+      "repo_url": "https://github.com/immich-app/immich",
+      "website_url": "https://immich.app",
+      "logo_url": "/launches/immich/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/immich/shot-1.jpg",
+          "alt": "Immich photo timeline, map and mobile app"
+        },
+        {
+          "src": "/launches/immich/shot-2.jpg",
+          "alt": "Immich README on GitHub, overview"
+        },
+        {
+          "src": "/launches/immich/shot-3.jpg",
+          "alt": "Immich README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Immich",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/immich-app"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You run and back up the server yourself; the AI features want a reasonably capable machine.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "ente",
+      "name": "Ente Photos",
+      "tagline": "End-to-end encrypted photo storage with on-device AI search",
+      "description": "Ente is a photo backup app with end-to-end encryption, so the service cannot see your pictures.\n\nFace recognition and semantic search run on your device, keeping that private too.",
+      "category": "biz",
+      "repo_url": "https://github.com/ente-io/ente",
+      "website_url": "https://ente.com",
+      "logo_url": "/launches/ente/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/ente/shot-1.jpg",
+          "alt": "Ente Photos README on GitHub, overview"
+        },
+        {
+          "src": "/launches/ente/shot-2.jpg",
+          "alt": "Ente Photos README on GitHub, features section"
+        },
+        {
+          "src": "/launches/ente/shot-3.jpg",
+          "alt": "Ente Photos README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Ente",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ente-io"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "10 GB free on Ente's cloud, or self-host for free",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (end-to-end encrypted; or self-host)",
+      "setup": "Browser, ready to use",
+      "catch": "Storage beyond 10 GB is paid on Ente's cloud; self-hosting is free but you run it yourself.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "photoprism",
+      "name": "PhotoPrism",
+      "tagline": "Self-hosted photo library with AI labels and faces",
+      "description": "PhotoPrism organizes your photo library on your own server, with search, maps, albums and sharing.\n\nIt uses AI to label pictures and recognize faces locally.",
+      "category": "biz",
+      "repo_url": "https://github.com/photoprism/photoprism",
+      "website_url": "https://www.photoprism.app",
+      "logo_url": "/launches/photoprism/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/photoprism/shot-1.jpg",
+          "alt": "PhotoPrism README on GitHub, overview"
+        },
+        {
+          "src": "/launches/photoprism/shot-2.jpg",
+          "alt": "PhotoPrism README on GitHub, features section"
+        },
+        {
+          "src": "/launches/photoprism/shot-3.jpg",
+          "alt": "PhotoPrism README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "PhotoPrism",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/photoprism"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Community edition free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Some extra features, like interactive world maps, are for paying members; you run the server yourself.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "librephotos",
+      "name": "LibrePhotos",
+      "tagline": "Self-hosted photo manager with faces and smart search",
+      "description": "LibrePhotos is a self-hosted photo manager with a timeline, albums, maps and sharing.\n\nIt recognizes faces, detects objects and scenes, and supports semantic search, all on your server.",
+      "category": "biz",
+      "repo_url": "https://github.com/LibrePhotos/librephotos",
+      "website_url": "https://github.com/LibrePhotos/librephotos",
+      "logo_url": "/launches/librephotos/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/librephotos/shot-1.jpg",
+          "alt": "LibrePhotos photo timeline with memories"
+        },
+        {
+          "src": "/launches/librephotos/shot-2.jpg",
+          "alt": "LibrePhotos README on GitHub, overview"
+        },
+        {
+          "src": "/launches/librephotos/shot-3.jpg",
+          "alt": "LibrePhotos README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "LibrePhotos",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/LibrePhotos"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (MIT), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "The AI features need a fairly capable server (8 GB of RAM or more is recommended).",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "recognize",
+      "name": "Recognize",
+      "tagline": "Nextcloud app that tags your photos, faces and music locally",
+      "description": "Recognize is a Nextcloud app that tags photos by what is in them, groups faces, and classifies videos and music.\n\nIts models run on your own server, so files are not sent to an outside AI service.",
+      "category": "biz",
+      "repo_url": "https://github.com/nextcloud/recognize",
+      "website_url": "https://apps.nextcloud.com/apps/recognize",
+      "logo_url": "/launches/recognize/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/recognize/shot-1.jpg",
+          "alt": "Photos tagged automatically by Recognize in Nextcloud"
+        },
+        {
+          "src": "/launches/recognize/shot-2.jpg",
+          "alt": "Recognize README on GitHub, overview"
+        },
+        {
+          "src": "/launches/recognize/shot-3.jpg",
+          "alt": "Recognize README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Nextcloud",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/nextcloud"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (AGPL-3.0) app for your Nextcloud",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs a Nextcloud server; tagging a large library takes time and a fair amount of CPU.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "frigate",
+      "name": "Frigate",
+      "tagline": "Local NVR that uses AI object detection on your IP cameras",
+      "description": "Frigate is a network video recorder for IP cameras that detects people, cars and other objects in real time.\n\nDetection runs locally, so camera footage stays on your own hardware.",
+      "category": "biz",
+      "repo_url": "https://github.com/blakeblackshear/frigate",
+      "website_url": "https://frigate.video",
+      "logo_url": "/launches/frigate/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/frigate/shot-1.jpg",
+          "alt": "Frigate live camera views on a phone"
+        },
+        {
+          "src": "/launches/frigate/shot-2.jpg",
+          "alt": "Frigate review page with detected activity"
+        },
+        {
+          "src": "/launches/frigate/shot-3.jpg",
+          "alt": "Frigate README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Frigate",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/blakeblackshear"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (MIT), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs your IP cameras; a GPU or AI accelerator is highly recommended for good performance.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Optional AI accelerator hardware"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "linkwarden",
+      "name": "Linkwarden",
+      "tagline": "Self-hosted bookmark manager that archives pages",
+      "description": "Linkwarden saves and organizes links with collections and tags, and keeps a copy of each page as a screenshot, PDF and readable view.\n\nOptional AI tagging can run on a local model.",
+      "category": "biz",
+      "repo_url": "https://github.com/linkwarden/linkwarden",
+      "website_url": "https://linkwarden.app",
+      "logo_url": "/launches/linkwarden/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/linkwarden/shot-1.jpg",
+          "alt": "Linkwarden dashboard with saved links"
+        },
+        {
+          "src": "/launches/linkwarden/shot-2.jpg",
+          "alt": "Linkwarden README on GitHub, overview"
+        },
+        {
+          "src": "/launches/linkwarden/shot-3.jpg",
+          "alt": "Linkwarden README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Linkwarden",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/linkwarden"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free to self-host (AGPL-3.0); the hosted cloud is a paid subscription",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI tagging is optional and needs a model you run or connect; the hosted version is paid.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "trilium",
+      "name": "Trilium Notes",
+      "tagline": "Notes app for big knowledge bases, with optional AI",
+      "description": "Trilium is a hierarchical note-taking app for building a large personal knowledge base, with scripting and sync.\n\nAn optional AI assistant can use the provider you choose, including a local model.",
+      "category": "biz",
+      "repo_url": "https://github.com/TriliumNext/Trilium",
+      "website_url": "https://docs.triliumnotes.org",
+      "logo_url": "/launches/trilium/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/trilium/shot-1.jpg",
+          "alt": "Trilium demo notes on desktop and mobile"
+        },
+        {
+          "src": "/launches/trilium/shot-2.jpg",
+          "alt": "Trilium Notes README on GitHub, overview"
+        },
+        {
+          "src": "/launches/trilium/shot-3.jpg",
+          "alt": "Trilium Notes README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "TriliumNext",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TriliumNext"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (AGPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "The AI assistant is optional and needs a provider you choose (local models work); sync needs a server you run.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "siyuan",
+      "name": "SiYuan",
+      "tagline": "Private, local-first notes app with block editing and AI",
+      "description": "SiYuan is a local-first note-taking app with block-level references, Markdown editing and a knowledge graph.\n\nIts AI features can write and edit with an OpenAI-compatible model.",
+      "category": "biz",
+      "repo_url": "https://github.com/siyuan-note/siyuan",
+      "website_url": "https://b3log.org/siyuan/en/",
+      "logo_url": "/launches/siyuan/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/siyuan/shot-1.jpg",
+          "alt": "SiYuan notes with a graph view"
+        },
+        {
+          "src": "/launches/siyuan/shot-2.jpg",
+          "alt": "SiYuan database view of books"
+        },
+        {
+          "src": "/launches/siyuan/shot-3.jpg",
+          "alt": "SiYuan README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "SiYuan",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/siyuan-note"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Most features free, even for commercial use (AGPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "AI needs your own OpenAI-compatible key; some features, like official cloud sync, are for paid members.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own OpenAI-compatible key for AI features"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "tandoor",
+      "name": "Tandoor Recipes",
+      "tagline": "Self-hosted recipe manager that imports recipes with AI",
+      "description": "Tandoor manages recipes, meal plans and shopping lists on your own server.\n\nAI can import recipes from images, PDFs or text and extract nutrition, through any provider LiteLLM supports.",
+      "category": "biz",
+      "repo_url": "https://github.com/TandoorRecipes/recipes",
+      "website_url": "https://tandoor.dev",
+      "logo_url": "/launches/tandoor/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/tandoor/shot-1.jpg",
+          "alt": "Tandoor recipe page on tablet and phone"
+        },
+        {
+          "src": "/launches/tandoor/shot-2.jpg",
+          "alt": "Tandoor Recipes README on GitHub, overview"
+        },
+        {
+          "src": "/launches/tandoor/shot-3.jpg",
+          "alt": "Tandoor Recipes README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Tandoor",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TandoorRecipes"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI features need a provider you configure; cost tracking caps each space at about 1 USD a month by default.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An AI provider key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "paperless-ngx",
+      "name": "Paperless-ngx",
+      "tagline": "Self-hosted document scanner and archive with AI suggestions",
+      "description": "Paperless-ngx turns scanned paper documents into a searchable archive with OCR, tags and correspondents.\n\nOptional AI suggestions can run on a local Ollama model or an OpenAI-compatible service.",
+      "category": "biz",
+      "repo_url": "https://github.com/paperless-ngx/paperless-ngx",
+      "website_url": "https://docs.paperless-ngx.com",
+      "logo_url": "/launches/paperless-ngx/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/paperless-ngx/shot-1.jpg",
+          "alt": "Paperless-ngx documents dashboard"
+        },
+        {
+          "src": "/launches/paperless-ngx/shot-2.jpg",
+          "alt": "Paperless-ngx README on GitHub, overview"
+        },
+        {
+          "src": "/launches/paperless-ngx/shot-3.jpg",
+          "alt": "Paperless-ngx README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Paperless-ngx",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/paperless-ngx"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (GPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI suggestions are off by default; turn them on with local Ollama or an OpenAI-compatible key.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "windmill",
+      "name": "Windmill",
+      "tagline": "Code-first platform for workflows, apps and AI agents",
+      "description": "Windmill turns scripts in Python, TypeScript, Go, SQL and 20+ other languages into workflows, internal apps, APIs and cron jobs.\n\nIt can also build AI agents and lets teams generate code with AI, then review it before it ships.",
+      "category": "biz",
+      "repo_url": "https://github.com/windmill-labs/windmill",
+      "website_url": "https://www.windmill.dev",
+      "logo_url": "/launches/windmill/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/windmill/shot-1.jpg",
+          "alt": "Windmill script editor"
+        },
+        {
+          "src": "/launches/windmill/shot-2.jpg",
+          "alt": "Windmill flow editor"
+        },
+        {
+          "src": "/launches/windmill/shot-3.jpg",
+          "alt": "Windmill app built from a script"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Windmill Labs",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/windmill-labs"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0 (parts Apache-2.0; enterprise code proprietary)",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host the open-source edition",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI features use a model provider you connect; some features are enterprise-only under a commercial license.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A model provider key for AI features"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "kestra",
+      "name": "Kestra",
+      "tagline": "Open-source orchestration for data, AI and infra workflows",
+      "description": "Kestra runs scheduled and event-driven workflows defined in YAML, with a no-code editor and hundreds of plugins.\n\nAI agents and RAG are built-in task types, and an AI Copilot helps write and edit flows.",
+      "category": "biz",
+      "repo_url": "https://github.com/kestra-io/kestra",
+      "website_url": "https://kestra.io",
+      "logo_url": "/launches/kestra/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/kestra/shot-1.jpg",
+          "alt": "Kestra README on GitHub, overview"
+        },
+        {
+          "src": "/launches/kestra/shot-2.jpg",
+          "alt": "Kestra README on GitHub, features section"
+        },
+        {
+          "src": "/launches/kestra/shot-3.jpg",
+          "alt": "Kestra README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kestra",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kestra-io"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free open-source edition, self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI Copilot and AI tasks need a model provider you set up; RBAC, policies and other governance are in the paid Enterprise Edition.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A model provider key for AI features"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "tabby",
+      "name": "Tabby",
+      "tagline": "Self-hosted AI coding assistant, an open Copilot alternative",
+      "description": "Tabby is a self-hosted coding assistant with code completion and chat in your editor.\n\nIt runs open models on your own GPU or CPU, with no database or cloud service needed.",
+      "category": "biz",
+      "repo_url": "https://github.com/TabbyML/tabby",
+      "website_url": "https://tabby.tabbyml.com",
+      "logo_url": "/launches/tabby/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/tabby/shot-1.jpg",
+          "alt": "Tabby README on GitHub, features section"
+        },
+        {
+          "src": "/launches/tabby/shot-2.jpg",
+          "alt": "Tabby README on GitHub, setup section"
+        },
+        {
+          "src": "/launches/tabby/shot-3.jpg",
+          "alt": "Tabby README on GitHub, more details"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "TabbyML",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TabbyML"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0 (ee folder under a separate license)",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host; runs open models on your own hardware",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "A GPU is needed for good speed; team features in the ee folder are under a separate license.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "chroma",
+      "name": "Chroma",
+      "tagline": "Open-source vector database for AI apps and RAG",
+      "description": "Chroma stores embeddings and documents and searches them by meaning, keyword and metadata.\n\nIt runs inside a Python or JavaScript app or as a server, and is a common first database for RAG.",
+      "category": "biz",
+      "repo_url": "https://github.com/chroma-core/chroma",
+      "website_url": "https://www.trychroma.com",
+      "logo_url": "/launches/chroma/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/chroma/shot-1.jpg",
+          "alt": "Chroma README on GitHub, overview"
+        },
+        {
+          "src": "/launches/chroma/shot-2.jpg",
+          "alt": "Chroma README on GitHub, features section"
+        },
+        {
+          "src": "/launches/chroma/shot-3.jpg",
+          "alt": "Chroma README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Chroma",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/chroma-core"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free and open source; Chroma Cloud starts with $5 of free credits",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You bring the embedding model and LLM; Chroma Cloud is paid once the free credits run out.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "milvus",
+      "name": "Milvus",
+      "tagline": "High-performance open-source vector database at scale",
+      "description": "Milvus is a vector database for search over billions of vectors, used for semantic search, RAG and recommendations.\n\nMilvus Lite installs with pip for a quick start; larger setups run on Docker or Kubernetes.",
+      "category": "biz",
+      "repo_url": "https://github.com/milvus-io/milvus",
+      "website_url": "https://milvus.io",
+      "logo_url": "/launches/milvus/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/milvus/shot-1.jpg",
+          "alt": "Milvus README on GitHub, overview"
+        },
+        {
+          "src": "/launches/milvus/shot-2.jpg",
+          "alt": "Milvus README on GitHub, features section"
+        },
+        {
+          "src": "/launches/milvus/shot-3.jpg",
+          "alt": "Milvus README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Zilliz (LF AI & Data project)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/milvus-io"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free and open source; Milvus Lite runs from pip",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Large clusters take real ops work; the managed Zilliz Cloud is a separate service run by Zilliz.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "weaviate",
+      "name": "Weaviate",
+      "tagline": "Open-source vector database with hybrid search and RAG",
+      "description": "Weaviate stores objects and vectors together and combines vector search with keyword filters, RAG and reranking in one query.\n\nIt can vectorize data with a local embedding model or a provider you choose.",
+      "category": "biz",
+      "repo_url": "https://github.com/weaviate/weaviate",
+      "website_url": "https://weaviate.io",
+      "logo_url": "/launches/weaviate/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/weaviate/shot-1.jpg",
+          "alt": "Weaviate README on GitHub, overview"
+        },
+        {
+          "src": "/launches/weaviate/shot-2.jpg",
+          "alt": "Weaviate README on GitHub, features section"
+        },
+        {
+          "src": "/launches/weaviate/shot-3.jpg",
+          "alt": "Weaviate README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Weaviate",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/weaviate"
+        }
+      ],
+      "maker_story": "",
+      "license": "BSD-3-Clause (wl folder under the Weaviate License)",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host with Docker or Kubernetes",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Code in the wl folder is under the Weaviate License, not BSD; cloud embedding providers cost money unless you run a local model.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid embedding APIs, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "lancedb",
+      "name": "LanceDB",
+      "tagline": "Embedded open-source database for vectors and AI data",
+      "description": "LanceDB is a database for embeddings, images, video and text that runs inside your app like SQLite.\n\nIt does vector, full-text and SQL search over data on local disk or object storage.",
+      "category": "biz",
+      "repo_url": "https://github.com/lancedb/lancedb",
+      "website_url": "https://lancedb.com",
+      "logo_url": "/launches/lancedb/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/lancedb/shot-1.jpg",
+          "alt": "LanceDB README on GitHub, setup section"
+        },
+        {
+          "src": "/launches/lancedb/shot-2.jpg",
+          "alt": "LanceDB README on GitHub, more details"
+        },
+        {
+          "src": "/launches/lancedb/shot-3.jpg",
+          "alt": "LanceDB README on GitHub, more details"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "LanceDB",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lancedb"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free open-source embedded database, runs inside your app",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Backfill, incremental refresh and distributed features are in the paid LanceDB Enterprise.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "sourcebot",
+      "name": "Sourcebot",
+      "tagline": "Self-hosted code search and context for humans and AI agents",
+      "description": "Sourcebot indexes all your repositories from GitHub, GitLab, Bitbucket, Azure DevOps or local Git so people and agents can search them.\n\nAsk Sourcebot answers questions about your code with citations, and an MCP server gives coding agents the same access.",
+      "category": "biz",
+      "repo_url": "https://github.com/sourcebot-dev/sourcebot",
+      "website_url": "https://www.sourcebot.dev",
+      "logo_url": "/launches/sourcebot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/sourcebot/shot-1.jpg",
+          "alt": "Sourcebot README on GitHub, overview"
+        },
+        {
+          "src": "/launches/sourcebot/shot-2.jpg",
+          "alt": "Sourcebot README on GitHub, features section"
+        },
+        {
+          "src": "/launches/sourcebot/shot-3.jpg",
+          "alt": "Sourcebot README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Sourcebot",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sourcebot-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Ask Sourcebot needs your own model provider key; some features are on paid plans.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own model provider key for Ask Sourcebot"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "marimo",
+      "name": "marimo",
+      "tagline": "Reactive Python notebook with built-in AI, saved as .py",
+      "description": "marimo is a reactive Python notebook: change a cell and the cells that depend on it rerun, so results stay consistent.\n\nNotebooks are plain Python files, and the editor has built-in AI that is aware of your data.",
+      "category": "biz",
+      "repo_url": "https://github.com/marimo-team/marimo",
+      "website_url": "https://marimo.io",
+      "logo_url": "/launches/marimo/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/marimo/shot-1.jpg",
+          "alt": "marimo reactive notebook with a slider"
+        },
+        {
+          "src": "/launches/marimo/shot-2.jpg",
+          "alt": "marimo dataframe explorer"
+        },
+        {
+          "src": "/launches/marimo/shot-3.jpg",
+          "alt": "marimo app comparing two models"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "marimo",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/marimo-team"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free and open source; molab notebooks online are free",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Built-in AI needs your own API key or a local model.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own AI provider key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "e2b",
+      "name": "E2B",
+      "tagline": "Open-source cloud sandboxes for running AI-generated code",
+      "description": "E2B runs AI-generated code in secure, isolated sandboxes that you start and control from a JavaScript or Python SDK.\n\nUse it to give agents a safe place to run code, browse files or use tools.",
+      "category": "biz",
+      "repo_url": "https://github.com/e2b-dev/E2B",
+      "website_url": "https://e2b.dev",
+      "logo_url": "/launches/e2b/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/e2b/shot-1.jpg",
+          "alt": "E2B cloud runtime for AI agents"
+        },
+        {
+          "src": "/launches/e2b/shot-2.jpg",
+          "alt": "E2B README on GitHub, features section"
+        },
+        {
+          "src": "/launches/e2b/shot-3.jpg",
+          "alt": "E2B README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "E2B",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/e2b-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Open source; use E2B's cloud with an API key, or self-host",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (or your own if you self-host)",
+      "setup": "Install & self-host",
+      "catch": "The hosted sandboxes need an E2B account and API key; self-hosting uses Terraform on AWS, GCP, Azure or a Linux machine.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "trigger-dev",
+      "name": "Trigger.dev",
+      "tagline": "Open-source platform for AI agents and TypeScript workflows",
+      "description": "Trigger.dev runs long-running TypeScript tasks with retries, queues, realtime updates and elastic scaling.\n\nIt is built for AI agents, with LLM observability that shows model, tokens, cost and latency per run.",
+      "category": "biz",
+      "repo_url": "https://github.com/triggerdotdev/trigger.dev",
+      "website_url": "https://trigger.dev",
+      "logo_url": "/launches/trigger-dev/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/trigger-dev/shot-1.jpg",
+          "alt": "Trigger.dev README on GitHub, features section"
+        },
+        {
+          "src": "/launches/trigger-dev/shot-2.jpg",
+          "alt": "Trigger.dev README on GitHub, setup section"
+        },
+        {
+          "src": "/launches/trigger-dev/shot-3.jpg",
+          "alt": "Trigger.dev README on GitHub, more details"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Trigger.dev",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/triggerdotdev"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Open source; self-host for free or use the managed cloud",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You pay your own LLM providers; self-hosting means running the platform and its workers yourself.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own LLM provider keys"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "hatchet",
+      "name": "Hatchet",
+      "tagline": "Orchestration engine for background tasks and AI agents",
+      "description": "Hatchet runs background tasks, AI agents and durable workflows for apps in Python, TypeScript, Go and Ruby.\n\nIt handles retries, scheduling, rate limits and monitoring so long-running agent work finishes reliably.",
+      "category": "biz",
+      "repo_url": "https://github.com/hatchet-dev/hatchet",
+      "website_url": "https://hatchet.run",
+      "logo_url": "/launches/hatchet/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/hatchet/shot-1.jpg",
+          "alt": "Hatchet README on GitHub, features section"
+        },
+        {
+          "src": "/launches/hatchet/shot-2.jpg",
+          "alt": "Hatchet README on GitHub, setup section"
+        },
+        {
+          "src": "/launches/hatchet/shot-3.jpg",
+          "alt": "Hatchet README on GitHub, more details"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Hatchet",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hatchet-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host (MIT); Hatchet Cloud is the hosted option",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "It runs your agents' tasks but includes no model; Hatchet Cloud adds autoscaling, multi-region and SSO.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "tagline": "Open-source Postgres platform with vectors for AI apps",
+      "description": "Supabase gives you a Postgres database with auth, storage, realtime, edge functions and auto-generated APIs.\n\nIts AI and vector toolkit stores and searches embeddings in Postgres.",
+      "category": "biz",
+      "repo_url": "https://github.com/supabase/supabase",
+      "website_url": "https://supabase.com",
+      "logo_url": "/launches/supabase/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/supabase/shot-1.jpg",
+          "alt": "Supabase dashboard"
+        },
+        {
+          "src": "/launches/supabase/shot-2.jpg",
+          "alt": "Supabase README on GitHub, overview"
+        },
+        {
+          "src": "/launches/supabase/shot-3.jpg",
+          "alt": "Supabase README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Supabase",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/supabase"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host and develop locally; a hosted service is offered",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI features need your own embedding or model provider; self-hosting the full stack takes ops work.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An embedding or model provider for AI features"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "cognee",
+      "name": "Cognee",
+      "tagline": "Open-source memory for AI agents, built on a knowledge graph",
+      "description": "Cognee gives AI agents long-term memory across sessions by turning documents, code and conversations into a knowledge graph they can search.\n\nIt is a Python library you self-host, and it works with OpenAI, Anthropic, Gemini, Ollama and other providers.",
+      "category": "biz",
+      "repo_url": "https://github.com/topoteretes/cognee",
+      "website_url": "https://www.cognee.ai",
+      "logo_url": "/launches/cognee/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/cognee/shot-1.jpg",
+          "alt": "Cognee README on GitHub, overview"
+        },
+        {
+          "src": "/launches/cognee/shot-2.jpg",
+          "alt": "Cognee README on GitHub, features section"
+        },
+        {
+          "src": "/launches/cognee/shot-3.jpg",
+          "alt": "Cognee README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Topoteretes (Cognee)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/topoteretes"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free and open source; runs on your CPU with small local models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "The full experience needs an LLM API key (OpenAI by default); free local models are smaller and slower.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An LLM API key for the full experience"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "kdenlive",
+      "name": "Kdenlive",
+      "tagline": "Free video editor with offline AI speech-to-text subtitles",
+      "description": "Kdenlive is a free, open-source video editor from KDE with multitrack editing, effects, transitions and titles.\n\nIts speech-to-text tool makes subtitles offline with Whisper or VOSK models.",
+      "category": "biz",
+      "repo_url": "https://github.com/KDE/kdenlive",
+      "website_url": "https://kdenlive.org",
+      "logo_url": "/launches/kdenlive/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/kdenlive/shot-1.jpg",
+          "alt": "Kdenlive README on GitHub, overview"
+        },
+        {
+          "src": "/launches/kdenlive/shot-2.jpg",
+          "alt": "Kdenlive README on GitHub, features section"
+        },
+        {
+          "src": "/launches/kdenlive/shot-3.jpg",
+          "alt": "Kdenlive README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "KDE",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/KDE"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Speech-to-text needs a one-time model download (Whisper or VOSK); Whisper is much faster with an NVIDIA GPU.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "subtitle-edit",
+      "name": "Subtitle Edit",
+      "tagline": "Subtitle editor with Whisper speech-to-text and translation",
+      "description": "Subtitle Edit creates, syncs and fixes subtitles in dozens of formats, with a waveform view and many tools.\n\nIt can transcribe audio with Whisper models on your computer and translate subtitles automatically.",
+      "category": "biz",
+      "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
+      "website_url": "https://subtitleedit.github.io/subtitleedit/",
+      "logo_url": "/launches/subtitle-edit/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/subtitle-edit/shot-1.jpg",
+          "alt": "Subtitle Edit AI assistant window"
+        },
+        {
+          "src": "/launches/subtitle-edit/shot-2.jpg",
+          "alt": "Subtitle Edit auto-translate window"
+        },
+        {
+          "src": "/launches/subtitle-edit/shot-3.jpg",
+          "alt": "Subtitle Edit subtitle grid with menu"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Nikolaj Olsson",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/SubtitleEdit"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Optional online services (translation, text-to-speech) receive the text or audio they need; local Whisper needs a model download.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "calibre",
+      "name": "calibre",
+      "tagline": "Ebook manager and editor with AI from the provider you pick",
+      "description": "calibre manages, converts and edits ebooks, and includes a reader, a book editor and a content server.\n\nIts AI features can work with OpenAI, Anthropic, Google, OpenRouter, or local models in Ollama or LM Studio.",
+      "category": "biz",
+      "repo_url": "https://github.com/kovidgoyal/calibre",
+      "website_url": "https://calibre-ebook.com",
+      "logo_url": "/launches/calibre/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/calibre/shot-1.jpg",
+          "alt": "calibre README on GitHub, overview"
+        },
+        {
+          "src": "/launches/calibre/shot-2.jpg",
+          "alt": "calibre README on GitHub, features section"
+        },
+        {
+          "src": "/launches/calibre/shot-3.jpg",
+          "alt": "calibre ebook editor"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kovid Goyal",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kovidgoyal"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "AI features need a provider you choose: a paid API key, or a local model in Ollama or LM Studio.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A paid AI API key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "darktable",
+      "name": "darktable",
+      "tagline": "Open-source raw photo editor with optional AI masks",
+      "description": "darktable is a photography workflow app and raw developer: manage your photos on a light table and edit them non-destructively.\n\nOptional AI features add object masks, denoise and upscaling, with models you download in its preferences.",
+      "category": "biz",
+      "repo_url": "https://github.com/darktable-org/darktable",
+      "website_url": "https://www.darktable.org",
+      "logo_url": "/launches/darktable/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/darktable/shot-1.jpg",
+          "alt": "darktable light table with photos"
+        },
+        {
+          "src": "/launches/darktable/shot-2.jpg",
+          "alt": "darktable README on GitHub, features section"
+        },
+        {
+          "src": "/launches/darktable/shot-3.jpg",
+          "alt": "darktable README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "darktable",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/darktable-org"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "AI features are optional: turn them on and download the models in the AI preferences first.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "penpot",
+      "name": "Penpot",
+      "tagline": "Open-source design and prototyping tool with an MCP server",
+      "description": "Penpot is a design and prototyping platform for teams, built on open standards like SVG, CSS and HTML.\n\nIts MCP server lets AI agents read and work with your designs, linking design and code.",
+      "category": "biz",
+      "repo_url": "https://github.com/penpot/penpot",
+      "website_url": "https://penpot.app",
+      "logo_url": "/launches/penpot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/penpot/shot-1.jpg",
+          "alt": "Penpot MCP server illustration"
+        },
+        {
+          "src": "/launches/penpot/shot-2.jpg",
+          "alt": "Penpot main components page"
+        },
+        {
+          "src": "/launches/penpot/shot-3.jpg",
+          "alt": "Penpot README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kaleidos (Penpot)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/penpot"
+        }
+      ],
+      "maker_story": "",
+      "license": "MPL-2.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (MPL-2.0); self-host or use the hosted app",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Browser, ready to use",
+      "catch": "No built-in AI generator: AI works through the MCP server with your own agent; Penpot Enterprise is a paid plan.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "openshot",
+      "name": "OpenShot",
+      "tagline": "Free video editor with AI tools through ComfyUI",
+      "description": "OpenShot is a free, open-source video editor for Windows, Mac and Linux with a simple timeline, effects and titles.\n\nIt connects to ComfyUI for AI tools like Whisper subtitles, object masking, upscaling and image or video generation.",
+      "category": "biz",
+      "repo_url": "https://github.com/OpenShot/openshot-qt",
+      "website_url": "https://www.openshot.org",
+      "logo_url": "/launches/openshot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/openshot/shot-1.jpg",
+          "alt": "OpenShot main window"
+        },
+        {
+          "src": "/launches/openshot/shot-2.jpg",
+          "alt": "OpenShot create-with-AI dialog for ComfyUI"
+        },
+        {
+          "src": "/launches/openshot/shot-3.jpg",
+          "alt": "OpenShot AI mask preview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "OpenShot Studios",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/OpenShot"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "AI tools run through a ComfyUI server you connect, which needs a capable GPU.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A ComfyUI server (local or rented GPU)"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "cap",
+      "name": "Cap",
+      "tagline": "Open-source screen recorder with AI titles and captions",
+      "description": "Cap records your screen and camera, lets you edit locally, and shares a link right away, like Loom.\n\nCap AI writes titles, summaries, chapters, captions and transcripts for your videos.",
+      "category": "biz",
+      "repo_url": "https://github.com/CapSoftware/Cap",
+      "website_url": "https://cap.so",
+      "logo_url": "/launches/cap/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/cap/shot-1.jpg",
+          "alt": "Cap recorder over a desktop"
+        },
+        {
+          "src": "/launches/cap/shot-2.jpg",
+          "alt": "Cap README on GitHub, features section"
+        },
+        {
+          "src": "/launches/cap/shot-3.jpg",
+          "alt": "Cap README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Cap Software",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/CapSoftware"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0 (camera crates MIT)",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (AGPL-3.0); self-host or use Cap's cloud",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Cap's hosted cloud has paid plans (see its pricing page); self-hosted Cap AI needs an AI provider you set up.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An AI provider for self-hosted Cap AI"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "localvocal",
+      "name": "LocalVocal",
+      "tagline": "OBS plugin for live local captions and translation",
+      "description": "LocalVocal is an OBS Studio plugin that transcribes speech to text live, on your own machine, and can translate it into other languages.\n\nUse it for live captions on streams and recordings.",
+      "category": "biz",
+      "repo_url": "https://github.com/locaal-ai/obs-localvocal",
+      "website_url": "https://github.com/locaal-ai/obs-localvocal",
+      "logo_url": "/launches/localvocal/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/localvocal/shot-1.jpg",
+          "alt": "LocalVocal README on GitHub, overview"
+        },
+        {
+          "src": "/launches/localvocal/shot-2.jpg",
+          "alt": "LocalVocal README on GitHub, features section"
+        },
+        {
+          "src": "/launches/localvocal/shot-3.jpg",
+          "alt": "LocalVocal README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Locaal AI",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/locaal-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-2.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs OBS Studio; a GPU build exists for speed, but it also runs on the CPU.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "peertube",
+      "name": "PeerTube",
+      "tagline": "Self-hosted video platform with automatic transcription",
+      "description": "PeerTube is a free, decentralized video platform you can host yourself, with channels, live streams and federation with other sites.\n\nIt can transcribe videos automatically to create subtitles.",
+      "category": "biz",
+      "repo_url": "https://github.com/Chocobozzz/PeerTube",
+      "website_url": "https://joinpeertube.org",
+      "logo_url": "/launches/peertube/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/peertube/shot-1.jpg",
+          "alt": "PeerTube README on GitHub, overview"
+        },
+        {
+          "src": "/launches/peertube/shot-2.jpg",
+          "alt": "PeerTube README on GitHub, features section"
+        },
+        {
+          "src": "/launches/peertube/shot-3.jpg",
+          "alt": "PeerTube README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Framasoft",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Chocobozzz"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You run and moderate your own instance; transcription runs on your server or a separate PeerTube runner.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "storyteller",
+      "name": "Storyteller",
+      "tagline": "Self-hosted app that syncs your audiobooks and ebooks",
+      "description": "Storyteller takes audiobooks and ebooks you already own and syncs them automatically, so you can read and listen at the same time.\n\nIt transcribes the audio with Whisper and aligns it to the text; read in the web app or the mobile apps.",
+      "category": "biz",
+      "repo_url": "https://github.com/smoores-dev/storyteller",
+      "website_url": "https://github.com/smoores-dev/storyteller",
+      "logo_url": "/launches/storyteller/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/storyteller/shot-1.jpg",
+          "alt": "Storyteller reading view with synced highlight"
+        },
+        {
+          "src": "/launches/storyteller/shot-2.jpg",
+          "alt": "Storyteller audiobook player"
+        },
+        {
+          "src": "/launches/storyteller/shot-3.jpg",
+          "alt": "Storyteller README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Shane Friedman",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/smoores-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (MIT), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You need both the ebook and the audiobook; transcription is heavy, so a GPU or a remote Whisper service helps.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "fastkoko",
+      "name": "FastKoko",
+      "tagline": "Self-hosted text-to-speech API built on the Kokoro model",
+      "description": "FastKoko (Kokoro-FastAPI) wraps the Kokoro-82M voice model in an OpenAI-compatible speech API with an optional web UI.\n\nIt supports several languages, voice mixing and timestamped captions, on CPU or GPU.",
+      "category": "biz",
+      "repo_url": "https://github.com/remsky/Kokoro-FastAPI",
+      "website_url": "https://github.com/remsky/Kokoro-FastAPI",
+      "logo_url": "/launches/fastkoko/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/fastkoko/shot-1.jpg",
+          "alt": "FastKoko web UI"
+        },
+        {
+          "src": "/launches/fastkoko/shot-2.jpg",
+          "alt": "FastKoko API docs"
+        },
+        {
+          "src": "/launches/fastkoko/shot-3.jpg",
+          "alt": "FastKoko audio waveform comparison"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "remsky",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/remsky"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (Apache-2.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Text-to-speech only; it runs on a CPU, but an NVIDIA GPU is much faster.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "rengine",
+      "name": "reNgine",
+      "tagline": "Self-hosted attack surface management with AI answers",
+      "description": "reNgine maps and scans the attack surface of the targets you own: subdomains, web assets, open services, vulnerabilities and exposed AI services.\n\nAsk answers questions about your findings in plain words, and an MCP server lets AI agents use its data.",
+      "category": "sec",
+      "repo_url": "https://github.com/yogeshojha/rengine",
+      "website_url": "https://github.com/yogeshojha/rengine",
+      "logo_url": "/launches/rengine/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/rengine/shot-1.jpg",
+          "alt": "reNgine 3.0 trailer title card"
+        },
+        {
+          "src": "/launches/rengine/shot-2.jpg",
+          "alt": "reNgine README on GitHub, features section"
+        },
+        {
+          "src": "/launches/rengine/shot-3.jpg",
+          "alt": "reNgine README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Yogesh Ojha",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yogeshojha"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (GPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Ask and Investigate need an AI provider key (OpenAI, Anthropic, Google or OpenAI-compatible). Only scan targets you may test.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An AI provider key for Ask and Investigate"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "ghidrassist",
+      "name": "GhidrAssist",
+      "tagline": "LLM assistant plugin for reverse engineering in Ghidra",
+      "description": "GhidrAssist brings large language models into Ghidra to explain functions, answer questions about a binary and suggest names.\n\nIt works with any OpenAI-compatible API, including local models in Ollama or LM Studio.",
+      "category": "sec",
+      "repo_url": "https://github.com/jtang613/GhidrAssist",
+      "website_url": "https://github.com/jtang613/GhidrAssist",
+      "logo_url": "/launches/ghidrassist/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/ghidrassist/shot-1.jpg",
+          "alt": "GhidrAssist in Ghidra"
+        },
+        {
+          "src": "/launches/ghidrassist/shot-2.jpg",
+          "alt": "GhidrAssist explain tab"
+        },
+        {
+          "src": "/launches/ghidrassist/shot-3.jpg",
+          "alt": "GhidrAssist query tab"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Jason Tang",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jtang613"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (MIT) plugin for Ghidra",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs Ghidra and an LLM: a local model (Ollama, LM Studio) or a paid API key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A paid API key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "r2ai",
+      "name": "r2ai",
+      "tagline": "LLM-assisted reverse engineering for radare2",
+      "description": "r2ai adds AI to the radare2 reverse engineering framework: ask questions, automate tasks and get help decompiling code.\n\nIt works with local models in Ollama or with providers like OpenAI, Anthropic and Grok.",
+      "category": "sec",
+      "repo_url": "https://github.com/radareorg/r2ai",
+      "website_url": "https://github.com/radareorg/r2ai",
+      "logo_url": "/launches/r2ai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/r2ai/shot-1.jpg",
+          "alt": "r2ai README on GitHub, overview"
+        },
+        {
+          "src": "/launches/r2ai/shot-2.jpg",
+          "alt": "r2ai README on GitHub, features section"
+        },
+        {
+          "src": "/launches/r2ai/shot-3.jpg",
+          "alt": "r2ai README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "radare2",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/radareorg"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (MIT) plugin for radare2",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs radare2 and an LLM: a local model through Ollama or a provider API key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A provider API key, unless you use local Ollama"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "keep",
+      "name": "Keep",
+      "tagline": "Open-source alert management and AIOps platform",
+      "description": "Keep brings alerts from your monitoring tools into one place, removes duplicates, enriches them and runs workflows.\n\nAI correlates alerts into incidents and summarizes them, using OpenAI or local Ollama.",
+      "category": "sec",
+      "repo_url": "https://github.com/keephq/keep",
+      "website_url": "https://www.keephq.dev",
+      "logo_url": "/launches/keep/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/keep/shot-1.jpg",
+          "alt": "Keep alert feed"
+        },
+        {
+          "src": "/launches/keep/shot-2.jpg",
+          "alt": "Keep README on GitHub, overview"
+        },
+        {
+          "src": "/launches/keep/shot-3.jpg",
+          "alt": "Keep README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Keep",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/keephq"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT (ee folder under a separate license)",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free to self-host (MIT core)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI correlation and summaries need OpenAI or local Ollama; enterprise features are in the separately licensed ee folder.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An OpenAI key, unless you use local Ollama"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "k8sgpt",
+      "name": "K8sGPT",
+      "tagline": "Scans Kubernetes clusters and explains issues in plain words",
+      "description": "K8sGPT scans your Kubernetes cluster, finds problems with built-in analyzers, and explains them in simple English.\n\nIt works with OpenAI, Azure, Cohere, Amazon Bedrock, Google Gemini or local models.",
+      "category": "sec",
+      "repo_url": "https://github.com/k8sgpt-ai/k8sgpt",
+      "website_url": "https://k8sgpt.ai",
+      "logo_url": "/launches/k8sgpt/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/k8sgpt/shot-1.jpg",
+          "alt": "K8sGPT README on GitHub, overview"
+        },
+        {
+          "src": "/launches/k8sgpt/shot-2.jpg",
+          "alt": "K8sGPT README on GitHub, features section"
+        },
+        {
+          "src": "/launches/k8sgpt/shot-3.jpg",
+          "alt": "K8sGPT README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "K8sGPT",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/k8sgpt-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (Apache-2.0) CLI",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs access to a Kubernetes cluster; AI explanations need a provider key or a local model (LocalAI or Ollama).",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A provider key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "holmesgpt",
+      "name": "HolmesGPT",
+      "tagline": "Open-source AI agent that finds root causes of incidents",
+      "description": "HolmesGPT investigates production incidents by querying your logs, metrics and alerts, then explains the likely root cause.\n\nIt works across Kubernetes, VMs, clouds and databases, and is a CNCF sandbox project.",
+      "category": "sec",
+      "repo_url": "https://github.com/robusta-dev/holmesgpt",
+      "website_url": "https://github.com/robusta-dev/holmesgpt",
+      "logo_url": "/launches/holmesgpt/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/holmesgpt/shot-1.jpg",
+          "alt": "HolmesGPT investigating all alerts"
+        },
+        {
+          "src": "/launches/holmesgpt/shot-2.jpg",
+          "alt": "HolmesGPT root cause analysis in the CLI"
+        },
+        {
+          "src": "/launches/holmesgpt/shot-3.jpg",
+          "alt": "HolmesGPT explaining a CI/CD failure in Slack"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Robusta",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/robusta-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (Apache-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs an LLM provider key (OpenAI, Anthropic, Azure, Bedrock, Gemini and more) and access to your observability data.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "LLM provider API usage"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "nuclei",
+      "name": "Nuclei",
+      "tagline": "Fast vulnerability scanner with AI-generated templates",
+      "description": "Nuclei scans for vulnerabilities using simple YAML templates, with thousands written by the community.\n\nIt can generate and run a template from a plain-language prompt with its AI option.",
+      "category": "sec",
+      "repo_url": "https://github.com/projectdiscovery/nuclei",
+      "website_url": "https://projectdiscovery.io",
+      "logo_url": "/launches/nuclei/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/nuclei/shot-1.jpg",
+          "alt": "Nuclei templates running in a terminal"
+        },
+        {
+          "src": "/launches/nuclei/shot-2.jpg",
+          "alt": "Nuclei README on GitHub, overview"
+        },
+        {
+          "src": "/launches/nuclei/shot-3.jpg",
+          "alt": "Nuclei README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "ProjectDiscovery",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/projectdiscovery"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (MIT); free cloud tier with monthly limits",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "AI template generation uses ProjectDiscovery's cloud and needs its API key. Only scan systems you may test.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A ProjectDiscovery cloud API key for AI templates"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "timesketch",
+      "name": "Timesketch",
+      "tagline": "Collaborative forensic timeline analysis with LLM features",
+      "description": "Timesketch lets investigators load forensic timelines, search and tag events, and analyze them together in sketches.\n\nOptional LLM features can summarize events and help write reports.",
+      "category": "sec",
+      "repo_url": "https://github.com/google/timesketch",
+      "website_url": "https://timesketch.org",
+      "logo_url": "/launches/timesketch/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/timesketch/shot-1.jpg",
+          "alt": "Timesketch event explorer"
+        },
+        {
+          "src": "/launches/timesketch/shot-2.jpg",
+          "alt": "Timesketch timeline menu"
+        },
+        {
+          "src": "/launches/timesketch/shot-3.jpg",
+          "alt": "Timesketch README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Google",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/google"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (Apache-2.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "LLM features are optional and need a provider you configure, such as Gemini or Vertex AI.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An LLM provider for the optional AI features"
+      },
+      "lastChecked": "2026-12-21"
     }
   ]
 }
