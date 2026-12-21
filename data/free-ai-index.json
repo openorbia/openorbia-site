@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "d1fc4bfb",
+ "toolsHash": "5facc7d6",
  "entries": [
   {
    "date": "2026-10-30",
@@ -1934,6 +1934,120 @@
     "localAI": 190,
     "openSource": 230,
     "checkedWithin3Months": 332
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "added": [
+    {
+     "slug": "refinecv",
+     "name": "RefineCV"
+    },
+    {
+     "slug": "openwhispr",
+     "name": "OpenWhispr"
+    },
+    {
+     "slug": "vibe",
+     "name": "Vibe"
+    },
+    {
+     "slug": "abogen",
+     "name": "Abogen"
+    },
+    {
+     "slug": "anysub",
+     "name": "Anysub"
+    },
+    {
+     "slug": "handy",
+     "name": "Handy"
+    },
+    {
+     "slug": "libretranslate",
+     "name": "LibreTranslate"
+    },
+    {
+     "slug": "rembg",
+     "name": "rembg"
+    },
+    {
+     "slug": "aigoat",
+     "name": "AIGoat"
+    },
+    {
+     "slug": "pipelock",
+     "name": "Pipelock"
+    },
+    {
+     "slug": "dontfeedtheai",
+     "name": "DontFeedTheAI"
+    },
+    {
+     "slug": "redcell",
+     "name": "REDCELL"
+    },
+    {
+     "slug": "opentutor",
+     "name": "OpenTutor"
+    },
+    {
+     "slug": "taxhacker",
+     "name": "TaxHacker"
+    },
+    {
+     "slug": "finsight",
+     "name": "Finsight"
+    },
+    {
+     "slug": "finvo",
+     "name": "Finvo"
+    },
+    {
+     "slug": "nibomo",
+     "name": "Nibomo"
+    },
+    {
+     "slug": "llama-swap",
+     "name": "llama-swap"
+    },
+    {
+     "slug": "dyad",
+     "name": "Dyad"
+    },
+    {
+     "slug": "praisonai",
+     "name": "PraisonAI"
+    },
+    {
+     "slug": "kotaemon",
+     "name": "Kotaemon"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 353,
+    "audiences": {
+     "biz": 288,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 305,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 31,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 353
    }
   }
  ]
