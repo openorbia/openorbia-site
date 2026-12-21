@@ -10226,6 +10226,650 @@
         "what": ""
       },
       "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "windmill",
+      "name": "Windmill",
+      "tagline": "Code-first platform for workflows, apps and AI agents",
+      "description": "Windmill turns scripts in Python, TypeScript, Go, SQL and 20+ other languages into workflows, internal apps, APIs and cron jobs.\n\nIt can also build AI agents and lets teams generate code with AI, then review it before it ships.",
+      "category": "biz",
+      "repo_url": "https://github.com/windmill-labs/windmill",
+      "website_url": "https://www.windmill.dev",
+      "logo_url": "/launches/windmill/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/windmill/shot-1.jpg",
+          "alt": "Windmill script editor"
+        },
+        {
+          "src": "/launches/windmill/shot-2.jpg",
+          "alt": "Windmill flow editor"
+        },
+        {
+          "src": "/launches/windmill/shot-3.jpg",
+          "alt": "Windmill app built from a script"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Windmill Labs",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/windmill-labs"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0 (parts Apache-2.0; enterprise code proprietary)",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host the open-source edition",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI features use a model provider you connect; some features are enterprise-only under a commercial license.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A model provider key for AI features"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "kestra",
+      "name": "Kestra",
+      "tagline": "Open-source orchestration for data, AI and infra workflows",
+      "description": "Kestra runs scheduled and event-driven workflows defined in YAML, with a no-code editor and hundreds of plugins.\n\nAI agents and RAG are built-in task types, and an AI Copilot helps write and edit flows.",
+      "category": "biz",
+      "repo_url": "https://github.com/kestra-io/kestra",
+      "website_url": "https://kestra.io",
+      "logo_url": "/launches/kestra/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/kestra/shot-1.jpg",
+          "alt": "Kestra README on GitHub, overview"
+        },
+        {
+          "src": "/launches/kestra/shot-2.jpg",
+          "alt": "Kestra README on GitHub, features section"
+        },
+        {
+          "src": "/launches/kestra/shot-3.jpg",
+          "alt": "Kestra README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kestra",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kestra-io"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free open-source edition, self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI Copilot and AI tasks need a model provider you set up; RBAC, policies and other governance are in the paid Enterprise Edition.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A model provider key for AI features"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "tabby",
+      "name": "Tabby",
+      "tagline": "Self-hosted AI coding assistant, an open Copilot alternative",
+      "description": "Tabby is a self-hosted coding assistant with code completion and chat in your editor.\n\nIt runs open models on your own GPU or CPU, with no database or cloud service needed.",
+      "category": "biz",
+      "repo_url": "https://github.com/TabbyML/tabby",
+      "website_url": "https://tabby.tabbyml.com",
+      "logo_url": "/launches/tabby/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/tabby/shot-1.jpg",
+          "alt": "Tabby README on GitHub, features section"
+        },
+        {
+          "src": "/launches/tabby/shot-2.jpg",
+          "alt": "Tabby README on GitHub, setup section"
+        },
+        {
+          "src": "/launches/tabby/shot-3.jpg",
+          "alt": "Tabby README on GitHub, more details"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "TabbyML",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TabbyML"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0 (ee folder under a separate license)",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host; runs open models on your own hardware",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "A GPU is needed for good speed; team features in the ee folder are under a separate license.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "chroma",
+      "name": "Chroma",
+      "tagline": "Open-source vector database for AI apps and RAG",
+      "description": "Chroma stores embeddings and documents and searches them by meaning, keyword and metadata.\n\nIt runs inside a Python or JavaScript app or as a server, and is a common first database for RAG.",
+      "category": "biz",
+      "repo_url": "https://github.com/chroma-core/chroma",
+      "website_url": "https://www.trychroma.com",
+      "logo_url": "/launches/chroma/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/chroma/shot-1.jpg",
+          "alt": "Chroma README on GitHub, overview"
+        },
+        {
+          "src": "/launches/chroma/shot-2.jpg",
+          "alt": "Chroma README on GitHub, features section"
+        },
+        {
+          "src": "/launches/chroma/shot-3.jpg",
+          "alt": "Chroma README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Chroma",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/chroma-core"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free and open source; Chroma Cloud starts with $5 of free credits",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You bring the embedding model and LLM; Chroma Cloud is paid once the free credits run out.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "milvus",
+      "name": "Milvus",
+      "tagline": "High-performance open-source vector database at scale",
+      "description": "Milvus is a vector database for search over billions of vectors, used for semantic search, RAG and recommendations.\n\nMilvus Lite installs with pip for a quick start; larger setups run on Docker or Kubernetes.",
+      "category": "biz",
+      "repo_url": "https://github.com/milvus-io/milvus",
+      "website_url": "https://milvus.io",
+      "logo_url": "/launches/milvus/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/milvus/shot-1.jpg",
+          "alt": "Milvus README on GitHub, overview"
+        },
+        {
+          "src": "/launches/milvus/shot-2.jpg",
+          "alt": "Milvus README on GitHub, features section"
+        },
+        {
+          "src": "/launches/milvus/shot-3.jpg",
+          "alt": "Milvus README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Zilliz (LF AI & Data project)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/milvus-io"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free and open source; Milvus Lite runs from pip",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Large clusters take real ops work; the managed Zilliz Cloud is a separate service run by Zilliz.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "weaviate",
+      "name": "Weaviate",
+      "tagline": "Open-source vector database with hybrid search and RAG",
+      "description": "Weaviate stores objects and vectors together and combines vector search with keyword filters, RAG and reranking in one query.\n\nIt can vectorize data with a local embedding model or a provider you choose.",
+      "category": "biz",
+      "repo_url": "https://github.com/weaviate/weaviate",
+      "website_url": "https://weaviate.io",
+      "logo_url": "/launches/weaviate/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/weaviate/shot-1.jpg",
+          "alt": "Weaviate README on GitHub, overview"
+        },
+        {
+          "src": "/launches/weaviate/shot-2.jpg",
+          "alt": "Weaviate README on GitHub, features section"
+        },
+        {
+          "src": "/launches/weaviate/shot-3.jpg",
+          "alt": "Weaviate README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Weaviate",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/weaviate"
+        }
+      ],
+      "maker_story": "",
+      "license": "BSD-3-Clause (wl folder under the Weaviate License)",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host with Docker or Kubernetes",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Code in the wl folder is under the Weaviate License, not BSD; cloud embedding providers cost money unless you run a local model.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Paid embedding APIs, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "lancedb",
+      "name": "LanceDB",
+      "tagline": "Embedded open-source database for vectors and AI data",
+      "description": "LanceDB is a database for embeddings, images, video and text that runs inside your app like SQLite.\n\nIt does vector, full-text and SQL search over data on local disk or object storage.",
+      "category": "biz",
+      "repo_url": "https://github.com/lancedb/lancedb",
+      "website_url": "https://lancedb.com",
+      "logo_url": "/launches/lancedb/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/lancedb/shot-1.jpg",
+          "alt": "LanceDB README on GitHub, setup section"
+        },
+        {
+          "src": "/launches/lancedb/shot-2.jpg",
+          "alt": "LanceDB README on GitHub, more details"
+        },
+        {
+          "src": "/launches/lancedb/shot-3.jpg",
+          "alt": "LanceDB README on GitHub, more details"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "LanceDB",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/lancedb"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free open-source embedded database, runs inside your app",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Backfill, incremental refresh and distributed features are in the paid LanceDB Enterprise.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "sourcebot",
+      "name": "Sourcebot",
+      "tagline": "Self-hosted code search and context for humans and AI agents",
+      "description": "Sourcebot indexes all your repositories from GitHub, GitLab, Bitbucket, Azure DevOps or local Git so people and agents can search them.\n\nAsk Sourcebot answers questions about your code with citations, and an MCP server gives coding agents the same access.",
+      "category": "biz",
+      "repo_url": "https://github.com/sourcebot-dev/sourcebot",
+      "website_url": "https://www.sourcebot.dev",
+      "logo_url": "/launches/sourcebot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/sourcebot/shot-1.jpg",
+          "alt": "Sourcebot README on GitHub, overview"
+        },
+        {
+          "src": "/launches/sourcebot/shot-2.jpg",
+          "alt": "Sourcebot README on GitHub, features section"
+        },
+        {
+          "src": "/launches/sourcebot/shot-3.jpg",
+          "alt": "Sourcebot README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Sourcebot",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sourcebot-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Ask Sourcebot needs your own model provider key; some features are on paid plans.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own model provider key for Ask Sourcebot"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "marimo",
+      "name": "marimo",
+      "tagline": "Reactive Python notebook with built-in AI, saved as .py",
+      "description": "marimo is a reactive Python notebook: change a cell and the cells that depend on it rerun, so results stay consistent.\n\nNotebooks are plain Python files, and the editor has built-in AI that is aware of your data.",
+      "category": "biz",
+      "repo_url": "https://github.com/marimo-team/marimo",
+      "website_url": "https://marimo.io",
+      "logo_url": "/launches/marimo/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/marimo/shot-1.jpg",
+          "alt": "marimo reactive notebook with a slider"
+        },
+        {
+          "src": "/launches/marimo/shot-2.jpg",
+          "alt": "marimo dataframe explorer"
+        },
+        {
+          "src": "/launches/marimo/shot-3.jpg",
+          "alt": "marimo app comparing two models"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "marimo",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/marimo-team"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free and open source; molab notebooks online are free",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Built-in AI needs your own API key or a local model.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own AI provider key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "e2b",
+      "name": "E2B",
+      "tagline": "Open-source cloud sandboxes for running AI-generated code",
+      "description": "E2B runs AI-generated code in secure, isolated sandboxes that you start and control from a JavaScript or Python SDK.\n\nUse it to give agents a safe place to run code, browse files or use tools.",
+      "category": "biz",
+      "repo_url": "https://github.com/e2b-dev/E2B",
+      "website_url": "https://e2b.dev",
+      "logo_url": "/launches/e2b/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/e2b/shot-1.jpg",
+          "alt": "E2B cloud runtime for AI agents"
+        },
+        {
+          "src": "/launches/e2b/shot-2.jpg",
+          "alt": "E2B README on GitHub, features section"
+        },
+        {
+          "src": "/launches/e2b/shot-3.jpg",
+          "alt": "E2B README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "E2B",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/e2b-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Open source; use E2B's cloud with an API key, or self-host",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (or your own if you self-host)",
+      "setup": "Install & self-host",
+      "catch": "The hosted sandboxes need an E2B account and API key; self-hosting uses Terraform on AWS, GCP, Azure or a Linux machine.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "trigger-dev",
+      "name": "Trigger.dev",
+      "tagline": "Open-source platform for AI agents and TypeScript workflows",
+      "description": "Trigger.dev runs long-running TypeScript tasks with retries, queues, realtime updates and elastic scaling.\n\nIt is built for AI agents, with LLM observability that shows model, tokens, cost and latency per run.",
+      "category": "biz",
+      "repo_url": "https://github.com/triggerdotdev/trigger.dev",
+      "website_url": "https://trigger.dev",
+      "logo_url": "/launches/trigger-dev/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/trigger-dev/shot-1.jpg",
+          "alt": "Trigger.dev README on GitHub, features section"
+        },
+        {
+          "src": "/launches/trigger-dev/shot-2.jpg",
+          "alt": "Trigger.dev README on GitHub, setup section"
+        },
+        {
+          "src": "/launches/trigger-dev/shot-3.jpg",
+          "alt": "Trigger.dev README on GitHub, more details"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Trigger.dev",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/triggerdotdev"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Open source; self-host for free or use the managed cloud",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You pay your own LLM providers; self-hosting means running the platform and its workers yourself.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Your own LLM provider keys"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "hatchet",
+      "name": "Hatchet",
+      "tagline": "Orchestration engine for background tasks and AI agents",
+      "description": "Hatchet runs background tasks, AI agents and durable workflows for apps in Python, TypeScript, Go and Ruby.\n\nIt handles retries, scheduling, rate limits and monitoring so long-running agent work finishes reliably.",
+      "category": "biz",
+      "repo_url": "https://github.com/hatchet-dev/hatchet",
+      "website_url": "https://hatchet.run",
+      "logo_url": "/launches/hatchet/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/hatchet/shot-1.jpg",
+          "alt": "Hatchet README on GitHub, features section"
+        },
+        {
+          "src": "/launches/hatchet/shot-2.jpg",
+          "alt": "Hatchet README on GitHub, setup section"
+        },
+        {
+          "src": "/launches/hatchet/shot-3.jpg",
+          "alt": "Hatchet README on GitHub, more details"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Hatchet",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/hatchet-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host (MIT); Hatchet Cloud is the hosted option",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "It runs your agents' tasks but includes no model; Hatchet Cloud adds autoscaling, multi-region and SSO.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "supabase",
+      "name": "Supabase",
+      "tagline": "Open-source Postgres platform with vectors for AI apps",
+      "description": "Supabase gives you a Postgres database with auth, storage, realtime, edge functions and auto-generated APIs.\n\nIts AI and vector toolkit stores and searches embeddings in Postgres.",
+      "category": "biz",
+      "repo_url": "https://github.com/supabase/supabase",
+      "website_url": "https://supabase.com",
+      "logo_url": "/launches/supabase/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/supabase/shot-1.jpg",
+          "alt": "Supabase dashboard"
+        },
+        {
+          "src": "/launches/supabase/shot-2.jpg",
+          "alt": "Supabase README on GitHub, overview"
+        },
+        {
+          "src": "/launches/supabase/shot-3.jpg",
+          "alt": "Supabase README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Supabase",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/supabase"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free to self-host and develop locally; a hosted service is offered",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI features need your own embedding or model provider; self-hosting the full stack takes ops work.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An embedding or model provider for AI features"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "cognee",
+      "name": "Cognee",
+      "tagline": "Open-source memory for AI agents, built on a knowledge graph",
+      "description": "Cognee gives AI agents long-term memory across sessions by turning documents, code and conversations into a knowledge graph they can search.\n\nIt is a Python library you self-host, and it works with OpenAI, Anthropic, Gemini, Ollama and other providers.",
+      "category": "biz",
+      "repo_url": "https://github.com/topoteretes/cognee",
+      "website_url": "https://www.cognee.ai",
+      "logo_url": "/launches/cognee/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/cognee/shot-1.jpg",
+          "alt": "Cognee README on GitHub, overview"
+        },
+        {
+          "src": "/launches/cognee/shot-2.jpg",
+          "alt": "Cognee README on GitHub, features section"
+        },
+        {
+          "src": "/launches/cognee/shot-3.jpg",
+          "alt": "Cognee README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Topoteretes (Cognee)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/topoteretes"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free and open source; runs on your CPU with small local models",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "The full experience needs an LLM API key (OpenAI by default); free local models are smaller and slower.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An LLM API key for the full experience"
+      },
+      "lastChecked": "2026-12-21"
     }
   ]
 }
