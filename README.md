@@ -4,7 +4,7 @@ Source for https://www.openorbia.com: a static site in `public/`, Cloudflare Pag
 
 ## Pages and API
 - `/` homepage: waitlist form and the "This week's launches" section
-- `/tools/` all tools: the one directory, searched, filtered and sorted on the server (`lib/tools-page.js`). A tool launches on the homepage for one week of voting, then lives here for good. `/launch-list/` (the old Launch List) answers 301 to `/tools/` with the same query (`functions/launch-list/index.js`)
+- `/tools/` all tools: the one directory, searched, filtered and sorted on the server (`lib/tools-page.js`). A tool launches on the homepage for one week of voting, then lives here for good: once a week closes, each of its launches gets a directory entry (`public/assets/tools.js` and `data/free-facts.json`), and `test/launched-in-directory.test.js` fails while one is missing. `/launch-list/` (the old Launch List) answers 301 to `/tools/` with the same query (`functions/launch-list/index.js`)
 - `/launches/` this week's leaderboard (a countdown before launch day) and `/launch/<slug>/` one page per launch
 - `/api/launches` (JSON for the homepage), `/api/vote` (upvotes), `/api/waitlist`
 - `/admin/` and `/api/admin/` the admin dashboard, for allowlisted admins only (see Admin dashboard below)
