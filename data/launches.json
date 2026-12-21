@@ -11744,6 +11744,56 @@
         "what": "An LLM provider for the optional AI features"
       },
       "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "wobverse",
+      "name": "WOBverse",
+      "tagline": "Animate and edit photos with AI that runs in your browser",
+      "description": "WOBverse is a photo editor and animator that runs in your browser. Mark part of a still image and make it sway, bounce or wobble, or use Living photo to make water ripple, hair move or the camera orbit a 3D depth map. You can save the result as an MP4 or WebM video, a GIF or other animation, a Telegram sticker or a still image.\n\nThe AI features (background removal, object removal, noise reduction, colorizing black-and-white photos and upscaling up to 4096 px) run on your device. The privacy page says photos are never uploaded, and explains how to check this in your browser's Network tab.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://wobverse.com",
+      "logo_url": "/launches/wobverse/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/wobverse/shot-1.jpg",
+          "alt": "WOBverse editor: a jellyfish photo with five marked regions set to move with a Spring motion"
+        },
+        {
+          "src": "/launches/wobverse/shot-2.jpg",
+          "alt": "WOBverse background removal panel, which runs locally in the browser"
+        },
+        {
+          "src": "/launches/wobverse/shot-3.jpg",
+          "alt": "WOBverse color styles panel with Film, Patina, Old Cinema and other looks"
+        },
+        {
+          "src": "/launches/wobverse/shot-4.jpg",
+          "alt": "WOBverse export panel: MP4 video, 5 seconds at 30 frames per second"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "WOBverse team",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://wobverse.com"
+        }
+      ],
+      "maker_story": "",
+      "license": "Proprietary (free to use)",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Everything free: no account, no watermark, no daily cap",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (in your browser)",
+      "setup": "Browser, ready to use",
+      "catch": "Not open source. Precise background removal needs a graphics card, and large images may need shrinking on low-memory devices. Videos have no sound.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-21"
     }
   ]
 }
