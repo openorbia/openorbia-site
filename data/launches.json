@@ -11376,6 +11376,374 @@
         "what": ""
       },
       "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "rengine",
+      "name": "reNgine",
+      "tagline": "Self-hosted attack surface management with AI answers",
+      "description": "reNgine maps and scans the attack surface of the targets you own: subdomains, web assets, open services, vulnerabilities and exposed AI services.\n\nAsk answers questions about your findings in plain words, and an MCP server lets AI agents use its data.",
+      "category": "sec",
+      "repo_url": "https://github.com/yogeshojha/rengine",
+      "website_url": "https://github.com/yogeshojha/rengine",
+      "logo_url": "/launches/rengine/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/rengine/shot-1.jpg",
+          "alt": "reNgine 3.0 trailer title card"
+        },
+        {
+          "src": "/launches/rengine/shot-2.jpg",
+          "alt": "reNgine README on GitHub, features section"
+        },
+        {
+          "src": "/launches/rengine/shot-3.jpg",
+          "alt": "reNgine README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Yogesh Ojha",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/yogeshojha"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (GPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Ask and Investigate need an AI provider key (OpenAI, Anthropic, Google or OpenAI-compatible). Only scan targets you may test.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An AI provider key for Ask and Investigate"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "ghidrassist",
+      "name": "GhidrAssist",
+      "tagline": "LLM assistant plugin for reverse engineering in Ghidra",
+      "description": "GhidrAssist brings large language models into Ghidra to explain functions, answer questions about a binary and suggest names.\n\nIt works with any OpenAI-compatible API, including local models in Ollama or LM Studio.",
+      "category": "sec",
+      "repo_url": "https://github.com/jtang613/GhidrAssist",
+      "website_url": "https://github.com/jtang613/GhidrAssist",
+      "logo_url": "/launches/ghidrassist/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/ghidrassist/shot-1.jpg",
+          "alt": "GhidrAssist in Ghidra"
+        },
+        {
+          "src": "/launches/ghidrassist/shot-2.jpg",
+          "alt": "GhidrAssist explain tab"
+        },
+        {
+          "src": "/launches/ghidrassist/shot-3.jpg",
+          "alt": "GhidrAssist query tab"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Jason Tang",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/jtang613"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (MIT) plugin for Ghidra",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs Ghidra and an LLM: a local model (Ollama, LM Studio) or a paid API key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A paid API key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "r2ai",
+      "name": "r2ai",
+      "tagline": "LLM-assisted reverse engineering for radare2",
+      "description": "r2ai adds AI to the radare2 reverse engineering framework: ask questions, automate tasks and get help decompiling code.\n\nIt works with local models in Ollama or with providers like OpenAI, Anthropic and Grok.",
+      "category": "sec",
+      "repo_url": "https://github.com/radareorg/r2ai",
+      "website_url": "https://github.com/radareorg/r2ai",
+      "logo_url": "/launches/r2ai/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/r2ai/shot-1.jpg",
+          "alt": "r2ai README on GitHub, overview"
+        },
+        {
+          "src": "/launches/r2ai/shot-2.jpg",
+          "alt": "r2ai README on GitHub, features section"
+        },
+        {
+          "src": "/launches/r2ai/shot-3.jpg",
+          "alt": "r2ai README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "radare2",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/radareorg"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (MIT) plugin for radare2",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs radare2 and an LLM: a local model through Ollama or a provider API key.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A provider API key, unless you use local Ollama"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "keep",
+      "name": "Keep",
+      "tagline": "Open-source alert management and AIOps platform",
+      "description": "Keep brings alerts from your monitoring tools into one place, removes duplicates, enriches them and runs workflows.\n\nAI correlates alerts into incidents and summarizes them, using OpenAI or local Ollama.",
+      "category": "sec",
+      "repo_url": "https://github.com/keephq/keep",
+      "website_url": "https://www.keephq.dev",
+      "logo_url": "/launches/keep/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/keep/shot-1.jpg",
+          "alt": "Keep alert feed"
+        },
+        {
+          "src": "/launches/keep/shot-2.jpg",
+          "alt": "Keep README on GitHub, overview"
+        },
+        {
+          "src": "/launches/keep/shot-3.jpg",
+          "alt": "Keep README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Keep",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/keephq"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT (ee folder under a separate license)",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free to self-host (MIT core)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "AI correlation and summaries need OpenAI or local Ollama; enterprise features are in the separately licensed ee folder.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An OpenAI key, unless you use local Ollama"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "k8sgpt",
+      "name": "K8sGPT",
+      "tagline": "Scans Kubernetes clusters and explains issues in plain words",
+      "description": "K8sGPT scans your Kubernetes cluster, finds problems with built-in analyzers, and explains them in simple English.\n\nIt works with OpenAI, Azure, Cohere, Amazon Bedrock, Google Gemini or local models.",
+      "category": "sec",
+      "repo_url": "https://github.com/k8sgpt-ai/k8sgpt",
+      "website_url": "https://k8sgpt.ai",
+      "logo_url": "/launches/k8sgpt/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/k8sgpt/shot-1.jpg",
+          "alt": "K8sGPT README on GitHub, overview"
+        },
+        {
+          "src": "/launches/k8sgpt/shot-2.jpg",
+          "alt": "K8sGPT README on GitHub, features section"
+        },
+        {
+          "src": "/launches/k8sgpt/shot-3.jpg",
+          "alt": "K8sGPT README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "K8sGPT",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/k8sgpt-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (Apache-2.0) CLI",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Needs access to a Kubernetes cluster; AI explanations need a provider key or a local model (LocalAI or Ollama).",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A provider key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "holmesgpt",
+      "name": "HolmesGPT",
+      "tagline": "Open-source AI agent that finds root causes of incidents",
+      "description": "HolmesGPT investigates production incidents by querying your logs, metrics and alerts, then explains the likely root cause.\n\nIt works across Kubernetes, VMs, clouds and databases, and is a CNCF sandbox project.",
+      "category": "sec",
+      "repo_url": "https://github.com/robusta-dev/holmesgpt",
+      "website_url": "https://github.com/robusta-dev/holmesgpt",
+      "logo_url": "/launches/holmesgpt/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/holmesgpt/shot-1.jpg",
+          "alt": "HolmesGPT investigating all alerts"
+        },
+        {
+          "src": "/launches/holmesgpt/shot-2.jpg",
+          "alt": "HolmesGPT root cause analysis in the CLI"
+        },
+        {
+          "src": "/launches/holmesgpt/shot-3.jpg",
+          "alt": "HolmesGPT explaining a CI/CD failure in Slack"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Robusta",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/robusta-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (Apache-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Needs an LLM provider key (OpenAI, Anthropic, Azure, Bedrock, Gemini and more) and access to your observability data.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "LLM provider API usage"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "nuclei",
+      "name": "Nuclei",
+      "tagline": "Fast vulnerability scanner with AI-generated templates",
+      "description": "Nuclei scans for vulnerabilities using simple YAML templates, with thousands written by the community.\n\nIt can generate and run a template from a plain-language prompt with its AI option.",
+      "category": "sec",
+      "repo_url": "https://github.com/projectdiscovery/nuclei",
+      "website_url": "https://projectdiscovery.io",
+      "logo_url": "/launches/nuclei/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/nuclei/shot-1.jpg",
+          "alt": "Nuclei templates running in a terminal"
+        },
+        {
+          "src": "/launches/nuclei/shot-2.jpg",
+          "alt": "Nuclei README on GitHub, overview"
+        },
+        {
+          "src": "/launches/nuclei/shot-3.jpg",
+          "alt": "Nuclei README on GitHub, features section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "ProjectDiscovery",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/projectdiscovery"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (MIT); free cloud tier with monthly limits",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "AI template generation uses ProjectDiscovery's cloud and needs its API key. Only scan systems you may test.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A ProjectDiscovery cloud API key for AI templates"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "timesketch",
+      "name": "Timesketch",
+      "tagline": "Collaborative forensic timeline analysis with LLM features",
+      "description": "Timesketch lets investigators load forensic timelines, search and tag events, and analyze them together in sketches.\n\nOptional LLM features can summarize events and help write reports.",
+      "category": "sec",
+      "repo_url": "https://github.com/google/timesketch",
+      "website_url": "https://timesketch.org",
+      "logo_url": "/launches/timesketch/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/timesketch/shot-1.jpg",
+          "alt": "Timesketch event explorer"
+        },
+        {
+          "src": "/launches/timesketch/shot-2.jpg",
+          "alt": "Timesketch timeline menu"
+        },
+        {
+          "src": "/launches/timesketch/shot-3.jpg",
+          "alt": "Timesketch README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Google",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/google"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free and open source (Apache-2.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "LLM features are optional and need a provider you configure, such as Gemini or Vertex AI.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An LLM provider for the optional AI features"
+      },
+      "lastChecked": "2026-12-21"
     }
   ]
 }
