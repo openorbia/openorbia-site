@@ -10870,6 +10870,512 @@
         "what": "An LLM API key for the full experience"
       },
       "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "kdenlive",
+      "name": "Kdenlive",
+      "tagline": "Free video editor with offline AI speech-to-text subtitles",
+      "description": "Kdenlive is a free, open-source video editor from KDE with multitrack editing, effects, transitions and titles.\n\nIts speech-to-text tool makes subtitles offline with Whisper or VOSK models.",
+      "category": "biz",
+      "repo_url": "https://github.com/KDE/kdenlive",
+      "website_url": "https://kdenlive.org",
+      "logo_url": "/launches/kdenlive/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/kdenlive/shot-1.jpg",
+          "alt": "Kdenlive README on GitHub, overview"
+        },
+        {
+          "src": "/launches/kdenlive/shot-2.jpg",
+          "alt": "Kdenlive README on GitHub, features section"
+        },
+        {
+          "src": "/launches/kdenlive/shot-3.jpg",
+          "alt": "Kdenlive README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "KDE",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/KDE"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Speech-to-text needs a one-time model download (Whisper or VOSK); Whisper is much faster with an NVIDIA GPU.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "subtitle-edit",
+      "name": "Subtitle Edit",
+      "tagline": "Subtitle editor with Whisper speech-to-text and translation",
+      "description": "Subtitle Edit creates, syncs and fixes subtitles in dozens of formats, with a waveform view and many tools.\n\nIt can transcribe audio with Whisper models on your computer and translate subtitles automatically.",
+      "category": "biz",
+      "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
+      "website_url": "https://subtitleedit.github.io/subtitleedit/",
+      "logo_url": "/launches/subtitle-edit/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/subtitle-edit/shot-1.jpg",
+          "alt": "Subtitle Edit AI assistant window"
+        },
+        {
+          "src": "/launches/subtitle-edit/shot-2.jpg",
+          "alt": "Subtitle Edit auto-translate window"
+        },
+        {
+          "src": "/launches/subtitle-edit/shot-3.jpg",
+          "alt": "Subtitle Edit subtitle grid with menu"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Nikolaj Olsson",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/SubtitleEdit"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (MIT)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Optional online services (translation, text-to-speech) receive the text or audio they need; local Whisper needs a model download.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "calibre",
+      "name": "calibre",
+      "tagline": "Ebook manager and editor with AI from the provider you pick",
+      "description": "calibre manages, converts and edits ebooks, and includes a reader, a book editor and a content server.\n\nIts AI features can work with OpenAI, Anthropic, Google, OpenRouter, or local models in Ollama or LM Studio.",
+      "category": "biz",
+      "repo_url": "https://github.com/kovidgoyal/calibre",
+      "website_url": "https://calibre-ebook.com",
+      "logo_url": "/launches/calibre/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/calibre/shot-1.jpg",
+          "alt": "calibre README on GitHub, overview"
+        },
+        {
+          "src": "/launches/calibre/shot-2.jpg",
+          "alt": "calibre README on GitHub, features section"
+        },
+        {
+          "src": "/launches/calibre/shot-3.jpg",
+          "alt": "calibre ebook editor"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kovid Goyal",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/kovidgoyal"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "AI features need a provider you choose: a paid API key, or a local model in Ollama or LM Studio.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A paid AI API key, unless you use a local model"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "darktable",
+      "name": "darktable",
+      "tagline": "Open-source raw photo editor with optional AI masks",
+      "description": "darktable is a photography workflow app and raw developer: manage your photos on a light table and edit them non-destructively.\n\nOptional AI features add object masks, denoise and upscaling, with models you download in its preferences.",
+      "category": "biz",
+      "repo_url": "https://github.com/darktable-org/darktable",
+      "website_url": "https://www.darktable.org",
+      "logo_url": "/launches/darktable/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/darktable/shot-1.jpg",
+          "alt": "darktable light table with photos"
+        },
+        {
+          "src": "/launches/darktable/shot-2.jpg",
+          "alt": "darktable README on GitHub, features section"
+        },
+        {
+          "src": "/launches/darktable/shot-3.jpg",
+          "alt": "darktable README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "darktable",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/darktable-org"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "AI features are optional: turn them on and download the models in the AI preferences first.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "penpot",
+      "name": "Penpot",
+      "tagline": "Open-source design and prototyping tool with an MCP server",
+      "description": "Penpot is a design and prototyping platform for teams, built on open standards like SVG, CSS and HTML.\n\nIts MCP server lets AI agents read and work with your designs, linking design and code.",
+      "category": "biz",
+      "repo_url": "https://github.com/penpot/penpot",
+      "website_url": "https://penpot.app",
+      "logo_url": "/launches/penpot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/penpot/shot-1.jpg",
+          "alt": "Penpot MCP server illustration"
+        },
+        {
+          "src": "/launches/penpot/shot-2.jpg",
+          "alt": "Penpot main components page"
+        },
+        {
+          "src": "/launches/penpot/shot-3.jpg",
+          "alt": "Penpot README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Kaleidos (Penpot)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/penpot"
+        }
+      ],
+      "maker_story": "",
+      "license": "MPL-2.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (MPL-2.0); self-host or use the hosted app",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Browser, ready to use",
+      "catch": "No built-in AI generator: AI works through the MCP server with your own agent; Penpot Enterprise is a paid plan.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "openshot",
+      "name": "OpenShot",
+      "tagline": "Free video editor with AI tools through ComfyUI",
+      "description": "OpenShot is a free, open-source video editor for Windows, Mac and Linux with a simple timeline, effects and titles.\n\nIt connects to ComfyUI for AI tools like Whisper subtitles, object masking, upscaling and image or video generation.",
+      "category": "biz",
+      "repo_url": "https://github.com/OpenShot/openshot-qt",
+      "website_url": "https://www.openshot.org",
+      "logo_url": "/launches/openshot/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/openshot/shot-1.jpg",
+          "alt": "OpenShot main window"
+        },
+        {
+          "src": "/launches/openshot/shot-2.jpg",
+          "alt": "OpenShot create-with-AI dialog for ComfyUI"
+        },
+        {
+          "src": "/launches/openshot/shot-3.jpg",
+          "alt": "OpenShot AI mask preview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "OpenShot Studios",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/OpenShot"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-3.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "AI tools run through a ComfyUI server you connect, which needs a capable GPU.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A ComfyUI server (local or rented GPU)"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "cap",
+      "name": "Cap",
+      "tagline": "Open-source screen recorder with AI titles and captions",
+      "description": "Cap records your screen and camera, lets you edit locally, and shares a link right away, like Loom.\n\nCap AI writes titles, summaries, chapters, captions and transcripts for your videos.",
+      "category": "biz",
+      "repo_url": "https://github.com/CapSoftware/Cap",
+      "website_url": "https://cap.so",
+      "logo_url": "/launches/cap/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/cap/shot-1.jpg",
+          "alt": "Cap recorder over a desktop"
+        },
+        {
+          "src": "/launches/cap/shot-2.jpg",
+          "alt": "Cap README on GitHub, features section"
+        },
+        {
+          "src": "/launches/cap/shot-3.jpg",
+          "alt": "Cap README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Cap Software",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/CapSoftware"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0 (camera crates MIT)",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (AGPL-3.0); self-host or use Cap's cloud",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Cap's hosted cloud has paid plans (see its pricing page); self-hosted Cap AI needs an AI provider you set up.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An AI provider for self-hosted Cap AI"
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "localvocal",
+      "name": "LocalVocal",
+      "tagline": "OBS plugin for live local captions and translation",
+      "description": "LocalVocal is an OBS Studio plugin that transcribes speech to text live, on your own machine, and can translate it into other languages.\n\nUse it for live captions on streams and recordings.",
+      "category": "biz",
+      "repo_url": "https://github.com/locaal-ai/obs-localvocal",
+      "website_url": "https://github.com/locaal-ai/obs-localvocal",
+      "logo_url": "/launches/localvocal/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/localvocal/shot-1.jpg",
+          "alt": "LocalVocal README on GitHub, overview"
+        },
+        {
+          "src": "/launches/localvocal/shot-2.jpg",
+          "alt": "LocalVocal README on GitHub, features section"
+        },
+        {
+          "src": "/launches/localvocal/shot-3.jpg",
+          "alt": "LocalVocal README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Locaal AI",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/locaal-ai"
+        }
+      ],
+      "maker_story": "",
+      "license": "GPL-2.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (GPL-2.0)",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Needs OBS Studio; a GPU build exists for speed, but it also runs on the CPU.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "peertube",
+      "name": "PeerTube",
+      "tagline": "Self-hosted video platform with automatic transcription",
+      "description": "PeerTube is a free, decentralized video platform you can host yourself, with channels, live streams and federation with other sites.\n\nIt can transcribe videos automatically to create subtitles.",
+      "category": "biz",
+      "repo_url": "https://github.com/Chocobozzz/PeerTube",
+      "website_url": "https://joinpeertube.org",
+      "logo_url": "/launches/peertube/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/peertube/shot-1.jpg",
+          "alt": "PeerTube README on GitHub, overview"
+        },
+        {
+          "src": "/launches/peertube/shot-2.jpg",
+          "alt": "PeerTube README on GitHub, features section"
+        },
+        {
+          "src": "/launches/peertube/shot-3.jpg",
+          "alt": "PeerTube README on GitHub, setup section"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Framasoft",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Chocobozzz"
+        }
+      ],
+      "maker_story": "",
+      "license": "AGPL-3.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (AGPL-3.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You run and moderate your own instance; transcription runs on your server or a separate PeerTube runner.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "storyteller",
+      "name": "Storyteller",
+      "tagline": "Self-hosted app that syncs your audiobooks and ebooks",
+      "description": "Storyteller takes audiobooks and ebooks you already own and syncs them automatically, so you can read and listen at the same time.\n\nIt transcribes the audio with Whisper and aligns it to the text; read in the web app or the mobile apps.",
+      "category": "biz",
+      "repo_url": "https://github.com/smoores-dev/storyteller",
+      "website_url": "https://github.com/smoores-dev/storyteller",
+      "logo_url": "/launches/storyteller/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/storyteller/shot-1.jpg",
+          "alt": "Storyteller reading view with synced highlight"
+        },
+        {
+          "src": "/launches/storyteller/shot-2.jpg",
+          "alt": "Storyteller audiobook player"
+        },
+        {
+          "src": "/launches/storyteller/shot-3.jpg",
+          "alt": "Storyteller README on GitHub, overview"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Shane Friedman",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/smoores-dev"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (MIT), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You need both the ebook and the audiobook; transcription is heavy, so a GPU or a remote Whisper service helps.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "fastkoko",
+      "name": "FastKoko",
+      "tagline": "Self-hosted text-to-speech API built on the Kokoro model",
+      "description": "FastKoko (Kokoro-FastAPI) wraps the Kokoro-82M voice model in an OpenAI-compatible speech API with an optional web UI.\n\nIt supports several languages, voice mixing and timestamped captions, on CPU or GPU.",
+      "category": "biz",
+      "repo_url": "https://github.com/remsky/Kokoro-FastAPI",
+      "website_url": "https://github.com/remsky/Kokoro-FastAPI",
+      "logo_url": "/launches/fastkoko/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/fastkoko/shot-1.jpg",
+          "alt": "FastKoko web UI"
+        },
+        {
+          "src": "/launches/fastkoko/shot-2.jpg",
+          "alt": "FastKoko API docs"
+        },
+        {
+          "src": "/launches/fastkoko/shot-3.jpg",
+          "alt": "FastKoko audio waveform comparison"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "remsky",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/remsky"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free and open source (Apache-2.0), self-hosted",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "Text-to-speech only; it runs on a CPU, but an NVIDIA GPU is much faster.",
+      "paidDeps": {
+        "level": "none",
+        "what": ""
+      },
+      "lastChecked": "2026-12-21"
     }
   ]
 }
