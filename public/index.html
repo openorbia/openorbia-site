@@ -497,6 +497,8 @@ main.wrap>.rail::-webkit-scrollbar{display:none}
 .rail .mini li:nth-child(n+4){display:none}
 .rail .mini-signal,.rail .week-next,.rail .vote-note{display:none}
 main.wrap>.hero{padding-right:100px}
+/* laptops: the launch column leaves the hero about 800px, so the planet gives room to the headline */
+@media (width<1600px){main.wrap>.hero{padding-right:40px;grid-template-columns:minmax(0,1fr) clamp(220px,20vw,320px);column-gap:24px}}
 .rail .countdown div{padding:4px 2px}.rail .countdown b{font-size:20px}
 .rail .mini-row{padding:6px 9px}
 .rail .week-promise{margin:6px 0 8px}
@@ -641,8 +643,8 @@ main.wrap>.hero{padding-right:100px}
 .boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
 .boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=ae553420c8">
-<script src="/assets/theme.js?v=dbf69b29c6"></script>
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=2bce0c7c2f">
+<script src="/assets/theme.js?v=75991c7b25"></script>
 </head>
 <body>
 <!--email_off-->
