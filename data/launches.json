@@ -11840,6 +11840,52 @@
         "what": "None"
       },
       "lastChecked": "2026-12-22"
+    },
+    {
+      "slug": "elek-mcp",
+      "name": "Elek MCP",
+      "tagline": "Romanian EV charging and solar data for your AI assistant",
+      "description": "Elek MCP is a free, hosted MCP server that lets an AI assistant look up public data about Romania's electricity sector. It covers about 1,650 EV charging stations, monthly counts of rooftop solar prosumers by county from the energy regulator ANRE, and a directory of electricians and energy suppliers. You add one URL to an MCP client such as Claude or Codex; there is no account or API key.\n\nThe server is read-only and offers 19 operations, also available as a REST API. Results come back as structured data with the source and date of each record. Text fields and the documentation are in Romanian, so your assistant has to translate.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://www.elek.ro/dezvoltatori/",
+      "logo_url": "/launches/elek-mcp/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/elek-mcp/shot-1.jpg",
+          "alt": "Elek developer page: the MCP server address to paste into an AI assistant, and a Codex config example"
+        },
+        {
+          "src": "/launches/elek-mcp/shot-2.jpg",
+          "alt": "Elek charging station page for a 150 kW MOL station in Murfatlar, the data behind get_station"
+        },
+        {
+          "src": "/launches/elek-mcp/shot-3.jpg",
+          "alt": "Elek prosumer page for Bihor county: 19,024 prosumers and 186 MW installed, the data behind list_prosumers"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Viorel Ciprian Brisc (LIMIT SRL)",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://www.elek.ro/"
+        }
+      ],
+      "maker_story": "",
+      "license": "Free API access; data terms vary by source",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "Free, no account or key; 120 requests a minute per IP",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (read-only public data, hosted in Romania)",
+      "setup": "Browser, ready to use",
+      "catch": "Romania only, and text comes back in Romanian. Commercial reuse depends on each source: charging data is CC BY 4.0; check ANRE terms for solar stats.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-22"
     }
   ]
 }
