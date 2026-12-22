@@ -594,6 +594,41 @@ main.wrap>.hero{padding-right:100px}
 .feat>.ft,.feat .ft{display:flex;flex-direction:column}
 .ft .ft-more{margin-top:auto;padding-top:6px}
 .cf-paid dd,.cf-setup dd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Homepage "How a free tool gets to you": a tilted 3D board, lights travelling along the wires, CSS only */
+.flow{container:flow/inline-size;overflow:hidden;padding-bottom:6px}
+.flow-stage{perspective:1500px}
+.flow-board{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);grid-template-rows:auto auto 300px;margin:14px 3% 22px;padding:18px 14px 24px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse at 62% 62%,rgba(91,124,255,.16),transparent 55%),var(--surface);transform-style:preserve-3d;animation:flow-sway 14s ease-in-out infinite alternate}
+@keyframes flow-sway{from{transform:rotateX(11deg) rotateY(-5deg)}to{transform:rotateX(11deg) rotateY(5deg)}}
+.flow-col{display:grid;grid-row:1/4;grid-template-rows:subgrid;min-width:0;transform-style:preserve-3d}
+.flow-col h3{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.flow-col h3 b{display:block;color:var(--cyan);font:700 13px var(--mono)}
+.flow-col>p{margin:4px 0 14px;font-size:13px;color:var(--muted)}
+.flow-col ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:52px;gap:10px;transform-style:preserve-3d}
+.flow-col li{display:grid;align-content:center;min-width:0;padding:0 10px;border:1px solid rgba(143,166,255,.28);border-radius:12px;background:linear-gradient(160deg,#18203f,#0d1329);box-shadow:0 14px 22px rgba(0,0,0,.4);transform:translateZ(22px);line-height:1.25}
+.flow-col li b{font-size:13.5px;color:var(--ink)}
+.flow-col li span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-col li a{color:inherit}
+.flow-wire{grid-row:3;align-self:start;transform:translateZ(22px);overflow:visible}
+.flow-a{grid-column:2}.flow-b{grid-column:4}.flow-c{grid-column:6}
+.flow-wire path{fill:none;stroke-linecap:round}
+.flow-wire .t{stroke:rgba(143,166,255,.25);stroke-width:1.5}
+.flow-wire .p{stroke:var(--cyan);stroke-width:3;stroke-dasharray:9 91;stroke-dashoffset:9;animation:flow-run 2.4s linear infinite;filter:drop-shadow(0 0 4px var(--cyan))}
+.flow-c .p{stroke:var(--yellow);filter:drop-shadow(0 0 4px var(--yellow))}
+.flow-wire .p1{animation-delay:-.9s}.flow-wire .p2{animation-delay:-1.7s}.flow-wire .p3{animation-delay:-.4s}.flow-wire .p4{animation-delay:-1.3s}
+@keyframes flow-run{to{stroke-dashoffset:-91}}
+.flow-core{grid-column:5;grid-row:3;align-self:center;display:grid;justify-items:center;gap:4px;padding:18px 8px;text-align:center;border:1px solid rgba(127,231,255,.45);border-radius:16px;background:linear-gradient(160deg,#1c2752,#0d1329);box-shadow:0 24px 40px rgba(0,0,0,.5),0 0 40px rgba(91,124,255,.35);transform:translateZ(70px)}
+.flow-core>b{font:800 18px var(--display);color:var(--ink)}
+.flow-core>span:last-child{font-size:12.5px;color:var(--muted)}
+.flow-orb{position:relative;width:76px;height:76px;margin-bottom:6px;transform-style:preserve-3d}
+.flow-orb .ball{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#c3d0ff,#5b7cff 45%,#3b1f9e);box-shadow:0 0 24px rgba(91,124,255,.8)}
+.flow-orb .ring{position:absolute;inset:-4px;border:2px solid rgba(127,231,255,.7);border-radius:50%;transform:rotateX(70deg);animation:flow-orbit 5s linear infinite}
+.flow-orb .ring::after{content:"";position:absolute;top:-6px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+@keyframes flow-orbit{from{transform:rotateX(70deg) rotateZ(0)}to{transform:rotateX(70deg) rotateZ(360deg)}}
+@container flow (max-width:759px){.flow-board{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px;animation:none;transform:none}.flow-col,.flow-core{grid-column:1;grid-row:auto}.flow-col{grid-template-rows:auto}.flow-col>p{margin-bottom:8px}.flow-col ul{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-col li,.flow-core{transform:none}
+.flow-wire{display:none}.flow-core{position:relative;margin:22px 0}.flow-core::before,.flow-core::after{content:"";position:absolute;left:50%;width:2px;height:30px;background:linear-gradient(var(--cyan) 40%,transparent 0) 0 0/2px 12px;animation:flow-drop .7s linear infinite}.flow-core::before{bottom:100%}.flow-core::after{top:100%}}
+@keyframes flow-drop{to{background-position:0 12px}}
+@media (prefers-reduced-motion:reduce){.flow-board,.flow-orb .ring,.flow-core::before,.flow-core::after{animation:none!important}.flow-board{transform:none}.flow-wire .p{display:none}}
+.flow .sec-sub{margin:0 0 8px;font:400 15px/1.5 var(--body);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -726,6 +761,35 @@ main.wrap>.hero{padding-right:100px}
         <ul class="cat-subs" aria-label="Security topics"><li><a href="/tools/?q=red-team">AI red teaming</a></li><li><a href="/tools/?q=jailbreak">Jailbreak testing</a></li><li><a href="/tools/?q=guardrails">AI guardrails</a></li><li><a href="/tools/?q=pentest">Penetration testing</a></li><li><a href="/tools/?q=triage">SOC &amp; alert triage</a></li><li><a href="/tools/?q=SOAR">Security automation</a></li><li><a href="/tools/?q=threats">Threat detection</a></li><li><a href="/tools/?q=capture-the-flag">CTF practice</a></li></ul></div>
     </div>
     <!-- categories:end -->
+  </section>
+
+  <section class="flow" aria-labelledby="flow-h">
+    <h2 class="sec-h" id="flow-h">How a free tool gets to you</h2>
+    <p class="sec-sub">Found, checked against its official docs, listed, then sent out.</p>
+    <div class="flow-stage"><div class="flow-board">
+      <div class="flow-col">
+        <h3><b>01</b> Comes in</h3>
+        <p>Where tools come from.</p>
+        <ul><li><b>Maker launches</b><span>Free to enter</span></li><li><b>GitHub projects</b><span>Open source</span></li><li><b>Free plans</b><span>No trials</span></li><li><b>Reader requests</b><span>Tasks you ask for</span></li><li><b>Official docs</b><span>The source of facts</span></li></ul>
+      </div>
+      <svg class="flow-wire flow-a" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26H48"/><path class="p p0" pathLength="100" d="M0 26H48"/><path class="t" d="M0 88H48"/><path class="p p1" pathLength="100" d="M0 88H48"/><path class="t" d="M0 150H48"/><path class="p p2" pathLength="100" d="M0 150H48"/><path class="t" d="M0 212H48"/><path class="p p3" pathLength="100" d="M0 212H48"/><path class="t" d="M0 274H48"/><path class="p p4" pathLength="100" d="M0 274H48"/></svg>
+      <div class="flow-col">
+        <h3><b>02</b> Gets checked</h3>
+        <p>Read from the official docs.</p>
+        <ul><li><b>License</b><span>Usage limits</span></li><li><b>Free plan</b><span>Card needed or not</span></li><li><b>Dependencies</b><span>Paid keys, hosting</span></li><li><b>Privacy</b><span>Where data goes</span></li><li><b>Maintenance</b><span>Date last checked</span></li></ul>
+      </div>
+      <svg class="flow-wire flow-b" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26C28 26 20 150 48 150"/><path class="p p0" pathLength="100" d="M0 26C28 26 20 150 48 150"/><path class="t" d="M0 88C28 88 20 150 48 150"/><path class="p p1" pathLength="100" d="M0 88C28 88 20 150 48 150"/><path class="t" d="M0 150C28 150 20 150 48 150"/><path class="p p2" pathLength="100" d="M0 150C28 150 20 150 48 150"/><path class="t" d="M0 212C28 212 20 150 48 150"/><path class="p p3" pathLength="100" d="M0 212C28 212 20 150 48 150"/><path class="t" d="M0 274C28 274 20 150 48 150"/><path class="p p4" pathLength="100" d="M0 274C28 274 20 150 48 150"/></svg>
+      <div class="flow-core">
+        <span class="flow-orb" aria-hidden="true"><i class="ring"></i><i class="ball"></i></span>
+        <b>OpenOrbia</b><span>Listed with the catch shown</span>
+      </div>
+      <svg class="flow-wire flow-c" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 150C28 150 20 26 48 26"/><path class="p p0" pathLength="100" d="M0 150C28 150 20 26 48 26"/><path class="t" d="M0 150C28 150 20 88 48 88"/><path class="p p1" pathLength="100" d="M0 150C28 150 20 88 48 88"/><path class="t" d="M0 150C28 150 20 150 48 150"/><path class="p p2" pathLength="100" d="M0 150C28 150 20 150 48 150"/><path class="t" d="M0 150C28 150 20 212 48 212"/><path class="p p3" pathLength="100" d="M0 150C28 150 20 212 48 212"/><path class="t" d="M0 150C28 150 20 274 48 274"/><path class="p p4" pathLength="100" d="M0 150C28 150 20 274 48 274"/></svg>
+      <div class="flow-col">
+        <h3><b>03</b> Goes out</h3>
+        <p>Where you can find it.</p>
+        <ul><li><b><a href="/launches/">Launch Week</a></b><span>Every Monday</span></li><li><b><a href="#join">Newsletter</a></b><span>The week’s launches</span></li><li><b>X and LinkedIn</b><span>Launches shared</span></li><li><b>Web search</b><span>A page per tool</span></li><li><b><a href="/developers/">Feeds and MCP</a></b><span>For AI agents</span></li></ul>
+      </div>
+    </div></div>
   </section>
 
   <section class="trust" aria-labelledby="trust-h">
