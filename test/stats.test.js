@@ -28,10 +28,10 @@ test('counted from the data: only weeks that have opened, their launches and upv
   assert.deepEqual(await collectStats(createDb(), Date.now()), { weeks: 0, launches: 0, upvotes: 0, clicks: 0, clicksSince: null, mcpCalls: 0, mcpSince: null });
 });
 
-test('the page shows those numbers, the tool count from the Launch List, $0 from makers, and says what it does not count', async () => {
+test('the page shows those numbers, the tool count from the Launch List, no paid rankings, and says what it does not count', async () => {
   const now = launchOpensAt('2026-11-23') + 1000;
   const html = await (await statsResponse({ env: { DB: seeded() }, now })).text();
-  for (const s of ['<b class="stat-n">1</b>', '<b class="stat-n">2</b>', '<b class="stat-n">4</b>', '<b class="stat-n">15</b>', `<b class="stat-n">${TOOLS.length}</b>`, '<b class="stat-n">$0</b>']) {
+  for (const s of ['<b class="stat-n">1</b>', '<b class="stat-n">2</b>', '<b class="stat-n">4</b>', '<b class="stat-n">15</b>', `<b class="stat-n">${TOOLS.length}</b>`, '<b class="stat-n">0</b>']) {
     assert.ok(html.includes(s), s);
   }
   assert.ok(html.includes('Since Tuesday, Nov 10, 2026'));
@@ -47,7 +47,7 @@ test('if the database cannot be read, the page still loads, says so, and is not 
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('cache-control'), 'no-store');
     const html = await res.text();
-    assert.ok(html.includes('Unavailable right now') && html.includes('<b class="stat-n">$0</b>'));
+    assert.ok(html.includes('Unavailable right now') && html.includes('<b class="stat-n">0</b>'));
   }
   assert.ok(!renderStats(null, Date.now()).includes('NaN'));
 });

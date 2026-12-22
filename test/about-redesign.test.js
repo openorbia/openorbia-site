@@ -26,7 +26,7 @@ test('the numbers strip is counted from our own data, never typed in', () => {
 
 test('the promise keeps its exact words in a banner, and the five checks match How we check', () => {
   assert.ok(html.includes('<section class="hwc-sec ab-promise" aria-labelledby="promise-h">'));
-  assert.ok(html.includes('<p class="pledge">No ads. No paid placement. No affiliate links.</p>'));
+  assert.ok(html.includes('<p class="pledge">Zero pay-to-play rankings. Every tool must pass our free-tier verification before it can ever be listed or featured. No affiliate links.</p>'));
   assert.equal(CHECKS.length, 5);
   for (const [b, t] of CHECKS) { assert.ok(html.includes(`<li><b>${b}</b> ${t}</li>`), b); assert.ok(renderHowWeCheck().includes(`<li><b>${b}</b> ${t}</li>`), b); }
   assert.ok(html.includes('class="mk-list ab-find"'));
