@@ -24,9 +24,8 @@ ${LIGHT}{color-scheme:light}
 `;
 
 // What a mechanical flip gets wrong, fixed by hand. Added after the generated rules, so these win.
-const POLISH = `${LIGHT} body{background-image:radial-gradient(60% 40% at 80% 0%,rgba(91,124,255,.08),transparent 70%)}
-${LIGHT} .hero-sky i,${LIGHT} .hero-sky b{display:none}
-${LIGHT} .hero-pad .floor{opacity:.25}
+const POLISH = `${LIGHT} body{background-image:none}
+${LIGHT} .hero-sky,${LIGHT} .hero-pad{display:none}
 ${LIGHT} .o3-planet{background:radial-gradient(circle at 32% 28%,#fff 0,#c9d5ff 14%,#6a88ff 46%,#5443d6 78%,#3b2fa6 100%);box-shadow:0 18px 40px rgba(64,72,190,.25)}
 ${LIGHT} .o3-planet::after{box-shadow:inset -9px -11px 22px rgba(24,18,96,.35),inset 4px 5px 12px rgba(255,255,255,.35)}
 ${LIGHT} .o3-moon.has-logo{background:#fff}
@@ -41,12 +40,18 @@ function toHsl(r, g, b) {
   return [h * 60, Math.min(1, s), l];
 }
 
-function flip(r, g, b, a) {
+// The white screen is meant to be flat and neutral: white panels, thin grey lines, near-black text, and color only on accents.
+const GREY_LINE = [15, 20, 35];
+
+function flip(prop, [r, g, b, a]) {
   let [h, s, l] = toHsl(r, g, b);
-  if (l < 0.22) { l = Math.min(1, 0.975 + l * 0.15); s = Math.min(s, 0.3); if (a > 0.3) a = Math.min(1, +a + 0.3); }   // page and panels: near white
+  const line = /^(border|outline|--line)/.test(prop), fill = /^(background|--bg|--surface)/.test(prop);
+  if (line && a < 0.5 && l > 0.5) return `rgba(${GREY_LINE},${+Math.min(0.16, a * 0.6).toFixed(3)})`;   // hairlines, not blue outlines
+  if (l < 0.22) { s = 0; l = 1; if (a > 0.3) a = 1; }                                        // page and panels: white
+  else if (fill && a < 0.6 && s >= 0.55) { s = 0; l = 0.45; a = +(a * 0.2).toFixed(3); }     // colored washes: barely-there grey
   else if (s >= 0.55 && l <= 0.85) l = h > 35 && h < 200 ? 0.3 : Math.min(l, 0.5);           // accents: still the same hue
-  else if (l > 0.72) l = Math.max(0.09, (1 - l) * 0.9 + 0.08);                              // pale text and white overlays
-  else if (l > 0.5) l = 1 - l + 0.07;                                                       // muted text
+  else if (l > 0.72) { l = Math.max(0.07, (1 - l) * 0.9 + 0.05); s = Math.min(s, 0.15); }     // pale text: near black
+  else if (l > 0.5) { l = 0.4; s = Math.min(s, 0.08); }                                       // muted text: grey
   return `hsla(${Math.round(h)},${Math.round(s * 100)}%,${Math.round(l * 100)}%,${a})`;
 }
 
@@ -66,16 +71,13 @@ const solidFill = decls => decls.some(([p, v]) => /^background(-color|-image)?$/
 
 const THEMED = /^(--|color$|background|border|outline|box-shadow$|text-shadow$|fill$|stroke$|caret-color$|accent-color$|text-decoration-color$|-webkit-background-clip$|-webkit-text-fill-color$)/;
 
-// a colored wash that glows nicely on dark looks like a smudge on white, so see-through background colors are thinned
-const tint = (prop, [r, g, b, a]) => (/^background/.test(prop) && a < 0.6 && toHsl(r, g, b)[1] >= 0.55 ? [r, g, b, +(a * 0.4).toFixed(3)] : [r, g, b, a]);
-
 function value(prop, v) {
   if (/shadow$/.test(prop)) {          // shadows stay shadows, only softer
-    return v.replace(COLOR, (all, h, rgb, name) => { const [r, g, b, a] = parse(h, rgb, name); return `rgba(${r},${g},${b},${+(a * 0.3).toFixed(3)})`; });
+    return v.replace(COLOR, (all, h, rgb, name) => { const [r, g, b, a] = parse(h, rgb, name); return `rgba(${GREY_LINE},${+(a * 0.12).toFixed(3)})`; });
   }
   // the starfield is drawn with white dots inside a data: URL
   return v.split(/(url\((?:"[^"]*"|'[^']*'|[^)]*)\))/).map((part, i) => (i % 2 ? part.replaceAll('%23fff', '%234a5fb8')
-    : part.replace(COLOR, (all, h, rgb, name) => flip(...tint(prop, parse(h, rgb, name)))))).join('');
+    : part.replace(COLOR, (all, h, rgb, name) => flip(prop, parse(h, rgb, name))))).join('');
 }
 
 // split on `sep` outside quotes and brackets
