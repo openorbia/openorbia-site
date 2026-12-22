@@ -29,6 +29,8 @@ ${LIGHT} .hero-sky,${LIGHT} .hero-pad{display:none}
 ${LIGHT} .o3-planet{background:radial-gradient(circle at 32% 28%,#fff 0,#c9d5ff 14%,#6a88ff 46%,#5443d6 78%,#3b2fa6 100%);box-shadow:0 18px 40px rgba(64,72,190,.25)}
 ${LIGHT} .o3-planet::after{box-shadow:inset -9px -11px 22px rgba(24,18,96,.35),inset 4px 5px 12px rgba(255,255,255,.35)}
 ${LIGHT} .o3-moon.has-logo{background:#fff}
+${LIGHT} .mark linearGradient[id$="R"] stop{stop-color:#2f5be8}
+${LIGHT} .mark linearGradient[id$="R"] stop+stop{stop-color:#1e3fae}
 `;
 
 function toHsl(r, g, b) {
