@@ -11886,6 +11886,52 @@
         "what": "None"
       },
       "lastChecked": "2026-12-22"
+    },
+    {
+      "slug": "web2labs-video-ideas",
+      "name": "Web2Labs Video Idea Generator",
+      "tagline": "Turn your topic and props into eight video plans to film",
+      "description": "Web2Labs Video Idea Generator turns a short brief into eight editable video plans. Describe your topic, audience and what you have to work with, such as a phone, a kitchen table and an afternoon, and each plan comes back with a hook, the first steps to film and what to check in the result. You can also start from a channel or a competitor instead of a niche.\n\nIt runs in the browser with no account: guests get two free runs in any rolling 24 hours, and signed-in users get five. You copy plans out field by field or all at once; there is no paid export step.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://www.web2labs.com/tools/video-idea-generator",
+      "logo_url": "/launches/web2labs-video-ideas/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/web2labs-video-ideas/shot-1.jpg",
+          "alt": "An opened video plan with its hook, how to start filming in three steps, and what to check"
+        },
+        {
+          "src": "/launches/web2labs-video-ideas/shot-2.jpg",
+          "alt": "Brief for a home sewer with 12 fabric swatches filming alone, and the note: 2 free runs per 24 hours, no account needed"
+        },
+        {
+          "src": "/launches/web2labs-video-ideas/shot-3.jpg",
+          "alt": "List of generated short-video ideas, each tagged Quick to film, with buttons to open and edit the plan"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Web2Labs team",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://www.web2labs.com"
+        }
+      ],
+      "maker_story": "",
+      "license": "Proprietary (free tool)",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "2 runs per rolling 24 hours without an account, 5 when signed in; no card",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (briefs go to outside AI models; not used for training)",
+      "setup": "Browser, ready to use",
+      "catch": "Only 2 runs a day as a guest. Edits are lost if you leave the page, so copy them first. No copyright guarantee for generated text.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-22"
     }
   ]
 }
