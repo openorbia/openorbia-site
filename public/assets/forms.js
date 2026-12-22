@@ -118,7 +118,7 @@
       btn.textContent = 'Checking...';
       data.turnstile = await waitForToken();
     }
-    if (!data.turnstile) { btn.disabled = false; btn.textContent = label; say('Please wait for the spam check to finish (it is under the form), then send again.', false); return; }
+    if (!data.turnstile) { btn.disabled = false; btn.textContent = label; say('Please wait for the spam check to finish (it is under the form), then send again. If it never finishes (some privacy browsers and VPNs block it), email us at launch@openorbia.com instead.', false); return; }
     btn.textContent = 'Sending...';
     try {
       const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
