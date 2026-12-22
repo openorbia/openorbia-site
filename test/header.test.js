@@ -62,7 +62,7 @@ test('every link in the menus goes to a real page, and every Launch List filter 
 });
 
 test('the menus keep the site rules: free launches, no paid placement, and no Advertise link', () => {
-  assert.ok(MENUS.makers.includes('Free launches, no paid placement.'));
+  assert.ok(MENUS.makers.includes('Free launches, no paid rankings.'));
   assert.ok(!/advertis|sponsor|promoted/i.test(HEADER));
 });
 

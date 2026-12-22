@@ -13,7 +13,7 @@ test('the promise and the time-zone line sit outside #week-live, which launch.js
   const live = home.indexOf('<div id="week-live">');
   const liveEnd = home.indexOf('\n    </div>\n', live);
   const sectionEnd = home.indexOf('</section>', live);
-  for (const needle of ['<p class="week-local" id="week-local" hidden></p>', '<p class="week-promise"><b>No paid placement. Ever.</b>']) {
+  for (const needle of ['<p class="week-local" id="week-local" hidden></p>', '<p class="week-promise"><b>No pay-to-play rankings.</b>']) {
     const at = home.indexOf(needle);
     assert.ok(at > liveEnd && at < sectionEnd, needle);
   }
