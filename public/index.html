@@ -629,6 +629,15 @@ main.wrap>.hero{padding-right:100px}
 @keyframes flow-drop{to{background-position:0 12px}}
 @media (prefers-reduced-motion:reduce){.flow-board,.flow-orb .ring,.flow-core::before,.flow-core::after{animation:none!important}.flow-board{transform:none}.flow-wire .p{display:none}}
 .flow .sec-sub{margin:0 0 8px;font:400 15px/1.5 var(--body);color:var(--muted)}
+.boosted[hidden]{display:none}
+.boost-note{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.boost-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.boost-card{display:grid;gap:6px;align-content:start;min-width:0;padding:16px;border:1px solid rgba(255,216,77,.45);border-radius:14px;background:linear-gradient(160deg,#1b2247,#0d1329);box-shadow:0 0 28px rgba(91,124,255,.22)}
+.boost-card h3{margin:0;font-size:18px}.boost-card h3 a,.boost-visit{color:var(--ink)}
+.boost-card p{margin:0;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.boost-card .boost-tags{display:flex;flex-wrap:wrap;gap:6px}
+.boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
+.boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
 </style>
 </head>
 <body>
@@ -707,6 +716,8 @@ main.wrap>.hero{padding-right:100px}
       <button class="btn pri" type="submit">Launch it free →</button>
     </form>
   </section>
+
+  <div class="boosted" id="boosted" hidden></div>
 
   <section class="featured" id="featured" aria-labelledby="featured-h">
     <h2 class="sec-h" id="featured-h">Free tools to try first</h2>
@@ -844,6 +855,7 @@ main.wrap>.hero{padding-right:100px}
 </div>
 </div></footer>
 
+<script src="/assets/boost-row.js?v=78cea769f5" defer></script>
 <script src="/assets/home.js?v=ff1f8adb31" defer></script>
 <script src="/assets/local-time.js?v=826a7a7bb9" defer></script>
 <script src="/assets/turnstile.js?v=6059a88729" defer></script>

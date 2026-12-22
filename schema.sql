@@ -143,3 +143,9 @@ CREATE TABLE IF NOT EXISTS admin_audit_log (
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_admin_audit_created ON admin_audit_log(created_at);
+
+-- Launchpad Boost (lib/boost.js): a paid or anniversary 7-day spotlight on the homepage, labeled Promoted. tool_slug is a tool on the
+-- Launch List (public/assets/tools.js); tools are not a database table. No email, IP address or card detail is stored.
+CREATE TABLE IF NOT EXISTS boosts (id INTEGER PRIMARY KEY AUTOINCREMENT, tool_slug TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('paid','free')), is_featured INTEGER NOT NULL DEFAULT 0, featured_until TEXT, stripe_session_id TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
+CREATE UNIQUE INDEX IF NOT EXISTS idx_boosts_one_free ON boosts(tool_slug) WHERE kind = 'free';
+CREATE UNIQUE INDEX IF NOT EXISTS idx_boosts_session ON boosts(stripe_session_id);
