@@ -56,7 +56,7 @@ const GREY_LINE = [15, 20, 35];
 function flip(prop, [r, g, b, a]) {
   let [h, s, l] = toHsl(r, g, b);
   const line = /^(border|outline|--line)/.test(prop), fill = /^(background|--bg|--surface)/.test(prop);
-  if (line && a < 0.5 && l > 0.5) return `rgba(${GREY_LINE},${+Math.min(0.16, a * 0.6).toFixed(3)})`;   // hairlines, not blue outlines
+  if (line && a < 0.5 && l > 0.5) return `rgba(${GREY_LINE},${+Math.min(0.26, a * 1.15).toFixed(3)})`;   // grey, not blue, but clearly visible on white
   if (l < 0.22) { s = 0; l = 1; if (a > 0.3) a = 1; }                                        // page and panels: white
   else if (fill && a < 0.6 && s >= 0.55) { s = 0; l = 0.45; a = +(a * 0.2).toFixed(3); }     // colored washes: barely-there grey
   else if (s >= 0.55 && l <= 0.85) l = h > 35 && h < 200 ? 0.3 : Math.min(l, 0.5);           // accents: still the same hue
