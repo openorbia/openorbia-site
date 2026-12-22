@@ -17,6 +17,8 @@ that are due", "show what needs my approval", "continue"), act as the lead in `o
 - Work on a branch, one per task, and open a pull request. Never commit or push to `main`.
 - A merge to `main` deploys to production automatically (the founder's decision, 2026-12-03), so merging is the approval: ask before every merge, and never merge a pull request whose CI (Tests, Preview, Secret scan) is not green.
 - After any change in `public/assets/`, run `npm run stamp` (see `README.md`, Deploy).
+- After any color or background change in `public/assets/launch.css` or the homepage's `<style>`, run `npm run build:theme`, then
+  `npm run stamp`, so the white theme matches.
 - No inline scripts: page scripts go in `public/assets/`, because the Content Security Policy forbids inline scripts.
 - Every command on a page or in a guide is copied verbatim from the tool's official docs, with the doc section cited. When
   the docs offer more than one way, prefer the method that doesn't expose the tool to the network (for example, bound to
