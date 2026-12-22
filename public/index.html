@@ -594,7 +594,7 @@ main.wrap>.hero{padding-right:100px}
 .feat>.ft,.feat .ft{display:flex;flex-direction:column}
 .ft .ft-more{margin-top:auto;padding-top:6px}
 .cf-paid dd,.cf-setup dd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-/* Homepage "How a free tool gets to you": flat cards and plain connector lines, like the other sections. Nothing moves. */
+/* Homepage "How a free tool gets to you": flat cards like the other sections; only the lights on the connector lines move. */
 .flow{container:flow/inline-size}
 .flow-board{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);grid-template-rows:auto auto 300px;margin:8px 0 18px}
 .flow-col{display:grid;grid-row:1/4;grid-template-rows:subgrid;min-width:0}
@@ -608,7 +608,13 @@ main.wrap>.hero{padding-right:100px}
 .flow-col li a{color:inherit}
 .flow-wire{grid-row:3;align-self:start}
 .flow-a{grid-column:2}.flow-b{grid-column:4}.flow-c{grid-column:6}
-.flow-wire path{fill:none;stroke:var(--line);stroke-width:1.5}
+.flow-wire{overflow:visible}
+.flow-wire path{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round}
+.flow-wire .p{stroke:var(--cyan);stroke-width:3;stroke-dasharray:9 91;stroke-dashoffset:9;animation:flow-run 2.4s linear infinite;filter:drop-shadow(0 0 4px var(--cyan))}
+.flow-c .p{stroke:var(--yellow);filter:drop-shadow(0 0 4px var(--yellow))}
+.flow-wire .p1{animation-delay:-.9s}.flow-wire .p2{animation-delay:-1.7s}.flow-wire .p3{animation-delay:-.4s}.flow-wire .p4{animation-delay:-1.3s}
+@keyframes flow-run{to{stroke-dashoffset:-91}}
+@media (prefers-reduced-motion:reduce){.flow-wire .p{display:none}}
 .flow-core{grid-column:5;grid-row:3;align-self:center;display:grid;justify-items:center;gap:4px;padding:20px 8px;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .flow-core>b{font:800 18px var(--display);color:var(--ink)}
 .flow-core>span{font-size:12.5px;color:var(--muted)}
@@ -626,7 +632,7 @@ main.wrap>.hero{padding-right:100px}
 .boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
 .boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=12cc43ec29">
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=d02240a208">
 <script src="/assets/theme.js?v=dbf69b29c6"></script>
 </head>
 <body>
@@ -773,17 +779,17 @@ main.wrap>.hero{padding-right:100px}
         <p>Where tools come from.</p>
         <ul><li><b>Maker launches</b><span>Free to enter</span></li><li><b>GitHub projects</b><span>Open source</span></li><li><b>Free plans</b><span>No trials</span></li><li><b>Reader requests</b><span>Tasks you ask for</span></li><li><b>Official docs</b><span>The source of facts</span></li></ul>
       </div>
-      <svg class="flow-wire flow-a" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26H48"/><path class="t" d="M0 88H48"/><path class="t" d="M0 150H48"/><path class="t" d="M0 212H48"/><path class="t" d="M0 274H48"/></svg>
+      <svg class="flow-wire flow-a" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26H48"/><path class="p p0" pathLength="100" d="M0 26H48"/><path class="t" d="M0 88H48"/><path class="p p1" pathLength="100" d="M0 88H48"/><path class="t" d="M0 150H48"/><path class="p p2" pathLength="100" d="M0 150H48"/><path class="t" d="M0 212H48"/><path class="p p3" pathLength="100" d="M0 212H48"/><path class="t" d="M0 274H48"/><path class="p p4" pathLength="100" d="M0 274H48"/></svg>
       <div class="flow-col">
         <h3><b>02</b> Gets checked</h3>
         <p>Read from the official docs.</p>
         <ul><li><b>License</b><span>Usage limits</span></li><li><b>Free plan</b><span>Card needed or not</span></li><li><b>Dependencies</b><span>Paid keys, hosting</span></li><li><b>Privacy</b><span>Where data goes</span></li><li><b>Maintenance</b><span>Date last checked</span></li></ul>
       </div>
-      <svg class="flow-wire flow-b" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26C28 26 20 150 48 150"/><path class="t" d="M0 88C28 88 20 150 48 150"/><path class="t" d="M0 150C28 150 20 150 48 150"/><path class="t" d="M0 212C28 212 20 150 48 150"/><path class="t" d="M0 274C28 274 20 150 48 150"/></svg>
+      <svg class="flow-wire flow-b" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26C28 26 20 150 48 150"/><path class="p p0" pathLength="100" d="M0 26C28 26 20 150 48 150"/><path class="t" d="M0 88C28 88 20 150 48 150"/><path class="p p1" pathLength="100" d="M0 88C28 88 20 150 48 150"/><path class="t" d="M0 150C28 150 20 150 48 150"/><path class="p p2" pathLength="100" d="M0 150C28 150 20 150 48 150"/><path class="t" d="M0 212C28 212 20 150 48 150"/><path class="p p3" pathLength="100" d="M0 212C28 212 20 150 48 150"/><path class="t" d="M0 274C28 274 20 150 48 150"/><path class="p p4" pathLength="100" d="M0 274C28 274 20 150 48 150"/></svg>
       <div class="flow-core">
         <b>OpenOrbia</b><span>Listed with the catch shown</span>
       </div>
-      <svg class="flow-wire flow-c" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 150C28 150 20 26 48 26"/><path class="t" d="M0 150C28 150 20 88 48 88"/><path class="t" d="M0 150C28 150 20 150 48 150"/><path class="t" d="M0 150C28 150 20 212 48 212"/><path class="t" d="M0 150C28 150 20 274 48 274"/></svg>
+      <svg class="flow-wire flow-c" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 150C28 150 20 26 48 26"/><path class="p p0" pathLength="100" d="M0 150C28 150 20 26 48 26"/><path class="t" d="M0 150C28 150 20 88 48 88"/><path class="p p1" pathLength="100" d="M0 150C28 150 20 88 48 88"/><path class="t" d="M0 150C28 150 20 150 48 150"/><path class="p p2" pathLength="100" d="M0 150C28 150 20 150 48 150"/><path class="t" d="M0 150C28 150 20 212 48 212"/><path class="p p3" pathLength="100" d="M0 150C28 150 20 212 48 212"/><path class="t" d="M0 150C28 150 20 274 48 274"/><path class="p p4" pathLength="100" d="M0 150C28 150 20 274 48 274"/></svg>
       <div class="flow-col">
         <h3><b>03</b> Goes out</h3>
         <p>Where you can find it.</p>
