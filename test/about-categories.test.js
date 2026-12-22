@@ -23,7 +23,7 @@ test('/about/: 200, canonical, the promise, the founder, the contact addresses a
   const html = await res.text();
   assert.ok(html.includes('<link rel="canonical" href="https://www.openorbia.com/about/">'));
   assert.match(html, /<title>About OpenOrbia[^<]*<\/title>/);
-  assert.ok(html.includes('No ads. No paid placement. No affiliate links.'));
+  assert.ok(html.includes('Zero pay-to-play rankings. Every tool must pass our free-tier check before it can ever be featured. No affiliate links.'));
   assert.ok(html.includes('Khaja Syed') && html.includes('href="/how-we-check/"') && html.includes('href="/how-voting-works/"'));
   assert.ok(html.includes('hello@openorbia.com') && html.includes('launch@openorbia.com'));
   assert.ok(html.includes(`${TOOLS.length} AI tools`), 'the count comes from the list');

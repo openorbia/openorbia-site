@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-label="Verified Free on OpenOrbia">
+<rect x=".75" y=".75" width="218.5" height="46.5" rx="12" fill="#0b1020" stroke="#3a4678" stroke-width="1.5"/>
+<circle cx="26" cy="24" r="11" fill="#62e3a8"/><path d="M21 24l3.5 3.5L31 20.5" fill="none" stroke="#0b1020" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI,system-ui,sans-serif"><text x="46" y="21" font-size="14" font-weight="700" fill="#eef2ff" textLength="96">Verified Free</text><text x="46" y="37" font-size="12" fill="#9fb2ff" textLength="88">on OpenOrbia</text></g>
+</svg>

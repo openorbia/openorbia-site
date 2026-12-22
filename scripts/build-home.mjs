@@ -44,7 +44,7 @@ export function trustHtml(tools = TOOLS) {
   const free = tools.filter(t => !needsPaidService(t.facts)).length;
   const newest = tools.map(t => t.facts && t.facts.lastChecked).filter(Boolean).sort().pop();
   const item = (b, label) => `<li><b>${b}</b><span>${label}</span></li>`;
-  return `<ul class="trust-list">${item(tools.length, 'free AI tools listed')}${item(free, 'run free, no paid service')}${item(0, 'paid placements, ever')}${item(formatChecked(newest) || 'Not confirmed', 'newest docs check')}</ul>`;
+  return `<ul class="trust-list">${item(tools.length, 'free AI tools listed')}${item(free, 'run free, no paid service')}${item(0, 'paid rankings, ever')}${item(formatChecked(newest) || 'Not confirmed', 'newest docs check')}</ul>`;
 }
 
 // The homepage week box's dates: "Launch Week 1: Monday, Nov 23 – Sunday, Nov 29, 2026", worked out from the first launch week

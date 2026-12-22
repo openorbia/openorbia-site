@@ -27,7 +27,7 @@ test('the bottom bar has three parts: the copyright (no founder credit), Privacy
   const html = footerHtml(2026);
   const left = html.match(/<div class="sf-l">(.*?)<\/div>/s)[1];
   // changed 2026-11-30: the founder asked for "Founded by Khaja Syed" to come out of the footer (it stays on the About page)
-  assert.equal(left, '<span>© 2026 OpenOrbia. All rights reserved. No ads. No paid placement. No affiliate links.</span>');
+  assert.equal(left, '<span>© 2026 OpenOrbia. All rights reserved. Zero pay-to-play rankings. Every tool must pass our free-tier check before it can ever be featured. No affiliate links.</span>');
   assert.ok(!html.includes('Khaja') && !html.includes('founder') && !/linkedin\.com\/in\//.test(html), 'no personal credit or profile in the footer');
   const middle = html.match(/<nav class="sf-m" aria-label="Footer">(.*?)<\/nav>/s)[1];
   const links = [...middle.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]);

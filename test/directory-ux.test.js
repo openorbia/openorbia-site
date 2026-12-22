@@ -16,7 +16,7 @@ import { renderMakers } from '../lib/makers.js';
 const root = new URL('../', import.meta.url);
 const file = f => readFileSync(new URL(f, root), 'utf8');
 const home = file('public/index.html');
-const PLEDGE = 'No ads. No paid placement. No affiliate links.';
+const PLEDGE = 'Zero pay-to-play rankings. Every tool must pass our free-tier check before it can ever be featured. No affiliate links.';
 
 test('a card shows three rows, Free, Card and Catch, and says "Not confirmed" for a missing fact', () => {
   assert.deepEqual(cardRows({ freeTier: 'All of it', cardRequired: 'no', catch: 'Needs Docker' }), [['Free', 'All of it'], ['Card', 'No'], ['Catch', 'Needs Docker']]);
@@ -69,7 +69,7 @@ test('the signup has the Monday line and no subscriber counts or "trusted by"', 
   assert.ok(!/trusted by|\d[\d,]*\+? (subscribers|readers)/i.test(home));
 });
 
-test('"No ads. No paid placement. No affiliate links." is on the homepage, /how-we-check/ and /makers/, with the sponsor rule', () => {
+test('"Zero pay-to-play rankings. Every tool must pass our free-tier check before it can ever be featured. No affiliate links." is on the homepage, /how-we-check/ and /makers/, with the sponsor rule', () => {
   assert.ok(home.includes(`<p class="pledge">${PLEDGE}</p>`));
   assert.ok(renderMakers().includes(`<p class="pledge">${PLEDGE}</p>`));
   const hwc = renderHowWeCheck();

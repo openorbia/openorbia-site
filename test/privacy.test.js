@@ -117,9 +117,9 @@ test('"How long we keep it" matches the code: no automatic deletion of signups, 
   assert.ok(text.includes('Rate-limit codes expire when their time window ends and are then cleared out.'));
 });
 
-test('Last updated is Dec 20, 2026 ("Did this work for you?" on tool pages)', () => {
-  assert.equal(LAST_UPDATED, '2026-12-20');
-  assert.ok(text.includes('Last updated December 20, 2026.'));
+test('Last updated is Dec 22, 2026 (Launchpad Boost and Stripe)', () => {
+  assert.equal(LAST_UPDATED, '2026-12-22');
+  assert.ok(text.includes('Last updated December 22, 2026.'));
   assert.ok(text.includes('A note appears on the tool page only after we read and approve it, without your name.'));
 });
 

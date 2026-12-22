@@ -43,7 +43,7 @@ test('every tool is in both files once, with its own license, setup, free tier a
 test('both files say what the checks cover and that they are not a security audit, and point to each other', () => {
   for (const t of [llmsTxt(), llmsFullTxt()]) {
     assert.ok(t.includes(NOT_AN_AUDIT));
-    assert.ok(t.includes('No ads. No paid placement. No affiliate links.'));
+    assert.ok(t.includes('Zero pay-to-play rankings. Every tool must pass our free-tier check before it can ever be featured. No affiliate links.'));
   }
   assert.ok(llmsTxt().includes('https://www.openorbia.com/llms-full.txt') && llmsFullTxt().includes('https://www.openorbia.com/llms.txt'));
 });

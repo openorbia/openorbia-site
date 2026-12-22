@@ -91,7 +91,7 @@ test('Submit: the link first, then three groups and "More details", beside "What
   for (const name of ['free_kind', 'card_required', 'paid_level']) assert.ok(html.includes(`<input type="radio" name="${name}"`), name);
   assert.ok(html.indexOf('id="url"') < html.indexOf('id="after-link"') && html.indexOf('id="after-link"') < html.indexOf('id="tool_name"'), 'the link comes first');
   assert.ok(html.includes('<details class="more" id="more"><summary>More details</summary>'));
-  assert.ok(html.includes('<h2 id="next-h">What happens next</h2>') && html.includes('Free to launch. No paid placement, ever.'));
+  assert.ok(html.includes('<h2 id="next-h">What happens next</h2>') && html.includes('Free to launch. No paid rankings, ever.'));
   assert.ok(html.indexOf('<form class="form"') < html.indexOf('<aside class="form-side"'));
   const req = renderRequest({ siteKey: 'k' });
   assert.ok(req.includes('<h2 id="next-h">How it works</h2>') && req.includes(`We search ${TOOLS.length} checked tools`));
