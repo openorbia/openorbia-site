@@ -12,6 +12,7 @@
     "db:schema:local": "npx wrangler d1 execute openorbia-db --local --file=schema.sql",
     "db:schema:remote": "npx wrangler d1 execute openorbia-db --remote --file=schema.sql",
     "build:home": "node scripts/build-home.mjs",
+    "build:theme": "node scripts/build-theme.mjs",
     "build:index": "node scripts/build-index.mjs",
     "db:migrate:local": "node scripts/migrate.mjs --local",
     "db:migrate:remote": "node scripts/migrate.mjs --remote",
