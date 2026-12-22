@@ -25,6 +25,6 @@
       show();
     });
     show();
-    document.body.append(btn);
+    (document.querySelector('header') || document.body).append(btn);
   });
 })();
