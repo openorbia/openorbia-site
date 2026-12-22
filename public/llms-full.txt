@@ -2,7 +2,7 @@
 
 > OpenOrbia lists free AI tools for small businesses, job seekers and security teams: open source, or a real free plan with no trial and no card to sign up. Any paid service a tool needs is shown up front. Each tool's free tier, card requirement, data location, setup, paid parts and biggest catch are checked against its official docs, with the date shown.
 
-- Zero pay-to-play rankings. Every tool must pass our free-tier check before it can ever be featured. No affiliate links. A tool never pays to be listed.
+- Zero pay-to-play rankings. Every tool must pass our free-tier verification before it can ever be listed or featured. No affiliate links. A tool never pays to be listed.
 - We check every tool's activity and license every month, and recheck the full Free facts at least every 3 months. Each card shows its last-checked date.
 - "Not confirmed" means the official docs did not say; it is not a yes or a no.
 - Our checks cover the license, pricing, setup and where your data goes, read from each tool's official docs. They are not a security audit: we don't review a tool's code or dependencies for vulnerabilities or malware. Before you run a tool, especially one that installs with a script, downloads programs or model files, or scans and attacks systems, review it yourself and try it somewhere isolated first.
