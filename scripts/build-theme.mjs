@@ -35,6 +35,8 @@ ${LIGHT} .flow-col li{border-color:rgba(15,20,35,.18)}
 ${LIGHT} .flow-wire .p{stroke:#0891b2;filter:drop-shadow(0 0 3px rgba(8,145,178,.55))}
 ${LIGHT} .flow-c .p{stroke:#f59e0b;filter:drop-shadow(0 0 3px rgba(245,158,11,.6))}
 ${LIGHT} .flow-reactor .ring,${LIGHT} .flow-reactor .dots,${LIGHT} .flow-reactor .pulse{stroke:#0891b2}
+${LIGHT} .mark linearGradient[id$="R"] stop{stop-color:#2f5be8}
+${LIGHT} .mark linearGradient[id$="R"] stop+stop{stop-color:#1e3fae}
 `;
 
 function toHsl(r, g, b) {

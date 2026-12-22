@@ -283,3 +283,5 @@ html[data-theme="light"] .flow-col li{border-color:rgba(15,20,35,.18)}
 html[data-theme="light"] .flow-wire .p{stroke:#0891b2;filter:drop-shadow(0 0 3px rgba(8,145,178,.55))}
 html[data-theme="light"] .flow-c .p{stroke:#f59e0b;filter:drop-shadow(0 0 3px rgba(245,158,11,.6))}
 html[data-theme="light"] .flow-reactor .ring,html[data-theme="light"] .flow-reactor .dots,html[data-theme="light"] .flow-reactor .pulse{stroke:#0891b2}
+html[data-theme="light"] .mark linearGradient[id$="R"] stop{stop-color:#2f5be8}
+html[data-theme="light"] .mark linearGradient[id$="R"] stop+stop{stop-color:#1e3fae}
