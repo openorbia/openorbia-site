@@ -215,11 +215,8 @@ test('/tools/ has the sort links (they work without a script and keep the filter
   for (const r of ROWS) assert.match(ADDED[slugOf(r[0])] || '', /^\d{4}-\d{2}-\d{2}$/, `${r[0]} has a date it joined the list`);
 });
 
-test('Claim listing is an email to launch@ naming the tool and where it lives: GitHub, or the website of a closed-source tool', () => {
-  const gh = TOOLS.find(t => t.github), web = TOOLS.find(t => !t.github);
-  assert.equal(claimHref(gh), 'mailto:launch@openorbia.com?subject=' + encodeURIComponent('Claim listing: ' + gh.name) + '&body=' + encodeURIComponent(`Hi OpenOrbia, I maintain ${gh.name} (https://github.com/${gh.repo}) and would like to claim the listing.`));
-  assert.ok(web && decodeURIComponent(claimHref(web)).includes(`(${web.website || web.repo.slice(4)})`), 'a web: tool names its website, never a GitHub address');
-  assert.ok(!decodeURIComponent(claimHref(web)).includes('github.com'));
+test('Claim listing opens the claim page with the tool picked', () => {
+  for (const tool of [TOOLS.find(t => t.github), TOOLS.find(t => !t.github)]) assert.equal(claimHref(tool), `/claim/?tool=${tool.slug}`);
 });
 
 test('a sentence searches by its meaningful words, not word for word', async () => {
