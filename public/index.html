@@ -594,7 +594,7 @@ main.wrap>.hero{padding-right:100px}
 .feat>.ft,.feat .ft{display:flex;flex-direction:column}
 .ft .ft-more{margin-top:auto;padding-top:6px}
 .cf-paid dd,.cf-setup dd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-/* Homepage "How a free tool gets to you": flat cards like the other sections; only the lights on the connector lines move. */
+/* Homepage "How a free tool gets to you": flat cards like the other sections; the lights on the connector lines flow into an energy core in the middle. */
 .flow{container:flow/inline-size}
 .flow-board{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);grid-template-rows:auto auto 300px;margin:8px 0 18px}
 .flow-col{display:grid;grid-row:1/4;grid-template-rows:subgrid;min-width:0}
@@ -615,10 +615,20 @@ main.wrap>.hero{padding-right:100px}
 .flow-wire .p1{animation-delay:-.9s}.flow-wire .p2{animation-delay:-1.7s}.flow-wire .p3{animation-delay:-.4s}.flow-wire .p4{animation-delay:-1.3s}
 @keyframes flow-run{to{stroke-dashoffset:-91}}
 @media (prefers-reduced-motion:reduce){.flow-wire .p{display:none}}
-.flow-core{grid-column:5;grid-row:3;align-self:center;display:grid;justify-items:center;gap:4px;padding:20px 8px;text-align:center;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-.flow-core>b{font:800 18px var(--display);color:var(--ink)}
-.flow-core>span{font-size:12.5px;color:var(--muted)}
-@container flow (max-width:759px){.flow-board{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.flow-col,.flow-core{grid-column:1;grid-row:auto}.flow-col{grid-template-rows:auto}.flow-col>p{margin-bottom:8px}.flow-col ul{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-wire{display:none}}
+.flow-core{grid-column:5;grid-row:3;position:relative;height:300px;text-align:center}
+.flow-core::before{content:"";position:absolute;left:0;right:0;top:150px;height:1.5px;margin-top:-.75px;background:linear-gradient(90deg,var(--line) calc(50% - 62px),transparent 0 calc(50% + 62px),var(--line) 0)}
+.flow-reactor{position:absolute;left:50%;top:150px;translate:-50% -50%;width:160px;max-width:100%;height:auto;overflow:visible}
+.flow-reactor circle{fill:none;transform-origin:center;transform-box:fill-box}
+.flow-reactor .heart{fill:var(--surface)}
+.flow-reactor .ring{stroke:var(--cyan);stroke-width:2;stroke-dasharray:60 21.68;animation:flow-spin 9s linear infinite}
+.flow-reactor .dots{stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:3 8.74;opacity:.55;animation:flow-spin 14s linear infinite reverse}
+.flow-reactor .pulse{stroke:var(--cyan);animation:flow-pulse 2.6s ease-out infinite}
+@keyframes flow-spin{to{transform:rotate(360deg)}}
+@keyframes flow-pulse{from{transform:scale(1);opacity:.6}to{transform:scale(1.62);opacity:0}}
+.flow-core>b{position:absolute;left:0;right:0;top:139px;font:800 17px/22px var(--display);color:var(--ink)}
+.flow-core>span{position:absolute;left:0;right:0;top:246px;font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.flow-reactor .pulse{display:none}.flow-reactor circle{animation:none}}
+@container flow (max-width:759px){.flow-board{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.flow-col,.flow-core{grid-column:1;grid-row:auto}.flow-col{grid-template-rows:auto}.flow-col>p{margin-bottom:8px}.flow-col ul{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-wire{display:none}.flow-core{height:auto;display:grid;justify-items:center;gap:4px}.flow-core::before{display:none}.flow-reactor,.flow-core>span{position:static;translate:none}.flow-core>b{top:69px}.flow-reactor{width:160px}}
 .flow .sec-sub{margin:0 0 8px;font:400 15px/1.5 var(--body);color:var(--muted)}
 .anniv{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:8px 0 0;padding:10px 14px;border:1px solid rgba(255,216,77,.45);border-radius:14px;background:rgba(255,216,77,.08);color:var(--ink)}
 .anniv[hidden]{display:none}.anniv a{color:var(--yellow)}
@@ -632,7 +642,7 @@ main.wrap>.hero{padding-right:100px}
 .boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
 .boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=d02240a208">
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=c1fc4d95d2">
 <script src="/assets/theme.js?v=dbf69b29c6"></script>
 </head>
 <body>
@@ -787,6 +797,7 @@ main.wrap>.hero{padding-right:100px}
       </div>
       <svg class="flow-wire flow-b" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26C28 26 20 150 48 150"/><path class="p p0" pathLength="100" d="M0 26C28 26 20 150 48 150"/><path class="t" d="M0 88C28 88 20 150 48 150"/><path class="p p1" pathLength="100" d="M0 88C28 88 20 150 48 150"/><path class="t" d="M0 150C28 150 20 150 48 150"/><path class="p p2" pathLength="100" d="M0 150C28 150 20 150 48 150"/><path class="t" d="M0 212C28 212 20 150 48 150"/><path class="p p3" pathLength="100" d="M0 212C28 212 20 150 48 150"/><path class="t" d="M0 274C28 274 20 150 48 150"/><path class="p p4" pathLength="100" d="M0 274C28 274 20 150 48 150"/></svg>
       <div class="flow-core">
+        <svg class="flow-reactor" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false"><circle class="pulse" cx="80" cy="80" r="54"/><circle class="heart" cx="80" cy="80" r="52"/><circle class="ring" cx="80" cy="80" r="52"/><circle class="dots" cx="80" cy="80" r="62"/></svg>
         <b>OpenOrbia</b><span>Listed with the catch shown</span>
       </div>
       <svg class="flow-wire flow-c" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 150C28 150 20 26 48 26"/><path class="p p0" pathLength="100" d="M0 150C28 150 20 26 48 26"/><path class="t" d="M0 150C28 150 20 88 48 88"/><path class="p p1" pathLength="100" d="M0 150C28 150 20 88 48 88"/><path class="t" d="M0 150C28 150 20 150 48 150"/><path class="p p2" pathLength="100" d="M0 150C28 150 20 150 48 150"/><path class="t" d="M0 150C28 150 20 212 48 212"/><path class="p p3" pathLength="100" d="M0 150C28 150 20 212 48 212"/><path class="t" d="M0 150C28 150 20 274 48 274"/><path class="p p4" pathLength="100" d="M0 150C28 150 20 274 48 274"/></svg>
