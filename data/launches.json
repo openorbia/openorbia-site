@@ -11794,6 +11794,52 @@
         "what": "None"
       },
       "lastChecked": "2026-12-21"
+    },
+    {
+      "slug": "ciaro-pro",
+      "name": "Ciaro Pro",
+      "tagline": "Go from script to storyboard to AI video in one browser app",
+      "description": "Ciaro Pro is a filmmaking workspace in the browser. You write or break down a script, build a storyboard with AI-generated images, keep references for characters, props and locations, and arrange shots on a timeline. Finished storyboards export as JPG or PDF, and the timeline exports as MP4.\n\nThe free plan covers the script, storyboard and timeline tools, with 50 AI credits a month for image generation and two AI video attempts per account. Paid plans add more credits and projects, voices, music and lip sync.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://ciaro.pro",
+      "logo_url": "/launches/ciaro-pro/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/ciaro-pro/shot-1.jpg",
+          "alt": "Ciaro Pro storyboard for the sample scene The Last Ferry, with three AI-generated shots and their descriptions"
+        },
+        {
+          "src": "/launches/ciaro-pro/shot-2.jpg",
+          "alt": "Ciaro Pro video timeline with the three storyboard shots arranged as clips and a preview player"
+        },
+        {
+          "src": "/launches/ciaro-pro/shot-3.jpg",
+          "alt": "Ciaro Pro pricing page: start free with one active project, 50 monthly credits and two video generation attempts"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Markus Etter",
+      "maker_links": [
+        {
+          "label": "Website",
+          "url": "https://ciaro.pro"
+        }
+      ],
+      "maker_story": "",
+      "license": "Proprietary (free plan)",
+      "launch_week": 6,
+      "launch_date": "2026-12-28",
+      "freeTier": "1 project, 50 AI credits a month, 2 AI video attempts; no watermark, no card",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (generation uses third-party AI models)",
+      "setup": "Browser, ready to use",
+      "catch": "Needs an account. Credits run out fast for video, and voices, music and lip sync are paid. You must clear rights yourself before using AI output commercially.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None"
+      },
+      "lastChecked": "2026-12-22"
     }
   ]
 }
