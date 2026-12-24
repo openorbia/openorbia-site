@@ -88,7 +88,7 @@ html[data-theme="light"] .cf dt{color:var(--muted)}
 html[data-theme="light"] .cf dd{color:hsla(225,15%,18%,1)}
 html[data-theme="light"] .cf-free dd{color:var(--ink)}
 html[data-theme="light"] .cf-catch dd{color:hsla(44,100%,30%,1)}
-html[data-theme="light"] .mark{color:var(--muted)}
+html[data-theme="light"] a.mark{color:var(--muted)}
 html[data-theme="light"] .mark span{color:hsla(153,70%,30%,1)}
 html[data-theme="light"] .mark-tested,html[data-theme="light"] .mark-tested span{color:var(--cyan)}
 html[data-theme="light"] .ft-more{color:var(--blue-l)}
