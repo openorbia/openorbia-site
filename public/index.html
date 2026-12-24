@@ -630,6 +630,7 @@ main.wrap>.hero{padding-right:100px}
 .flow-core>span{position:absolute;left:-40px;right:-40px;top:230px;font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.flow-reactor .pulse{display:none}.flow-reactor circle{animation:none}}
 @container flow (max-width:759px){.flow-board{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.flow-col,.flow-core{grid-column:1;grid-row:auto}.flow-col{grid-template-rows:auto}.flow-col>p{margin-bottom:8px}.flow-col ul{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-wire{display:none}.flow-core{height:auto;display:grid;justify-items:center;gap:4px}.flow-reactor,.flow-core>span{position:static;translate:none}.flow-core>b{top:69px}.flow-reactor{width:160px}}
+@container flow (max-width:759px){.flow-col li:last-child:nth-child(odd){grid-column:1/-1}.flow-col:first-child::after,.flow-core::before,.flow-core::after{content:"";justify-self:center;width:2px;height:26px;border-radius:2px;background:linear-gradient(var(--line),var(--cyan))}.flow-col:first-child::after{margin-top:14px}.flow-core>b{top:99px;font-size:15px}}
 .flow .sec-sub{margin:0 0 8px;font:400 15px/1.5 var(--body);color:var(--muted)}
 .anniv{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:8px 0 0;padding:10px 14px;border:1px solid rgba(255,216,77,.45);border-radius:14px;background:rgba(255,216,77,.08);color:var(--ink)}
 .anniv[hidden]{display:none}.anniv a{color:var(--yellow)}
