@@ -13,7 +13,7 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 353, of which 322 run free with no paid service at all
+- Tools listed: 382, of which 351 run free with no paid service at all
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
@@ -5496,6 +5496,538 @@ Open-source app to chat with your documents, with local models.
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Cinnamon/kotaemon#readme, https://www.openorbia.com/launch/kotaemon/
 
+### Paperless-AI
+
+AI that titles, tags and files your scanned documents.
+
+- Page: https://www.openorbia.com/tool/paperless-ai/
+- Source code: https://github.com/clusterzx/paperless-ai
+- License: MIT
+- Free tier: Free and open source. Self-host with Docker and a local Ollama model.
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Cloud AI keys (OpenAI, Claude) are optional. Ollama runs fully local for free.
+- The catch: You run it yourself with Docker. Local AI (Ollama) needs a capable computer; cloud AI providers need your own paid API key.
+- Helps you: Auto-title, tag and file scanned documents in Paperless-ngx
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/clusterzx/paperless-ai#readme, https://clusterzx.github.io/paperless-ai/, https://www.openorbia.com/launch/paperless-ai/
+
+### Docling
+
+Turn PDFs and office files into clean text for AI.
+
+- Page: https://www.openorbia.com/tool/docling/
+- Source code: https://github.com/docling-project/docling
+- License: MIT
+- Free tier: Free and open source Python library and command line tool
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: It is a Python tool, not an app with a window. You need to be comfortable with the command line. Model files download on first use.
+- Helps you: Convert PDFs and office files into clean text for AI
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/docling-project/docling#readme, https://docling-project.github.io/docling, https://www.openorbia.com/launch/docling/
+
+### Dograh
+
+Build AI voice agents that answer phone calls.
+
+- Page: https://www.openorbia.com/tool/dograh/
+- Source code: https://github.com/dograh-hq/dograh
+- License: BSD-2-Clause
+- Free tier: Free to self-host. Starts with one Docker command, no API keys needed.
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Phone lines (Twilio and others) and your own LLM, speech keys are paid extras.
+- The catch: Needs Docker. Real phone numbers need a telephony account such as Twilio, which costs money. The cloud version is usage-based.
+- Helps you: Build an AI voice agent that answers phone calls
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/dograh-hq/dograh#readme, https://app.dograh.com, https://www.openorbia.com/launch/dograh/
+
+### Presenton
+
+Make slide decks from a prompt, on your own computer.
+
+- Page: https://www.openorbia.com/tool/presenton/
+- Source code: https://github.com/presenton/presenton
+- License: Apache-2.0
+- Free tier: Free and open source. Use Ollama locally or sign in with a free ChatGPT account.
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: Optional: Optional paid API keys (OpenAI, Gemini, Claude); Ollama or a free ChatGPT login works
+- The catch: You must connect an AI model. Cloud models need your own paid API key. Local Ollama models need a strong computer, ideally a GPU.
+- Helps you: Make a slide deck from a prompt on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/presenton/presenton#readme, https://presenton.ai, https://www.openorbia.com/launch/presenton/
+
+### Upscayl
+
+Free AI image upscaler for Windows, Mac and Linux.
+
+- Page: https://www.openorbia.com/tool/upscayl/
+- Source code: https://github.com/upscayl/upscayl
+- License: AGPL-3.0
+- Free tier: Free and open source desktop app with no limits
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: None
+- The catch: Needs a Vulkan-compatible graphics card (GPU). Many integrated graphics chips and CPUs do not work.
+- Helps you: Upscale a photo with AI on your own computer
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/upscayl/upscayl#readme, https://upscayl.org, https://www.openorbia.com/launch/upscayl/
+
+### OpenContracts
+
+Open source document analysis with AI and citations.
+
+- Page: https://www.openorbia.com/tool/opencontracts/
+- Source code: https://github.com/Open-Source-Legal/OpenContracts
+- License: MIT
+- Free tier: Free and open source. Self-host with Docker Compose.
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Cloud LLM keys are optional. The code includes an Ollama provider for local models.
+- The catch: Needs Docker and setup work on your own server. AI features need a model, and cloud models need your own paid API key.
+- Helps you: Analyze contracts and documents with AI, with citations
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Open-Source-Legal/OpenContracts#readme, https://open-source-legal.github.io/OpenContracts/, https://www.openorbia.com/launch/opencontracts/
+
+### Khoj
+
+Your AI second brain for notes, docs and the web.
+
+- Page: https://www.openorbia.com/tool/khoj/
+- Source code: https://github.com/khoj-ai/khoj
+- License: AGPL-3.0
+- Free tier: Free and open source to self-host. Hosted app at app.khoj.dev.
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: OpenAI, Anthropic or Gemini keys are optional. Local open models via Ollama work.
+- The catch: Self-hosting needs 8 GB RAM minimum and ideally a GPU. Cloud AI models need your own paid key. Hosted plan limits are unconfirmed.
+- Helps you: Ask questions across your notes, documents and the web
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/khoj-ai/khoj#readme, https://khoj.dev, https://www.openorbia.com/launch/khoj/
+
+### SurfSense
+
+Private AI research agent for your own documents.
+
+- Page: https://www.openorbia.com/tool/surfsense/
+- Source code: https://github.com/MODSetter/SurfSense
+- License: Apache-2.0
+- Free tier: Free and open source desktop app for Windows and Mac
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: Optional: A remote model key is optional. Any OpenAI-compatible or local model can be used.
+- The catch: You pick the model. A remote model sends your text to that provider and may need a paid key. Hardware needs for local models are not stated.
+- Helps you: Research across your own documents with a private AI agent
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/MODSetter/SurfSense#readme, https://www.surfsense.com, https://www.openorbia.com/launch/surfsense/
+
+### Rowboat
+
+Desktop AI assistant that builds a memory of your work.
+
+- Page: https://www.openorbia.com/tool/rowboat/
+- Source code: https://github.com/rowboatlabs/rowboat
+- License: Apache-2.0
+- Free tier: Free and open source desktop app for Mac, Windows and Linux
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Desktop app
+- Paid service: Optional: Hosted model keys, Deepgram, ElevenLabs and Exa are optional. Local models work.
+- The catch: Needs a model: Ollama, LM Studio or your own paid API key. Voice, research search and some tools need separate optional keys.
+- Helps you: Keep a desktop AI assistant that remembers your work
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/rowboatlabs/rowboat#readme, https://www.rowboatlabs.com, https://www.openorbia.com/launch/rowboat/
+
+### DocsGPT
+
+Private AI agents and search grounded in your docs.
+
+- Page: https://www.openorbia.com/tool/docsgpt/
+- Source code: https://github.com/arc53/DocsGPT
+- License: MIT
+- Free tier: Free and open source. Self-host in one command. Free cloud trial exists.
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: OpenAI, Anthropic and other keys are optional. Local models via Ollama work.
+- The catch: Needs Docker. Cloud models need your own paid key; local models (Ollama) need a strong computer. Cloud app plan limits are unconfirmed.
+- Helps you: Build private AI agents and search grounded in your docs
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/arc53/DocsGPT#readme, https://www.docsgpt.cloud/, https://www.openorbia.com/launch/docsgpt/
+
+### Wilson Open Accountant
+
+Private AI bookkeeper that keeps data on your computer.
+
+- Page: https://www.openorbia.com/tool/wilson-open-accountant/
+- Source code: https://github.com/openaccountant/wilson
+- License: MIT
+- Free tier: Free and open source. Use local Ollama models for AI categorizing.
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Optional: Cloud AI keys (OpenAI and others) are optional. Ollama runs locally for free.
+- The catch: It is a command line tool with a web dashboard. You need Ollama running locally or a cloud AI key. Not a licensed accountant.
+- Helps you: Categorize your bookkeeping privately with local AI
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/openaccountant/wilson#readme, https://openaccountant.ai, https://www.openorbia.com/launch/wilson-open-accountant/
+
+### MoneyPrinterTurbo
+
+Make short videos from a topic or keyword with AI.
+
+- Page: https://www.openorbia.com/tool/moneyprinterturbo/
+- Source code: https://github.com/harry0703/MoneyPrinterTurbo
+- License: MIT
+- Free tier: Free and open source. Free Edge TTS voices, free Pexels footage key.
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Optional: Paid LLM, voice and video APIs are optional. Ollama and free providers are supported.
+- The catch: Needs Python 3.11 or Docker and an LLM for scripts (Ollama, or a free OpenRouter model, or a paid key). Stock footage needs a free Pexels key.
+- Helps you: Make a short video from a topic or keyword
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/harry0703/MoneyPrinterTurbo#readme, https://www.openorbia.com/launch/moneyprinterturbo/
+
+### Sim
+
+Open source builder for AI agent workflows.
+
+- Page: https://www.openorbia.com/tool/sim/
+- Source code: https://github.com/simstudioai/sim
+- License: Apache-2.0
+- Free tier: Free to self-host. Cloud Free plan: 1,000 one-time credits, no card.
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Cloud model keys and Sim paid plans are optional. Self-hosting with Ollama is free.
+- The catch: Self-hosting needs Node 20 and Docker. On the cloud Free plan you use your own model keys. Local Ollama or vLLM models work when self-hosted.
+- Helps you: Build AI agent workflows visually
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/simstudioai/sim#readme, https://www.sim.ai, https://www.openorbia.com/launch/sim/
+
+### PaddleOCR
+
+Free OCR toolkit that reads text from images and PDFs.
+
+- Page: https://www.openorbia.com/tool/paddleocr/
+- Source code: https://github.com/PaddlePaddle/PaddleOCR
+- License: Apache-2.0
+- Free tier: Fully free and open source, no usage limits
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: It is a Python toolkit, not an app. You install it with pip. Some models are faster with a GPU, but CPU works.
+- Helps you: Read text from images and PDFs with OCR
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/PaddlePaddle/PaddleOCR#readme, https://www.paddleocr.com, https://www.openorbia.com/launch/paddleocr/
+
+### Pipecat
+
+Open source framework for real-time voice AI agents.
+
+- Page: https://www.openorbia.com/tool/pipecat/
+- Source code: https://github.com/pipecat-ai/pipecat
+- License: BSD-2-Clause
+- Free tier: Framework is free and open source; you pay only for services you pick
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Hosted speech and AI services are paid. Local models can replace them.
+- The catch: For developers. Python 3.11+. Most speech and AI services it connects to are paid; local options like Whisper, Piper and Ollama are listed.
+- Helps you: Build a real-time voice AI agent
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/pipecat-ai/pipecat#readme, https://pipecat.ai, https://www.openorbia.com/launch/pipecat/
+
+### Fathom
+
+AI meeting recorder with free unlimited recordings.
+
+- Page: https://www.openorbia.com/tool/fathom/
+- Source code: Not published (closed source)
+- License: Proprietary (free plan)
+- Free tier: Free plan: unlimited recordings, transcripts and instant AI summaries
+- Card required: Not confirmed
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Optional: Paid team and business plans add features. The free plan works alone.
+- The catch: Some features are limited on the free plan, bot-free capture is Mac-only, and recordings are stored in the vendor cloud.
+- Helps you: Record a meeting and get a transcript and AI summary
+- Local AI: Not listed
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://fathom.ai, https://www.openorbia.com/launch/fathom/
+
+### FeedLog
+
+AI support widget, knowledge base and feedback board.
+
+- Page: https://www.openorbia.com/tool/feedlog/
+- Source code: https://github.com/linkcraftstudio/feedlog
+- License: MIT
+- Free tier: Free Starter plan: 30 AI resolutions a month, 1 seat. Or self-host free
+- Card required: Not confirmed
+- Your data: Vendor cloud (or your server if you self-host)
+- Setup: Browser, ready to use
+- Paid service: Optional: Extra AI resolutions cost $0.20 each. Self-hosting needs an AI model (Ollama works).
+- The catch: Free hosted plan is capped at 30 AI resolutions a month. Self-hosting needs PostgreSQL with pgvector and your own AI model service.
+- Helps you: Add an AI support widget, knowledge base and feedback board to your site
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/linkcraftstudio/feedlog#readme, https://feedlog.ai, https://www.openorbia.com/launch/feedlog/
+
+### docTR
+
+Free OCR library for reading text in documents.
+
+- Page: https://www.openorbia.com/tool/doctr/
+- Source code: https://github.com/mindee/doctr
+- License: Apache-2.0
+- Free tier: Fully free and open source, no usage limits
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: A Python library, not an app. Needs Python 3.11 or newer. A GPU speeds it up but is not required.
+- Helps you: Read text in scanned documents with OCR
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/mindee/doctr#readme, https://mindee.github.io/doctr/, https://www.openorbia.com/launch/doctr/
+
+### Marker
+
+Convert PDFs and documents to Markdown or JSON.
+
+- Page: https://www.openorbia.com/tool/marker/
+- Source code: https://github.com/datalab-to/marker
+- License: Apache-2.0
+- Free tier: Code is free. Model weights free for personal use and small companies
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Optional: Hosted Datalab API and the optional LLM mode are paid. Local use is free.
+- The catch: Model weights have a license cap: free for research, personal use and startups under $5M funding or revenue. Larger firms need a paid license.
+- Helps you: Convert PDFs to Markdown or JSON
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/datalab-to/marker#readme, https://www.datalab.to, https://www.openorbia.com/launch/marker/
+
+### Unstructured
+
+Open source tools to prepare documents for AI.
+
+- Page: https://www.openorbia.com/tool/unstructured/
+- Source code: https://github.com/Unstructured-IO/unstructured
+- License: Apache-2.0
+- Free tier: Open source library is free with no limits
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: Optional: Paid Transform API gives better output. The free library works alone.
+- The catch: Higher-quality models are only in the paid Transform API. The free library needs extra tools for PDFs and images, and sends anonymous usage pings.
+- Helps you: Prepare documents for AI by turning them into clean parts
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Unstructured-IO/unstructured#readme, https://www.unstructured.io/, https://www.openorbia.com/launch/unstructured/
+
+### Postmill
+
+Self-hosted social media scheduler with AI tools.
+
+- Page: https://www.openorbia.com/tool/postmill/
+- Source code: https://github.com/postmill-ai/postmill-app
+- License: AGPL-3.0
+- Free tier: Self-hosting is free and open source, with no feature gates stated
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Hosted plans are paid. AI features use your own API keys; check the provider for cost.
+- The catch: You run it yourself (Docker, Postgres, Redis). Each social network needs its own developer app. The hosted service costs from $9 a month.
+- Helps you: Schedule social media posts with AI help, self-hosted
+- Local AI: Not listed
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/postmill-ai/postmill-app#readme, https://postmill.ai, https://www.openorbia.com/launch/postmill/
+
+### Agent Desk
+
+Open source AI customer support desk you host yourself.
+
+- Page: https://www.openorbia.com/tool/agent-desk/
+- Source code: https://github.com/huabeitech/agent-desk
+- License: Apache-2.0
+- Free tier: Fully free and open source to self-host
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Hosted AI models are paid. A local model through Ollama is free.
+- The catch: You run it with Docker. The AI needs an OpenAI-compatible model: a local Ollama model works for free, hosted models cost money. Docs are partly Chinese.
+- Helps you: Run your own AI customer support desk
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/huabeitech/agent-desk#readme, https://agent-desk.huabei.pro, https://www.openorbia.com/launch/agent-desk/
+
+### MintHCM
+
+Open source HR system with a built-in AI agent.
+
+- Page: https://www.openorbia.com/tool/minthcm/
+- Source code: https://github.com/minthcm/minthcm
+- License: AGPL-3.0
+- Free tier: Free and open source; the README states no gated features
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: Optional hosted AI models; local models work and the HR system needs nothing paid
+- The catch: You host it: Apache, PHP 8.2, MySQL or MariaDB and ElasticSearch (a Docker image exists). The AI agent works with any model you connect.
+- Helps you: Run an open source HR system with a built-in AI agent
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/minthcm/minthcm#readme, https://minthcm.org, https://www.openorbia.com/launch/minthcm/
+
+### Rasa Open Source
+
+Free framework for building your own chatbots.
+
+- Page: https://www.openorbia.com/tool/rasa-open-source/
+- Source code: https://github.com/RasaHQ/rasa
+- License: Apache-2.0
+- Free tier: Open source and free to run, with no usage limits
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: None
+- The catch: For developers. The project is in maintenance mode. Rasa moved new work to Hello Rasa and CALM, which are separate products.
+- Helps you: Build your own chatbot
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/RasaHQ/rasa#readme, https://rasa.com, https://www.openorbia.com/launch/rasa-open-source/
+
+### Zero Email
+
+Open source AI email app you can host yourself.
+
+- Page: https://www.openorbia.com/tool/zero-email/
+- Source code: https://github.com/Mail-0/Zero
+- License: MIT
+- Free tier: Free and open source to self-host
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: Optional: AI chat, compose and search need an OpenRouter key (paid). Plain email works without it.
+- The catch: Developer setup: Node, pnpm, Docker and a Google Cloud OAuth app. AI features use an OpenRouter key, which is paid. Hosted pricing is unconfirmed.
+- Helps you: Host your own AI email app
+- Local AI: Not listed
+- Facts checked against the docs: Dec 11, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Mail-0/Zero#readme, https://0.email, https://www.openorbia.com/launch/zero-email/
+
+### Quipx
+
+Test that AI support agents refund once, not twice.
+
+- Page: https://www.openorbia.com/tool/quipx/
+- Source code: https://github.com/midhun00mc-a11y/quipx
+- License: Apache-2.0
+- Free tier: Free and open source (Apache-2.0)
+- Card required: No
+- Your data: Runs on your computer (real checks read your Stripe Sandbox)
+- Setup: Install & self-host
+- Paid service: None
+- The catch: A new project (v0.1.0). Checking real refunds needs a Stripe Sandbox key and a test charge; the quickstart uses synthetic data.
+- Helps you: Test that an AI support agent refunds once, not twice
+- Local AI: Not listed
+- Facts checked against the docs: Dec 20, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/midhun00mc-a11y/quipx#readme, https://www.openorbia.com/launch/quipx/
+
+### Suparagent
+
+Open-source workspace for teams of AI coworker agents.
+
+- Page: https://www.openorbia.com/tool/suparagent/
+- Source code: https://github.com/Anil-matcha/suparagent
+- License: Apache-2.0
+- Free tier: Free and open source (Apache-2.0); bring your own AI engine
+- Card required: No
+- Your data: Runs on your computer (prompts go to the AI engine you pick)
+- Setup: Install & self-host
+- Paid service: Optional: A hosted AI engine or API key costs money; a local one (Ollama, LM Studio) is free
+- The catch: Experimental and changing fast. Needs Node.js 22+, uv and an AI engine; hosted engines cost money, a local one such as Ollama is free.
+- Helps you: Run a workspace of AI coworker agents
+- Local AI: Works with local AI
+- Facts checked against the docs: Dec 20, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/Anil-matcha/suparagent#readme, https://suparagent.ai, https://www.openorbia.com/launch/suparagent/
+
+### FlowGuard
+
+Catch AI coding agents breaking rules your tests miss.
+
+- Page: https://www.openorbia.com/tool/flowguard/
+- Source code: https://github.com/liuyingxuvka/FlowGuard
+- License: MIT
+- Free tier: Free and open source (MIT)
+- Card required: No
+- Your data: Runs on your computer
+- Setup: Install & self-host
+- Paid service: None
+- The catch: A Python developer tool installed from GitHub with pip. Setup edits test and CI files, so try it on a copy of your project first.
+- Helps you: Catch AI coding agents breaking rules your tests miss
+- Local AI: Not listed
+- Facts checked against the docs: Dec 20, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/liuyingxuvka/FlowGuard#readme, https://www.openorbia.com/launch/flowguard/
+
 ## Job seekers
 
 ### career-ops
@@ -6735,6 +7267,25 @@ AI agents run an authorized pentest from a Kali container.
 - Facts checked against the docs: Dec 9, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/martian56/redcell#readme, https://www.openorbia.com/launch/redcell/
+
+### AIGov Core
+
+Verify AI agent evidence and audit decisions.
+
+- Page: https://www.openorbia.com/tool/aigov-core/
+- Source code: https://github.com/AIGovDev/aigov-core
+- License: AGPL-3.0
+- Free tier: Free and open source to self-host (AGPL-3.0)
+- Card required: No
+- Your data: Your server
+- Setup: Install & self-host
+- Paid service: None
+- The catch: Developer setup: Docker Compose, curl and Python 3. A separate hosted platform is not part of this listing. It does not prove legal compliance.
+- Helps you: Verify AI agent evidence and audit decisions
+- Local AI: Not listed
+- Facts checked against the docs: Dec 20, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://github.com/AIGovDev/aigov-core#readme, https://govbase.dev, https://www.openorbia.com/launch/aigov-core/
 
 ## Pages
 

@@ -8220,5 +8220,697 @@
     "lastChecked": "2026-12-09",
     "confidence": "medium",
     "category": "biz"
+  },
+  {
+    "repo": "clusterzx/paperless-ai",
+    "name": "Paperless-AI",
+    "freeTier": "Free and open source. Self-host with Docker and a local Ollama model.",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "You run it yourself with Docker. Local AI (Ollama) needs a capable computer; cloud AI providers need your own paid API key.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Cloud AI keys (OpenAI, Claude) are optional. Ollama runs fully local for free."
+    },
+    "task": "Auto-title, tag and file scanned documents in Paperless-ngx",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/clusterzx/paperless-ai#readme",
+      "https://clusterzx.github.io/paperless-ai/",
+      "https://www.openorbia.com/launch/paperless-ai/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "docling-project/docling",
+    "name": "Docling",
+    "freeTier": "Free and open source Python library and command line tool",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "It is a Python tool, not an app with a window. You need to be comfortable with the command line. Model files download on first use.",
+    "paidDeps": {
+      "level": "none",
+      "what": "Nothing paid is needed. It runs locally."
+    },
+    "task": "Convert PDFs and office files into clean text for AI",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/docling-project/docling#readme",
+      "https://docling-project.github.io/docling",
+      "https://www.openorbia.com/launch/docling/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "dograh-hq/dograh",
+    "name": "Dograh",
+    "freeTier": "Free to self-host. Starts with one Docker command, no API keys needed.",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Needs Docker. Real phone numbers need a telephony account such as Twilio, which costs money. The cloud version is usage-based.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Phone lines (Twilio and others) and your own LLM, speech keys are paid extras."
+    },
+    "task": "Build an AI voice agent that answers phone calls",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/dograh-hq/dograh#readme",
+      "https://app.dograh.com",
+      "https://www.openorbia.com/launch/dograh/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "presenton/presenton",
+    "name": "Presenton",
+    "freeTier": "Free and open source. Use Ollama locally or sign in with a free ChatGPT account.",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "You must connect an AI model. Cloud models need your own paid API key. Local Ollama models need a strong computer, ideally a GPU.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Optional paid API keys (OpenAI, Gemini, Claude); Ollama or a free ChatGPT login works"
+    },
+    "task": "Make a slide deck from a prompt on your own computer",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/presenton/presenton#readme",
+      "https://presenton.ai",
+      "https://www.openorbia.com/launch/presenton/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "upscayl/upscayl",
+    "name": "Upscayl",
+    "freeTier": "Free and open source desktop app with no limits",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs a Vulkan-compatible graphics card (GPU). Many integrated graphics chips and CPUs do not work.",
+    "paidDeps": {
+      "level": "none",
+      "what": "Nothing paid is needed. Images are processed on your computer."
+    },
+    "task": "Upscale a photo with AI on your own computer",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/upscayl/upscayl#readme",
+      "https://upscayl.org",
+      "https://www.openorbia.com/launch/upscayl/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "Open-Source-Legal/OpenContracts",
+    "name": "OpenContracts",
+    "freeTier": "Free and open source. Self-host with Docker Compose.",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Needs Docker and setup work on your own server. AI features need a model, and cloud models need your own paid API key.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Cloud LLM keys are optional. The code includes an Ollama provider for local models."
+    },
+    "task": "Analyze contracts and documents with AI, with citations",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Open-Source-Legal/OpenContracts#readme",
+      "https://open-source-legal.github.io/OpenContracts/",
+      "https://www.openorbia.com/launch/opencontracts/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "khoj-ai/khoj",
+    "name": "Khoj",
+    "freeTier": "Free and open source to self-host. Hosted app at app.khoj.dev.",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Self-hosting needs 8 GB RAM minimum and ideally a GPU. Cloud AI models need your own paid key. Hosted plan limits are unconfirmed.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "OpenAI, Anthropic or Gemini keys are optional. Local open models via Ollama work."
+    },
+    "task": "Ask questions across your notes, documents and the web",
+    "level": "basic",
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/khoj-ai/khoj#readme",
+      "https://khoj.dev",
+      "https://www.openorbia.com/launch/khoj/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "MODSetter/SurfSense",
+    "name": "SurfSense",
+    "freeTier": "Free and open source desktop app for Windows and Mac",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "You pick the model. A remote model sends your text to that provider and may need a paid key. Hardware needs for local models are not stated.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A remote model key is optional. Any OpenAI-compatible or local model can be used."
+    },
+    "task": "Research across your own documents with a private AI agent",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/MODSetter/SurfSense#readme",
+      "https://www.surfsense.com",
+      "https://www.openorbia.com/launch/surfsense/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "rowboatlabs/rowboat",
+    "name": "Rowboat",
+    "freeTier": "Free and open source desktop app for Mac, Windows and Linux",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Desktop app",
+    "catch": "Needs a model: Ollama, LM Studio or your own paid API key. Voice, research search and some tools need separate optional keys.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Hosted model keys, Deepgram, ElevenLabs and Exa are optional. Local models work."
+    },
+    "task": "Keep a desktop AI assistant that remembers your work",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/rowboatlabs/rowboat#readme",
+      "https://www.rowboatlabs.com",
+      "https://www.openorbia.com/launch/rowboat/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "arc53/DocsGPT",
+    "name": "DocsGPT",
+    "freeTier": "Free and open source. Self-host in one command. Free cloud trial exists.",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Needs Docker. Cloud models need your own paid key; local models (Ollama) need a strong computer. Cloud app plan limits are unconfirmed.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "OpenAI, Anthropic and other keys are optional. Local models via Ollama work."
+    },
+    "task": "Build private AI agents and search grounded in your docs",
+    "level": "basic",
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/arc53/DocsGPT#readme",
+      "https://www.docsgpt.cloud/",
+      "https://www.openorbia.com/launch/docsgpt/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "openaccountant/wilson",
+    "name": "Wilson Open Accountant",
+    "freeTier": "Free and open source. Use local Ollama models for AI categorizing.",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "It is a command line tool with a web dashboard. You need Ollama running locally or a cloud AI key. Not a licensed accountant.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Cloud AI keys (OpenAI and others) are optional. Ollama runs locally for free."
+    },
+    "task": "Categorize your bookkeeping privately with local AI",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/openaccountant/wilson#readme",
+      "https://openaccountant.ai",
+      "https://www.openorbia.com/launch/wilson-open-accountant/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "harry0703/MoneyPrinterTurbo",
+    "name": "MoneyPrinterTurbo",
+    "freeTier": "Free and open source. Free Edge TTS voices, free Pexels footage key.",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Needs Python 3.11 or Docker and an LLM for scripts (Ollama, or a free OpenRouter model, or a paid key). Stock footage needs a free Pexels key.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid LLM, voice and video APIs are optional. Ollama and free providers are supported."
+    },
+    "task": "Make a short video from a topic or keyword",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/harry0703/MoneyPrinterTurbo#readme",
+      "https://www.openorbia.com/launch/moneyprinterturbo/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "simstudioai/sim",
+    "name": "Sim",
+    "freeTier": "Free to self-host. Cloud Free plan: 1,000 one-time credits, no card.",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Self-hosting needs Node 20 and Docker. On the cloud Free plan you use your own model keys. Local Ollama or vLLM models work when self-hosted.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Cloud model keys and Sim paid plans are optional. Self-hosting with Ollama is free."
+    },
+    "task": "Build AI agent workflows visually",
+    "level": "basic",
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/simstudioai/sim#readme",
+      "https://www.sim.ai",
+      "https://www.openorbia.com/launch/sim/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "PaddlePaddle/PaddleOCR",
+    "name": "PaddleOCR",
+    "freeTier": "Fully free and open source, no usage limits",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "It is a Python toolkit, not an app. You install it with pip. Some models are faster with a GPU, but CPU works.",
+    "paidDeps": {
+      "level": "none",
+      "what": "Nothing paid is needed. It runs locally."
+    },
+    "task": "Read text from images and PDFs with OCR",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/PaddlePaddle/PaddleOCR#readme",
+      "https://www.paddleocr.com",
+      "https://www.openorbia.com/launch/paddleocr/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "pipecat-ai/pipecat",
+    "name": "Pipecat",
+    "freeTier": "Framework is free and open source; you pay only for services you pick",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "For developers. Python 3.11+. Most speech and AI services it connects to are paid; local options like Whisper, Piper and Ollama are listed.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Hosted speech and AI services are paid. Local models can replace them."
+    },
+    "task": "Build a real-time voice AI agent",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/pipecat-ai/pipecat#readme",
+      "https://pipecat.ai",
+      "https://www.openorbia.com/launch/pipecat/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "web:fathom.ai",
+    "name": "Fathom",
+    "freeTier": "Free plan: unlimited recordings, transcripts and instant AI summaries",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "Some features are limited on the free plan, bot-free capture is Mac-only, and recordings are stored in the vendor cloud.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid team and business plans add features. The free plan works alone."
+    },
+    "task": "Record a meeting and get a transcript and AI summary",
+    "level": "basic",
+    "accessType": "freemium",
+    "sources": [
+      "https://fathom.ai",
+      "https://www.openorbia.com/launch/fathom/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "linkcraftstudio/feedlog",
+    "name": "FeedLog",
+    "freeTier": "Free Starter plan: 30 AI resolutions a month, 1 seat. Or self-host free",
+    "cardRequired": "unknown",
+    "dataLocation": "Vendor cloud (or your server if you self-host)",
+    "setup": "Browser, ready to use",
+    "catch": "Free hosted plan is capped at 30 AI resolutions a month. Self-hosting needs PostgreSQL with pgvector and your own AI model service.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Extra AI resolutions cost $0.20 each. Self-hosting needs an AI model (Ollama works)."
+    },
+    "task": "Add an AI support widget, knowledge base and feedback board to your site",
+    "level": "basic",
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/linkcraftstudio/feedlog#readme",
+      "https://feedlog.ai",
+      "https://www.openorbia.com/launch/feedlog/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "mindee/doctr",
+    "name": "docTR",
+    "freeTier": "Fully free and open source, no usage limits",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "A Python library, not an app. Needs Python 3.11 or newer. A GPU speeds it up but is not required.",
+    "paidDeps": {
+      "level": "none",
+      "what": "Nothing paid is needed. It runs locally."
+    },
+    "task": "Read text in scanned documents with OCR",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/mindee/doctr#readme",
+      "https://mindee.github.io/doctr/",
+      "https://www.openorbia.com/launch/doctr/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "datalab-to/marker",
+    "name": "Marker",
+    "freeTier": "Code is free. Model weights free for personal use and small companies",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Model weights have a license cap: free for research, personal use and startups under $5M funding or revenue. Larger firms need a paid license.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Hosted Datalab API and the optional LLM mode are paid. Local use is free."
+    },
+    "task": "Convert PDFs to Markdown or JSON",
+    "level": "basic",
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/datalab-to/marker#readme",
+      "https://www.datalab.to",
+      "https://www.openorbia.com/launch/marker/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "Unstructured-IO/unstructured",
+    "name": "Unstructured",
+    "freeTier": "Open source library is free with no limits",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "Higher-quality models are only in the paid Transform API. The free library needs extra tools for PDFs and images, and sends anonymous usage pings.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Paid Transform API gives better output. The free library works alone."
+    },
+    "task": "Prepare documents for AI by turning them into clean parts",
+    "level": "basic",
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/Unstructured-IO/unstructured#readme",
+      "https://www.unstructured.io/",
+      "https://www.openorbia.com/launch/unstructured/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "postmill-ai/postmill-app",
+    "name": "Postmill",
+    "freeTier": "Self-hosting is free and open source, with no feature gates stated",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "You run it yourself (Docker, Postgres, Redis). Each social network needs its own developer app. The hosted service costs from $9 a month.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Hosted plans are paid. AI features use your own API keys; check the provider for cost."
+    },
+    "task": "Schedule social media posts with AI help, self-hosted",
+    "level": "basic",
+    "accessType": "open-core",
+    "sources": [
+      "https://github.com/postmill-ai/postmill-app#readme",
+      "https://postmill.ai",
+      "https://www.openorbia.com/launch/postmill/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "huabeitech/agent-desk",
+    "name": "Agent Desk",
+    "freeTier": "Fully free and open source to self-host",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "You run it with Docker. The AI needs an OpenAI-compatible model: a local Ollama model works for free, hosted models cost money. Docs are partly Chinese.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Hosted AI models are paid. A local model through Ollama is free."
+    },
+    "task": "Run your own AI customer support desk",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/huabeitech/agent-desk#readme",
+      "https://agent-desk.huabei.pro",
+      "https://www.openorbia.com/launch/agent-desk/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "minthcm/minthcm",
+    "name": "MintHCM",
+    "freeTier": "Free and open source; the README states no gated features",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "You host it: Apache, PHP 8.2, MySQL or MariaDB and ElasticSearch (a Docker image exists). The AI agent works with any model you connect.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "Optional hosted AI models; local models work and the HR system needs nothing paid"
+    },
+    "task": "Run an open source HR system with a built-in AI agent",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/minthcm/minthcm#readme",
+      "https://minthcm.org",
+      "https://www.openorbia.com/launch/minthcm/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "RasaHQ/rasa",
+    "name": "Rasa Open Source",
+    "freeTier": "Open source and free to run, with no usage limits",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "For developers. The project is in maintenance mode. Rasa moved new work to Hello Rasa and CALM, which are separate products.",
+    "paidDeps": {
+      "level": "none",
+      "what": "Nothing paid is needed. The open source version runs locally."
+    },
+    "task": "Build your own chatbot",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/RasaHQ/rasa#readme",
+      "https://rasa.com",
+      "https://www.openorbia.com/launch/rasa-open-source/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "Mail-0/Zero",
+    "name": "Zero Email",
+    "freeTier": "Free and open source to self-host",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Developer setup: Node, pnpm, Docker and a Google Cloud OAuth app. AI features use an OpenRouter key, which is paid. Hosted pricing is unconfirmed.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "AI chat, compose and search need an OpenRouter key (paid). Plain email works without it."
+    },
+    "task": "Host your own AI email app",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Mail-0/Zero#readme",
+      "https://0.email",
+      "https://www.openorbia.com/launch/zero-email/"
+    ],
+    "lastChecked": "2026-12-11",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "midhun00mc-a11y/quipx",
+    "name": "Quipx",
+    "freeTier": "Free and open source (Apache-2.0)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (real checks read your Stripe Sandbox)",
+    "setup": "Install & self-host",
+    "catch": "A new project (v0.1.0). Checking real refunds needs a Stripe Sandbox key and a test charge; the quickstart uses synthetic data.",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "task": "Test that an AI support agent refunds once, not twice",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/midhun00mc-a11y/quipx#readme",
+      "https://www.openorbia.com/launch/quipx/"
+    ],
+    "lastChecked": "2026-12-20",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "AIGovDev/aigov-core",
+    "name": "AIGov Core",
+    "freeTier": "Free and open source to self-host (AGPL-3.0)",
+    "cardRequired": "no",
+    "dataLocation": "Your server",
+    "setup": "Install & self-host",
+    "catch": "Developer setup: Docker Compose, curl and Python 3. A separate hosted platform is not part of this listing. It does not prove legal compliance.",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "task": "Verify AI agent evidence and audit decisions",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/AIGovDev/aigov-core#readme",
+      "https://govbase.dev",
+      "https://www.openorbia.com/launch/aigov-core/"
+    ],
+    "lastChecked": "2026-12-20",
+    "confidence": "medium",
+    "category": "sec"
+  },
+  {
+    "repo": "Anil-matcha/suparagent",
+    "name": "Suparagent",
+    "freeTier": "Free and open source (Apache-2.0); bring your own AI engine",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer (prompts go to the AI engine you pick)",
+    "setup": "Install & self-host",
+    "catch": "Experimental and changing fast. Needs Node.js 22+, uv and an AI engine; hosted engines cost money, a local one such as Ollama is free.",
+    "paidDeps": {
+      "level": "optional",
+      "what": "A hosted AI engine or API key costs money; a local one (Ollama, LM Studio) is free"
+    },
+    "task": "Run a workspace of AI coworker agents",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/Anil-matcha/suparagent#readme",
+      "https://suparagent.ai",
+      "https://www.openorbia.com/launch/suparagent/"
+    ],
+    "lastChecked": "2026-12-20",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
+    "repo": "liuyingxuvka/FlowGuard",
+    "name": "FlowGuard",
+    "freeTier": "Free and open source (MIT)",
+    "cardRequired": "no",
+    "dataLocation": "Runs on your computer",
+    "setup": "Install & self-host",
+    "catch": "A Python developer tool installed from GitHub with pip. Setup edits test and CI files, so try it on a copy of your project first.",
+    "paidDeps": {
+      "level": "none",
+      "what": "None"
+    },
+    "task": "Catch AI coding agents breaking rules your tests miss",
+    "level": "basic",
+    "accessType": "free",
+    "sources": [
+      "https://github.com/liuyingxuvka/FlowGuard#readme",
+      "https://www.openorbia.com/launch/flowguard/"
+    ],
+    "lastChecked": "2026-12-20",
+    "confidence": "medium",
+    "category": "biz"
   }
 ]
