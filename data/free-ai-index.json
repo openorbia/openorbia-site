@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "5facc7d6",
+ "toolsHash": "daceec45",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2027,6 +2027,52 @@
    "removed": [],
    "changed": [],
    "rechecked": 0,
+   "counts": {
+    "tools": 353,
+    "audiences": {
+     "biz": 288,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 305,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 31,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 353
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "void",
+     "name": "Void",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free open-source editor (Apache-2.0)",
+       "to": "Free open-source editor (MIT)"
+      },
+      {
+       "field": "license",
+       "from": "Apache-2.0",
+       "to": "MIT"
+      }
+     ]
+    }
+   ],
+   "rechecked": 1,
    "counts": {
     "tools": 353,
     "audiences": {
