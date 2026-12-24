@@ -86,7 +86,7 @@ test('the Hall of Fame says when each week closed, read off the enforced instant
   const html = await (await hallOfFameResponse({ env, now: CLOSED })).text();
   assert.ok(html.includes(`<p class="hof-when">${closedText(DATE)}</p>`));
   // the numbers are counted, not typed: A 10, then B and C tied for 2nd on 7, listed by name; E alone in Security teams
-  const rows = [...html.matchAll(/aria-label="([^"]+)">[^<]+<\/span><a class="res-name" href="\/launch\/([a-z]+)\/"><b>(?:<span class="hof-trophy" aria-hidden="true">🏆<\/span>⁠)?[^<]+<\/b><span>[^<]*<\/span><\/a><span class="res-votes">([^<]+)</g)].map(m => [m[2], m[1], m[3]]);
+  const rows = [...html.matchAll(/aria-label="([^"]+)">[^<]+<\/span>(?:<img[^>]*>|<span class="logo[^>]*>[^<]*<\/span>)<a class="hof-name" href="\/launch\/([a-z]+)\/"><b>(?:<span class="hof-trophy" aria-hidden="true">🏆<\/span>⁠)?[^<]+<\/b><span class="hof-tag">[^<]*<\/span><span class="hof-meta"><span class="res-votes">([^<]+)</g)].map(m => [m[2], m[1], m[3]]);
   assert.deepEqual(rows, [['a', 'Rank 1', '10 upvotes'], ['b', 'Tied for rank 2', '7 upvotes'], ['c', 'Tied for rank 2', '7 upvotes'], ['e', 'Rank 1', '3 upvotes']]);
   for (let i = 0; i < 4; i++) db.sql(`INSERT INTO votes (launch_slug, voter_hash, created_at) VALUES ('c', 'late${i}', 'x')`);   // more votes in the table -> a different order, with nothing else changed
   const again = await (await hallOfFameResponse({ env, now: CLOSED })).text();
@@ -102,13 +102,17 @@ test('Hall of Fame medals follow the shared rank: gold, silver, bronze, a tie ke
   }
   for (let i = 0; i < 2; i++) db.sql(`INSERT INTO votes (launch_slug, voter_hash, created_at) VALUES ('e', 'more${i}', 'x')`);
   const html = await (await hallOfFameResponse({ env, now: CLOSED })).text();
-  const rows = Object.fromEntries([...html.matchAll(/<span class="([^"]+)" aria-label="([^"]+)">([^<]+)<\/span><a class="res-name" href="\/launch\/([a-z]+)\/"><b>(<span class="hof-trophy" aria-hidden="true">🏆<\/span>⁠)?/g)]
+  const rows = Object.fromEntries([...html.matchAll(/<span class="([^"]+)" aria-label="([^"]+)">([^<]+)<\/span>(?:<img[^>]*>|<span class="logo[^>]*>[^<]*<\/span>)<a class="hof-name" href="\/launch\/([a-z]+)\/"><b>(<span class="hof-trophy" aria-hidden="true">🏆<\/span>⁠)?/g)]
     .map(m => [m[4], [m[1], m[2], m[3], Boolean(m[5])]]));
   const gold = 'res-rank medal medal-gold', silver = 'res-rank medal medal-silver', bronze = 'res-rank medal medal-bronze';
   assert.deepEqual(rows, {
-    h: [gold, 'Rank 1', '1', true], i: [silver, 'Rank 2', '2', false], j: [bronze, 'Tied for rank 3', '3 (tie)', false], k: [bronze, 'Tied for rank 3', '3 (tie)', false],
-    a: [gold, 'Rank 1', '1', true], b: [silver, 'Tied for rank 2', '2 (tie)', false], c: [silver, 'Tied for rank 2', '2 (tie)', false],
-    e: [gold, 'Rank 1', '1', true], f: [silver, 'Tied for rank 2', '2 (tie)', false], g: [silver, 'Tied for rank 2', '2 (tie)', false],
+    h: [gold, 'Rank 1', '1', true], i: [silver, 'Rank 2', '2', false], j: [bronze, 'Tied for rank 3', '3', false], k: [bronze, 'Tied for rank 3', '3', false],
+    a: [gold, 'Rank 1', '1', true], b: [silver, 'Tied for rank 2', '2', false], c: [silver, 'Tied for rank 2', '2', false],
+    e: [gold, 'Rank 1', '1', true], f: [silver, 'Tied for rank 2', '2', false], g: [silver, 'Tied for rank 2', '2', false],
   });
   assert.equal(medalClass(4), 'res-rank', 'below 3rd: unchanged');
+  // the medal shows only the place, so it fits its circle; a tie is said in words beside the votes, and each winner has its logo
+  assert.equal((html.match(/<span class="hof-tie">Tied<\/span>/g) || []).length, 6, 'B, C, F, G, J and K are tied');
+  assert.equal((html.match(/<li class="hof-entry hof-first">/g) || []).length, 3, 'one #1 frame per category');
+  assert.ok(html.includes('<ul class="hof-stats"><li><b>1</b> Launch Week</li><li><b>10</b> winners</li>'));
 });

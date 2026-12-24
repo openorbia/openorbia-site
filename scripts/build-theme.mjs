@@ -43,6 +43,12 @@ ${LIGHT} .flow-c .p{stroke:#f59e0b;filter:drop-shadow(0 0 3px rgba(245,158,11,.6
 ${LIGHT} .flow-reactor .ring,${LIGHT} .flow-reactor .dots,${LIGHT} .flow-reactor .pulse{stroke:#0891b2}
 ${LIGHT} .mark linearGradient[id$="R"] stop{stop-color:#2f5be8}
 ${LIGHT} .mark linearGradient[id$="R"] stop+stop{stop-color:#1e3fae}
+${LIGHT} .medal-gold{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84d 55%,#e0a91c);box-shadow:0 1px 3px rgba(160,110,0,.35),inset 0 0 0 1px rgba(160,110,0,.25)}
+${LIGHT} .medal-silver{background:radial-gradient(circle at 35% 30%,#ffffff,#d5dbec 55%,#9aa4c0);box-shadow:0 1px 3px rgba(15,20,35,.2),inset 0 0 0 1px rgba(15,20,35,.12)}
+${LIGHT} .medal-bronze{background:radial-gradient(circle at 35% 30%,#ffd9b8,#e0915a 55%,#a85f2e);box-shadow:0 1px 3px rgba(120,60,20,.3),inset 0 0 0 1px rgba(120,60,20,.2)}
+${LIGHT} .res-rank.medal{color:#1a1300}
+${LIGHT} .hof-entry.hof-first{border-color:rgba(224,169,28,.55);background:linear-gradient(135deg,rgba(255,216,77,.18),rgba(255,216,77,0) 70%)}
+${LIGHT} .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,35,.04)}
 `;
 
 function toHsl(r, g, b) {
