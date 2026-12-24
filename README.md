@@ -147,3 +147,10 @@ SELECT * FROM waitlist ORDER BY created_at DESC;
 **Locally:** add `ADMIN_EMAILS=you@example.test` and `ADMIN_DEV_EMAIL=you@example.test` to `.dev.vars`, then `npm run db:migrate:local` and `npm run dev`, and open http://127.0.0.1:8788/admin/. `ADMIN_DEV_EMAIL` only works when the request is to localhost.
 
 **Suspicious-pattern checks** (Voting analytics): bursts of 5 or more votes for one launch within a minute, launches with 10 or more votes that got at least half of them in one hour, voter hashes that upvoted most of a week's launches, votes stored outside the voting window, and duplicate rows (which the primary key prevents). The voter hash is a week-salted HMAC and no IP is stored, so these checks point at things to review by hand. They prove nothing on their own, and nothing is removed automatically (see How voting works).
+
+## Launchpad Boost (off by default)
+
+A 7-day homepage spotlight, labeled Promoted (`lib/boost.js`). Nothing shows unless `BOOST_ENABLED` is `1`. Before switching it on:
+change the "No paid placement" wording across the site, terms and privacy pages; run `npm run db:migrate:remote`; set the secrets
+`STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`; and add a Stripe webhook for `https://www.openorbia.com/api/webhooks/stripe`
+(events `checkout.session.completed` and `checkout.session.async_payment_succeeded`).

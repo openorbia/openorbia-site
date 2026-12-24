@@ -7,3 +7,9 @@ BREVO_API_KEY=
 # localhost. In production and preview set ACCESS_TEAM_DOMAIN, ACCESS_AUD and ADMIN_EMAILS in the Pages settings, never ADMIN_DEV_EMAIL.
 ADMIN_EMAILS=you@example.test
 ADMIN_DEV_EMAIL=you@example.test
+# Launchpad Boost (lib/boost.js). Off unless BOOST_ENABLED=1. Use Stripe TEST keys locally.
+# In production: npx wrangler pages secret put STRIPE_SECRET_KEY --project-name openorbia   (and STRIPE_WEBHOOK_SECRET)
+BOOST_ENABLED=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+FREE_BOOST_SPOTS=25

@@ -218,7 +218,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue-l),var(--blu
 .cat-subs{list-style:none;margin:2px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px}
 .cat-subs a{display:inline-block;padding:4px 9px;border:1px solid rgba(143,166,255,.22);border-radius:999px;background:rgba(143,166,255,.07);color:var(--blue-l);text-decoration:none;line-height:1.2;white-space:nowrap}
 .cat-subs a:hover,.cat-subs a:focus-visible{border-color:rgba(143,166,255,.55);background:rgba(143,166,255,.14);color:var(--ink)}
-.sec-sub{font:700 18px/1.25 var(--display);margin:24px 0 0;color:var(--muted)}
+.sec-sub{font:700 18px/1.25 var(--display);margin:24px 0 14px;color:var(--muted)}
 .cat{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--ink);text-decoration:none;backdrop-filter:blur(6px)}
 .cat:hover{border-color:rgba(143,166,255,.5)}
 .k{font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue-l)}
@@ -315,14 +315,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padd
 @media (max-width:980px){.sf-contact{margin-left:0!important}}
 @media (max-width:900px){.sf-map{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:600px){.sf-map{grid-template-columns:repeat(2,minmax(0,1fr))}.sf-col a{padding-block:8px}}
-.sf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 28px;align-items:center}
+.sf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px 28px;align-items:center}
 .sf a{color:var(--muted);text-decoration:none;transition:color .15s}
 .sf a:hover,.sf a:focus-visible{color:var(--ink)}
 .sf-m a:hover,.sf-l a:hover,.sf-m a:focus-visible,.sf-l a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .sf-r a:hover,.sf-r a:focus-visible{color:var(--blue-l)}
 .sf a:focus-visible{outline:2px solid var(--blue-l);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.sf a{transition:none}}
-.sf-l{display:grid;gap:2px;justify-items:start;white-space:nowrap;line-height:1.5}
+.sf-l{display:grid;gap:2px;justify-items:start;min-width:0;line-height:1.5}
 .sf-m{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 0}
 .sf-m a+a::before{content:"·";margin-inline:12px;color:var(--muted);opacity:.7}
 .sf-m a,.sf-l a{display:inline-flex;align-items:center;min-height:32px}
@@ -497,6 +497,8 @@ main.wrap>.rail::-webkit-scrollbar{display:none}
 .rail .mini li:nth-child(n+4){display:none}
 .rail .mini-signal,.rail .week-next,.rail .vote-note{display:none}
 main.wrap>.hero{padding-right:100px}
+/* laptops: the launch column leaves the hero about 800px, so the planet gives room to the headline */
+@media (width<1600px){main.wrap>.hero{padding-right:40px;grid-template-columns:minmax(0,1fr) clamp(220px,20vw,320px);column-gap:24px}}
 .rail .countdown div{padding:4px 2px}.rail .countdown b{font-size:20px}
 .rail .mini-row{padding:6px 9px}
 .rail .week-promise{margin:6px 0 8px}
@@ -594,7 +596,55 @@ main.wrap>.hero{padding-right:100px}
 .feat>.ft,.feat .ft{display:flex;flex-direction:column}
 .ft .ft-more{margin-top:auto;padding-top:6px}
 .cf-paid dd,.cf-setup dd{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Homepage "How a free tool gets to you": flat cards like the other sections; the lights on the connector lines flow into an energy core in the middle. */
+.flow{container:flow/inline-size}
+.flow-board{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 80px 124px 80px minmax(0,1fr);grid-template-rows:auto auto 300px;margin:8px 0 18px}
+.flow-col{display:grid;grid-row:1/4;grid-template-rows:subgrid;min-width:0}
+.flow-col h3{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.flow-col h3 b{display:block;color:var(--cyan);font:700 13px var(--mono)}
+.flow-col>p{margin:4px 0 14px;font-size:13px;color:var(--muted)}
+.flow-col ul{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:52px;gap:10px}
+.flow-col li{display:grid;align-content:center;min-width:0;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);line-height:1.25}
+.flow-col li b{font-size:13.5px;color:var(--ink)}
+.flow-col li span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-col li a{color:inherit}
+.flow-wire{grid-row:3;align-self:start}
+.flow-a{grid-column:2}.flow-b{grid-column:4}.flow-c{grid-column:6}
+.flow-wire{overflow:visible}
+.flow-wire path{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round}
+.flow-wire .p{stroke:var(--cyan);stroke-width:3;stroke-dasharray:9 91;stroke-dashoffset:9;animation:flow-run 2.4s linear infinite;filter:drop-shadow(0 0 4px var(--cyan))}
+.flow-c .p{stroke:var(--yellow);filter:drop-shadow(0 0 4px var(--yellow))}
+.flow-wire .p1{animation-delay:-.9s}.flow-wire .p2{animation-delay:-1.7s}.flow-wire .p3{animation-delay:-.4s}.flow-wire .p4{animation-delay:-1.3s}
+@keyframes flow-run{to{stroke-dashoffset:-91}}
+@media (prefers-reduced-motion:reduce){.flow-wire .p{display:none}}
+.flow-core{grid-column:5;grid-row:3;position:relative;height:300px;text-align:center}
+.flow-reactor{position:absolute;left:50%;top:150px;translate:-50% -50%;width:160px;max-width:none;height:auto;overflow:visible}
+.flow-reactor circle{fill:none;transform-origin:center;transform-box:fill-box}
+.flow-reactor .heart{fill:var(--surface)}
+.flow-reactor .ring{stroke:var(--cyan);stroke-width:2;stroke-dasharray:60 21.68;animation:flow-spin 9s linear infinite}
+.flow-reactor .dots{stroke:var(--cyan);stroke-width:1.5;stroke-dasharray:3 8.74;opacity:.55;animation:flow-spin 14s linear infinite reverse}
+.flow-reactor .pulse{stroke:var(--cyan);animation:flow-pulse 2.6s ease-out infinite}
+@keyframes flow-spin{to{transform:rotate(360deg)}}
+@keyframes flow-pulse{from{transform:scale(1);opacity:.6}to{transform:scale(1.62);opacity:0}}
+.flow-core>b{position:absolute;left:0;right:0;top:139px;font:800 17px/22px var(--display);color:var(--ink)}
+.flow-core>span{position:absolute;left:-40px;right:-40px;top:230px;font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.flow-reactor .pulse{display:none}.flow-reactor circle{animation:none}}
+@container flow (max-width:759px){.flow-board{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.flow-col,.flow-core{grid-column:1;grid-row:auto}.flow-col{grid-template-rows:auto}.flow-col>p{margin-bottom:8px}.flow-col ul{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-wire{display:none}.flow-core{height:auto;display:grid;justify-items:center;gap:4px}.flow-reactor,.flow-core>span{position:static;translate:none}.flow-core>b{top:69px}.flow-reactor{width:160px}}
+.flow .sec-sub{margin:0 0 8px;font:400 15px/1.5 var(--body);color:var(--muted)}
+.anniv{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin:8px 0 0;padding:10px 14px;border:1px solid rgba(255,216,77,.45);border-radius:14px;background:rgba(255,216,77,.08);color:var(--ink)}
+.anniv[hidden]{display:none}.anniv a{color:var(--yellow)}
+.boosted[hidden]{display:none}
+.boost-note{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.boost-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.boost-card{display:grid;gap:6px;align-content:start;min-width:0;padding:16px;border:1px solid rgba(255,216,77,.45);border-radius:14px;background:linear-gradient(160deg,#1b2247,#0d1329);box-shadow:0 0 28px rgba(91,124,255,.22)}
+.boost-card h3{margin:0;font-size:18px}.boost-card h3 a,.boost-visit{color:var(--ink)}
+.boost-card p{margin:0;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.boost-card .boost-tags{display:flex;flex-wrap:wrap;gap:6px}
+.boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
+.boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
 </style>
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=2d43f3174e">
+<script src="/assets/theme.js?v=75991c7b25"></script>
 </head>
 <body>
 <!--email_off-->
@@ -608,9 +658,9 @@ main.wrap>.hero{padding-right:100px}
   <div class="mm" data-menu="launches"><a class="mm-top" href="/launches/">Launches</a><button class="mm-btn" type="button" aria-expanded="false" aria-controls="mm-launches" aria-label="Launches menu"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="mm-panel" id="mm-launches"><a class="mm-feat" href="/launches/"><span class="mm-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2c3.3 2 5 5.2 5 9.2 0 1.4-.2 2.8-.7 4.1l2.2 2.2-1.4 1.4-1.8-1.8H8.7l-1.8 1.8-1.4-1.4 2.2-2.2A12.2 12.2 0 0 1 7 11.2C7 7.2 8.7 4 12 2Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM10 19h4l-2 3-2-3Z"/></svg></span><span><b>This week’s launches</b><small>New free tools every Monday. You upvote, the best rise.</small></span></a><div class="mm-cols"><div class="mm-col"><p class="mm-h">Launch Week</p><a href="/hall-of-fame/">Hall of Fame</a><a href="/how-voting-works/">How voting works</a></div></div></div></div>
   <div class="mm" data-menu="makers"><a class="mm-top" href="/makers/">For makers</a><button class="mm-btn" type="button" aria-expanded="false" aria-controls="mm-makers" aria-label="For makers menu"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="mm-panel" id="mm-makers"><a class="mm-feat" href="/submit/"><span class="mm-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 14.6 8.6 21.6 9l-5.4 4.5 1.8 6.8L12 16.6 6 20.3l1.8-6.8L2.4 9l7-.4L12 2Z"/></svg></span><span><b>Launch your tool free</b><small>Free launches, no paid placement. Ever.</small></span></a><div class="mm-cols"><div class="mm-col"><p class="mm-h">Makers</p><a href="/makers/">Launch your tool</a><a href="/directories/">Launch everywhere</a><a href="/embed/">Embed on your blog</a><a href="/tools/utm-builder/">UTM link builder</a></div></div></div></div>
+    <div class="mm-panel" id="mm-makers"><a class="mm-feat" href="/submit/"><span class="mm-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 14.6 8.6 21.6 9l-5.4 4.5 1.8 6.8L12 16.6 6 20.3l1.8-6.8L2.4 9l7-.4L12 2Z"/></svg></span><span><b>Launch your tool free</b><small>Free launches, no paid rankings. Ever.</small></span></a><div class="mm-cols"><div class="mm-col"><p class="mm-h">Makers</p><a href="/makers/">Launch your tool</a><a href="/directories/">Launch everywhere</a><a href="/embed/">Embed on your blog</a><a href="/tools/utm-builder/">UTM link builder</a></div></div></div></div>
   <div class="mm" data-menu="about"><a class="mm-top" href="/about/">About</a><button class="mm-btn" type="button" aria-expanded="false" aria-controls="mm-about" aria-label="About menu"><svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" width="12" height="12"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="mm-panel" id="mm-about"><a class="mm-feat" href="/how-we-check/"><span class="mm-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg></span><span><b>How we check tools</b><small>Every fact comes from the official docs. No ads, no paid placement.</small></span></a><div class="mm-cols"><div class="mm-col"><p class="mm-h">OpenOrbia</p><a href="/about/">About OpenOrbia</a><a href="/verified-free/">Verified Free standard</a><a href="/free-ai-index/">Free AI Index</a><a href="/stats/">Open stats</a><a href="/faq/">FAQ</a></div></div></div></div>
+    <div class="mm-panel" id="mm-about"><a class="mm-feat" href="/how-we-check/"><span class="mm-ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg></span><span><b>How we check tools</b><small>Every fact comes from the official docs. No paid rankings.</small></span></a><div class="mm-cols"><div class="mm-col"><p class="mm-h">OpenOrbia</p><a href="/about/">About OpenOrbia</a><a href="/verified-free/">Verified Free standard</a><a href="/free-ai-index/">Free AI Index</a><a href="/stats/">Open stats</a><a href="/faq/">FAQ</a><a href="/developers/#mcp-h">MCP server and API</a></div></div></div></div>
   <form class="nsearch" action="/tools/" method="get" role="search"><input id="nav-q" name="q" type="search" placeholder="Search free tools" aria-label="Search free tools" maxlength="80" autocomplete="off"><kbd>Ctrl K</kbd></form>
   <a class="btn ghost" href="/submit/">Submit a tool</a>
   <a class="nl-pill" id="nl-pill" href="/launches/" aria-label="Next launch: see this week's launches" hidden><span class="nl-pill-k"><i></i>Next launch</span><span class="nl-pill-t" id="nl-pill-t">Every Monday</span></a>
@@ -618,6 +668,7 @@ main.wrap>.hero{padding-right:100px}
 </div></header>
 
 <main class="wrap" id="main" tabindex="-1">
+  <p class="anniv" id="anniv" hidden></p>
   <section class="hero">
     <div class="hero-sky" aria-hidden="true"><b></b><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
     <div class="hero-pad" aria-hidden="true"><span class="floor"></span></div>
@@ -661,7 +712,7 @@ main.wrap>.hero{padding-right:100px}
       <li><span aria-hidden="true">✓</span> Checked against official docs</li>
       <li><span aria-hidden="true">✓</span> The card and the catch shown up front</li>
     </ul>
-    <p class="pledge">No ads. No paid placement. No affiliate links.</p>
+    <p class="pledge">Zero pay-to-play rankings. Every tool must pass our free-tier verification before it can ever be listed or featured. No affiliate links.</p>
   </section>
 
   <section class="mkbar" aria-label="Launch your tool">
@@ -672,6 +723,8 @@ main.wrap>.hero{padding-right:100px}
       <button class="btn pri" type="submit">Launch it free →</button>
     </form>
   </section>
+
+  <div class="boosted" id="boosted" hidden></div>
 
   <section class="featured" id="featured" aria-labelledby="featured-h">
     <h2 class="sec-h" id="featured-h">Free tools to try first</h2>
@@ -706,7 +759,7 @@ main.wrap>.hero{padding-right:100px}
     </div>
     <p class="week-next" id="next-launch" role="timer" aria-live="off" hidden></p>
     <p class="week-local" id="week-local" hidden></p>
-    <p class="week-promise"><b>No paid placement. Ever.</b> Every launch is free to enter, and nobody can buy a spot, a rank or a vote.</p>
+    <p class="week-promise"><b>No pay-to-play rankings.</b> Every launch is free to enter, and nobody can buy a rank or a vote.</p>
   </section>
 
   </aside>
@@ -728,11 +781,40 @@ main.wrap>.hero{padding-right:100px}
     <!-- categories:end -->
   </section>
 
+  <section class="flow" aria-labelledby="flow-h">
+    <h2 class="sec-h" id="flow-h">How a free tool gets to you</h2>
+    <p class="sec-sub">Found, checked against its official docs, listed, then sent out.</p>
+    <div class="flow-board">
+      <div class="flow-col">
+        <h3><b>01</b> Comes in</h3>
+        <p>Where tools come from.</p>
+        <ul><li><b>Maker launches</b><span>Free to enter</span></li><li><b>GitHub projects</b><span>Open source</span></li><li><b>Free plans</b><span>No trials</span></li><li><b>Reader requests</b><span>Tasks you ask for</span></li><li><b>Official docs</b><span>The source of facts</span></li></ul>
+      </div>
+      <svg class="flow-wire flow-a" viewBox="0 0 48 300" width="48" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26H48"/><path class="p p0" pathLength="100" d="M0 26H48"/><path class="t" d="M0 88H48"/><path class="p p1" pathLength="100" d="M0 88H48"/><path class="t" d="M0 150H48"/><path class="p p2" pathLength="100" d="M0 150H48"/><path class="t" d="M0 212H48"/><path class="p p3" pathLength="100" d="M0 212H48"/><path class="t" d="M0 274H48"/><path class="p p4" pathLength="100" d="M0 274H48"/></svg>
+      <div class="flow-col">
+        <h3><b>02</b> Gets checked</h3>
+        <p>Read from the official docs.</p>
+        <ul><li><b>License</b><span>Usage limits</span></li><li><b>Free plan</b><span>Card needed or not</span></li><li><b>Dependencies</b><span>Paid keys, hosting</span></li><li><b>Privacy</b><span>Where data goes</span></li><li><b>Maintenance</b><span>Date last checked</span></li></ul>
+      </div>
+      <svg class="flow-wire flow-b" viewBox="0 0 80 300" width="80" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 26C47 26 33 150 80 150"/><path class="p p0" pathLength="100" d="M0 26C47 26 33 150 80 150"/><path class="t" d="M0 88C47 88 33 150 80 150"/><path class="p p1" pathLength="100" d="M0 88C47 88 33 150 80 150"/><path class="t" d="M0 150C47 150 33 150 80 150"/><path class="p p2" pathLength="100" d="M0 150C47 150 33 150 80 150"/><path class="t" d="M0 212C47 212 33 150 80 150"/><path class="p p3" pathLength="100" d="M0 212C47 212 33 150 80 150"/><path class="t" d="M0 274C47 274 33 150 80 150"/><path class="p p4" pathLength="100" d="M0 274C47 274 33 150 80 150"/></svg>
+      <div class="flow-core">
+        <svg class="flow-reactor" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true" focusable="false"><circle class="pulse" cx="80" cy="80" r="54"/><circle class="heart" cx="80" cy="80" r="52"/><circle class="ring" cx="80" cy="80" r="52"/><circle class="dots" cx="80" cy="80" r="62"/></svg>
+        <b>OpenOrbia</b><span>Listed with the catch shown</span>
+      </div>
+      <svg class="flow-wire flow-c" viewBox="0 0 80 300" width="80" height="300" aria-hidden="true" focusable="false"><path class="t" d="M0 150C47 150 33 26 80 26"/><path class="p p0" pathLength="100" d="M0 150C47 150 33 26 80 26"/><path class="t" d="M0 150C47 150 33 88 80 88"/><path class="p p1" pathLength="100" d="M0 150C47 150 33 88 80 88"/><path class="t" d="M0 150C47 150 33 150 80 150"/><path class="p p2" pathLength="100" d="M0 150C47 150 33 150 80 150"/><path class="t" d="M0 150C47 150 33 212 80 212"/><path class="p p3" pathLength="100" d="M0 150C47 150 33 212 80 212"/><path class="t" d="M0 150C47 150 33 274 80 274"/><path class="p p4" pathLength="100" d="M0 150C47 150 33 274 80 274"/></svg>
+      <div class="flow-col">
+        <h3><b>03</b> Goes out</h3>
+        <p>Where you can find it.</p>
+        <ul><li><b><a href="/launches/">Launch Week</a></b><span>Every Monday</span></li><li><b><a href="#join">Newsletter</a></b><span>The week’s launches</span></li><li><b>X and LinkedIn</b><span>Launches shared</span></li><li><b>Web search</b><span>A page per tool</span></li><li><b><a href="/developers/">Feeds and MCP</a></b><span>For AI agents</span></li></ul>
+      </div>
+    </div>
+  </section>
+
   <section class="trust" aria-labelledby="trust-h">
     <h2 class="sec-h" id="trust-h">Why trust OpenOrbia</h2>
     <p class="trust-sub">Every fact comes from the tool's official docs, the catch is stated up front, and nobody pays to be listed or ranked.</p>
     <!-- trust:start -->
-    <ul class="trust-list"><li><b>353</b><span>free AI tools listed</span></li><li><b>322</b><span>run free, no paid service</span></li><li><b>0</b><span>paid placements, ever</span></li><li><b>Dec 20, 2026</b><span>newest docs check</span></li></ul>
+    <ul class="trust-list"><li><b>353</b><span>free AI tools listed</span></li><li><b>322</b><span>run free, no paid service</span></li><li><b>0</b><span>paid rankings, ever</span></li><li><b>Dec 20, 2026</b><span>newest docs check</span></li></ul>
     <!-- trust:end -->
     <p class="trust-note">A documentation check, <b>not a security audit</b>: we read each tool's official docs, but we do not test or certify its code. <a href="/how-we-check/">How we check tools</a></p>
   </section>
@@ -743,7 +825,7 @@ main.wrap>.hero{padding-right:100px}
       <h2 id="join-h">Get the week's genuinely free AI tools.</h2>
       <p class="join-line">Free AI tools with the catch shown, every Monday.</p>
       <p id="join-week-line"><a href="/launches/">See this week's free AI tools</a>.</p>
-      <p class="join-mk">Made a free AI tool? Launching is free and nobody can buy a spot: <a href="/makers/">see how launching works</a>, or <a href="/submit/">submit it</a>.</p>
+      <p class="join-mk">Made a free AI tool? Launching is free and nobody can buy a rank: <a href="/makers/">see how launching works</a>, or <a href="/submit/">submit it</a>.</p>
     </div>
     <form id="wl" class="wl" method="post" action="/api/waitlist" novalidate>
       <input type="hidden" name="role" value="reader">
@@ -764,22 +846,23 @@ main.wrap>.hero{padding-right:100px}
 
 <footer><div class="wrap">
 <div class="sf-top">
-  <div class="sf-about"><a class="brand sf-word" href="/" aria-label="OpenOrbia home">Open<span class="grad">Orbia</span></a><p>Free AI tools: open source, or a real free plan with no trial and no card to sign up. Any paid service a tool needs is shown up front. Checked against their official docs. New launches every Monday, free to enter, no paid placement.</p><p class="sf-contact">Questions? <a href="mailto:hello@openorbia.com">hello@openorbia.com</a></p></div>
+  <div class="sf-about"><a class="brand sf-word" href="/" aria-label="OpenOrbia home">Open<span class="grad">Orbia</span></a><p>Free AI tools: open source, or a real free plan with no trial and no card to sign up. Any paid service a tool needs is shown up front. Checked against their official docs. New launches every Monday, free to enter, no paid rankings.</p><p class="sf-contact">Questions? <a href="mailto:hello@openorbia.com">hello@openorbia.com</a></p></div>
   <nav class="sf-map" aria-label="Site map">
     <div class="sf-col"><p class="sf-h">Tools</p><ul><li><a href="/tools/">All tools</a></li><li><a href="/category/productivity/">Productivity</a></li><li><a href="/category/automation-and-ai/">Automation &amp; AI</a></li><li><a href="/category/careers/">Careers</a></li><li><a href="/category/security/">Security</a></li></ul></div>
     <div class="sf-col"><p class="sf-h">Launches</p><ul><li><a href="/launches/">This week’s launches</a></li><li><a href="/hall-of-fame/">Hall of Fame</a></li><li><a href="/how-voting-works/">How voting works</a></li></ul></div>
     <div class="sf-col"><p class="sf-h">Makers</p><ul><li><a href="/makers/">Launch your tool</a></li><li><a href="/submit/">Submit a tool</a></li><li><a href="/directories/">Launch everywhere</a></li><li><a href="/embed/">Embed on your blog</a></li><li><a href="/tools/utm-builder/">UTM link builder</a></li></ul></div>
-    <div class="sf-col"><p class="sf-h">Guides</p><ul><li><a href="/guides/">All guides</a></li><li><a href="/compare/">Compare tools</a></li><li><a href="/free-ai-apis/">Free AI APIs</a></li><li><a href="/will-it-run/">Will it run on my PC?</a></li><li><a href="/request/">Find my free setup</a></li><li><a href="/wanted/">Free alternative wanted</a></li><li><a href="/developers/">For developers</a></li></ul></div>
+    <div class="sf-col"><p class="sf-h">Guides</p><ul><li><a href="/guides/">All guides</a></li><li><a href="/compare/">Compare tools</a></li><li><a href="/free-ai-apis/">Free AI APIs</a></li><li><a href="/will-it-run/">Will it run on my PC?</a></li><li><a href="/request/">Find my free setup</a></li><li><a href="/wanted/">Free alternative wanted</a></li><li><a href="/developers/">For developers</a></li><li><a href="/developers/#mcp-h">MCP server and API</a></li></ul></div>
     <div class="sf-col"><p class="sf-h">Company</p><ul><li><a href="/about/">About OpenOrbia</a></li><li><a href="/how-we-check/">How we check tools</a></li><li><a href="/verified-free/">Verified Free standard</a></li><li><a href="/free-ai-index/">Free AI Index</a></li><li><a href="/stats/">Open stats</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/#join">Newsletter</a></li></ul></div>
   </nav>
 </div>
 <div class="sf">
-  <div class="sf-l"><span>© <span id="yr">2026</span> OpenOrbia. All rights reserved. No ads. No paid placement. No affiliate links.</span></div>
+  <div class="sf-l"><span>© <span id="yr">2026</span> OpenOrbia. All rights reserved. Zero pay-to-play rankings. Every tool must pass our free-tier verification before it can ever be listed or featured. No affiliate links.</span></div>
   <nav class="sf-m" aria-label="Footer"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/terms/#refunds">Refunds</a><a href="/security/">Security</a><a href="/contact/">Contact</a></nav>
   <div class="sf-r"><a href="https://x.com/OpenOrbia" aria-label="OpenOrbia on X" rel="me noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://www.linkedin.com/company/openorbia" aria-label="OpenOrbia on LinkedIn" rel="me noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z"/></svg></a><a href="https://github.com/openorbia" aria-label="OpenOrbia on GitHub" rel="me noopener" target="_blank"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a></div>
 </div>
 </div></footer>
 
+<script src="/assets/boost-row.js?v=6ef00cf7af" defer></script>
 <script src="/assets/home.js?v=ff1f8adb31" defer></script>
 <script src="/assets/local-time.js?v=826a7a7bb9" defer></script>
 <script src="/assets/turnstile.js?v=6059a88729" defer></script>

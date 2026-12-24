@@ -96,7 +96,7 @@ test('everything from the database is escaped (no script injection)', async () =
   assert.ok(ld.every(b => !b.includes('<') && JSON.parse(b)), 'valid JSON with no raw "<"');
   assert.equal(JSON.parse(ld[1])['@type'], 'SoftwareApplication');
   scripts.splice(0, scripts.length, ...scripts.filter(s => !s.includes('application/ld+json')));
-  assert.deepEqual(scripts, [`<script src="${asset('launch-lock.js')}">`, `<script src="${asset('nav.js')}" defer>`, `<script src="${asset('launch.js')}" defer>`, `<script src="${asset('click-beacon.js')}" defer>`], 'only the site script tags');
+  assert.deepEqual(scripts, [`<script src="${asset('launch-lock.js')}">`, `<script src="${asset('theme.js')}">`, `<script src="${asset('nav.js')}" defer>`, `<script src="${asset('launch.js')}" defer>`, `<script src="${asset('click-beacon.js')}" defer>`], 'only the site script tags');
 });
 
 test('the upvote button: closed before launch day, ready after, voted once this visitor has voted', async () => {

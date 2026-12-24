@@ -127,6 +127,8 @@
         form.reset(); resetCheck();
         say(out.message || 'Thanks, we got it.', true);
         msg.scrollIntoView({ block: 'nearest' });
+        const offer = document.getElementById('boost-offer');
+        if (offer) offer.hidden = false;
         celebrate(form.dataset.kind === 'submit' ? 'Tool submitted!' : 'Question sent!', out.message || 'Thanks, we got it.');
       } else {
         resetCheck(); // a token works once
