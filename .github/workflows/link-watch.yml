@@ -1,0 +1,66 @@
+# Weekly dead-link watch: reads every page in the live sitemap and checks each link to another website once (scripts/check-links.mjs,
+# lib/link-check.js). The weekly source and tool checks already cover the official pages behind the facts and the GitHub
+# repositories; this covers tool and launch websites and the links in guides, alternatives pages and kits. Read-only: it never
+# edits a listing, commits or deploys. When links are dead it keeps one open issue ("Dead-link watch") up to date: the body is
+# this week's list, and a comment says it changed. When none are dead it comments and closes that issue. A run where a big share of
+# links fail at once is the runner's network, not the web: it reports nothing and the run fails, so it shows in Actions.
+# Scheduled runs only happen from the default branch (main).
+name: Dead-link watch
+
+on:
+  schedule:
+    - cron: '37 14 * * 3' # Wednesdays 14:37 UTC, away from Monday's source and tool checks
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Check every outside link on the live pages
+        id: check
+        run: node scripts/check-links.mjs --report "$RUNNER_TEMP/dead-links.md"
+
+      - name: Open or update the issue when links are dead
+        if: ${{ steps.check.outputs.dead != '' && steps.check.outputs.dead != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SUMMARY: ${{ steps.check.outputs.summary }}
+        run: |
+          open=$(gh issue list --state open --search 'in:title "Dead-link watch"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue edit "$open" --title "Dead-link watch: $SUMMARY" --body-file "$RUNNER_TEMP/dead-links.md"
+            gh issue comment "$open" --body "Updated $(date -u +%F): $SUMMARY. Details: $RUN_URL"
+          else
+            gh issue create --title "Dead-link watch: $SUMMARY" --body-file "$RUNNER_TEMP/dead-links.md"
+          fi
+
+      - name: Close the open issue when no link is dead
+        if: ${{ steps.check.outputs.dead == '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --state open --search 'in:title "Dead-link watch"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "No dead links at $(date -u +%F): $RUN_URL"
+            gh issue close "$open"
+          fi

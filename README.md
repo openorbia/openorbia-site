@@ -102,6 +102,8 @@ Where the winners come from: `/hall-of-fame/`, the homepage "Launch Week N winne
 - The `submissions` table has three new columns (`free_kind`, `description`, `image_url`). Run `npm run db:migrate:preview` / `npm run db:migrate:remote` **before** deploying code that writes them, or new submissions fail.
 
 ### Weekly data refresh
+Every Wednesday, `.github/workflows/link-watch.yml` reads every page in the live sitemap and checks each link to another website once (`scripts/check-links.mjs`; try it with `node scripts/check-links.mjs --pages 20`). Dead links (404, 410, or a site that no longer exists, twice a few minutes apart) go into one open issue, "Dead-link watch", which it updates each week and closes when none are left. Bot checks, rate limits and timeouts are listed folded away, not as dead. It never edits a listing.
+
 Every Monday, `.github/workflows/refresh-data.yml` counts the GitHub stars of the listed tools again (`npm run fetch:stars`), rebuilds the pages that show them (`npm run build:home`, `npm run stamp`), runs the tests and opens a pull request with the difference (nothing when nothing changed). It never merges and never deploys. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on; a pull request opened by the workflow does not start CI by itself, so close and reopen it to run the usual checks before merging.
 
 ### Weekly source check
