@@ -43,11 +43,18 @@ ${LIGHT} .flow-c .p{stroke:#f59e0b;filter:drop-shadow(0 0 3px rgba(245,158,11,.6
 ${LIGHT} .flow-reactor .ring,${LIGHT} .flow-reactor .dots,${LIGHT} .flow-reactor .pulse{stroke:#0891b2}
 ${LIGHT} .mark linearGradient[id$="R"] stop{stop-color:#2f5be8}
 ${LIGHT} .mark linearGradient[id$="R"] stop+stop{stop-color:#1e3fae}
+/* the headline gradient keeps the dark screen's periwinkle -> blue -> violet (a shade deeper so it reads on white), instead of the
+   flipped pure blue -> purple */
+${LIGHT} h1 em,${LIGHT} .grad,${LIGHT} .hwc h1 em,${LIGHT} .lboard-hero h1 em,${LIGHT} .lw-intro h1 em,${LIGHT} .mk-hero h1 em,${LIGHT} .dir-promo-code,${LIGHT} .yay-card h2{background:linear-gradient(90deg,#7d94ff,#5b7cff 45%,#8f63ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+${LIGHT} .dir-promo-code{text-shadow:none}
+${LIGHT} .ab-stats b{background:linear-gradient(90deg,#2bb5d6,#7d94ff 50%,#8f63ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 ${LIGHT} .medal-gold{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84d 55%,#e0a91c);box-shadow:0 1px 3px rgba(160,110,0,.35),inset 0 0 0 1px rgba(160,110,0,.25)}
 ${LIGHT} .medal-silver{background:radial-gradient(circle at 35% 30%,#ffffff,#d5dbec 55%,#9aa4c0);box-shadow:0 1px 3px rgba(15,20,35,.2),inset 0 0 0 1px rgba(15,20,35,.12)}
 ${LIGHT} .medal-bronze{background:radial-gradient(circle at 35% 30%,#ffd9b8,#e0915a 55%,#a85f2e);box-shadow:0 1px 3px rgba(120,60,20,.3),inset 0 0 0 1px rgba(120,60,20,.2)}
 ${LIGHT} .res-rank.medal{color:#1a1300}
-${LIGHT} .hof-entry.hof-first{border-color:rgba(224,169,28,.55);background:linear-gradient(135deg,rgba(255,216,77,.18),rgba(255,216,77,0) 70%)}
+${LIGHT} .hof-entry.hof-first{border:1.5px solid transparent;background:linear-gradient(135deg,rgba(29,60,255,.06),rgba(91,29,255,.04)) padding-box,linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#7d94ff,#5b7cff 45%,#8f63ff) border-box;box-shadow:0 4px 16px rgba(45,40,220,.08)}
+${LIGHT} .hof-meta .res-votes,${LIGHT} .hof-date{background:linear-gradient(90deg,#4a6bff,#7a4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+${LIGHT} .hof-meta .res-votes{font-weight:700}
 ${LIGHT} .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,35,.04)}
 `;
 
