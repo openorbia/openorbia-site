@@ -161,7 +161,7 @@ test('every h1 uses Sora 800, with the wordmark gradient on highlighted words', 
       }
     }
   }
-  assert.equal(seen, 11, 'h1 and h1 em rules: home 2, shared stylesheet 9 (7 on main plus the How we check heading); the Launch List page and its 2 retired 2026-12-02');
+  assert.equal(seen, 12, 'h1 and h1 em rules: home 2, shared stylesheet 10 (7 on main plus the How we check heading, plus the smaller launch and tool heading on phones, 2026-12-24); the Launch List page and its 2 retired 2026-12-02');
 });
 
 test('ligatures are off on headings and the wordmark, and the "ff" workaround is gone', () => {
