@@ -32,6 +32,8 @@ By hand from a computer (needs `CLOUDFLARE_API_TOKEN` for the OpenOrbia account 
 
 `npm run stamp` (`scripts/stamp-assets.mjs`) gives every link to a file in `public/assets/` a version, `/assets/launch.css?v=<hash>`, in the static pages, in the imports between modules and in `lib/asset-versions.js` for the server-rendered pages. A changed file gets a new address, so browsers fetch it fresh: openorbia.com's Cloudflare "Browser Cache TTL" keeps `/assets/` files for 4 hours whatever `public/_headers` says. `test/assets.test.js` fails when a version is out of date, so `npm run deploy` stops before uploading. After adding tools, `npm run fetch:logos` downloads the logos of tools owned by an organization into `public/logos/`.
 
+After adding or rewording tools, `npm run build:vectors` (`scripts/build-vectors.mjs`, needs Playwright's Chromium) rebuilds `public/assets/tool-vectors.js`, the ready-made meaning vectors behind "Search by meaning" on `/tools/` (`public/assets/ai-search.js`). Until then, visitors' devices read the changed tools themselves; `test/ai-search.test.js` fails once more than 25 are out of date.
+
 Security headers (Content Security Policy and others) come from `lib/security-headers.js`, sent by `public/_headers` for static files and by a `_middleware.js` in each `functions/` folder. Pages have no inline scripts, so the policy can forbid them: put page scripts in `public/assets/`.
 
 - D1 database `openorbia-db`, bound as `DB` in `wrangler.toml`
