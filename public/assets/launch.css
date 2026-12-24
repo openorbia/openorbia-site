@@ -258,7 +258,8 @@ img.logo{background:#fff}
 .lrow.top-1{border-color:rgba(255,216,77,.55)}
 .lrow.top-2{border-color:rgba(191,203,232,.5)}
 .lrow.top-3{border-color:rgba(214,150,96,.55)}
-.rank{flex:none;min-width:30px;text-align:center;font:500 16px var(--mono);color:var(--muted)}
+/* one width for every rank label, wide enough for "99 (tie)", so an upvote that changes a rank ("14 (tie)" -> "7 (tie)") never re-wraps the card */
+.rank{flex:none;width:8ch;text-align:center;font:500 16px var(--mono);color:var(--muted)}
 .top-1 .rank{color:var(--yellow)}.top-2 .rank{color:#dbe3f7}.top-3 .rank{color:#e0a56f}
 .lrow-main{flex:1;min-width:0;display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
 .lrow-text{display:grid;gap:3px;min-width:0}
@@ -280,7 +281,7 @@ img.logo{background:#fff}
   .nav .links .hide-sm{display:none}
   .lhero-main{align-items:flex-start;gap:14px}
   .lrow{padding:12px;gap:10px}
-  .rank{width:auto;min-width:18px;font-size:14px}
+  .rank{width:8ch;font-size:14px}
   .lrow-main{gap:10px}
   .lrow .logo{--s:44px!important} /* the size is also set inline, so this needs !important */
   .lrow .vote{min-width:54px;min-height:54px;padding:6px 8px;font-size:16px}
