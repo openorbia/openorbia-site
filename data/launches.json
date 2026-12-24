@@ -11932,6 +11932,52 @@
         "what": "None"
       },
       "lastChecked": "2026-12-22"
+    },
+    {
+      "slug": "mikrotik-mcp",
+      "name": "MikroTik MCP",
+      "tagline": "Check a RouterOS firewall change before it locks you out",
+      "description": "MikroTik MCP connects Claude, Codex and other MCP clients to MikroTik routers over SSH, with no agent installed on the router. You can inspect the network, investigate a connection, preview a change and verify the result.\n\nIts simulator also works with no router at all: give it a RouterOS export and a packet, such as a new SSH login or an established session, and it tells you which firewall rule decides the answer. Save the checks as a suite and run them again after the next change. A local dashboard shows every tool call.",
+      "category": "sec",
+      "repo_url": "https://github.com/mikrotik-mcp/mikrotik-mcp",
+      "website_url": "https://mikrotik-mcp.usestrict.dev/docs",
+      "logo_url": "/launches/mikrotik-mcp/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/mikrotik-mcp/shot-1.jpg",
+          "alt": "Simulator on a sample RouterOS export: the existing SSH session is accepted by rule 0, a new SSH login is dropped by rule 1"
+        },
+        {
+          "src": "/launches/mikrotik-mcp/shot-2.jpg",
+          "alt": "Packet suite result with both SSH checks passing, and the JSON input listing each packet and its expected action"
+        },
+        {
+          "src": "/launches/mikrotik-mcp/shot-3.jpg",
+          "alt": "Local dashboard Live Feed showing tool calls, success rate and latency"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Ali Torki",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/mikrotik-mcp"
+        }
+      ],
+      "maker_story": "I built MikroTik MCP because an open SSH session can give you false confidence after a firewall change. I wanted to be able to ask 'Can I get back in?' before deploying a change, see exactly which rule decides the answer, and run the same check next time.",
+      "license": "MIT",
+      "launch_week": 7,
+      "launch_date": "2027-01-04",
+      "freeTier": "Free & open source (MIT); the simulator needs no router or credentials",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (your AI client's model sees what you share)",
+      "setup": "Install & self-host",
+      "catch": "Needs Bun and an MCP client. Live checks need SSH access to a RouterOS device. A hosted AI model may charge you; a local model works.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "None with a local model; a hosted AI model in your MCP client may charge"
+      },
+      "lastChecked": "2026-12-24"
     }
   ]
 }
