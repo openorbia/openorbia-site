@@ -32,7 +32,7 @@
   });
   // instant answers under the search boxes (public/assets/search-suggest.js): the module is fetched the first time a box is focused
   for (const input of document.querySelectorAll('.nsearch input[name="q"], .hs input[name="q"]')) {
-    input.addEventListener('focus', () => { import('./search-suggest.js?v=5e6b6be2d3').then(m => m.attach(input)).catch(() => { /* the plain search still works */ }); }, { once: true });
+    input.addEventListener('focus', () => { import('./search-suggest.js?v=cb79f6cc9a').then(m => m.attach(input)).catch(() => { /* the plain search still works */ }); }, { once: true });
   }
   const kbd = document.querySelector('.nsearch kbd');
   if (kbd && /Mac|iPhone|iPad/.test(navigator.platform)) kbd.textContent = '⌘K';

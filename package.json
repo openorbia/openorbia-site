@@ -14,6 +14,7 @@
     "build:home": "node scripts/build-home.mjs",
     "build:theme": "node scripts/build-theme.mjs",
     "build:index": "node scripts/build-index.mjs",
+    "build:vectors": "node scripts/build-vectors.mjs",
     "db:migrate:local": "node scripts/migrate.mjs --local",
     "db:migrate:remote": "node scripts/migrate.mjs --remote",
     "seed:check": "node scripts/seed-launches.mjs --dry-run",
