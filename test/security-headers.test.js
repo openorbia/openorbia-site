@@ -1,4 +1,5 @@
 import { embedHeaders } from '../lib/embed.js';
+import { tryHeaders } from '../lib/try.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -38,6 +39,7 @@ test('every folder in functions/ adds the headers, and there is no root middlewa
     assert.ok(existsSync(mw), `functions/${d}/_middleware.js`);
     const handler = (await import(pathToFileURL(mw).href)).onRequest;
     if (d === 'embed') { assert.equal(handler, embedHeaders, d); continue; }   // test/embed.test.js checks it adds the same headers
+    if (d === 'try') { assert.equal(handler, tryHeaders, d); continue; }   // test/try.test.js checks it adds the same headers
     if (LOADS_LAUNCHES.has(d)) assert.deepEqual(handler, [loadLaunches, onRequest], d);
     else assert.equal(handler, onRequest, d);
   }

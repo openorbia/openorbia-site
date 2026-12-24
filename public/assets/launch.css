@@ -1065,3 +1065,44 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .boost-snip{margin:0 0 8px;padding:12px;border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 .boost-offer{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .boost-offer[hidden]{display:none}
+
+/* /try/: in-browser AI demos (lib/try.js, public/assets/try.js) */
+.try-demo{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(91,124,255,.10),rgba(160,123,255,.05) 45%,transparent),var(--surface);padding:22px 22px 16px;margin-block:18px}
+.try-demo::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:radial-gradient(420px 160px at 0 0,rgba(127,231,255,.12),transparent 70%)}
+.try-head{display:flex;gap:14px;align-items:flex-start}
+.try-head h2{margin:0 0 4px}
+.try-sub{margin:0;color:var(--muted)}
+.try-orb{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--cyan) 18%,var(--blue) 60%,var(--violet));box-shadow:0 0 22px rgba(127,231,255,.45);animation:try-pulse 3.2s ease-in-out infinite}
+.try-orb-b{background:radial-gradient(circle at 35% 30%,#fff 0,var(--green) 18%,var(--blue) 62%,var(--violet));box-shadow:0 0 22px rgba(98,227,168,.4)}
+@keyframes try-pulse{50%{transform:scale(1.06);box-shadow:0 0 34px rgba(127,231,255,.6)}}
+@media (prefers-reduced-motion:reduce){.try-orb{animation:none}}
+.try-form{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.try-form input[type=text]{flex:1 1 260px;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(5,7,15,.55);color:var(--ink);font:inherit}
+.try-form input[type=text]:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.try-file{position:relative;cursor:pointer}
+.try-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.try-file:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
+.try-eg{margin:6px 0 4px;color:var(--muted);font-size:14px}
+.try-chip{font:inherit;font-size:13.5px;color:var(--blue-l);background:rgba(91,124,255,.1);border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin:3px 2px;cursor:pointer;min-height:32px}
+.try-chip:hover{border-color:var(--cyan);color:var(--ink)}
+.try-progress{margin:14px 0 6px}
+.try-progress p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.try-bar{height:6px;border-radius:6px;background:rgba(143,166,255,.15);overflow:hidden}
+.try-bar i{display:block;height:100%;width:2%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));box-shadow:0 0 12px rgba(127,231,255,.6);transition:width .25s ease}
+.try-progress.busy .try-bar i{width:35%!important;animation:try-busy 1.3s ease-in-out infinite}
+@keyframes try-busy{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+@media (prefers-reduced-motion:reduce){.try-progress.busy .try-bar i{animation:none;width:100%!important;opacity:.5}}
+.try-results{list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:10px}
+.try-hit{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(5,7,15,.35);animation:try-in .35s ease both}
+.try-hit:nth-child(2){animation-delay:.05s}.try-hit:nth-child(3){animation-delay:.1s}.try-hit:nth-child(4){animation-delay:.15s}.try-hit:nth-child(5){animation-delay:.2s}
+@keyframes try-in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.try-hit{animation:none}}
+.try-hit-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.try-hit-name{font-weight:700;font-size:16.5px}
+.try-match{flex:0 0 auto;font-size:12.5px;color:var(--cyan);border:1px solid rgba(127,231,255,.35);border-radius:999px;padding:2px 8px}
+.try-hit-d{margin:6px 0 0}
+.try-hit-f{margin:4px 0 0;color:var(--muted);font-size:14px}
+.try-out{position:relative;margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;padding:14px 14px 52px;background:rgba(5,7,15,.4)}
+.try-out p{margin:0;white-space:pre-wrap;line-height:1.6}
+.try-out .copy{position:absolute;right:10px;bottom:10px}
+.try-fine{margin:12px 0 0;color:var(--muted);font-size:13px}
