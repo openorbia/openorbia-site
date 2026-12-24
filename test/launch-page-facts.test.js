@@ -97,7 +97,9 @@ test('Discussion has the "Ask in Community" line only while Community is open, w
   const line = `<p class="tool-note ask-maker">Questions for the maker? <a href="${COMMUNITY.qa}">Ask in Community</a></p>`;
   for (const story of ['Hello.', '']) {
     const html = renderLaunch({ launch: launch({ maker_story: story }), now: NOW });
-    assert.ok(html.includes('<h2 id="c-h">Discussion</h2>') && html.includes(line) === COMMUNITY_OPEN, `story: ${JSON.stringify(story)}`);
+    assert.equal(html.includes(line), COMMUNITY_OPEN, `story: ${JSON.stringify(story)}`);
+    // changed 2026-12-24: with no maker story and Community closed there is nothing to show, so there is no empty "Discussion" heading
+    assert.equal(html.includes('<h2 id="c-h">Discussion</h2>'), !!story || COMMUNITY_OPEN, `story: ${JSON.stringify(story)}`);
     assert.equal(html.includes('class="comment"'), !!story);
   }
 });
