@@ -28,6 +28,10 @@ html footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
 // What a mechanical flip gets wrong, fixed by hand. Added after the generated rules, so these win.
 const POLISH = `${LIGHT} body{background-image:none}
+${LIGHT}{--bg:#f4f6fb}
+${LIGHT} body{background-color:#f4f6fb}
+${LIGHT} .btn.ghost,${LIGHT} #hs-q,${LIGHT} .badge,${LIGHT} .mkbar,${LIGHT} .ft-ask,${LIGHT} .week,${LIGHT} .trust-list,${LIGHT} .join{background:#fff}
+${LIGHT} .mkbar,${LIGHT} .ft-ask,${LIGHT} .week,${LIGHT} .trust-list,${LIGHT} .join,${LIGHT} .cat,${LIGHT} .flow-col li{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,35,.04)}
 ${LIGHT} .hero-sky,${LIGHT} .hero-pad{display:none}
 ${LIGHT} .o3-planet{background:radial-gradient(circle at 32% 28%,#fff 0,#c9d5ff 14%,#6a88ff 46%,#5443d6 78%,#3b2fa6 100%);box-shadow:0 18px 40px rgba(64,72,190,.25)}
 ${LIGHT} .o3-planet::after{box-shadow:inset -9px -11px 22px rgba(24,18,96,.35),inset 4px 5px 12px rgba(255,255,255,.35)}
