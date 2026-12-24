@@ -11880,7 +11880,7 @@
       "cardRequired": "no",
       "dataLocation": "Vendor cloud (read-only public data, hosted in Romania)",
       "setup": "Browser, ready to use",
-      "catch": "Romania only, and text comes back in Romanian. Commercial reuse depends on each source: charging data is CC BY 4.0; check ANRE terms for solar stats.",
+      "catch": "Romania only, in Romanian. EV charging licences vary by source: check each record's attribution and licence, and ANRE's terms for prosumer statistics.",
       "paidDeps": {
         "level": "none",
         "what": "None"
