@@ -1165,3 +1165,17 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .try-out p{margin:0;white-space:pre-wrap;line-height:1.6}
 .try-out .copy{position:absolute;right:10px;bottom:10px}
 .try-fine{margin:12px 0 0;color:var(--muted);font-size:13px}
+
+/* /state-of-free-ai/ (lib/state-of-free-ai.js): key findings as big numbers, then each chart with its table and embed code */
+.sf-findings{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.sf-findings li{display:grid;gap:6px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.sf-findings b{font:800 34px/1 var(--display);background:linear-gradient(90deg,#9fb2ff,#a07bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sf-findings span{font-size:15px;color:var(--ink)}
+.sf-chart{margin:22px 0 30px}
+.sf-chart img{display:block;width:100%;max-width:720px;height:auto;border-radius:14px}
+.sf-table{border-collapse:collapse;margin:12px 0 8px;font-size:14px;max-width:720px;width:100%}
+.sf-table caption{text-align:left;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.sf-table th,.sf-table td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.sf-table td{font-variant-numeric:tabular-nums;color:var(--muted)}
+.sf-table thead th{color:var(--muted);font-weight:600}
+.sf-embed{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0 0}
