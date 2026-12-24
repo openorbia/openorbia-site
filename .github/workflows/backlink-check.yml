@@ -1,0 +1,44 @@
+# Weekly "Who links to OpenOrbia": reads the home page of each launch that has its own website (lineup announced or later) and
+# reports which ones link to openorbia.com, for example with the Live or Verified Free badge (scripts/check-backlinks.mjs,
+# lib/backlink-check.js). Read-only: one GET per site, never contacts anyone, never edits a listing; a listing never depends on a
+# link back. It keeps one open issue ("Who links to OpenOrbia") with this week's list. Scheduled runs only happen from main.
+name: Who links to OpenOrbia
+
+on:
+  schedule:
+    - cron: '41 15 * * 4' # Thursdays 15:41 UTC, after Wednesday's lineup announcement
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: backlink-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Check the launch websites
+        id: check
+        run: node scripts/check-backlinks.mjs --report "$RUNNER_TEMP/backlinks.md"
+
+      - name: Keep the one issue up to date
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SUMMARY: ${{ steps.check.outputs.summary }}
+        run: |
+          open=$(gh issue list --state open --search 'in:title "Who links to OpenOrbia"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue edit "$open" --title "Who links to OpenOrbia: $SUMMARY" --body-file "$RUNNER_TEMP/backlinks.md"
+          else gh issue create --title "Who links to OpenOrbia: $SUMMARY" --body-file "$RUNNER_TEMP/backlinks.md"; fi
