@@ -10,8 +10,8 @@ test('collects links to other websites only, once each, without fragments', () =
   const html = `<a href="https://ollama.com/#download">x</a><a class="b" href='https://ollama.com/'>y</a>
     <a href="/tools/">ours</a><a href="https://www.openorbia.com/about/">ours</a><a href="https://openorbia.com/">ours</a>
     <a href="mailto:a@b.c">mail</a><a href="javascript:void(0)">js</a><img src="https://cdn.example.com/a.png">
-    <a href="https://example.com/?a=1&amp;b=2">amp</a><a href="not a url">bad</a>`;
-  assert.deepEqual(externalLinks(html).sort(), ['https://example.com/?a=1&b=2', 'https://ollama.com/']);
+    <a href="https://example.com/?a=1&amp;b=2">amp</a><a href="https://example.com/x?q=&amp;quot;">once</a><a href="not a url">bad</a>`;
+  assert.deepEqual(externalLinks(html).sort(), ['https://example.com/?a=1&b=2', 'https://example.com/x?q=&quot;', 'https://ollama.com/']);
 });
 
 test('only gone pages and gone sites count as dead; bot checks and outages are unsure', () => {
