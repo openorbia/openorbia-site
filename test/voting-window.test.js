@@ -103,7 +103,7 @@ const codeOf = line => {
 
 test('no page code writes a time zone itself: only lib/voting-window.js words it (comments aside)', () => {
   const files = [...walk('lib'), ...walk('functions'), ...walk('public/assets')]
-    .filter(p => /\.(js|mjs)$/.test(p) && p !== 'lib/voting-window.js');
+    .filter(p => /\.(js|mjs)$/.test(p) && p !== 'lib/voting-window.js' && p !== 'public/assets/tool-vectors.js');   // generated base64, no words
   const hits = [];
   for (const p of files) {
     file(p).split('\n').forEach((line, i) => { if (ZONE_WORDS.test(codeOf(line))) hits.push(`${p}:${i + 1}: ${line.trim().slice(0, 120)}`); });
