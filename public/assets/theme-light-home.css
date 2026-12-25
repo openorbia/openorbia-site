@@ -107,6 +107,8 @@ html[data-theme="light"] .hs-filters{color:hsla(225,15%,18%,1)}
 html[data-theme="light"] .hs-filters select{border:1px solid var(--line);border-radius:10px;background:hsla(228,0%,100%,1);color:var(--ink)}
 html[data-theme="light"] .hs-check input{accent-color:hsla(228,100%,50%,1)}
 html[data-theme="light"] .pledge{color:var(--muted)}
+html[data-theme="light"] .hs-more>summary{color:hsla(225,15%,18%,1)}
+html[data-theme="light"] .hs-more>summary::after{border-right:2px solid currentColor;border-bottom:2px solid currentColor}
 html[data-theme="light"] .roles{border:0}
 html[data-theme="light"] .roles label{border:1px solid var(--line);border-radius:10px;background:hsla(0,0%,7%,0.02)}
 html[data-theme="light"] .roles label:has(input:checked){border-color:var(--blue-l);background:hsla(228,0%,45%,0.024)}
@@ -184,8 +186,6 @@ html[data-theme="light"] .oc-t{color:var(--ink)}
 html[data-theme="light"] .oc-t small{color:hsla(47,100%,30%,1)}
 html[data-theme="light"] .oc-x{border:1px solid var(--line);border-radius:50%;background:hsla(226,0%,100%,1);color:var(--muted)}
 html[data-theme="light"] .oc-x:hover,html[data-theme="light"] .oc-x:focus-visible{color:var(--ink);outline:none;border-color:hsla(191,100%,30%,0.6)}
-html[data-theme="light"] .week-promise{color:hsla(225,15%,18%,1)}
-html[data-theme="light"] .week-promise b{color:hsla(153,70%,30%,1)}
 html[data-theme="light"] .countdown div{background:hsla(228,0%,100%,1);border:1px solid var(--line);border-radius:12px}
 html[data-theme="light"] .countdown b{color:var(--ink)}
 html[data-theme="light"] .countdown span{color:var(--muted)}
@@ -236,8 +236,6 @@ html[data-theme="light"] .trust-list li:nth-child(3){border-left:0}
 html[data-theme="light"] .trust-list li:nth-child(n+3){border-top:1px solid var(--line)}
 }
 html[data-theme="light"] .hs-try{color:var(--muted)}
-html[data-theme="light"] .trustpts{color:hsla(225,15%,18%,1)}
-html[data-theme="light"] .trustpts span{color:hsla(153,70%,30%,1)}
 html[data-theme="light"] .mkbar{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,hsla(25,0%,45%,0.02),hsla(228,0%,45%,0.016))}
 html[data-theme="light"] .mkbar-q{color:hsla(225,15%,18%,1)}
 html[data-theme="light"] .mkbar-q b{color:var(--ink)}
