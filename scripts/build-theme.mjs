@@ -59,6 +59,9 @@ ${LIGHT} .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,
 /* "Verified maker" on tool pages and the claim page: colors that read on white */
 ${LIGHT} .tg.vmk{color:#0e7490;border-color:rgba(14,116,144,.4);background:#ecfeff}
 ${LIGHT} .claim-done{color:#047857}
+/* "Site up" on tool pages: a green that reads on white */
+${LIGHT} .tg.up{color:#047857;border-color:rgba(4,120,87,.35)}
+${LIGHT} .up-dot{background:#10b981;box-shadow:none}
 /* the orbit map (/map/): its colored stars keep their hue; "runs on your computer" stars stay white with a colored ring; the sun's label stays dark */
 ${LIGHT} .om-star.local circle{fill:#fff;stroke:var(--c)}
 ${LIGHT} .om-core{fill:#1a1300}

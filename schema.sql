@@ -88,7 +88,8 @@ CREATE TABLE IF NOT EXISTS submissions (
   week_date     TEXT NOT NULL DEFAULT '',    -- the Launch Week the maker picked (its Monday), or '' (lib/slots.js)
   status_token  TEXT NOT NULL DEFAULT '',    -- random; the private status link /submit/status/?t=... (lib/submit-status.js)
   badge_url     TEXT NOT NULL DEFAULT '',    -- https page where the maker added the OpenOrbia badge, or '' (reviewed first)
-  review_note   TEXT NOT NULL DEFAULT ''     -- the founder's note to the maker, shown on the status page
+  review_note   TEXT NOT NULL DEFAULT '',    -- the founder's note to the maker, shown on the status page
+  maker_story   TEXT NOT NULL DEFAULT ''     -- why the maker built it (optional), opens the Discussion on the launch page
 );
 CREATE INDEX IF NOT EXISTS idx_submissions_token ON submissions(status_token);
 

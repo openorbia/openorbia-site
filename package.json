@@ -27,6 +27,8 @@
     "stamp": "node scripts/stamp-assets.mjs",
     "fetch:logos": "node scripts/fetch-logos.mjs",
     "fetch:stars": "node scripts/fetch-stars.mjs",
+    "check:sites": "node scripts/check-sites.mjs",
+    "recheck:due": "node scripts/recheck-due.mjs",
     "deploy": "npm run stamp && npm test && npx wrangler pages deploy --project-name openorbia --branch main",
     "deploy:preview": "npm run stamp && npm test && npx wrangler pages deploy --project-name openorbia --branch launch-day",
     "build:email-art": "node scripts/build-email-art.mjs",

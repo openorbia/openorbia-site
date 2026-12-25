@@ -1276,3 +1276,8 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tg.vmk{color:#7fe7ff;border-color:rgba(127,231,255,.45);background:rgba(127,231,255,.08)}
 .tool-claim a{font-weight:600}
 .claim-done{color:#5bffc8}
+.tg.up{color:#5bffc8;border-color:rgba(91,255,200,.35)}
+.up-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#5bffc8;box-shadow:0 0 8px #5bffc8;animation:pulse 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.up-dot{animation:none}}
+.ff-count{display:block;margin-top:4px;text-align:right;font:500 12px var(--mono);color:var(--muted)}
+.ff-count.near{color:#ffb36b}
