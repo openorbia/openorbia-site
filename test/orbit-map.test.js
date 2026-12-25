@@ -30,6 +30,6 @@ test('the page: in the sitemap, linked from /tools/, the plain lists for no-JS, 
   assert.ok(readFileSync(new URL('../lib/tools-page.js', import.meta.url), 'utf8').includes('<a href="/map/">'));
   assert.equal((html.match(/<details class="om-list"/g) || []).length, SYSTEMS.length);
   assert.match(html, /<script src="\/assets\/orbit-map\.js\?v=[^"]+" defer><\/script>/);
-  assert.ok(!/<script>/.test(html));
+  assert.ok(!html.toLowerCase().includes('<script>'), 'no inline script');
   assert.ok(html.includes(`<title>Orbit map of ${TOOLS.length} free AI tools | OpenOrbia</title>`));
 });
