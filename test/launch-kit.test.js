@@ -142,3 +142,16 @@ test('the kit is not in the sitemap, and has its route and its own security-head
   assert.ok(file('functions/launch/[slug]/kit/index.js').includes("import { kitResponse } from '../../../../lib/launch-kit.js';"));
   assert.ok(file('functions/launch/[slug]/kit/_middleware.js').includes("export { onRequest } from '../../../../lib/security-headers.js';"));
 });
+
+test('the maker kit has a launch card: a 1200x630 canvas drawn from the launch, a Download PNG button, and no inline script', async () => {
+  const { renderKit } = await import('../lib/launch-kit.js');
+  const data = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/launches.json', import.meta.url), 'utf8'));
+  const l = data.launches.find(x => typeof x.logo_url === 'string' && x.logo_url.startsWith('/'));
+  const html = renderKit({ launch: l, now: Date.parse(`${l.launch_date}T20:00:00Z`) });
+  assert.ok(html.includes('<canvas id="lcard" class="lcard" width="1200" height="630" role="img"'));
+  assert.ok(html.includes(`data-slug="${l.slug}"`) && html.includes(`data-week="${l.launch_week}"`) && html.includes(`data-logo="${l.logo_url}"`));
+  assert.ok(html.includes('id="lcard-dl"'));
+  assert.match(html, /<script src="\/assets\/launch-card\.js\?v=[^"]+" defer><\/script>/);
+  const js = (await import('node:fs')).readFileSync(new URL('../public/assets/launch-card.js', import.meta.url), 'utf8');
+  assert.ok(js.includes("prefers-reduced-motion") && js.includes("d.logo.startsWith('/')"), 'still with reduced motion; only our own logo is drawn');
+});
