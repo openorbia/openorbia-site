@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "daceec45",
+ "toolsHash": "99a04958",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2068,6 +2068,52 @@
        "field": "license",
        "from": "Apache-2.0",
        "to": "MIT"
+      }
+     ]
+    }
+   ],
+   "rechecked": 1,
+   "counts": {
+    "tools": 353,
+    "audiences": {
+     "biz": 288,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 305,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 31,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 353
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "void",
+     "name": "Void",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free open-source editor (MIT)",
+       "to": "Free open-source editor (MIT); team sync is $20/seat/mo"
+      },
+      {
+       "field": "catch",
+       "from": "You connect your own model: a provider API key, or a local model",
+       "to": "Bring your own model (API key or local). Realtime team sync and shared memory need the paid Team plan"
       }
      ]
     }

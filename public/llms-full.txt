@@ -2102,17 +2102,17 @@ Open-source AI code editor (IDE) that works with any model provider or local mod
 - Page: https://www.openorbia.com/tool/void/
 - Source code: https://github.com/voideditor/void
 - License: MIT
-- Free tier: Free open-source editor (MIT)
+- Free tier: Free open-source editor (MIT); team sync is $20/seat/mo
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Desktop app
-- Paid service: Optional: A model provider API key, or a local model through Ollama
-- The catch: You connect your own model: a provider API key, or a local model
+- Paid service: Optional: A model provider API key, or a local model through Ollama; the Team plan for team sync
+- The catch: Bring your own model (API key or local). Realtime team sync and shared memory need the paid Team plan
 - Helps you: Code with AI help in an open-source editor
 - Local AI: Works with local AI
-- Facts checked against the docs: Dec 24, 2026
+- Facts checked against the docs: Dec 25, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/voideditor/void#readme, https://github.com/voideditor/void/blob/HEAD/LICENSE
+- Official sources: https://github.com/voideditor/void#readme, https://github.com/voideditor/void/blob/HEAD/LICENSE, https://voideditor.com/pricing
 
 ### Zed
 

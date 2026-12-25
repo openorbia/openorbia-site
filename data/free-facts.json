@@ -3854,25 +3854,26 @@
   {
     "repo": "voideditor/void",
     "name": "Void",
-    "freeTier": "Free open-source editor (MIT)",
+    "freeTier": "Free open-source editor (MIT); team sync is $20/seat/mo",
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Desktop app",
-    "catch": "You connect your own model: a provider API key, or a local model",
+    "catch": "Bring your own model (API key or local). Realtime team sync and shared memory need the paid Team plan",
     "paidDeps": {
       "level": "optional",
-      "what": "A model provider API key, or a local model through Ollama"
+      "what": "A model provider API key, or a local model through Ollama; the Team plan for team sync"
     },
     "accessType": "free",
     "sources": [
       "https://github.com/voideditor/void#readme",
-      "https://github.com/voideditor/void/blob/HEAD/LICENSE"
+      "https://github.com/voideditor/void/blob/HEAD/LICENSE",
+      "https://voideditor.com/pricing"
     ],
     "task": "Code with AI help in an open-source editor",
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-12-24"
+    "lastChecked": "2026-12-25"
   },
   {
     "repo": "zed-industries/zed",
