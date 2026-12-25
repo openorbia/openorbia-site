@@ -1232,3 +1232,44 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .lw-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:center;margin-bottom:22px}.lw-stage .soon-panel{margin-bottom:0}@media (min-width:860px){.lw-stage{grid-template-columns:360px minmax(0,1fr);gap:24px}}.orbit{--r1:84px;--r2:136px;position:relative;width:330px;height:330px;max-width:100%;margin:0 auto;contain:paint}.orbit-core{position:absolute;inset:50%;width:84px;height:84px;margin:-42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a3a8a,#0b1030 70%);box-shadow:0 0 0 1px rgba(127,231,255,.35),0 0 40px rgba(91,124,255,.55),inset 0 0 20px rgba(127,231,255,.25)}.orbit-ring{position:absolute;inset:0;border-radius:50%;animation:orbit-turn 48s linear infinite}.orbit-ring::before{content:'';position:absolute;inset:calc(50% - var(--r));border:1px dashed rgba(159,178,255,.28);border-radius:50%}.orbit-ring.r1{--r:var(--r1)}.orbit-ring.r2{--r:var(--r2);animation-duration:80s;animation-direction:reverse}.orbit-dot{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}.orbit-dot .logo{width:40px;height:40px;border-radius:12px;box-shadow:0 0 0 2px rgba(5,7,15,.9),0 0 16px rgba(127,231,255,.35);animation:orbit-turn 48s linear infinite reverse}.orbit-ring.r2 .orbit-dot .logo{animation-duration:80s;animation-direction:normal}@keyframes orbit-turn{to{transform:rotate(360deg)}}@media (max-width:420px){.orbit{--r1:68px;--r2:112px;width:280px;height:280px}}@media (max-width:340px){.orbit{--r1:58px;--r2:98px;width:250px;height:250px}}@media (prefers-reduced-motion:reduce){.orbit-ring,.orbit-dot .logo{animation:none}}
 
 .lcard-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 40px rgba(91,124,255,.18)}.lcard{display:block;width:100%;height:auto;aspect-ratio:1200/630}
+.orb-ok{max-width:560px;margin:10px auto 40px;text-align:center}
+.orb-ok .ok-h{font:800 clamp(34px,8vw,48px)/1.08 var(--display);margin:0 0 14px;outline:none}
+.ok-ring{position:relative;width:132px;height:132px;margin:8px auto 22px;isolation:isolate}
+.ok-ring svg{width:132px;height:132px;display:block}
+.ok-ring .ring{fill:none;stroke:rgba(127,231,255,.18);stroke-width:3}
+.ok-ring .arc{fill:none;stroke:url(#okg);stroke-width:4;stroke-linecap:round;stroke-dasharray:360;stroke-dashoffset:360;animation:okdraw 1s .1s cubic-bezier(.2,.7,.2,1) forwards;transform:rotate(-90deg);transform-origin:66px 66px}
+.ok-ring .tick{fill:none;stroke:#7fe7ff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:okdraw .5s .9s ease-out forwards;filter:drop-shadow(0 0 8px #7fe7ff)}
+.ok-ring .moon{position:absolute;inset:0;animation:okspin 6s linear infinite}
+.ok-ring .moon i{position:absolute;top:-5px;left:61px;width:10px;height:10px;border-radius:50%;background:#a07bff;box-shadow:0 0 12px #a07bff}
+.ok-ring::before{content:'';position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(91,124,255,.35),transparent 65%);z-index:-1}
+@keyframes okdraw{to{stroke-dashoffset:0}}
+@keyframes okspin{to{transform:rotate(360deg)}}
+.orb-ok .lead{color:var(--muted);font-size:17px;line-height:1.6;margin:0 auto 26px;max-width:440px}
+.orb-ok .lead b{color:var(--ink);overflow-wrap:anywhere}
+.ok-tool{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);margin-bottom:14px}
+.ok-tool .lg{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:800 22px var(--display);color:#fff;background:linear-gradient(135deg,#5b7cff,#a07bff)}
+.ok-tool .tt{min-width:0}
+.ok-tool b{display:block;font:700 18px var(--display);overflow-wrap:anywhere}
+.ok-tool .tt span{font-size:14px;color:var(--muted)}
+.ok-tool .st{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;font:500 12px var(--mono);text-transform:uppercase;color:#ffd36b;border:1px solid rgba(255,211,107,.4);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.ok-tool .st::before{content:'';width:7px;height:7px;border-radius:50%;background:#ffd36b;box-shadow:0 0 8px #ffd36b;animation:pulse 1.6s infinite}
+.ok-week{display:flex;align-items:center;gap:16px;text-align:left;border:1px solid rgba(127,231,255,.45);border-radius:16px;padding:16px;margin-bottom:14px;background:linear-gradient(135deg,rgba(91,124,255,.16),rgba(160,123,255,.08));box-shadow:0 0 30px rgba(127,231,255,.12)}
+.ok-week .sq{width:76px;height:76px;border-radius:14px;flex:none;display:grid;place-content:center;text-align:center;background:#0b1030;border:1px solid rgba(127,231,255,.5)}
+.ok-week .sq small{font:500 11px var(--mono);color:#7fe7ff}
+.ok-week .sq b{font:800 30px/1 var(--display);color:#eef2ff}
+.ok-week strong{display:block;font:700 17px var(--display)}
+.ok-week .nw{white-space:nowrap}
+.ok-week .wt>span{font-size:14px;color:var(--muted);line-height:1.5}
+.ok-next{text-align:left;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface);margin-bottom:22px}
+.ok-next h3{font:500 13px var(--mono);text-transform:uppercase;color:#7fe7ff;margin:0 0 14px}
+.ok-next ol{list-style:none;margin:0;padding:0;position:relative}
+.ok-next ol::before{content:'';position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:linear-gradient(#7fe7ff,#a07bff,rgba(160,123,255,.15))}
+.ok-next li{position:relative;display:flex;gap:14px;padding:8px 0}
+.ok-next li i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--display);font-style:normal;background:#0b1030;border:2px solid #7fe7ff;color:#7fe7ff;z-index:1}
+.ok-next li.done i{background:#7fe7ff;color:#05070f}
+.ok-next li b{display:block;font-size:15px}
+.ok-next li span{font-size:14px;color:var(--muted);line-height:1.5}
+.orb-ok .acts{display:flex;flex-direction:column;gap:10px}
+.orb-ok .acts .btn{justify-content:center}
+.orb-ok .fine{font-size:13px;color:var(--muted);margin-top:14px}
+@media (prefers-reduced-motion:reduce){.ok-ring .arc,.ok-ring .tick{animation:none;stroke-dashoffset:0}.ok-ring .moon,.ok-tool .st::before{animation:none}}

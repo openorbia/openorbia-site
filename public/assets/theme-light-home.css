@@ -308,3 +308,12 @@ html[data-theme="light"] .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 
 html[data-theme="light"] .om-star.local circle{fill:#fff;stroke:var(--c)}
 html[data-theme="light"] .om-core{fill:#1a1300}
 html[data-theme="light"] .om-planet{fill:#fff}
+/* the "You're in orbit" screen after a submission: the week tile stays a dark square with a white number; cyan and yellow deepen to read on white */
+html[data-theme="light"] .ok-week .sq{background:#0b1030;border-color:#0b1030}
+html[data-theme="light"] .ok-week .sq b{color:#fff}
+html[data-theme="light"] .ok-week .sq small{color:#7fe7ff}
+html[data-theme="light"] .ok-next h3{color:#0e7490}
+html[data-theme="light"] .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.4);background:#fefce8}
+html[data-theme="light"] .ok-tool .st::before{background:#ca8a04;box-shadow:none}
+html[data-theme="light"] .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}
+html[data-theme="light"] .ok-next li.done i{background:#22b8d6;color:#fff}

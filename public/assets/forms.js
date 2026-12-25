@@ -101,6 +101,77 @@
     if (!still && navigator.vibrate) { try { navigator.vibrate([30, 40, 60]); } catch { /* not allowed: fine */ } }
   };
 
+  // ---- "You're in orbit": after a tool is submitted, the form gives way to a receipt built from the server's answer (lib/forms.js
+  // submitReceipt): the tool, its Launch Week, what happens next and the status page. Text only (textContent), never markup.
+  const orbitScreen = (out, statusOk) => {
+    const r = out.receipt;
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+    const NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+    const box = el('section', 'orb-ok'); box.setAttribute('aria-labelledby', 'orb-ok-h');
+
+    const ring = el('div', 'ok-ring');
+    const svg = svgEl('svg', { viewBox: '0 0 132 132', 'aria-hidden': 'true' });
+    const defs = svgEl('defs', {}), grad = svgEl('linearGradient', { id: 'okg' });
+    grad.append(svgEl('stop', { offset: '0', 'stop-color': '#7fe7ff' }), svgEl('stop', { offset: '1', 'stop-color': '#a07bff' }));
+    defs.append(grad);
+    svg.append(defs, svgEl('circle', { class: 'ring', cx: 66, cy: 66, r: 57 }), svgEl('circle', { class: 'arc', cx: 66, cy: 66, r: 57 }), svgEl('path', { class: 'tick', d: 'M44 68 l15 15 l30 -32' }));
+    const moon = el('div', 'moon'); moon.append(el('i'));
+    ring.append(svg, moon);
+
+    const h = el('h2', 'ok-h'); h.id = 'orb-ok-h'; h.tabIndex = -1;
+    h.append('You’re in ', el('em', '', 'orbit'), '.');
+    const lead = el('p', 'lead', 'We got your tool.');
+    if (r.email) { lead.append(' A confirmation is on its way to ', el('b', '', r.email), '.'); }
+
+    const tool = el('div', 'ok-tool');
+    const lg = el('span', 'lg', (r.tool || '?').trim().charAt(0).toUpperCase()); lg.setAttribute('aria-hidden', 'true');
+    const tt = el('div', 'tt'); tt.append(el('b', '', r.tool || 'Your tool')); if (r.line) tt.append(el('span', '', r.line));
+    tool.append(lg, tt, el('span', 'st', 'In review'));
+
+    const wk = el('div', 'ok-week');
+    const sq = el('div', 'sq'); sq.setAttribute('aria-hidden', 'true');
+    const wn = r.week ? r.week.n : r.next ? r.next.n : null;
+    sq.append(el('small', '', r.week ? 'WEEK' : 'AUTO'), el('b', '', wn ? String(wn) : '✦'));
+    const wt = el('div', 'wt');
+    if (r.week) {
+      const t = el('strong', '', `Launch Week ${r.week.n}`); if (r.week.range) { t.append(' · '); t.append(el('span', 'nw', r.week.range)); }
+      wt.append(t, el('span', '', `Your slot is held while we check your tool.${Number.isFinite(r.week.left) ? ` ${r.week.left} of ${r.week.total} slots left.` : ''}`));
+    } else {
+      wt.append(el('strong', '', 'We’ll pick your week'), el('span', '', r.next ? `The first open Launch Week once your tool passes the check: the next starts ${r.next.opens}.` : 'The first open Launch Week once your tool passes the check.'));
+    }
+    wk.append(sq, wt);
+
+    const next = el('div', 'ok-next'); next.append(el('h3', '', 'What happens next'));
+    const ol = el('ol');
+    const steps = [
+      ['✓', 'Submitted', r.week ? `Your slot in Week ${r.week.n} is held.` : 'Your tool is in the queue.', true],
+      ['2', 'We check it within 2 days', 'Against its official docs: what’s free, the catch, how to set it up.'],
+      ['3', 'Send your launch assets', r.week ? `Logo and screenshots by ${r.week.assets}.` : 'Logo and screenshots, a week before your launch day.'],
+      ['4', r.week ? `Launch day: ${r.week.opens}` : 'Launch day: a Monday', 'Your maker kit, launch card and badge are ready.'],
+    ];
+    for (const [n, title, text, done] of steps) {
+      const li = el('li', done ? 'done' : ''); const i = el('i', '', n); i.setAttribute('aria-hidden', 'true');
+      const d = el('div'); d.append(el('b', '', title), el('span', '', text)); li.append(i, d); ol.append(li);
+    }
+    next.append(ol);
+
+    const acts = el('div', 'acts');
+    if (statusOk) { const a = el('a', 'btn pri', 'Open your status page →'); a.href = out.status_url; acts.append(a); }
+    if (!r.badge) { const a = el('a', `btn ${statusOk ? 'ghost' : 'pri'}`, 'Add the badge for faster review'); a.href = '/makers/#badge-h'; acts.append(a); }
+    const again = el('button', 'btn ghost', 'Submit another tool'); again.type = 'button';
+    again.addEventListener('click', () => { box.remove(); form.hidden = false; say(''); const f = form.elements[0]; if (f) f.focus(); });
+    acts.append(again);
+    box.append(ring, h, lead, tool, wk, next, acts, el('p', 'fine', statusOk ? 'Bookmark your status page. The link is also in your email.' : 'We’ll reply to the email you gave.'));
+
+    form.hidden = true;
+    form.after(box);
+    box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+    h.focus({ preventScroll: true });
+    if (!still && navigator.vibrate) { try { navigator.vibrate([30, 40, 60]); } catch { /* not allowed: fine */ } }
+  };
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     clearErrors(); say('');
@@ -125,6 +196,15 @@
       const out = await res.json().catch(() => ({}));
       if (res.ok && out.ok) {
         form.reset(); resetCheck();
+        const statusOk = typeof out.status_url === 'string' && out.status_url.startsWith('https://www.openorbia.com/submit/status/?t=');
+        if (form.dataset.kind === 'submit' && out.receipt && typeof out.receipt === 'object') {
+          say(out.message || 'Thanks, we got it.', true);
+          orbitScreen(out, statusOk);
+          const offer = document.getElementById('boost-offer');
+          if (offer) offer.hidden = false;
+          btn.disabled = false; btn.textContent = label;
+          return;
+        }
         say(out.message || 'Thanks, we got it.', true);
         // the private status page (lib/submit-status.js); only our own address is ever linked
         if (typeof out.status_url === 'string' && out.status_url.startsWith('https://www.openorbia.com/submit/status/?t=')) {
