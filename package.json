@@ -36,6 +36,7 @@
     "launch:check": "node scripts/launch-check.mjs",
     "launch:draft": "node scripts/draft-launch.mjs",
     "audit:wording": "node scripts/audit-wording.mjs",
-    "check:live": "node scripts/check-live.mjs"
+    "check:live": "node scripts/check-live.mjs",
+    "close:week": "node scripts/close-week.mjs"
   }
 }
