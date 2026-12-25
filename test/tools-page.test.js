@@ -28,7 +28,7 @@ test('filters work like the Launch List: search words, audience, setup, local AI
   assert.equal(n('?local=1'), TOOLS.filter(t => t.localAI).length);
   assert.equal(n('?free=1'), TOOLS.filter(t => !needsPaidService(t.facts)).length);
   assert.ok(renderToolsPage('?q=zzzz-nothing').includes('No tool matches yet.'));
-  assert.ok(renderToolsPage('?for=job').includes('<a class="tp-chip on" href="/tools/?for=job" aria-current="true">Job seekers</a>'));
+  assert.ok(renderToolsPage('?for=job').includes('<a rel="nofollow" class="tp-chip on" href="/tools/?for=job" aria-current="true">Job seekers</a>'));
   assert.ok(renderToolsPage('?q=resume').includes('noindex'), 'filtered views are not indexed');
 });
 

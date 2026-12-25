@@ -184,7 +184,7 @@ test('the list: the cards show the facts, with Card required and the catch where
 test('/tools/: the local-AI tag and filter chip say "Works with local AI", never "Runs locally"', () => {
   const html = renderToolsPage();
   assert.ok(!/>Runs locally</i.test(html), 'no tag or chip says Runs locally (a fact like "runs locally with Docker" is fine)');
-  assert.match(html, /<a class="tp-chip" href="\/tools\/\?local=1">Works with local AI</);
+  assert.match(html, /<a rel="nofollow" class="tp-chip" href="\/tools\/\?local=1">Works with local AI</);
   assert.match(html, /<span class="tg[^"]*">Works with local AI<\/span>/);
 });
 

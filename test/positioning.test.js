@@ -41,5 +41,5 @@ test('the Tools menu offers search, the four categories and the guides, and stil
 
 test('/tools/ links to the four category pages and keeps its audience chips', () => {
   for (const c of MAIN_CATEGORIES) assert.ok(list.includes(`href="/category/${c.slug}/"`), c.slug);
-  for (const c of ['biz', 'job', 'sec']) assert.ok(list.includes(`<a class="tp-chip" href="/tools/?for=${c}">`), c);
+  for (const c of ['biz', 'job', 'sec']) assert.ok(list.includes(`<a rel="nofollow" class="tp-chip" href="/tools/?for=${c}">`), c);
 });

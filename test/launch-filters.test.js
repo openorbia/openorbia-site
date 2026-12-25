@@ -129,9 +129,9 @@ test('the data file has the docs facts for every listed tool, with sources', () 
 
 test('/tools/ has the Setup and Runs free chips, keeps the filters in the URL, and shows the label', () => {
   const html = renderToolsPage('?for=job&q=resume');
-  for (const [key, label] of Object.entries(SETUP_FILTERS)) assert.ok(html.includes(`<a class="tp-chip" href="/tools/?setup=${key}&amp;q=resume">${label}</a>`), label);
-  assert.ok(renderToolsPage().includes('<a class="tp-chip" href="/tools/?free=1">Runs free</a>'), 'Runs free starts off on /tools/');
-  assert.ok(renderToolsPage('?free=1').includes('<a class="tp-chip on" href="/tools/?free=1" aria-current="true">Runs free</a>'));
+  for (const [key, label] of Object.entries(SETUP_FILTERS)) assert.ok(html.includes(`<a rel="nofollow" class="tp-chip" href="/tools/?setup=${key}&amp;q=resume">${label}</a>`), label);
+  assert.ok(renderToolsPage().includes('<a rel="nofollow" class="tp-chip" href="/tools/?free=1">Runs free</a>'), 'Runs free starts off on /tools/');
+  assert.ok(renderToolsPage('?free=1').includes('<a rel="nofollow" class="tp-chip on" href="/tools/?free=1" aria-current="true">Runs free</a>'));
   assert.ok(html.includes('<input type="hidden" name="for" value="job">'), 'a new search keeps the chips that are on');
   assert.deepEqual(toolsMatching(toolsState('?for=job&q=resume')).map(t => t.slug), ROWS.filter(r => matchesRow(r, { ...parseFilters('?for=job&q=resume'), free: false })).map(r => slugOf(r[0])));
   assert.ok(renderToolsPage().includes('<span class="tg paid">Needs paid service</span>'), 'the label on the card');
@@ -200,8 +200,8 @@ test('sortRows: recently verified first, newest additions first, A to Z; ties an
 
 test('/tools/ has the sort links (they work without a script and keep the filters), the compare and claim links on every card, and added.js matches the Free AI Index', async () => {
   const html = renderToolsPage('?for=job');
-  assert.ok(html.includes('<nav class="tp-sort" aria-label="Sort the tools"><span class="tp-sort-l">Sort</span><a href="/tools/?for=job" class="on" aria-current="true">Default order</a><a href="/tools/?for=job&amp;sort=verified">Recently verified</a><a href="/tools/?for=job&amp;sort=new">Newest additions</a><a href="/tools/?for=job&amp;sort=az">A to Z</a></nav>'));
-  assert.ok(renderToolsPage('?sort=az').includes('<a href="/tools/?sort=az" class="on" aria-current="true">A to Z</a>'));
+  assert.ok(html.includes('<nav class="tp-sort" aria-label="Sort the tools"><span class="tp-sort-l">Sort</span><a rel="nofollow" href="/tools/?for=job" class="on" aria-current="true">Default order</a><a rel="nofollow" href="/tools/?for=job&amp;sort=verified">Recently verified</a><a rel="nofollow" href="/tools/?for=job&amp;sort=new">Newest additions</a><a rel="nofollow" href="/tools/?for=job&amp;sort=az">A to Z</a></nav>'));
+  assert.ok(renderToolsPage('?sort=az').includes('<a rel="nofollow" href="/tools/?sort=az" class="on" aria-current="true">A to Z</a>'));
   assert.ok(renderToolsPage('?sort=new&q=resume').includes('<input type="hidden" name="sort" value="new">'), 'a new search keeps the order');
   for (const k of Object.keys(SORTS)) assert.deepEqual(toolsMatching(toolsState(`?sort=${k}`)).map(t => t.slug), sortRows(ROWS, k, ADDED, slugOf).map(r => slugOf(r[0])), k);
   const cards = renderToolsPage();
