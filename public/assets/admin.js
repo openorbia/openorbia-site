@@ -553,8 +553,35 @@ async function auditView() {
 
 // ---- router ----
 
-const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, submissions: submissionsView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', submissions: 'Submissions', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+async function claimsView() {
+  const d = await api('claims');
+  const row = r => {
+    const out = h('span', { class: 'note' });
+    const next = r.status === 'verified' ? 'revoked' : 'verified';
+    const btn = h('button', { class: 'adm-btn small', type: 'button', text: r.status === 'verified' ? 'Revoke' : 'Restore', onclick: async () => {
+      btn.disabled = true; out.textContent = '';
+      try { await api('claims/update', { method: 'POST', body: { id: r.id, status: next } }); out.textContent = ` ${next === 'revoked' ? 'Revoked' : 'Restored'}`; }
+      catch (err) { out.textContent = ` ${err.message}`; btn.disabled = false; }
+    } });
+    return h('tr', {},
+      timeCell(r.created_at),
+      h('td', { class: 'wrap' }, h('a', { href: `/tool/${encodeURIComponent(r.slug)}/`, target: '_blank', rel: 'noopener', text: r.slug })),
+      h('td', { class: 'wrap' }, h('a', { href: `mailto:${r.email}`, text: r.email })),
+      h('td', { class: 'wrap' }, r.source_url ? h('a', { href: r.source_url, target: '_blank', rel: 'noopener noreferrer', text: 'Where the link is' }) : '—'),
+      h('td', { class: 'wrap' }, r.note || '—'),
+      h('td', { text: r.status }), h('td', {}, btn, out));
+  };
+  const head = ['Claimed', 'Tool', 'Maker email', 'Badge', 'Change asked for', 'Status', ''].map(t => h('th', { text: t }));
+  const body = d.claims.length ? d.claims.map(row) : [h('tr', {}, h('td', { colspan: 7, text: 'No claims yet.' }))];
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The claims table is not in the database yet. Run npm run db:migrate:remote.' }) : null,
+    h('div', { class: 'callout', text: 'A claim is verified when the tool\'s own site or README links to its OpenOrbia page. The tool page then shows Verified maker. Check any change asked for against the official docs before you edit the listing. Every revoke is in the audit log.' }),
+    panel('Maker claims', h('div', { class: 'tbl-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, head)), h('tbody', {}, body)))),
+  );
+}
+
+const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, submissions: submissionsView, claims: claimsView, audit: auditView };
+const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', submissions: 'Submissions', claims: 'Maker claims', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {

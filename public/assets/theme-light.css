@@ -681,6 +681,8 @@ html[data-theme="light"] .ok-next li i{border-radius:50%;background:hsla(232,0%,
 html[data-theme="light"] .ok-next li.done i{background:hsla(191,100%,30%,1);color:#05070f}
 html[data-theme="light"] .ok-next li span{color:var(--muted)}
 html[data-theme="light"] .orb-ok .fine{color:var(--muted)}
+html[data-theme="light"] .tg.vmk{color:hsla(191,100%,30%,1);border-color:rgba(15,20,35,0.26);background:hsla(191,0%,45%,0.016)}
+html[data-theme="light"] .claim-done{color:hsla(160,100%,30%,1)}
 html[data-theme="light"] body{background-image:none}
 html[data-theme="light"]{--bg:#f4f6fb}
 html[data-theme="light"] body{background-color:#f4f6fb}
@@ -710,6 +712,9 @@ html[data-theme="light"] .hof-entry.hof-first{border:1.5px solid transparent;bac
 html[data-theme="light"] .hof-meta .res-votes,html[data-theme="light"] .hof-date{background:linear-gradient(90deg,#4a6bff,#7a4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-theme="light"] .hof-meta .res-votes{font-weight:700}
 html[data-theme="light"] .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,35,.04)}
+/* "Verified maker" on tool pages and the claim page: colors that read on white */
+html[data-theme="light"] .tg.vmk{color:#0e7490;border-color:rgba(14,116,144,.4);background:#ecfeff}
+html[data-theme="light"] .claim-done{color:#047857}
 /* the orbit map (/map/): its colored stars keep their hue; "runs on your computer" stars stay white with a colored ring; the sun's label stays dark */
 html[data-theme="light"] .om-star.local circle{fill:#fff;stroke:var(--c)}
 html[data-theme="light"] .om-core{fill:#1a1300}

@@ -56,6 +56,9 @@ ${LIGHT} .hof-entry.hof-first{border:1.5px solid transparent;background:linear-g
 ${LIGHT} .hof-meta .res-votes,${LIGHT} .hof-date{background:linear-gradient(90deg,#4a6bff,#7a4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
 ${LIGHT} .hof-meta .res-votes{font-weight:700}
 ${LIGHT} .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,35,.04)}
+/* "Verified maker" on tool pages and the claim page: colors that read on white */
+${LIGHT} .tg.vmk{color:#0e7490;border-color:rgba(14,116,144,.4);background:#ecfeff}
+${LIGHT} .claim-done{color:#047857}
 /* the orbit map (/map/): its colored stars keep their hue; "runs on your computer" stars stay white with a colored ring; the sun's label stays dark */
 ${LIGHT} .om-star.local circle{fill:#fff;stroke:var(--c)}
 ${LIGHT} .om-core{fill:#1a1300}
