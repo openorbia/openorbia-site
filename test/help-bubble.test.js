@@ -36,7 +36,7 @@ test('no third-party script, no inline script, and the spam check waits until a 
   const html = helpBubble();
   const lower = html.toLowerCase();
   assert.equal(lower.split('<script').length, lower.split('<script src="/assets/').length);
-  assert.ok(!html.includes('challenges.cloudflare.com'));
+  assert.ok(!/src="https?:/.test(html), 'nothing loaded from another site');
   assert.ok(html.includes('<div data-check-later hidden><div class="cf-turnstile"'));
   assert.ok(html.includes('href="/faq/"'), 'without JavaScript the button opens the FAQ');
   assert.ok(html.includes(REPLY_TIME) && /usually replies within a day/.test(REPLY_TIME));
