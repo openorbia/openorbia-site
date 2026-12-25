@@ -530,7 +530,7 @@ async function submissionsView() {
     } });
     return h('tr', {},
       timeCell(r.created_at),
-      h('td', { class: 'wrap' }, h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer', text: r.tool_name }), h('br'), h('small', { text: `${r.free_kind || '?'} · card ${r.card_required || '?'} · paid ${r.paid_level || '?'}` })),
+      h('td', { class: 'wrap' }, h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer', text: r.tool_name }), h('br'), h('small', { text: `${r.free_kind || '?'} · card ${r.card_required || '?'} · paid ${r.paid_level || '?'}` }), r.maker_story ? h('details', {}, h('summary', { text: 'Why they built it' }), h('p', { text: r.maker_story })) : null),
       h('td', { class: 'wrap' }, r.maker_name, h('br'), h('a', { href: `mailto:${r.email}`, text: r.email })),
       h('td', {}, r.badge_url ? h('a', { href: r.badge_url, target: '_blank', rel: 'noopener noreferrer', text: 'Badge ✓' }) : '—'),
       h('td', {}, status), h('td', {}, week), h('td', { class: 'wrap' }, note), h('td', {}, save, out));
