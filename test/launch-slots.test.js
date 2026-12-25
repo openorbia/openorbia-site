@@ -1,0 +1,150 @@
+// Launch slots (lib/slots.js): a maker picks a Launch Week with room, follows it on a private status page (lib/submit-status.js), and
+// the founder moves it in the admin Submissions view (lib/admin-api.js). 25 slots a week, badge makers first (the founder, 2026-12-25).
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createDb } from './helpers/d1.js';
+import { weekSlots, weekNumber, weekRange, lineupCounts, bookedCounts, openSlot, SLOTS_PER_WEEK, STATUSES, TIMELINE } from '../lib/slots.js';
+import { saveSubmission, checkSubmission, newStatusToken, submitMessage } from '../lib/forms.js';
+import { renderStatus, statusResponse, statusUrl, TOKEN_RE } from '../lib/submit-status.js';
+import { renderSubmit } from '../lib/form-pages.js';
+import { handleAdmin } from '../lib/admin-api.js';
+import { confirmationEmail } from '../lib/email.js';
+
+const NOW = Date.parse('2026-12-25T12:00:00Z');
+const tool = (over = {}) => ({
+  tool_name: 'Tool', url: 'https://example.com', maker_name: 'Maker', email: 'm@example.com', category: '', license: '', free_tier: '',
+  card_required: 'no', setup: '', paid_level: 'none', paid_deps: '', assets_link: '', free_kind: 'open_source', description: '', image_url: '',
+  week_date: '', badge_url: '', ...over,
+});
+
+test('week numbers and labels follow Launch Week 1 (Nov 23, 2026)', () => {
+  assert.equal(weekNumber('2026-11-23'), 1);
+  assert.equal(weekNumber('2027-02-15'), 13);
+  assert.equal(weekNumber('nope'), 0);
+  assert.equal(weekRange('2027-01-18'), 'Jan 18 – 24');
+  assert.equal(weekRange('2027-01-25'), 'Jan 25 – 31');
+  assert.equal(weekRange('2027-02-22'), 'Feb 22 – 28');
+  assert.equal(weekRange('2027-03-29'), 'Mar 29 – Apr 4');
+});
+
+test('each week has 25 slots, minus the lineup in data/launches.json and the bookings still in play', () => {
+  assert.equal(SLOTS_PER_WEEK, 25);
+  const slots = weekSlots({ now: NOW, lineup: { '2027-01-18': 18, '2027-01-11': 30 }, booked: { '2027-01-18': 7, '2027-01-25': 3 } });
+  assert.equal(slots.length, 12);
+  assert.ok(slots.every((s, i) => i === 0 || Date.parse(s.date) - Date.parse(slots[i - 1].date) === 7 * 86400000), 'Mondays in a row');
+  const by = Object.fromEntries(slots.map(s => [s.date, s]));
+  assert.equal(by['2027-01-11'].left, 0); assert.ok(by['2027-01-11'].full);
+  assert.equal(by['2027-01-18'].left, 0); assert.ok(by['2027-01-18'].full);
+  assert.equal(by['2027-01-25'].left, 22);
+  assert.equal(openSlot(slots, '2027-01-18'), null);
+  assert.equal(openSlot(slots, '2027-01-25').week, 10);
+  // the first week offered is the next one whose asset deadline has not passed
+  assert.ok(Date.parse(slots[0].date) > NOW);
+  assert.ok(Object.values(lineupCounts()).every(n => Number.isInteger(n) && n > 0));
+});
+
+test('declined and launched submissions free their slot; the rest hold it', async () => {
+  const db = createDb();
+  for (const status of ['new', 'checking', 'needs_changes', 'confirmed', 'declined', 'launched']) {
+    await db.prepare("INSERT INTO submissions (tool_name, url, maker_name, email, category, license, free_tier, card_required, setup, paid_level, status, week_date) VALUES ('t', 'https://x.com', 'm', 'm@x.com', '', '', '', 'no', '', 'none', ?, '2027-02-15')").bind(status).run();
+  }
+  assert.deepEqual(await bookedCounts(db), { '2027-02-15': 4 });
+  assert.deepEqual(await bookedCounts(null), {});
+});
+
+test('a maker books a week with room, gets a private status link, and a full week is refused without saving', async () => {
+  const db = createDb();
+  const checked = checkSubmission({ ...tool(), week_date: '2027-02-15', badge_url: 'https://github.com/me/tool' });
+  assert.ok(checked.value, JSON.stringify(checked));
+  const saved = await saveSubmission(db, checked.value, NOW);
+  assert.equal(saved.week, '2027-02-15');
+  assert.match(saved.token, TOKEN_RE);
+  const row = { ...(await db.prepare('SELECT week_date, status_token, badge_url, status FROM submissions').first()) };
+  assert.deepEqual(row, { week_date: '2027-02-15', status_token: saved.token, badge_url: 'https://github.com/me/tool', status: 'new' });
+  assert.match(submitMessage(NOW, saved), /Launch Week 13/);
+
+  // fill week 13 to 25 and try again
+  for (let i = 1; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-15' }), NOW);
+  const full = await saveSubmission(db, tool({ week_date: '2027-02-15' }), NOW);
+  assert.equal(full.field, 'week_date');
+  assert.match(full.error, /full/);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM submissions').first()).n, SLOTS_PER_WEEK);
+
+  // a week in the past, or not a Monday on the list, is refused too
+  assert.ok((await saveSubmission(db, tool({ week_date: '2026-12-07' }), NOW)).error);
+  assert.ok(checkSubmission({ ...tool(), week_date: 'soon' }).error);
+  assert.ok(checkSubmission({ ...tool(), badge_url: 'http://plain.example' }).error);
+  // leaving it to us saves without a week
+  assert.equal((await saveSubmission(db, tool(), NOW)).week, '');
+});
+
+test('status tokens are random and url-safe; the email carries the link', () => {
+  const a = newStatusToken(), b = newStatusToken();
+  assert.notEqual(a, b);
+  assert.match(a, TOKEN_RE);
+  assert.equal(statusUrl(a), `https://www.openorbia.com/submit/status/?t=${a}`);
+  const mail = confirmationEmail('submit', 'Tool', statusUrl(a));
+  assert.ok(mail.text.includes(statusUrl(a)));
+  assert.ok(!confirmationEmail('submit', 'Tool').text.includes('status page'));
+});
+
+test('the status page shows the tool, week, step and note, never the maker, and is noindex and uncached', async () => {
+  const db = createDb();
+  const { token } = await saveSubmission(db, tool({ tool_name: 'Rocket <b>', week_date: '2027-02-15', maker_name: 'Secret Name', email: 'hidden@example.com' }), NOW);
+  await db.prepare("UPDATE submissions SET status = 'checking', review_note = 'Please link your pricing page.'").run();
+  const res = await statusResponse({ request: new Request(statusUrl(token)), env: { DB: db } });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('cache-control'), 'no-store');
+  const html = await res.text();
+  assert.ok(html.includes('Rocket &lt;b&gt;'));
+  assert.ok(html.includes('Week 13, Feb 15 – 21'));
+  assert.ok(html.includes('aria-current="step"><b>Fact-check (now)'));
+  assert.ok(html.includes('Please link your pricing page.'));
+  assert.ok(html.includes('<meta name="robots" content="noindex">'));
+  assert.ok(!html.includes('Secret Name') && !html.includes('hidden@example.com'));
+
+  for (const t of ['', 'short', `${token}x`.replace(/.$/, '!'), 'A'.repeat(24)]) {
+    const r = await statusResponse({ request: new Request(`https://www.openorbia.com/submit/status/?t=${encodeURIComponent(t)}`), env: { DB: db } });
+    assert.equal(r.status, 404, t);
+  }
+  assert.ok(TIMELINE.every(k => STATUSES[k]));
+  assert.match(renderStatus({ tool_name: 'X', status: 'declined', review_note: '' }), /Not listed/);
+});
+
+test('/submit/ offers the weeks with room, full weeks greyed out, and the badge field for a faster review', () => {
+  const slots = weekSlots({ now: NOW, lineup: { '2027-01-18': 25 }, booked: {} });
+  const html = renderSubmit({ siteKey: 'k', slots });
+  assert.ok(html.includes('<input type="radio" name="week_date" value="" checked> Let OpenOrbia pick'));
+  assert.ok(html.includes('value="2027-01-18" disabled> Week 9 · Jan 18 – 24 · Full'));
+  assert.ok(html.includes('value="2027-02-15"> Week 13 · Feb 15 – 21 · 25 of 25 slots left'));
+  assert.ok(html.includes('id="badge_url"'));
+  assert.ok(!renderSubmit({ siteKey: 'k' }).includes('name="week_date"'), 'no picker without slots');
+});
+
+test('admin: the queue puts badge makers first, a move into a full week is refused, and every change is audited', async () => {
+  const db = createDb();
+  const env = { DB: db, ADMIN_EMAILS: 'admin@example.com', ADMIN_DEV_EMAIL: 'admin@example.com', VOTE_SECRET: 'test-secret-0123456789abcdef' };
+  await saveSubmission(db, tool({ tool_name: 'Plain' }), NOW);
+  await saveSubmission(db, tool({ tool_name: 'Badged', badge_url: 'https://github.com/me/x' }), NOW);
+  const call = (path, body) => handleAdmin({
+    request: new Request(`http://localhost:8788/api/admin/${path}`, body ? { method: 'POST', headers: { 'content-type': 'application/json', origin: 'http://localhost:8788' }, body: JSON.stringify(body) } : {}),
+    env, now: NOW,
+  });
+  const list = await (await call('submissions')).json();
+  assert.deepEqual(list.submissions.map(s => s.tool_name), ['Badged', 'Plain']);
+  assert.equal(list.weeks.length, 12);
+
+  const id = list.submissions.find(s => s.tool_name === 'Plain').id;
+  const ok = await call('submissions/update', { id, status: 'confirmed', week_date: '2027-02-15', note: 'All facts check out.' });
+  assert.equal(ok.status, 200);
+  assert.deepEqual({ ...(await db.prepare('SELECT status, week_date, review_note FROM submissions WHERE id = ?').bind(id).first()) }, { status: 'confirmed', week_date: '2027-02-15', review_note: 'All facts check out.' });
+  assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM admin_audit_log WHERE action = 'submission.update'").first()).n, 1);
+
+  for (let i = 1; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-22' }), NOW);
+  assert.equal((await call('submissions/update', { id, week_date: '2027-02-22' })).status, 200, 'one slot left');
+  const other = list.submissions.find(s => s.tool_name === 'Badged').id;
+  assert.equal((await call('submissions/update', { id: other, week_date: '2027-02-22' })).status, 409);
+  assert.equal((await call('submissions/update', { id, status: 'launched-ish' })).status, 400);
+  assert.equal((await call('submissions/update', { id, note: 'x'.repeat(501) })).status, 400);
+});

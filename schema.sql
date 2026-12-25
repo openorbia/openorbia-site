@@ -84,8 +84,13 @@ CREATE TABLE IF NOT EXISTS submissions (
   created_at    TEXT NOT NULL DEFAULT (datetime('now')),
   free_kind     TEXT NOT NULL DEFAULT '',    -- open_source | free_plan ('' on rows from before the paste-a-link form)
   description   TEXT NOT NULL DEFAULT '',    -- one line, as the maker left it (often filled in from their page; not checked)
-  image_url     TEXT NOT NULL DEFAULT ''     -- https link to a logo or image the maker kept (from their page; not checked)
+  image_url     TEXT NOT NULL DEFAULT '',    -- https link to a logo or image the maker kept (from their page; not checked)
+  week_date     TEXT NOT NULL DEFAULT '',    -- the Launch Week the maker picked (its Monday), or '' (lib/slots.js)
+  status_token  TEXT NOT NULL DEFAULT '',    -- random; the private status link /submit/status/?t=... (lib/submit-status.js)
+  badge_url     TEXT NOT NULL DEFAULT '',    -- https page where the maker added the OpenOrbia badge, or '' (reviewed first)
+  review_note   TEXT NOT NULL DEFAULT ''     -- the founder's note to the maker, shown on the status page
 );
+CREATE INDEX IF NOT EXISTS idx_submissions_token ON submissions(status_token);
 
 -- "Find me a free tool" questions from /request/ (POST /api/request). email is optional; publish_ok is 1 only when the visitor agreed that the
 -- question may be published (without the email).

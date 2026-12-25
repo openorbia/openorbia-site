@@ -480,7 +480,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .ff-err{margin:0;font-size:14px;color:var(--red)}
 .ff:has(.ff-err:not([hidden])) input,.ff:has(.ff-err:not([hidden])) select,.ff:has(.ff-err:not([hidden])) textarea{border-color:var(--red)}
 .checks{display:flex;flex-wrap:wrap;gap:8px}
-.check{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);cursor:pointer;font-weight:400!important}
+.check{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);cursor:pointer;font-weight:400!important}.check.off{opacity:.45;cursor:not-allowed;text-decoration:line-through}
 .check:has(input:checked){border-color:var(--blue-l);background:rgba(91,124,255,.12)}
 .check input{accent-color:#7d97ff}
 .ff-req{color:var(--muted)}
