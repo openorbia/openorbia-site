@@ -155,3 +155,17 @@ CREATE INDEX IF NOT EXISTS idx_admin_audit_created ON admin_audit_log(created_at
 CREATE TABLE IF NOT EXISTS boosts (id INTEGER PRIMARY KEY AUTOINCREMENT, tool_slug TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('paid','free')), is_featured INTEGER NOT NULL DEFAULT 0, featured_until TEXT, stripe_session_id TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE UNIQUE INDEX IF NOT EXISTS idx_boosts_one_free ON boosts(tool_slug) WHERE kind = 'free';
 CREATE UNIQUE INDEX IF NOT EXISTS idx_boosts_session ON boosts(stripe_session_id);
+
+-- Makers who claimed their tool listing by linking to its OpenOrbia page from the tool's own site or README (lib/claim.js). The
+-- email is for us only and never shown; note is what they asked us to change. The tool page shows "Verified maker" while a claim
+-- is verified; the founder can revoke one in Admin > Claims.
+CREATE TABLE IF NOT EXISTS claims (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug        TEXT NOT NULL,
+  email       TEXT NOT NULL,
+  note        TEXT NOT NULL DEFAULT '',
+  source_url  TEXT NOT NULL DEFAULT '',     -- where the link was found: the website, or the GitHub README
+  status      TEXT NOT NULL DEFAULT 'verified' CHECK (status IN ('verified', 'revoked')),
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_claims_slug ON claims(slug, status);

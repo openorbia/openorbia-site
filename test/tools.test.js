@@ -126,13 +126,13 @@ test('tags: local AI, the founder label and the "Not confirmed" note appear only
 });
 
 test('/tool/<slug>/ answers 200 for a tool and a noindex 404 for anything else', async () => {
-  const ok = toolResponse({ params: { slug: 'meetily' } });
+  const ok = (await toolResponse({ params: { slug: 'meetily' } }));
   assert.equal(ok.status, 200);
   assert.match(ok.headers.get('content-type'), /text\/html/);
   assert.ok((await ok.text()).includes('Meetily'));
-  assert.equal(toolResponse({ params: { slug: 'meetily/' } }).status, 200);
+  assert.equal((await toolResponse({ params: { slug: 'meetily/' } })).status, 200);
   for (const slug of ['nope', '', '../etc', 'MEETILY', 'meetily%00']) {
-    const res = toolResponse({ params: { slug } });
+    const res = (await toolResponse({ params: { slug } }));
     assert.equal(res.status, 404, slug);
     assert.match(await res.text(), /noindex/);
   }
