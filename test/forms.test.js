@@ -7,6 +7,7 @@ import { renderSubmit, renderRequest, submitResponse } from '../lib/form-pages.j
 import { confirmationEmail, BREVO_URL } from '../lib/email.js';
 import { MIGRATIONS } from '../lib/migrations.js';
 import { createDb } from './helpers/d1.js';
+import { readFileSync } from 'node:fs';
 
 const NOW = Date.parse('2026-11-01T18:00:00Z');
 const ORIGIN = 'https://www.openorbia.com';
@@ -405,4 +406,12 @@ test('wrangler.toml: previews use the Turnstile test site key, production keeps 
   assert.match(prod, /^\[vars\]\nTURNSTILE_SITE_KEY = "0x4[\w-]+"$/m);
   assert.match(preview, /^TURNSTILE_SITE_KEY = "1x00000000000000000000AA"$/m);
   assert.ok(!/SECRET/.test(toml.replace(/^#.*$/gm, '')), 'no secret value in the file');
+});
+
+test('character counters: the description box is marked for a counter, and forms.js counts every limited text box', () => {
+  const html = renderSubmit({ siteKey: 'x' });
+  assert.match(html, /<input id="description" name="description" type="text" maxlength="160" data-count/);
+  const js = readFileSync(new URL('../public/assets/forms.js', import.meta.url), 'utf8');
+  assert.ok(js.includes("form.querySelectorAll('textarea[maxlength], input[maxlength][data-count]')"));
+  assert.ok(js.includes("out.className = 'ff-count'; out.setAttribute('aria-hidden', 'true');"));
 });
