@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "daceec45",
+ "toolsHash": "bd68a50e",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2052,6 +2052,152 @@
   },
   {
    "date": "2026-12-24",
+   "added": [
+    {
+     "slug": "paperless-ai",
+     "name": "Paperless-AI"
+    },
+    {
+     "slug": "docling",
+     "name": "Docling"
+    },
+    {
+     "slug": "dograh",
+     "name": "Dograh"
+    },
+    {
+     "slug": "presenton",
+     "name": "Presenton"
+    },
+    {
+     "slug": "upscayl",
+     "name": "Upscayl"
+    },
+    {
+     "slug": "opencontracts",
+     "name": "OpenContracts"
+    },
+    {
+     "slug": "khoj",
+     "name": "Khoj"
+    },
+    {
+     "slug": "surfsense",
+     "name": "SurfSense"
+    },
+    {
+     "slug": "rowboat",
+     "name": "Rowboat"
+    },
+    {
+     "slug": "docsgpt",
+     "name": "DocsGPT"
+    },
+    {
+     "slug": "wilson-open-accountant",
+     "name": "Wilson Open Accountant"
+    },
+    {
+     "slug": "moneyprinterturbo",
+     "name": "MoneyPrinterTurbo"
+    },
+    {
+     "slug": "sim",
+     "name": "Sim"
+    },
+    {
+     "slug": "paddleocr",
+     "name": "PaddleOCR"
+    },
+    {
+     "slug": "pipecat",
+     "name": "Pipecat"
+    },
+    {
+     "slug": "fathom",
+     "name": "Fathom"
+    },
+    {
+     "slug": "feedlog",
+     "name": "FeedLog"
+    },
+    {
+     "slug": "doctr",
+     "name": "docTR"
+    },
+    {
+     "slug": "marker",
+     "name": "Marker"
+    },
+    {
+     "slug": "unstructured",
+     "name": "Unstructured"
+    },
+    {
+     "slug": "postmill",
+     "name": "Postmill"
+    },
+    {
+     "slug": "agent-desk",
+     "name": "Agent Desk"
+    },
+    {
+     "slug": "minthcm",
+     "name": "MintHCM"
+    },
+    {
+     "slug": "rasa-open-source",
+     "name": "Rasa Open Source"
+    },
+    {
+     "slug": "zero-email",
+     "name": "Zero Email"
+    },
+    {
+     "slug": "quipx",
+     "name": "Quipx"
+    },
+    {
+     "slug": "aigov-core",
+     "name": "AIGov Core"
+    },
+    {
+     "slug": "suparagent",
+     "name": "Suparagent"
+    },
+    {
+     "slug": "flowguard",
+     "name": "FlowGuard"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 382,
+    "audiences": {
+     "biz": 316,
+     "job": 29,
+     "sec": 37
+    },
+    "card": {
+     "no": 332,
+     "yes": 2,
+     "notConfirmed": 48
+    },
+    "paidService": {
+     "none": 120,
+     "optional": 231,
+     "required": 31,
+     "notStated": 0
+    },
+    "localAI": 231,
+    "openSource": 277,
+    "checkedWithin3Months": 382
+   }
+  },
+  {
+   "date": "2026-12-25",
    "added": [],
    "removed": [],
    "changed": [
@@ -2074,26 +2220,26 @@
    ],
    "rechecked": 1,
    "counts": {
-    "tools": 353,
+    "tools": 382,
     "audiences": {
-     "biz": 288,
+     "biz": 316,
      "job": 29,
-     "sec": 36
+     "sec": 37
     },
     "card": {
-     "no": 305,
+     "no": 332,
      "yes": 2,
-     "notConfirmed": 46
+     "notConfirmed": 48
     },
     "paidService": {
-     "none": 112,
-     "optional": 210,
+     "none": 120,
+     "optional": 231,
      "required": 31,
      "notStated": 0
     },
-    "localAI": 208,
-    "openSource": 250,
-    "checkedWithin3Months": 353
+    "localAI": 231,
+    "openSource": 277,
+    "checkedWithin3Months": 382
    }
   }
  ]
