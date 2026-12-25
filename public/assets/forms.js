@@ -101,6 +101,19 @@
     if (!still && navigator.vibrate) { try { navigator.vibrate([30, 40, 60]); } catch { /* not allowed: fine */ } }
   };
 
+  // ---- character counters: "38/160" under each text box with a limit (textareas, and inputs marked data-count). The limit itself is
+  // the maxlength the browser already enforces, so the counter is a visual aid only (aria-hidden); it turns amber in the last 10%.
+  form.querySelectorAll('textarea[maxlength], input[maxlength][data-count]').forEach(box => {
+    const max = Number(box.getAttribute('maxlength'));
+    if (!max) return;
+    const out = document.createElement('span');
+    out.className = 'ff-count'; out.setAttribute('aria-hidden', 'true');
+    const show = () => { const n = box.value.length; out.textContent = `${n}/${max}`; out.classList.toggle('near', n >= max * 0.9); };
+    box.after(out); show();
+    box.addEventListener('input', show);
+    form.addEventListener('reset', () => setTimeout(show, 0));
+  });
+
   // ---- "You're in orbit": after a tool is submitted, the form gives way to a receipt built from the server's answer (lib/forms.js
   // submitReceipt): the tool, its Launch Week, what happens next and the status page. Text only (textContent), never markup.
   const orbitScreen = (out, statusOk) => {
