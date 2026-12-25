@@ -1273,3 +1273,5 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .orb-ok .acts .btn{justify-content:center}
 .orb-ok .fine{font-size:13px;color:var(--muted);margin-top:14px}
 @media (prefers-reduced-motion:reduce){.ok-ring .arc,.ok-ring .tick{animation:none;stroke-dashoffset:0}.ok-ring .moon,.ok-tool .st::before{animation:none}}
+.ff-count{display:block;margin-top:4px;text-align:right;font:500 12px var(--mono);color:var(--muted)}
+.ff-count.near{color:#ffb36b}
