@@ -80,7 +80,7 @@
   // medal colors follow the server's rules (lib/results.js rankInfo: equal upvotes share a rank, shown "=2"; medal colours and the
   // podium only for a tie group that fits inside places 1 to 3), and the podium is rebuilt ----
   const board = document.querySelector('ol.lboard');
-  const rowVotes = r => { const n = r.querySelector('[data-count]'); return n ? Number(n.textContent.replace(/D/g, '')) || 0 : 0; };
+  const rowVotes = r => { const n = r.querySelector('[data-count]'); return n ? Number(n.textContent.replace(/\D/g, '')) || 0 : 0; };
   const rankText = ({ rank, tied }) => `${rank}${tied ? ' (tie)' : ''}`;   // the same as lib/results.js
   function rebuildPodium(rows, info) {
     const list = document.querySelector('.podium-steps');
@@ -132,6 +132,56 @@
       const dy = before.get(r) - r.getBoundingClientRect().top;
       if (dy && r.animate) r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)' });
     }
+  }
+
+  // ---- live vote pulse on /launches/ while voting is open (lib/pulse.js) ----
+  // About every 30 seconds while the tab is visible: new upvotes light a trail across their row and float a "+N" off the button, the
+  // board re-sorts, and up to 3 launches with the most upvotes in the last hour wear "Trending". Counts only ever go up here, so an
+  // upvote just made on this page is never taken back by a slightly older cached answer.
+  if (board && typeof board.querySelectorAll === 'function' && typeof fetch === 'function' && [...board.querySelectorAll('button.vote')].some(b => b.dataset.state === 'ready' || b.dataset.state === 'voted')) {
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmtN = n => new Intl.NumberFormat('en-US').format(n);
+    const rowOf = slug => [...board.querySelectorAll('.lrow')].find(r => { const b = r.querySelector('button.vote'); return b && b.dataset.slug === slug; });
+    let timer = 0;
+    const tick = async () => {
+      if (document.hidden) return;
+      let d;
+      try { d = await (await fetch('/api/pulse', { headers: { accept: 'application/json' } })).json(); } catch { return; }
+      if (!d || !d.ok) return;
+      if (!d.live) { clearInterval(timer); return; }
+      let moved = false;
+      for (const [slug, n] of Object.entries(d.counts || {})) {
+        const row = rowOf(slug);
+        if (!row || !Number.isFinite(n)) continue;
+        const gain = n - rowVotes(row);
+        if (gain <= 0) continue;
+        moved = true;
+        document.querySelectorAll('button.vote').forEach(b => {
+          if (b.dataset.slug !== slug) return;
+          const c = b.querySelector('[data-count]');
+          if (c) c.textContent = fmtN(n);
+          if (still) return;
+          const plus = document.createElement('span');
+          plus.className = 'pulse-plus'; plus.setAttribute('aria-hidden', 'true'); plus.textContent = `+${fmtN(gain)}`;
+          b.append(plus); setTimeout(() => plus.remove(), 1700);
+        });
+        if (!still) { row.classList.remove('pulse'); void row.offsetWidth; row.classList.add('pulse'); }
+      }
+      const hot = new Set(Array.isArray(d.trending) ? d.trending : []);
+      board.querySelectorAll('.lrow').forEach(r => {
+        const b = r.querySelector('button.vote'), on = !!b && hot.has(b.dataset.slug);
+        r.classList.toggle('trending', on);
+        let tag = r.querySelector('.trend-tag');
+        if (on && !tag) {
+          tag = document.createElement('span'); tag.className = 'trend-tag'; tag.textContent = 'Trending';
+          const text = r.querySelector('.lrow-text b'); if (text) text.after(tag);
+        } else if (!on && tag) tag.remove();
+      });
+      if (moved) reorderBoard();
+    };
+    timer = setInterval(tick, 30000);
+    setTimeout(tick, 1500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   }
 
   document.addEventListener('click', async e => {

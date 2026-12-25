@@ -614,6 +614,11 @@ html[data-theme="light"] .sf-table caption{color:var(--ink)}
 html[data-theme="light"] .sf-table th,html[data-theme="light"] .sf-table td{border-bottom:1px solid var(--line)}
 html[data-theme="light"] .sf-table td{color:var(--muted)}
 html[data-theme="light"] .sf-table thead th{color:var(--muted)}
+html[data-theme="light"] .lrow.pulse::after{border-radius:inherit;background:linear-gradient(100deg,transparent 20%,hsla(191,0%,45%,0.064) 45%,hsla(257,0%,45%,0.056) 55%,transparent 80%);background-size:260% 100%}
+html[data-theme="light"] .pulse-plus{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+html[data-theme="light"] .lrow.trending{border-color:hsla(23,100%,50%,0.5);box-shadow:0 0 24px rgba(15,20,35,0.019)}
+html[data-theme="light"] .trend-tag{color:hsla(29,100%,50%,1);border:1px solid rgba(15,20,35,0.26);border-radius:999px;background:hsla(23,0%,45%,0.016)}
+html[data-theme="light"] .trend-tag::before{border-radius:50%;background:hsla(29,100%,50%,1);box-shadow:0 0 8px rgba(15,20,35,0.12)}
 html[data-theme="light"] body{background-image:none}
 html[data-theme="light"]{--bg:#f4f6fb}
 html[data-theme="light"] body{background-color:#f4f6fb}
