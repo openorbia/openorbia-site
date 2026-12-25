@@ -62,3 +62,11 @@ test('the sitemap lists finished weeks\' results pages, and every comparison tit
   const { COMPARISONS, compareTitle } = await import('../lib/compare.js');
   for (const c of COMPARISONS) assert.ok(compareTitle(c).length <= 60, compareTitle(c));
 });
+
+test('a search of only symbols or an emoji is the full list, not "353 tools for “%”"', () => {
+  for (const q of ['%', '"', '💥', '  ']) {
+    assert.equal(toolsState(`?q=${encodeURIComponent(q)}`).q, '', JSON.stringify(q));
+    assert.ok(!renderToolsPage(`?q=${encodeURIComponent(q)}`).includes('tools for “'), JSON.stringify(q));
+  }
+  assert.equal(toolsState('?q=r%C3%A9sum%C3%A9').q, 'résumé');
+});

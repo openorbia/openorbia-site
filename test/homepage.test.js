@@ -236,3 +236,8 @@ test('on phones the Try: task chips scroll sideways in one row, and the search b
   assert.ok(home.includes('placeholder="Search free AI tools"'));
   assert.ok(home.includes('.hsearch .tasks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:0 2px 4px}'));
 });
+
+test('the homepage lists the same feeds as every other page, so a feed reader finds them from the address people paste', async () => {
+  const { FEED_LINKS } = await import('../lib/layout.js');
+  for (const line of FEED_LINKS.trim().split('\n')) assert.ok(home.includes(line.trim()), line);
+});
