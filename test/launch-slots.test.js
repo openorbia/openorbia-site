@@ -151,3 +151,14 @@ test('admin: the queue puts badge makers first, a move into a full week is refus
   assert.equal((await call('submissions/update', { id, status: 'launched-ish' })).status, 400);
   assert.equal((await call('submissions/update', { id, note: 'x'.repeat(501) })).status, 400);
 });
+
+test('"Why did you build it?": optional, up to 600 characters, saved with the submission and on the form', async () => {
+  const db = createDb();
+  const checked = checkSubmission({ ...tool(), maker_story: '  I kept paying for tools I only needed once.  ' });
+  assert.equal(checked.value.maker_story, 'I kept paying for tools I only needed once.');
+  await saveSubmission(db, checked.value, NOW);
+  assert.equal(db.rows('SELECT maker_story FROM submissions')[0].maker_story, 'I kept paying for tools I only needed once.');
+  assert.equal(checkSubmission({ ...tool(), maker_story: 'x'.repeat(601) }).error, 'maker_story');
+  assert.equal(checkSubmission({ ...tool() }).value.maker_story, '');
+  assert.match(renderSubmit({ siteKey: 'x' }), /<textarea id="maker_story" name="maker_story" rows="4" maxlength="600">/);
+});
