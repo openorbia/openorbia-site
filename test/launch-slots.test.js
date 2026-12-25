@@ -115,9 +115,12 @@ test('the status page shows the tool, week, step and note, never the maker, and 
 test('/submit/ offers the weeks with room, full weeks greyed out, and the badge field for a faster review', () => {
   const slots = weekSlots({ now: NOW, lineup: { '2027-01-18': 25 }, booked: {} });
   const html = renderSubmit({ siteKey: 'k', slots });
-  assert.ok(html.includes('<input type="radio" name="week_date" value="" checked> Let OpenOrbia pick'));
-  assert.ok(html.includes('value="2027-01-18" disabled> Week 9 · Jan 18 – 24 · Full'));
-  assert.ok(html.includes('value="2027-02-15"> Week 13 · Feb 15 – 21 · 25 of 25 slots left'));
+  assert.ok(html.includes('<input class="slot-in" type="radio" name="week_date" value="" checked><span class="slot-wk">Auto</span>'));
+  assert.ok(html.includes('<label class="slot full"><input class="slot-in" type="radio" name="week_date" value="2027-01-18" disabled><span class="slot-wk">Week 9</span><span class="slot-dt">Jan 18 – 24</span><span class="slot-bar f10"'));
+  assert.ok(html.includes('value="2027-02-15"><span class="slot-wk">Week 13</span><span class="slot-dt">Feb 15 – 21</span><span class="slot-bar f0" aria-hidden="true"><i></i></span><span class="slot-left">25 of 25 left</span>'));
+  const hot = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 22 }, booked: {} }) });
+  assert.ok(hot.includes('<label class="slot hot">') && hot.includes('<span class="slot-tag">Almost full</span>'), 'five or fewer left is marked');
+  assert.ok(!/style="/.test(html.slice(html.indexOf('class="slots"'), html.indexOf('</fieldset>', html.indexOf('class="slots"')))), 'no inline styles');
   assert.ok(html.includes('id="badge_url"'));
   assert.ok(!renderSubmit({ siteKey: 'k' }).includes('name="week_date"'), 'no picker without slots');
 });
