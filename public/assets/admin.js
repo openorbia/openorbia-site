@@ -505,6 +505,47 @@ async function feedbackView() {
   );
 }
 
+// Submissions and launch slots (lib/slots.js): badge first, then oldest. Change the status, the week or the note to the maker, then Save.
+// The maker sees all three on their private status page; nothing is emailed from here (maker emails are written by hand).
+const subsState = { status: '' };
+async function submissionsView() {
+  const d = await api(`submissions${subsState.status ? `?status=${subsState.status}` : ''}`);
+  const pick = h('select', { 'aria-label': 'Which submissions', onchange: e => { subsState.status = e.target.value; route(); } },
+    h('option', { value: '', selected: !subsState.status, text: 'Open (in review, fact-check, needs changes, confirmed)' }),
+    Object.entries(d.statuses).map(([v, s]) => h('option', { value: v, selected: v === subsState.status, text: s.label })));
+  const weekLabel = w => `Week ${w.week} · ${w.label} · ${w.full ? 'full' : `${w.left} left`}`;
+  const row = r => {
+    const status = h('select', { 'aria-label': `Status of ${r.tool_name}` }, Object.entries(d.statuses).map(([v, s]) => h('option', { value: v, selected: v === r.status, text: s.label })));
+    const week = h('select', { 'aria-label': `Week of ${r.tool_name}` }, h('option', { value: '', text: 'No week' }),
+      r.week_date && !d.weeks.some(w => w.date === r.week_date) ? h('option', { value: r.week_date, selected: true, text: `Week ${r.week} (closed)` }) : null,
+      d.weeks.map(w => h('option', { value: w.date, selected: w.date === r.week_date, disabled: w.full && w.date !== r.week_date, text: weekLabel(w) })));
+    const note = h('textarea', { rows: 2, maxlength: 500, 'aria-label': `Note to the maker of ${r.tool_name}`, placeholder: 'Note shown to the maker (optional)' });
+    note.value = r.review_note || '';
+    const out = h('span', { class: 'note' });
+    const save = h('button', { class: 'adm-btn small', type: 'button', text: 'Save', onclick: async () => {
+      save.disabled = true; out.textContent = '';
+      try { await api('submissions/update', { method: 'POST', body: { id: r.id, status: status.value, week_date: week.value, note: note.value } }); out.textContent = ' Saved'; }
+      catch (err) { out.textContent = ` ${err.message}`; }
+      save.disabled = false;
+    } });
+    return h('tr', {},
+      timeCell(r.created_at),
+      h('td', { class: 'wrap' }, h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer', text: r.tool_name }), h('br'), h('small', { text: `${r.free_kind || '?'} · card ${r.card_required || '?'} · paid ${r.paid_level || '?'}` })),
+      h('td', { class: 'wrap' }, r.maker_name, h('br'), h('a', { href: `mailto:${r.email}`, text: r.email })),
+      h('td', {}, r.badge_url ? h('a', { href: r.badge_url, target: '_blank', rel: 'noopener noreferrer', text: 'Badge ✓' }) : '—'),
+      h('td', {}, status), h('td', {}, week), h('td', { class: 'wrap' }, note), h('td', {}, save, out));
+  };
+  const head = ['Sent', 'Tool', 'Maker', 'Badge', 'Status', 'Week', 'Note to maker', ''].map(t => h('th', { text: t }));
+  const body = d.submissions.length ? d.submissions.map(row) : [h('tr', {}, h('td', { colspan: 8, text: 'No submissions here.' }))];
+  const weeks = h('div', { class: 'adm-cards' }, d.weeks.map(w => stat(`Week ${w.week}`, w.full ? 'Full' : `${w.left} left`, `${w.label} · ${w.taken} taken`)));
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The launch-slot columns are not in the database yet. Run npm run db:migrate:remote.' }) : null,
+    h('div', { class: 'callout', text: 'Badge makers come first, then oldest. Every tool still needs its facts checked against the official docs before you confirm it. The maker sees the status, week and note on their private status page. Every change is in the audit log.' }),
+    panel('Launch weeks', weeks),
+    panel('Submissions', h('div', { class: 'tbl-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, head)), h('tbody', {}, body))), h('div', { class: 'filters' }, pick)),
+  );
+}
+
 async function auditView() {
   const d = await api('audit?limit=500');
   setView(panel('Audit log (append-only)', activityTable(d.entries)));
@@ -512,8 +553,8 @@ async function auditView() {
 
 // ---- router ----
 
-const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, submissions: submissionsView, audit: auditView };
+const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', submissions: 'Submissions', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {

@@ -368,7 +368,7 @@ test('without a site key the pages say the form is not on yet instead of showing
     assert.match(html, /not switched on yet/);
     assert.ok(html.includes('mailto:launch@openorbia.com'));
   }
-  const res = submitResponse({ TURNSTILE_SITE_KEY: 'k' });
+  const res = await submitResponse({ TURNSTILE_SITE_KEY: 'k' });
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);
   assert.match(await res.text(), /data-sitekey="k"/);

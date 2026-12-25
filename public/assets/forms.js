@@ -126,6 +126,12 @@
       if (res.ok && out.ok) {
         form.reset(); resetCheck();
         say(out.message || 'Thanks, we got it.', true);
+        // the private status page (lib/submit-status.js); only our own address is ever linked
+        if (typeof out.status_url === 'string' && out.status_url.startsWith('https://www.openorbia.com/submit/status/?t=')) {
+          const a = document.createElement('a');
+          a.href = out.status_url; a.textContent = 'Open your status page';
+          msg.append(' ', a);
+        }
         msg.scrollIntoView({ block: 'nearest' });
         const offer = document.getElementById('boost-offer');
         if (offer) offer.hidden = false;

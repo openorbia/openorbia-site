@@ -84,7 +84,7 @@ test('Submit: the link first, then three groups and "More details", beside "What
   const { renderSubmit, renderRequest } = await import('../lib/form-pages.js');
   const html = renderSubmit({ siteKey: 'k' });
   const groups = [...html.matchAll(/<fieldset class="fgroup"><legend>([^<]+)<\/legend>/g)].map(m => m[1]);
-  assert.deepEqual(groups, ['Your tool', 'Three quick questions', 'About you']);
+  assert.deepEqual(groups, ['Your tool', 'Three quick questions', 'Your launch', 'About you']);
   for (const id of ['tool_name', 'url', 'description', 'category', 'license', 'free_tier', 'setup', 'paid_deps', 'maker_name', 'email', 'image_url', 'assets_link']) {
     assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, id);
   }
