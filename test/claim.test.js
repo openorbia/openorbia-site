@@ -49,7 +49,7 @@ test('findBadge: found in the README, or not found with where we looked', async 
   assert.deepEqual(ok, { found: true, where: 'https://github.com/n8n-io/n8n#readme' });
   const no = await findBadge(site, stub({ 'https://anythingllm.com': '<html>nothing</html>' }).fetchImpl);
   assert.equal(no.found, false);
-  assert.ok(no.looked.includes('https://anythingllm.com'));
+  assert.equal(no.looked[0], 'https://anythingllm.com');
 });
 
 test('a verified claim is saved, the tool page shows Verified maker, and the admin can revoke it', async () => {
@@ -97,5 +97,6 @@ test('the claim page: badges link to the tool page, noindex, forms.js and no inl
   assert.ok(html.includes('data-kind="claim" action="/api/claim"'));
   assert.ok(html.includes('<input type="hidden" name="slug" value="anythingllm">'));
   for (const b of claimBadges(site, NOW)) assert.ok(b.html.includes('href="https://www.openorbia.com/tool/anythingllm/"') && b.markdown.endsWith('(https://www.openorbia.com/tool/anythingllm/)'));
-  assert.ok(!/<script>(?!<)/i.test(html.replace(/<script src="[^"]+"( defer)?><\/script>/g, '')));
+  const lower = html.toLowerCase();
+  assert.equal(lower.split('<script').length, lower.split('<script src=').length, 'every script is a file in public/assets');
 });
