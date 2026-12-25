@@ -79,7 +79,8 @@ test('"Zero pay-to-play rankings. Every tool must pass our free-tier verificatio
 
 test('nothing in the site code contradicts it: no ad scripts, affiliate or referral parameters, or sponsored spots', () => {
   const files = [];
-  const walk = dir => { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) walk(p); else if (/\.(js|mjs|html|json|css)$/.test(n)) files.push(p); } };
+  const walk = dir => { for (const n of readdirSync(dir)) { const p = join(dir, n); if (statSync(p).isDirectory()) { if (!/public[\\/](vendor|models)$/.test(p)) walk(p); } else if (/\.(js|mjs|html|json|css)$/.test(n)) files.push(p); } };
+  // public/vendor/ and public/models/ are third-party files copied unchanged (a tokenizer's vocabulary has the word "affiliate"); test/try.test.js pins their hashes
   for (const d of ['lib/', 'functions/', 'public/', 'data/']) walk(fileURLToPath(new URL(d, root)));
   const bad = /adsbygoogle|googlesyndication|doubleclick|carbonads|ethicalads|affiliate|[?&](ref|aff|utm_[a-z]+)=/i;
   assert.deepEqual(files.filter(p => bad.test(readFileSync(p, 'utf8').replaceAll(PLEDGE, ''))), [], 'the pledge itself aside');

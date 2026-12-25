@@ -196,6 +196,21 @@ html[data-theme="light"] .res-rank.medal{border-radius:50%;color:hsla(44,0%,100%
 html[data-theme="light"] .medal-gold{background:radial-gradient(circle at 35% 30%,hsla(51,100%,30%,1),hsla(47,100%,30%,1) 55%,hsla(43,78%,30%,1));box-shadow:0 0 14px rgba(15,20,35,0.054),inset 0 0 0 1px rgba(15,20,35,0.042)}
 html[data-theme="light"] .medal-silver{background:radial-gradient(circle at 35% 30%,hsla(0,0%,7%,1),hsla(224,15%,16%,1) 55%,hsla(224,8%,40%,1));box-shadow:inset 0 0 0 1px rgba(15,20,35,0.042)}
 html[data-theme="light"] .medal-bronze{background:radial-gradient(circle at 35% 30%,hsla(28,15%,18%,1),hsla(25,68%,50%,1) 55%,hsla(24,57%,42%,1));box-shadow:inset 0 0 0 1px rgba(15,20,35,0.036)}
+html[data-theme="light"] .hof-stats li{border:1px solid var(--line);border-radius:999px;background:hsla(0,0%,7%,0.03);color:var(--muted)}
+html[data-theme="light"] .hof-stats b{color:var(--ink)}
+html[data-theme="light"] .hof-head{border-bottom:1px solid var(--line)}
+html[data-theme="light"] .hof-head h2{color:var(--ink)}
+html[data-theme="light"] .hof-date{color:var(--blue-l)}
+html[data-theme="light"] .hof-cat{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+html[data-theme="light"] .hof-cat::before{background:linear-gradient(90deg,var(--c1),var(--c2))}
+html[data-theme="light"] .hof-cat h3{color:var(--muted)}
+html[data-theme="light"] .hof-entry{border-top:1px solid var(--line)}
+html[data-theme="light"] .hof-entry:first-child{border-top:0}
+html[data-theme="light"] .hof-entry.hof-first{border:1px solid rgba(15,20,35,0.26);border-radius:12px;background:linear-gradient(135deg,hsla(47,0%,45%,0.018),hsla(47,0%,45%,0) 70%)}
+html[data-theme="light"] .hof-entry.hof-first+.hof-entry{border-top:0}
+html[data-theme="light"] .hof-name{color:inherit}
+html[data-theme="light"] .hof-tag{color:hsla(225,15%,18%,1)}
+html[data-theme="light"] .hof-tie{border:1px solid var(--line);border-radius:999px;color:var(--muted)}
 html[data-theme="light"] .res-row{background:var(--surface);border:1px solid var(--line);border-radius:14px}
 html[data-theme="light"] .res-rank{color:var(--muted)}
 html[data-theme="light"] .res-name{color:inherit}
@@ -468,6 +483,20 @@ html[data-theme="light"] .tp-field{border-radius:16px}
 html[data-theme="light"] .tp-field::before{border-radius:17px;background:conic-gradient(from var(--tp-a),transparent 0 62%,hsla(191,100%,30%,0.95) 80%,hsla(255,100%,50%,0.9) 90%,transparent 100%)}
 html[data-theme="light"] .tp-field::after{border-radius:2px;background:linear-gradient(transparent,hsla(191,100%,30%,0.85),transparent);box-shadow:0 0 14px 2px rgba(15,20,35,0.042)}
 html[data-theme="light"] .tp-live{color:var(--muted)}
+html[data-theme="light"] .ai-toggle{border:1px solid rgba(15,20,35,0.26);border-radius:999px;background:hsla(228,0%,45%,0.02);color:var(--ink)}
+html[data-theme="light"] .ai-toggle:hover{background:hsla(228,0%,45%,0.036)}
+html[data-theme="light"] .ai-toggle:focus-visible{outline:2px solid var(--blue-l);outline-offset:2px}
+html[data-theme="light"] .ai-toggle[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,hsla(228,100%,50%,1),hsla(257,100%,50%,1));color:#fff;box-shadow:0 0 22px rgba(15,20,35,0.054)}
+html[data-theme="light"] .ai-note{color:var(--muted)}
+html[data-theme="light"] .ai-res{border-radius:16px;border:1px solid rgba(15,20,35,0.26);background:linear-gradient(135deg,hsla(228,0%,45%,0.02),hsla(257,0%,45%,0.012));box-shadow:0 0 40px rgba(15,20,35,0.014)}
+html[data-theme="light"] .ai-res h2{color:var(--ink)}
+html[data-theme="light"] .ai-res h2 .ai-spark{color:hsla(257,100%,50%,1)}
+html[data-theme="light"] .ai-hit{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+html[data-theme="light"] .ai-name{color:var(--ink)}
+html[data-theme="light"] .ai-match{color:var(--blue-l)}
+html[data-theme="light"] .ai-d{color:hsla(225,15%,18%,1)}
+html[data-theme="light"] .ai-f{color:hsla(155,63%,30%,1)}
+html[data-theme="light"] .ai-foot{color:var(--muted)}
 html[data-theme="light"] .tp-live b{color:hsla(191,100%,30%,1)}
 html[data-theme="light"] .tp-card::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),hsla(191,0%,45%,0.032),transparent 60%)}
 html[data-theme="light"] .tp-card.tilting{box-shadow:0 18px 50px rgba(15,20,35,0.026),0 0 0 1px rgba(15,20,35,0.034)}
@@ -542,6 +571,34 @@ html[data-theme="light"] .boost-price s{color:var(--muted)}
 html[data-theme="light"] .boost-price span{color:var(--muted)}
 html[data-theme="light"] .boost-snip{border:1px solid var(--line);border-radius:10px}
 html[data-theme="light"] .boost-offer{border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+html[data-theme="light"] .try-demo{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,hsla(228,0%,45%,0.02),hsla(257,0%,45%,0.01) 45%,transparent),var(--surface)}
+html[data-theme="light"] .try-demo::before{border-radius:inherit;background:radial-gradient(420px 160px at 0 0,hsla(191,0%,45%,0.024),transparent 70%)}
+html[data-theme="light"] .try-sub{color:var(--muted)}
+html[data-theme="light"] .try-orb{border-radius:50%;background:radial-gradient(circle at 35% 30%,hsla(0,0%,7%,1) 0,var(--cyan) 18%,var(--blue) 60%,var(--violet));box-shadow:0 0 22px rgba(15,20,35,0.054)}
+html[data-theme="light"] .try-orb-b{background:radial-gradient(circle at 35% 30%,hsla(0,0%,7%,1) 0,var(--green) 18%,var(--blue) 62%,var(--violet));box-shadow:0 0 22px rgba(15,20,35,0.048)}
+html[data-theme="light"] .try-form input[type=text]{border-radius:12px;border:1px solid var(--line);background:hsla(228,0%,100%,1);color:var(--ink)}
+html[data-theme="light"] .try-form input[type=text]:focus{outline:2px solid var(--cyan);outline-offset:1px}
+html[data-theme="light"] .try-file:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
+html[data-theme="light"] .try-eg{color:var(--muted)}
+html[data-theme="light"] .try-chip{color:var(--blue-l);background:hsla(228,0%,45%,0.02);border:1px solid var(--line);border-radius:999px}
+html[data-theme="light"] .try-chip:hover{border-color:var(--cyan);color:var(--ink)}
+html[data-theme="light"] .try-progress p{color:var(--muted)}
+html[data-theme="light"] .try-bar{border-radius:6px;background:hsla(228,0%,45%,0.03)}
+html[data-theme="light"] .try-bar i{border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));box-shadow:0 0 12px rgba(15,20,35,0.072)}
+html[data-theme="light"] .try-hit{border:1px solid var(--line);border-radius:14px;background:hsla(228,0%,100%,1)}
+html[data-theme="light"] .try-match{color:var(--cyan);border:1px solid rgba(15,20,35,0.26);border-radius:999px}
+html[data-theme="light"] .try-hit-f{color:var(--muted)}
+html[data-theme="light"] .try-out{border:1px solid var(--line);border-radius:14px;background:hsla(228,0%,100%,1)}
+html[data-theme="light"] .try-fine{color:var(--muted)}
+html[data-theme="light"] .sf-findings li{border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+html[data-theme="light"] .sf-findings b{background:linear-gradient(90deg,hsla(228,100%,50%,1),hsla(257,100%,50%,1));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .sf-findings span{color:var(--ink)}
+html[data-theme="light"] .sf-chart img{border-radius:14px}
+html[data-theme="light"] .sf-table{border-collapse:collapse}
+html[data-theme="light"] .sf-table caption{color:var(--ink)}
+html[data-theme="light"] .sf-table th,html[data-theme="light"] .sf-table td{border-bottom:1px solid var(--line)}
+html[data-theme="light"] .sf-table td{color:var(--muted)}
+html[data-theme="light"] .sf-table thead th{color:var(--muted)}
 html[data-theme="light"] body{background-image:none}
 html[data-theme="light"]{--bg:#f4f6fb}
 html[data-theme="light"] body{background-color:#f4f6fb}
@@ -558,3 +615,16 @@ html[data-theme="light"] .flow-c .p{stroke:#f59e0b;filter:drop-shadow(0 0 3px rg
 html[data-theme="light"] .flow-reactor .ring,html[data-theme="light"] .flow-reactor .dots,html[data-theme="light"] .flow-reactor .pulse{stroke:#0891b2}
 html[data-theme="light"] .mark linearGradient[id$="R"] stop{stop-color:#2f5be8}
 html[data-theme="light"] .mark linearGradient[id$="R"] stop+stop{stop-color:#1e3fae}
+/* the headline gradient keeps the dark screen's periwinkle -> blue -> violet (a shade deeper so it reads on white), instead of the
+   flipped pure blue -> purple */
+html[data-theme="light"] h1 em,html[data-theme="light"] .grad,html[data-theme="light"] .hwc h1 em,html[data-theme="light"] .lboard-hero h1 em,html[data-theme="light"] .lw-intro h1 em,html[data-theme="light"] .mk-hero h1 em,html[data-theme="light"] .dir-promo-code,html[data-theme="light"] .yay-card h2,html[data-theme="light"] .sf-findings b{background:linear-gradient(90deg,#7d94ff,#5b7cff 45%,#8f63ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .dir-promo-code{text-shadow:none}
+html[data-theme="light"] .ab-stats b{background:linear-gradient(90deg,#2bb5d6,#7d94ff 50%,#8f63ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .medal-gold{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84d 55%,#e0a91c);box-shadow:0 1px 3px rgba(160,110,0,.35),inset 0 0 0 1px rgba(160,110,0,.25)}
+html[data-theme="light"] .medal-silver{background:radial-gradient(circle at 35% 30%,#ffffff,#d5dbec 55%,#9aa4c0);box-shadow:0 1px 3px rgba(15,20,35,.2),inset 0 0 0 1px rgba(15,20,35,.12)}
+html[data-theme="light"] .medal-bronze{background:radial-gradient(circle at 35% 30%,#ffd9b8,#e0915a 55%,#a85f2e);box-shadow:0 1px 3px rgba(120,60,20,.3),inset 0 0 0 1px rgba(120,60,20,.2)}
+html[data-theme="light"] .res-rank.medal{color:#1a1300}
+html[data-theme="light"] .hof-entry.hof-first{border:1.5px solid transparent;background:linear-gradient(135deg,rgba(29,60,255,.06),rgba(91,29,255,.04)) padding-box,linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#7d94ff,#5b7cff 45%,#8f63ff) border-box;box-shadow:0 4px 16px rgba(45,40,220,.08)}
+html[data-theme="light"] .hof-meta .res-votes,html[data-theme="light"] .hof-date{background:linear-gradient(90deg,#4a6bff,#7a4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .hof-meta .res-votes{font-weight:700}
+html[data-theme="light"] .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,35,.04)}

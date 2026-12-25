@@ -32,6 +32,8 @@ By hand from a computer (needs `CLOUDFLARE_API_TOKEN` for the OpenOrbia account 
 
 `npm run stamp` (`scripts/stamp-assets.mjs`) gives every link to a file in `public/assets/` a version, `/assets/launch.css?v=<hash>`, in the static pages, in the imports between modules and in `lib/asset-versions.js` for the server-rendered pages. A changed file gets a new address, so browsers fetch it fresh: openorbia.com's Cloudflare "Browser Cache TTL" keeps `/assets/` files for 4 hours whatever `public/_headers` says. `test/assets.test.js` fails when a version is out of date, so `npm run deploy` stops before uploading. After adding tools, `npm run fetch:logos` downloads the logos of tools owned by an organization into `public/logos/`.
 
+After adding or rewording tools, `npm run build:vectors` (`scripts/build-vectors.mjs`, needs Playwright's Chromium) rebuilds `public/assets/tool-vectors.js`, the ready-made meaning vectors behind "Search by meaning" on `/tools/` (`public/assets/ai-search.js`). Until then, visitors' devices read the changed tools themselves; `test/ai-search.test.js` fails once more than 25 are out of date.
+
 Security headers (Content Security Policy and others) come from `lib/security-headers.js`, sent by `public/_headers` for static files and by a `_middleware.js` in each `functions/` folder. Pages have no inline scripts, so the policy can forbid them: put page scripts in `public/assets/`.
 
 - D1 database `openorbia-db`, bound as `DB` in `wrangler.toml`
@@ -102,6 +104,8 @@ Where the winners come from: `/hall-of-fame/`, the homepage "Launch Week N winne
 - The `submissions` table has three new columns (`free_kind`, `description`, `image_url`). Run `npm run db:migrate:preview` / `npm run db:migrate:remote` **before** deploying code that writes them, or new submissions fail.
 
 ### Weekly data refresh
+Every Wednesday, `.github/workflows/link-watch.yml` reads every page in the live sitemap and checks each link to another website once (`scripts/check-links.mjs`; try it with `node scripts/check-links.mjs --pages 20`). Dead links (404, 410, or a site that no longer exists, twice a few minutes apart) go into one open issue, "Dead-link watch", which it updates each week and closes when none are left. Bot checks, rate limits and timeouts are listed folded away, not as dead. It never edits a listing.
+
 Every Monday, `.github/workflows/refresh-data.yml` counts the GitHub stars of the listed tools again (`npm run fetch:stars`), rebuilds the pages that show them (`npm run build:home`, `npm run stamp`), runs the tests and opens a pull request with the difference (nothing when nothing changed). It never merges and never deploys. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on; a pull request opened by the workflow does not start CI by itself, so close and reopen it to run the usual checks before merging.
 
 ### Weekly source check

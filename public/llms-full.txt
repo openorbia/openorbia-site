@@ -2097,12 +2097,12 @@ Free VS Code extension for AI code completion and chat with local or hosted mode
 
 ### Void
 
-Open-source AI code editor built on VS Code, using local models or the provider you choose.
+Open-source AI code editor (IDE) that works with any model provider or local models.
 
 - Page: https://www.openorbia.com/tool/void/
 - Source code: https://github.com/voideditor/void
-- License: Apache-2.0
-- Free tier: Free open-source editor (Apache-2.0)
+- License: MIT
+- Free tier: Free open-source editor (MIT)
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Desktop app
@@ -2110,9 +2110,9 @@ Open-source AI code editor built on VS Code, using local models or the provider 
 - The catch: You connect your own model: a provider API key, or a local model
 - Helps you: Code with AI help in an open-source editor
 - Local AI: Works with local AI
-- Facts checked against the docs: Dec 13, 2026
+- Facts checked against the docs: Dec 24, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/voideditor/void#readme, https://github.com/voideditor/void/blob/HEAD/LICENSE.txt
+- Official sources: https://github.com/voideditor/void#readme, https://github.com/voideditor/void/blob/HEAD/LICENSE
 
 ### Zed
 

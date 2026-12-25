@@ -22,6 +22,16 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# Third-party libraries in /vendor/ (Transformers.js and its ONNX Runtime files, for /try/): the folder name carries the
+# library's version, so a file never changes under the same address.
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The tool finder's model files for /try/ (public/models/, copied from a pinned Hugging Face commit, SHA-256 checked by
+# test/try.test.js). They are 23 MB, so a returning visitor keeps them for a week instead of asking again on every visit.
+/models/*
+  Cache-Control: public, max-age=604800
+
 # Copies of the site on Cloudflare's own hosts (the production pages.dev address and every preview deployment) stay out of search
 # results; openorbia.com is the address to index. Patterns from the Cloudflare Pages headers docs. Pages Functions responses get the
 # same header from lib/security-headers.js.

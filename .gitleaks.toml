@@ -3,9 +3,16 @@
 useDefault = true
 
 # Only exact, known-fake test values go here; never a whole folder, so a real secret pasted into a test is still caught.
-[allowlist]
+[[allowlists]]
 description = "Fake secrets used by the tests"
 regexes = [
   '''^test-secret-0123456789abcdef$''',
   '''^the-voting-secret-0123456789$''', # test/email.test.js, test/unsubscribe.test.js: a fake VOTE_SECRET
 ]
+
+# One third-party file, by exact path: Transformers.js 4.3.2's minified build has tokenizer code ("this.unk_token=t.unk_token, ...")
+# that the generic rule reads as a key. It is the unchanged npm file, and test/try.test.js fails if its SHA-256 ever changes, so
+# nothing else can hide here.
+[[allowlists]]
+description = "Transformers.js 4.3.2 (public/vendor/), unchanged npm file pinned by SHA-256"
+paths = ['''^public/vendor/transformers-4\.3\.2/transformers\.min\.js$''']

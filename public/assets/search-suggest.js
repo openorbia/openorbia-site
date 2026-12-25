@@ -4,7 +4,7 @@
    (the matcher of /request/, public/assets/free-setup.js) and never picks a "best" tool. Enter still searches /tools/ as before.
    nav.js loads this file the first time a search box is focused, so a page that never uses search never fetches the tool list.
    Text goes in only as text (textContent), never as markup. */
-import { suggest } from './free-setup.js?v=82211ff21b';
+import { suggest } from './free-setup.js?v=673d387fde';
 import { accessLabel } from './facts.js?v=3513624924';
 
 const MIN = 3;
@@ -19,7 +19,17 @@ const CSS = '.ss-wrap{position:relative}'
   + '.ss-box .ss-free{font-size:12.5px;color:var(--cyan,#7fe7ff)}'
   + '.ss-box .ss-d{font-size:13px;color:var(--muted,#a9b1d6);overflow-wrap:anywhere}'
   + '.ss-box .ss-more{display:block;padding:8px 10px 4px;font-size:13px;color:var(--blue-l,#9fb3ff)}'
+  + '.ss-box .ss-ai{color:#c4b0ff}'
   + '.ss-box .ss-none{margin:0;padding:8px 10px;color:var(--muted,#a9b1d6)}';
+
+// "Search by meaning" on /tools/ (public/assets/ai-search.js): the same words, compared by meaning on the device
+function meaning(q) {
+  const a = document.createElement('a');
+  a.className = 'ss-more ss-ai';
+  a.href = `/tools/?${new URLSearchParams({ q, ai: '1' })}`;
+  a.textContent = '✦ Search by meaning, on your device';
+  return a;
+}
 
 const cut = (s, n) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 
@@ -46,7 +56,7 @@ export function attach(input) {
       const p = document.createElement('p');
       p.className = 'ss-none';
       p.textContent = 'No tool matches those words yet. Press Enter to search every tool.';
-      box.append(p);
+      box.append(p, meaning(q));
       box.hidden = false;
       return;
     }
@@ -67,7 +77,7 @@ export function attach(input) {
     more.className = 'ss-more';
     more.href = `/tools/?${new URLSearchParams({ q })}`;
     more.textContent = 'See every match';
-    box.append(more);
+    box.append(more, meaning(q));
     box.hidden = false;
   };
 

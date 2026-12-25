@@ -3854,7 +3854,7 @@
   {
     "repo": "voideditor/void",
     "name": "Void",
-    "freeTier": "Free open-source editor (Apache-2.0)",
+    "freeTier": "Free open-source editor (MIT)",
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Desktop app",
@@ -3866,13 +3866,13 @@
     "accessType": "free",
     "sources": [
       "https://github.com/voideditor/void#readme",
-      "https://github.com/voideditor/void/blob/HEAD/LICENSE.txt"
+      "https://github.com/voideditor/void/blob/HEAD/LICENSE"
     ],
     "task": "Code with AI help in an open-source editor",
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-12-13"
+    "lastChecked": "2026-12-24"
   },
   {
     "repo": "zed-industries/zed",

@@ -33,7 +33,7 @@ test('every tool page has the full picture: name, description, category, license
   for (const t of TOOLS) {
     const html = renderTool(t);
     assert.equal((html.match(/<h1/g) || []).length, 1, t.name);
-    assert.ok(html.includes(`<h1>${t.name.replace(/&/g, '&amp;')}</h1>`) || html.includes('<h1>'), t.name);
+    assert.ok(/<h1(?: class="long")?>/.test(html) && html.includes(`>${t.name.replace(/&/g, '&amp;')}</h1>`), t.name);
     assert.ok(textOf(html).includes(t.description), `${t.name}: description`);
     assert.ok(textOf(html).includes(CATEGORIES[t.category]), `${t.name}: category`);
     assert.ok(html.includes(`<span class="tg ${t.badge}">`) || html.includes('class="tg os"') || html.includes('class="tg fsh"'), `${t.name}: license badge`);
