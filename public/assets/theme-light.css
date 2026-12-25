@@ -614,6 +614,19 @@ html[data-theme="light"] .sf-table caption{color:var(--ink)}
 html[data-theme="light"] .sf-table th,html[data-theme="light"] .sf-table td{border-bottom:1px solid var(--line)}
 html[data-theme="light"] .sf-table td{color:var(--muted)}
 html[data-theme="light"] .sf-table thead th{color:var(--muted)}
+html[data-theme="light"] .orbit{--r1:84px;--r2:136px}
+html[data-theme="light"] .orbit-core{border-radius:50%;background:radial-gradient(circle at 35% 30%,hsla(230,53%,35%,1),hsla(232,0%,100%,1) 70%);box-shadow:0 0 0 1px rgba(15,20,35,0.042),0 0 40px rgba(15,20,35,0.066),inset 0 0 20px rgba(15,20,35,0.03)}
+html[data-theme="light"] .orbit-ring{border-radius:50%}
+html[data-theme="light"] .orbit-ring::before{border:1px dashed rgba(15,20,35,0.26);border-radius:50%}
+html[data-theme="light"] .orbit-ring.r1{--r:var(--r1)}
+html[data-theme="light"] .orbit-ring.r2{--r:var(--r2)}
+html[data-theme="light"] .orbit-dot .logo{border-radius:12px;box-shadow:0 0 0 2px rgba(15,20,35,0.108),0 0 16px rgba(15,20,35,0.042)}
+@media (max-width:420px){
+html[data-theme="light"] .orbit{--r1:68px;--r2:112px}
+}
+@media (max-width:340px){
+html[data-theme="light"] .orbit{--r1:58px;--r2:98px}
+}
 html[data-theme="light"] .lcard-wrap{border-radius:16px;border:1px solid var(--line);box-shadow:0 0 40px rgba(15,20,35,0.022)}
 html[data-theme="light"] body{background-image:none}
 html[data-theme="light"]{--bg:#f4f6fb}
