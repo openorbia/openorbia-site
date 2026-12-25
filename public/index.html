@@ -562,6 +562,11 @@ main.wrap>.hero{padding-right:100px}
 .trustpts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;color:#c9d2ee;font-size:14.5px}
 .trustpts span{color:#62e3a8;font-weight:800;margin-right:4px}
 .join{padding:20px 22px;margin-bottom:24px}
+.hs-stack{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:16px 0 4px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.16),rgba(122,77,255,.14));color:var(--ink);text-decoration:none;transition:border-color .15s}
+.hs-stack:hover{border-color:var(--blue-l)}
+.hs-stack b{font-family:var(--display);font-size:1.05rem}
+.hs-stack-t{color:var(--muted);flex:1 1 220px}
+.hs-stack-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid currentColor;border-radius:999px;padding:3px 9px}
 .mkbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 0 22px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(255,140,60,.1),rgba(91,124,255,.08))}
 .mkbar-q{margin:0;color:#c9d2ee;font-size:15px}
 .mkbar-q b{color:var(--ink)}
@@ -644,7 +649,7 @@ main.wrap>.hero{padding-right:100px}
 .boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
 .boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=946baa22c4">
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=a935be2ac5">
 <script src="/assets/theme.js?v=75991c7b25"></script>
 </head>
 <body>
@@ -709,6 +714,7 @@ main.wrap>.hero{padding-right:100px}
       <li><a href="/tools/?for=sec&amp;q=triage">Triage security alerts</a></li>
       <li><a href="/tools/?for=sec&amp;q=vulnerabilities">Test AI for vulnerabilities</a></li>
     </ul>
+    <a class="hs-stack" href="/stack/"><span class="hs-stack-k">New</span><b>Build your $0 AI stack</b><span class="hs-stack-t">Four questions, one checked free tool for each job you do.</span><span aria-hidden="true">→</span></a>
     <ul class="trustpts" aria-label="Why trust OpenOrbia">
       <li><span aria-hidden="true">✓</span> Checked against official docs</li>
       <li><span aria-hidden="true">✓</span> The card and the catch shown up front</li>
