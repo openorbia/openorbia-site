@@ -25,7 +25,7 @@ const post = body => new Request('https://www.openorbia.com/api/help', { method:
 const env = db => ({ DB: db, VOTE_SECRET: 'test-secret', TURNSTILE_SECRET_KEY: 'ts', BREVO_API_KEY: 'k' });
 
 test('the bubble is on the maker pages only', () => {
-  for (const p of ['/submit/', '/submit/status/', '/makers/', '/launches/', '/launch/dify/kit/', '/tool/n8n/claim/']) assert.ok(helpOn(p), p);
+  for (const p of ['/submit/', '/submit/status/', '/makers/', '/launches/', '/launch/dify/kit/', '/tool/n8n/claim/', '/claim/n8n/']) assert.ok(helpOn(p), p);
   for (const p of ['/', '/tools/', '/tool/n8n/', '/launch/dify/', '/faq/', '/admin/']) assert.ok(!helpOn(p), p);
   const page = path => layout({ title: 't', description: 'd', path, body: '<p>x</p>' });
   assert.ok(page('/submit/').includes('id="hb-btn"'));
