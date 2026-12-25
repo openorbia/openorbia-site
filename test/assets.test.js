@@ -39,10 +39,10 @@ test('every page links to /assets/ with the current version, and never without o
   }
 });
 
-test('npm run deploy stamps the assets and runs the tests before it uploads anything', () => {
+test('npm run deploy stamps the assets, runs the tests and builds the static pages before it uploads anything', () => {
   const { scripts } = JSON.parse(file('package.json'));
   assert.equal(scripts.stamp, 'node scripts/stamp-assets.mjs');
   for (const name of ['deploy', 'deploy:preview']) {
-    assert.match(scripts[name], /^npm run stamp && npm test && npx wrangler pages deploy --project-name openorbia --branch (main|launch-day)$/, name);
+    assert.match(scripts[name], /^npm run stamp && npm test && npm run build:static && npx wrangler pages deploy --project-name openorbia --branch (main|launch-day)$/, name);
   }
 });
