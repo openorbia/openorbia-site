@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "99a04958",
+ "toolsHash": "9e7595cd",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2062,12 +2062,17 @@
       {
        "field": "freeTier",
        "from": "Free open-source editor (Apache-2.0)",
-       "to": "Free open-source editor (MIT)"
+       "to": "Free open-source editor (MIT); team sync is $20/seat/mo"
       },
       {
        "field": "license",
        "from": "Apache-2.0",
        "to": "MIT"
+      },
+      {
+       "field": "catch",
+       "from": "You connect your own model: a provider API key, or a local model",
+       "to": "Bring your own model (API key or local). Realtime team sync and shared memory need the paid Team plan"
       }
      ]
     }
@@ -2102,18 +2107,18 @@
    "removed": [],
    "changed": [
     {
-     "slug": "void",
-     "name": "Void",
+     "slug": "minicpm-v",
+     "name": "MiniCPM-V",
      "fields": [
       {
        "field": "freeTier",
-       "from": "Free open-source editor (MIT)",
-       "to": "Free open-source editor (MIT); team sync is $20/seat/mo"
+       "from": "Free open models (Apache-2.0 code; separate model license)",
+       "to": "Free open models (code and weights Apache-2.0)"
       },
       {
        "field": "catch",
-       "from": "You connect your own model: a provider API key, or a local model",
-       "to": "Bring your own model (API key or local). Realtime team sync and shared memory need the paid Team plan"
+       "from": "The model weights have their own license and usage statement; read them before commercial use",
+       "to": "The usage statement says the developers accept no liability for what the models generate. The hosted API on their own platform is separate from the free models"
       }
      ]
     }
