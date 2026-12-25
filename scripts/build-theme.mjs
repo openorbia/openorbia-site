@@ -60,6 +60,15 @@ ${LIGHT} .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,
 ${LIGHT} .om-star.local circle{fill:#fff;stroke:var(--c)}
 ${LIGHT} .om-core{fill:#1a1300}
 ${LIGHT} .om-planet{fill:#fff}
+/* the "You're in orbit" screen after a submission: the week tile stays a dark square with a white number; cyan and yellow deepen to read on white */
+${LIGHT} .ok-week .sq{background:#0b1030;border-color:#0b1030}
+${LIGHT} .ok-week .sq b{color:#fff}
+${LIGHT} .ok-week .sq small{color:#7fe7ff}
+${LIGHT} .ok-next h3{color:#0e7490}
+${LIGHT} .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.4);background:#fefce8}
+${LIGHT} .ok-tool .st::before{background:#ca8a04;box-shadow:none}
+${LIGHT} .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}
+${LIGHT} .ok-next li.done i{background:#22b8d6;color:#fff}
 `;
 
 function toHsl(r, g, b) {
