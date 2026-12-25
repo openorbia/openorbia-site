@@ -28,6 +28,7 @@ html footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
 // What a mechanical flip gets wrong, fixed by hand. Added after the generated rules, so these win.
 const POLISH = `${LIGHT} body{background-image:none}
+${LIGHT} .tp-vf a{color:#fff}
 ${LIGHT}{--bg:#f4f6fb}
 ${LIGHT} body{background-color:#f4f6fb}
 ${LIGHT} .btn.ghost,${LIGHT} #hs-q,${LIGHT} .badge,${LIGHT} .mkbar,${LIGHT} .ft-ask,${LIGHT} .week,${LIGHT} .trust-list,${LIGHT} .join{background:#fff}
@@ -95,7 +96,9 @@ function flip(prop, [r, g, b, a]) {
   if (line && a < 0.5 && l > 0.5) return `rgba(${GREY_LINE},${+Math.min(0.26, a * 1.15).toFixed(3)})`;   // grey, not blue, but clearly visible on white
   if (l < 0.22) { s = 0; l = 1; if (a > 0.3) a = 1; }                                        // page and panels: white
   else if (fill && a < 0.6 && s >= 0.55) { s = 0; l = 0.45; a = +(a * 0.2).toFixed(3); }     // colored washes: barely-there grey
-  else if (s >= 0.55 && l <= 0.85) l = h > 35 && h < 200 ? 0.3 : Math.min(l, 0.5);           // accents: still the same hue
+  // accents: still the same hue, dark enough for WCAG AA text (4.5:1) on the light panels (#edeff3), measured 2026-12-25: yellow, green
+  // and teal at 25% (30% gave 3.8-4.49:1), red and orange at most 32% (orange at 45% gave 2.65:1), blue and violet at most 50%
+  else if (s >= 0.55 && l <= 0.85) l = h > 35 && h < 200 ? 0.25 : h <= 35 || h >= 330 ? Math.min(l, 0.32) : Math.min(l, 0.5);
   else if (l > 0.72) { l = Math.max(0.07, (1 - l) * 0.9 + 0.05); s = Math.min(s, 0.15); }     // pale text: near black
   else if (l > 0.5) { l = 0.4; s = Math.min(s, 0.08); }                                       // muted text: grey
   return `hsla(${Math.round(h)},${Math.round(s * 100)}%,${Math.round(l * 100)}%,${a})`;
