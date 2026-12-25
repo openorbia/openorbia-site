@@ -1179,3 +1179,5 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .sf-table td{font-variant-numeric:tabular-nums;color:var(--muted)}
 .sf-table thead th{color:var(--muted);font-weight:600}
 .sf-embed{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:8px 0 0}
+
+.lcard-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 40px rgba(91,124,255,.18)}.lcard{display:block;width:100%;height:auto;aspect-ratio:1200/630}
