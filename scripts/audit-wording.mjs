@@ -32,9 +32,11 @@ export const PATTERNS = [
 // Every file under `root` that is text, as paths relative to root, sorted
 export function listFiles(root, dir = root, out = []) {
   for (const name of readdirSync(dir).sort()) {
+    if (SKIP_DIRS.has(name)) continue;            // before stat: a skipped folder may be a link that points nowhere
     const p = join(dir, name);
-    const st = statSync(p);
-    if (st.isDirectory()) { if (!SKIP_DIRS.has(name)) listFiles(root, p, out); }
+    let st;
+    try { st = statSync(p); } catch { continue; }  // a broken link is not a file to read
+    if (st.isDirectory()) listFiles(root, p, out);
     else if (TEXT_EXT.has(extname(name).toLowerCase())) {
       const rel = relative(root, p).split('\\').join('/');
       if (!SKIP_FILES.has(rel)) out.push(rel);

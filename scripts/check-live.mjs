@@ -11,6 +11,7 @@
 
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { sample, sampleSize } from '../lib/d1-budget.js';
 
 export const PAGES = ['/', '/launches/', '/how-voting-works/', '/makers/', '/faq/', '/submit/'];
 export const BATCH = 8;
@@ -94,7 +95,8 @@ export function pageRows(path, status, html) {
 
 const get = (url, fetchImpl) => fetchImpl(url, { method: 'GET', redirect: 'manual', headers: { 'user-agent': UA, accept: 'text/html,application/xml' } });
 
-export async function checkLive({ base = 'https://www.openorbia.com', fetchImpl = fetch, log = console } = {}) {
+// sampleN: read only that many sitemap URLs, spread evenly (SITEMAP_SAMPLE, set when the day's D1 allowance is running low: lib/d1-budget.js)
+export async function checkLive({ base = 'https://www.openorbia.com', fetchImpl = fetch, log = console, sampleN = 0 } = {}) {
   const rows = [], counts = [];
   for (const path of PAGES) {
     let status = 0, html = '';
@@ -109,6 +111,7 @@ export async function checkLive({ base = 'https://www.openorbia.com', fetchImpl 
     const res = await get(new URL('/sitemap.xml', base).href, fetchImpl);
     rows.push({ check: 'sitemap.xml 200', page: '/sitemap.xml', result: res.status === 200 ? 'PASS' : 'FAIL', detail: String(res.status) });
     if (res.status === 200) urls = sitemapUrls(await res.text(), base);
+    if (sampleN) urls = sample(urls, sampleN);
   } catch (e) { rows.push({ check: 'sitemap.xml 200', page: '/sitemap.xml', result: 'FAIL', detail: e.message }); }
   const bad = [];
   for (let i = 0; i < urls.length; i += BATCH) {
@@ -117,7 +120,7 @@ export async function checkLive({ base = 'https://www.openorbia.com', fetchImpl 
     }));
     for (const [u, s] of results) if (s !== 200) bad.push(`${new URL(u).pathname} ${s}`);
   }
-  rows.push({ check: 'sitemap URLs 200', page: `${urls.length} URLs`, result: urls.length && !bad.length ? 'PASS' : 'FAIL', detail: bad.slice(0, 10).join('; ') });
+  rows.push({ check: 'sitemap URLs 200', page: `${urls.length} URLs${sampleN ? ' (a sample: the D1 allowance is low today)' : ''}`, result: urls.length && !bad.length ? 'PASS' : 'FAIL', detail: bad.slice(0, 10).join('; ') });
   log.table(rows);
   if (counts.length) { log.log('Counts to verify against the data:'); log.table(counts); }
   return { rows, counts, failed: rows.some(r => r.result === 'FAIL') };
@@ -126,6 +129,6 @@ export async function checkLive({ base = 'https://www.openorbia.com', fetchImpl 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const base = process.env.BASE_URL || 'https://www.openorbia.com';
   console.log(`Checking ${base} (GET only)`);
-  const { failed } = await checkLive({ base });
+  const { failed } = await checkLive({ base, sampleN: sampleSize(process.env) });
   process.exit(failed ? 1 : 0);
 }

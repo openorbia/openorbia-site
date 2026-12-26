@@ -122,7 +122,15 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+      - name: Read today's D1 use (lib/d1-budget.js)
+        id: budget
+        env:
+          CF_READ_TOKEN: ${{ secrets.CF_READ_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: node scripts/d1-budget.mjs
       - name: Check the key pages and the sitemap
+        env:
+          SITEMAP_SAMPLE: ${{ steps.budget.outputs.sample || 0 }}
         run: |
           for attempt in 1 2 3; do
             sleep 60
@@ -131,6 +139,8 @@ jobs:
           done
           exit 1
       - name: Audit every page, link and image in the sitemap
+        env:
+          SITEMAP_SAMPLE: ${{ steps.budget.outputs.sample || 0 }}
         run: node scripts/audit-live.mjs --report "$RUNNER_TEMP/audit.md"
       - name: Add the audit to the run summary
         if: ${{ !cancelled() }}

@@ -10,6 +10,7 @@
 // not failures. It prints a Markdown report and exits 1 on any failure. The Deploy workflow runs it after a production deploy and opens
 // an issue when it fails; it never changes anything.
 
+import { sample, sampleSize } from '../lib/d1-budget.js';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -75,7 +76,12 @@ async function main() {
   const headers = { 'user-agent': UA };
   const sitemap = await (await fetch(`${base}/sitemap.xml`, { headers })).text();
   // sitemap URLs name the production host; a preview is audited on its own host
-  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const all = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  // when the day's D1 allowance is running low (SITEMAP_SAMPLE, lib/d1-budget.js): a sample of pages, and only links to files
+  // (images, styles, scripts), which never read the database
+  const sampleN = sampleSize(process.env);
+  const urls = sampleN ? sample(all, sampleN) : all;
+  if (sampleN) console.log(`D1 allowance low today: auditing ${urls.length} of ${all.length} sitemap pages, and links to files only.`);
   if (!urls.length) { console.error('The sitemap has no URLs.'); process.exit(1); }
   const pages = [], from = new Map();
   await pool(urls, BATCH, async u => {
@@ -87,7 +93,8 @@ async function main() {
     for (const h of [...p.links, ...p.imgs]) (from.get(h) || from.set(h, u).get(h));
   });
   const broken = [];
-  await pool([...from.keys()], 10, async path => {
+  const isFile = path => /\.[a-z0-9]{2,5}$/i.test(path.split(/[?#]/)[0]);
+  await pool([...from.keys()].filter(p => !sampleN || isFile(p)), 10, async path => {
     try { const r = await getWithRetry(base + path, { method: 'HEAD', headers, redirect: 'manual' }); if (r.status >= 300) broken.push([path, r.status, from.get(path)]); } catch { broken.push([path, 'unreachable', from.get(path)]); }
   });
   const result = analyze(pages, broken);

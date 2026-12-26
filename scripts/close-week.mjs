@@ -15,7 +15,6 @@ import { launchClosesAt } from '../lib/time.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const toolsPath = join(root, 'public', 'assets', 'tools.js'), factsPath = join(root, 'data', 'free-facts.json');
 const SITE = 'https://www.openorbia.com';
-export const COUNT_PINS = ['access-type.test.js', 'facts.test.js', 'freshness.test.js', 'launch-filters.test.js', 'preview-and-docs.test.js', 'tools.test.js'];
 
 // words -> topic, first match wins its topic; a tool gets at most 3 topics, else one by category
 export const TOPIC_WORDS = [
@@ -86,13 +85,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const e of todo) facts.push({ repo: e.repo, name: e.name, ...e.facts, confidence: 'medium', category: e.category });
   if (!dry) {
     writeFileSync(toolsPath, src); writeFileSync(factsPath, JSON.stringify(facts, null, 2) + '\n');
-    // the tests that pin the number of listed tools move with it, so a count change is always a deliberate one
-    const before = TOOLS.length, after = before + todo.length;
-    for (const f of COUNT_PINS) {
-      const file = join(root, 'test', f), text = readFileSync(file, 'utf8');
-      const next = text.replace(new RegExp(`(assert\\.equal\\((?:ROWS|rows|data|TOOLS)\\.length, )${before}\\);`, 'g'), `$1${after});`);
-      if (next === text) console.error(`${f}: no pinned count of ${before} found`); else writeFileSync(file, next);
-    }
   }
   console.log(`## ${todo.length} launched tools join /tools/\n\n| Tool | Week | Topics (first guess: check) | Task (from the tagline: check) |\n|---|---|---|---|\n${
     todo.map(e => `| [${e.name}](${SITE}/launch/${e.slug}/) | ${e.week} | ${e.topics.join(', ')} | ${e.facts.task} |`).join('\n')}`);
