@@ -92,7 +92,7 @@ test('Jan\'s tagline is factual, and tool pages label the skill level and both d
   assert.ok(html.indexOf('<dt>Skill level</dt>') > html.indexOf('id="side-h"'), 'in At a glance');
   assert.ok(!html.slice(html.indexOf('id="docs-h"'), html.indexOf('</section>', html.indexOf('id="docs-h"'))).includes('Level'), 'not under Paid parts');
   assert.match(html, /· First result checked [A-Z][a-z]{2} \d{1,2}, \d{4}<\/p>/);
-  assert.match(html, /<p class="ff-checked">Free facts checked [A-Z][a-z]{2} \d{1,2}, \d{4}<\/p>/);
+  assert.match(html, /<div><dt>Docs checked<\/dt><dd>[A-Z][a-z]{2} \d{1,2}, \d{4}<\/dd><\/div>/, 'the docs date, once, in Quick facts');
   assert.ok(!html.includes('Steps checked'));
   assert.ok(!html.includes('Last checked'));
 });
