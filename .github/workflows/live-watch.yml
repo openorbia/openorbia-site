@@ -30,9 +30,18 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Read today's D1 use (lib/d1-budget.js)
+        id: budget
+        env:
+          CF_READ_TOKEN: ${{ secrets.CF_READ_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: node scripts/d1-budget.mjs
       - name: Check the key pages and the sitemap
         id: check
         continue-on-error: true
+        env:
+          # a sample of the sitemap while the day's D1 allowance is low (0 = every page)
+          SITEMAP_SAMPLE: ${{ steps.budget.outputs.sample || 0 }}
         run: |
           # a blip (one slow answer) is not an outage: three tries, two minutes apart
           for attempt in 1 2 3; do
