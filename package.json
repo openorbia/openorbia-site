@@ -29,14 +29,16 @@
     "fetch:stars": "node scripts/fetch-stars.mjs",
     "check:sites": "node scripts/check-sites.mjs",
     "recheck:due": "node scripts/recheck-due.mjs",
-    "deploy": "npm run stamp && npm test && npx wrangler pages deploy --project-name openorbia --branch main",
-    "deploy:preview": "npm run stamp && npm test && npx wrangler pages deploy --project-name openorbia --branch launch-day",
+    "deploy": "npm run stamp && npm test && npm run build:static && npx wrangler pages deploy --project-name openorbia --branch main",
+    "deploy:preview": "npm run stamp && npm test && npm run build:static && npx wrangler pages deploy --project-name openorbia --branch launch-day",
     "build:email-art": "node scripts/build-email-art.mjs",
     "email:test": "node scripts/send-test-email.mjs",
     "launch:check": "node scripts/launch-check.mjs",
     "launch:draft": "node scripts/draft-launch.mjs",
     "audit:wording": "node scripts/audit-wording.mjs",
     "check:live": "node scripts/check-live.mjs",
-    "close:week": "node scripts/close-week.mjs"
+    "close:week": "node scripts/close-week.mjs",
+    "build:og": "node scripts/build-og.mjs",
+    "build:static": "node scripts/build-static.mjs"
   }
 }
