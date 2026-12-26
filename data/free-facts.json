@@ -4957,27 +4957,28 @@
     "lastChecked": "2026-12-13"
   },
   {
-    "repo": "OpenBMB/MiniCPM-V",
+    "repo": "OpenBMB/MiniCPM-o",
     "name": "MiniCPM-V",
-    "freeTier": "Free open models (Apache-2.0 code; separate model license)",
+    "freeTier": "Free open models (code and weights Apache-2.0)",
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Install & self-host",
-    "catch": "The model weights have their own license and usage statement; read them before commercial use",
+    "catch": "The usage statement says the developers accept no liability for what the models generate. The hosted API on their own platform is separate from the free models",
     "paidDeps": {
       "level": "none",
       "what": "None"
     },
     "accessType": "free",
     "sources": [
-      "https://github.com/OpenBMB/MiniCPM-V#readme",
-      "https://github.com/OpenBMB/MiniCPM-V/blob/HEAD/LICENSE"
+      "https://github.com/OpenBMB/MiniCPM-o#readme",
+      "https://github.com/OpenBMB/MiniCPM-o/blob/HEAD/LICENSE",
+      "https://github.com/OpenBMB/MiniCPM-o/blob/HEAD/docs/project_en.md#model-license"
     ],
     "task": "Run a vision and voice AI model on your own device",
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-12-13"
+    "lastChecked": "2026-12-25"
   },
   {
     "repo": "livekit/agents",
