@@ -446,7 +446,6 @@ html[data-theme="light"] .hwc-steps li b,html[data-theme="light"] .hwc-levels li
 html[data-theme="light"] .hwc-levels li:nth-child(3){border-style:dashed;color:var(--muted)}
 html[data-theme="light"] .cat-note{color:var(--muted)}
 html[data-theme="light"] .suggest{background:var(--surface);border:1px solid var(--line);border-radius:14px}
-html[data-theme="light"] .tp-eyebrow{color:var(--muted)}
 html[data-theme="light"] .tp-sub{color:hsla(225,15%,18%,1)}
 html[data-theme="light"] .tp-search input{border:1px solid rgba(15,20,35,0.26);border-radius:16px;background:hsla(228,0%,100%,1);color:var(--ink);box-shadow:0 0 0 1px rgba(15,20,35,0.018),0 10px 60px rgba(15,20,35,0.034)}
 html[data-theme="light"] .tp-search .btn{border-radius:16px}
