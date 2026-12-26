@@ -48,7 +48,7 @@ test('the page: categories, charts, history, method, data links; the JSON carrie
   for (const c of categoryTallies()) assert.ok(html.includes(`data-rs-group="${c.slug}"`), c.slug);
   for (const id of Object.keys(CHARTS)) assert.ok(html.includes(`/research/chart/${id}.svg`));
   assert.ok(html.includes('href="/api/research.json"') && html.includes('CC BY 4.0'));
-  assert.ok(!/<script>/.test(html), 'no inline script');
+  assert.ok(!/<script\b(?![^>]*\bsrc=)[^>]*>/i.test(html), 'no inline script');
   const d = researchData();
   assert.equal(d.overall.n, freedomRows().length);
   assert.ok(d.history.length > 1);
