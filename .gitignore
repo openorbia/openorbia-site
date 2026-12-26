@@ -4,3 +4,29 @@ node_modules
 
 # Private cache for ops/scripts (public metadata only, regenerated on demand)
 .ops-cache/
+
+# Static pages built at deploy by npm run build:static (lib/static-pages.js); remove with npm run build:static -- --clean
+/public/tool/
+/public/compare/
+/public/alternatives/
+/public/best/
+/public/about/
+/public/how-we-check/
+/public/how-voting-works/
+/public/faq/
+/public/privacy/
+/public/terms/
+/public/security/
+/public/guides/
+/public/map/
+/public/verified-free/
+/public/wanted/
+/public/free-to-try/
+/public/try/
+/public/will-it-run/
+/public/developers/
+/public/free-ai-apis/
+/public/embed/
+/public/stack/
+/public/_routes.json
+/public/_redirects

@@ -135,16 +135,24 @@
   }
 
   // ---- live vote pulse on /launches/ while voting is open (lib/pulse.js) ----
-  // About every 30 seconds while the tab is visible: new upvotes light a trail across their row and float a "+N" off the button, the
+  const PULSE_EVERY_MS = 60000, PULSE_MAX_CHECKS = 20;
+  // About once a minute while the tab is visible, for at most 20 minutes a page view (each check is a server request, and the
+  // free plan has a daily limit; reloading starts it again): new upvotes light a trail across their row and float a "+N" off the button, the
   // board re-sorts, and up to 3 launches with the most upvotes in the last hour wear "Trending". Counts only ever go up here, so an
   // upvote just made on this page is never taken back by a slightly older cached answer.
   if (board && typeof board.querySelectorAll === 'function' && typeof fetch === 'function' && [...board.querySelectorAll('button.vote')].some(b => b.dataset.state === 'ready' || b.dataset.state === 'voted')) {
     const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fmtN = n => new Intl.NumberFormat('en-US').format(n);
     const rowOf = slug => [...board.querySelectorAll('.lrow')].find(r => { const b = r.querySelector('button.vote'); return b && b.dataset.slug === slug; });
-    let timer = 0;
+    let timer = 0, last = 0, left = PULSE_MAX_CHECKS;
+    const pulseStart = Date.now();
     const tick = async () => {
-      if (document.hidden) return;
+      if (document.hidden || Date.now() - last < 30000) return;
+      // a screen left open for hours (the control room on a TV) stops asking after 4 hours, to stay inside the free plan
+      if (Date.now() - pulseStart > 4 * 3600e3) { clearInterval(timer); return; }
+      // an ordinary page view stops after PULSE_MAX_CHECKS; the control room (html.cr, below) keeps going until the 4-hour stop
+      if (!document.documentElement.classList.contains('cr') && left-- <= 0) { clearInterval(timer); return; }
+      last = Date.now();
       let d;
       try { d = await (await fetch('/api/pulse', { headers: { accept: 'application/json' } })).json(); } catch { return; }
       if (!d || !d.ok) return;
@@ -179,7 +187,7 @@
       });
       if (moved) reorderBoard();
     };
-    timer = setInterval(tick, 30000);
+    timer = setInterval(tick, PULSE_EVERY_MS);
     setTimeout(tick, 1500);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   }
@@ -431,3 +439,27 @@
     document.addEventListener('launch:opened', load);
   }
 })();
+
+// The control room (/launches/ while voting is open): the countdown, the orbit, the podium and the live board, full screen and large,
+// for a maker to put on a big screen or share live. It is the same page with html.cr on: no extra requests, and the live pulse above
+// keeps its pace (every 30 seconds, stopping after 4 hours).
+{
+  const btn = typeof document !== 'undefined' && document.getElementById && document.getElementById('cr-btn');
+  if (btn) {
+    btn.hidden = false;
+    const root = document.documentElement;
+    const exit = document.createElement('button');
+    exit.type = 'button'; exit.className = 'btn ghost cr-exit'; exit.textContent = 'Exit the control room'; exit.hidden = true;
+    document.body.append(exit);
+    const set = on => {
+      root.classList.toggle('cr', on); exit.hidden = !on;
+      if (on && root.requestFullscreen && !document.fullscreenElement) root.requestFullscreen().catch(() => {});
+      if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      if (on) window.scrollTo(0, 0); else btn.focus();
+    };
+    btn.addEventListener('click', () => set(true));
+    exit.addEventListener('click', () => set(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('cr')) set(false); });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && root.classList.contains('cr')) set(false); });
+  }
+}
