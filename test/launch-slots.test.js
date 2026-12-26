@@ -98,8 +98,8 @@ test('the status page shows the tool, week, step and note, never the maker, and 
   assert.equal(res.headers.get('cache-control'), 'no-store');
   const html = await res.text();
   assert.ok(html.includes('Rocket &lt;b&gt;'));
-  assert.ok(html.includes('Week 13, Feb 15 – 21'));
-  assert.ok(html.includes('aria-current="step"><b>Fact-check (now)'));
+  assert.match(html, /<li class="ck-now" aria-current="step"><i aria-hidden="true">•<\/i><div><b>Facts checked<\/b>/);
+  assert.ok(html.includes('Week 13, Feb 15 – 21 is held for you'));
   assert.ok(html.includes('Please link your pricing page.'));
   assert.ok(html.includes('<meta name="robots" content="noindex">'));
   assert.ok(!html.includes('Secret Name') && !html.includes('hidden@example.com'));
@@ -161,4 +161,24 @@ test('"Why did you build it?": optional, up to 600 characters, saved with the su
   assert.equal(checkSubmission({ ...tool(), maker_story: 'x'.repeat(601) }).error, 'maker_story');
   assert.equal(checkSubmission({ ...tool() }).value.maker_story, '');
   assert.match(renderSubmit({ siteKey: 'x' }), /<textarea id="maker_story" name="maker_story" rows="4" maxlength="600">/);
+});
+
+test('the status checklist: what is done and what is next, from the status, the week and whether the launch is in the site data', async () => {
+  const { checklist } = await import('../lib/submit-status.js');
+  const data = (await import('../data/launches.json', { with: { type: 'json' } })).default;
+  const states = row => Object.fromEntries(checklist(row).map(i => [i.key, i.state]));
+  const base = { tool_name: 'X', url: 'https://brand-new-tool-2027.example', review_note: '', badge_url: '' };
+  assert.deepEqual(states({ ...base, status: 'new', week_date: '' }), { sent: 'done', facts: 'now', week: 'todo', assets: 'todo', page: 'todo' });
+  assert.deepEqual(states({ ...base, status: 'needs_changes', week_date: '2027-02-15' }), { sent: 'done', facts: 'wait', week: 'todo', assets: 'todo', page: 'todo' });
+  const confirmed = checklist({ ...base, status: 'confirmed', week_date: '2027-02-15' });
+  assert.deepEqual(Object.fromEntries(confirmed.map(i => [i.key, i.state])), { sent: 'done', facts: 'done', week: 'done', assets: 'now', page: 'todo' });
+  assert.match(confirmed.find(i => i.key === 'assets').text, /^Due by Monday, Feb 8: a square logo/);
+  const l = data.launches.find(x => x.repo_url);
+  const ready = checklist({ ...base, url: l.repo_url, status: 'confirmed', week_date: l.launch_date || '2027-02-15' });
+  assert.equal(ready.find(i => i.key === 'assets').state, 'done');
+  const page = ready.find(i => i.key === 'page');
+  assert.equal(page.state, 'done');
+  assert.match(page.href, /^\/(launch|tool)\//);
+  assert.match(renderStatus({ ...base, url: l.repo_url, status: 'launched', week_date: '' }), /See your launch page/);
+  assert.doesNotMatch(renderStatus({ ...base, status: 'declined' }), /class="checklist"/);
 });
