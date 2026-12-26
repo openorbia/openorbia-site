@@ -2,7 +2,7 @@
 // else its GitHub repo). One module for both places that show it: the /compare/ table (compare-picker.js, in the browser) and the
 // "Before you launch" strip on tool pages (lib/tool-pages.js, on the server). The link is the tool's real address with data-tool, so the
 // existing click count (click-beacon.js: a count per tool per day, nothing else) applies. Nothing is added to the address.
-import { toolHref } from './tools.js?v=bf8f7b9e1e';
+import { toolHref } from './tools.js?v=695c13605e';
 
 export function launchAction(tool) {
   const setup = (tool.facts && tool.facts.setup) || '';
