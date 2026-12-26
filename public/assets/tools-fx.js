@@ -2,7 +2,7 @@
    the form still submits to the server as before. Typing narrows the cards on screen at once; the placeholder types example tasks while
    the box is empty and unfocused; cards tilt toward a mouse. A sentence is read as filters by the server when Search is pressed
    (lib/understand.js), so the live hint says so. Reduced motion turns off the typing and the tilt; touch screens get no tilt. */
-import { searchWords } from './launch-filters.js?v=76076d1e78';
+import { searchWords } from './launch-filters.js?v=38003e6c6e';
 
 const input = document.getElementById('q');
 const live = document.getElementById('tp-live');
@@ -16,8 +16,18 @@ if (input && grid) {
   const total = cards.length;
   // The same words the server searches by (filler skipped, stems matched: public/assets/launch-filters.js). When no card has every
   // word, the cards with some of them stay, the same as the server's "closest matches".
+  // a long list folds to the first SHOWN cards behind "Show all N tools" (the button is in the page, hidden, only when the list is long)
+  const SHOWN = 24, more = document.getElementById('tp-more');
+  let open = !more;
+  const fold = () => grid.classList.toggle('tp-folded', !open && !input.value.trim());
+  if (more) {
+    more.hidden = false;
+    more.addEventListener('click', () => { open = true; fold(); more.parentElement.hidden = true; cards[SHOWN]?.querySelector('a')?.focus({ preventScroll: true }); });
+  }
   const show = () => {
     const words = searchWords(input.value.trim().toLowerCase());
+    fold();
+    if (more && !open) more.parentElement.hidden = !!words.length;
     if (!words.length) { cards.forEach(c => { c.hidden = false; }); live.textContent = ''; return; }
     let hit = cards.map((_, i) => words.every(w => text[i].includes(w)));
     const exact = hit.some(Boolean);
@@ -30,6 +40,7 @@ if (input && grid) {
     else if (!exact) live.replaceChildren('No tool has every word. Showing the ', b(shown), shown === 1 ? ' closest match.' : ' closest matches.');
     else live.replaceChildren('Scanning ', b(total), ' tools: ', b(shown), shown === 1 ? ' match' : ' matches');
   };
+  fold();
   let timer;
   input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(show, 120); });
   // on load the server has already chosen the cards for this search (including the closest matches), so they are left as they are

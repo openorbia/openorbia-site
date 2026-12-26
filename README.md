@@ -15,6 +15,14 @@ The site is deployed with wrangler (direct upload); the Cloudflare project is no
 - A merge to main **deploys to production automatically** (since 2026-12-03, the founder's decision), after the tests: merging is the approval. See "Deploy to production" below.
 - Database migrations and seeding stay manual (below). One-time GitHub and Cloudflare settings are in `SECURITY-SETUP.md`; how to report a problem is in `SECURITY.md`.
 
+### Static pages (the free plan's daily limit)
+
+Pages that are the same for every visitor (every tool page, comparisons, "best" lists, alternatives, guides, the map, FAQ, about,
+privacy and the other info pages) are built into `public/` at deploy by `npm run build:static`, and `public/_routes.json` keeps them
+away from Pages Functions. On Cloudflare's free plan only Functions requests count against the daily limit (about 100,000); static
+files are free and unlimited. The list, and why each other page stays live, is in `lib/static-pages.js`. The generated files are in
+`.gitignore`; `npm run build:static -- --clean` removes them. A claim page is at `/claim/<slug>/` so `/tool/` can be all files.
+
 ### Deploy to production
 Production changes when a pull request is merged to `main`: the **Deploy** workflow runs on the push to `main`, and nothing is deployed from any other branch. Merging is the approval, so nothing is merged without Khaja's say-so.
 1. Merge the pull request to `main`. Wait for CI to be green first: a merge deploys at once.
@@ -30,7 +38,7 @@ By hand from a computer (needs `CLOUDFLARE_API_TOKEN` for the OpenOrbia account 
     npm run deploy            # production: stamps the assets, runs the tests, then uploads (--branch main)
     npm run deploy:preview    # the same for the launch-day preview
 
-`npm run stamp` (`scripts/stamp-assets.mjs`) gives every link to a file in `public/assets/` a version, `/assets/launch.css?v=<hash>`, in the static pages, in the imports between modules and in `lib/asset-versions.js` for the server-rendered pages. A changed file gets a new address, so browsers fetch it fresh: openorbia.com's Cloudflare "Browser Cache TTL" keeps `/assets/` files for 4 hours whatever `public/_headers` says. `test/assets.test.js` fails when a version is out of date, so `npm run deploy` stops before uploading. After adding tools, `npm run fetch:logos` downloads the logos of tools owned by an organization into `public/logos/`.
+`npm run stamp` (`scripts/stamp-assets.mjs`) gives every link to a file in `public/assets/` a version, `/assets/launch.css?v=<hash>`, in the static pages, in the imports between modules and in `lib/asset-versions.js` for the server-rendered pages. A changed file gets a new address, so browsers fetch it fresh: openorbia.com's Cloudflare "Browser Cache TTL" keeps `/assets/` files for 4 hours whatever `public/_headers` says. `test/assets.test.js` fails when a version is out of date, so `npm run deploy` stops before uploading. After adding tools, `npm run fetch:logos` downloads the logos of tools owned by an organization into `public/logos/`. Then `npm run build:og` draws the share card of each new or changed tool (`public/og/tool/<slug>.jpg`, needs Playwright); a tool without a current card simply shares the site's own image (`lib/og-cards.js`).
 
 After adding or rewording tools, `npm run build:vectors` (`scripts/build-vectors.mjs`, needs Playwright's Chromium) rebuilds `public/assets/tool-vectors.js`, the ready-made meaning vectors behind "Search by meaning" on `/tools/` (`public/assets/ai-search.js`). Until then, visitors' devices read the changed tools themselves; `test/ai-search.test.js` fails once more than 25 are out of date.
 

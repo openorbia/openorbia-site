@@ -1,4 +1,4 @@
-# Weekly data refresh: counts the GitHub stars of the listed tools again, checks that each tool's own site answers
+# Weekly data refresh: counts the GitHub stars of the listed tools again, fetches the logos of new tools and redraws their share cards, checks that each tool's own site answers
 # (scripts/check-sites.mjs, the "Site up" line on tool pages), and rebuilds the pages that show them (the homepage line,
 # llms.txt, the footers), then opens a pull request with the difference. It never merges and never deploys: a person reads the pull
 # request, merges it, and starts the production deploy by hand. Only public GitHub repository data is read (scripts/fetch-stars.mjs).
@@ -26,7 +26,7 @@ jobs:
   refresh:
     name: Refresh the star counts
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
       pull-requests: write
@@ -43,8 +43,15 @@ jobs:
         run: |
           npm run fetch:stars
           npm run check:sites
+          npm run fetch:logos
           npm run build:home
           npm run stamp
+      # share cards (scripts/build-og.mjs) carry the logo, so they are redrawn after the logos; Playwright is not a site dependency
+      - name: Redraw the share cards of new or changed tools
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps chromium
+          npm run build:og
       - name: Run the tests
         run: npm test
       - name: Open a pull request when something changed
@@ -62,6 +69,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add -A
-          git commit -m "Refresh the GitHub star counts and site status"
+          git commit -m "Refresh the GitHub star counts, site status, logos and share cards"
           git push origin "$branch"
-          gh pr create --title "Weekly data refresh $(date -u +%F): GitHub star counts and site status" --body "Counted again by scripts/fetch-stars.mjs from public GitHub repository data, and every tool site checked by scripts/check-sites.mjs (the Site up line on tool pages), with the homepage line, llms.txt and the footers rebuilt. The tests passed in the workflow before this pull request was opened. Read the diff, then merge; a production deploy is started by hand afterwards."
+          gh pr create --title "Weekly data refresh $(date -u +%F): stars, site status, logos and share cards" --body "Counted again by scripts/fetch-stars.mjs from public GitHub repository data, and every tool site checked by scripts/check-sites.mjs (the Site up line on tool pages), with the homepage line, llms.txt and the footers rebuilt. Logos of newly listed tools owned by a GitHub organization were fetched by scripts/fetch-logos.mjs, and the share cards of new or changed tools redrawn by scripts/build-og.mjs: look at the new images in public/logos/ and public/og/tool/. The tests passed in the workflow before this pull request was opened. Read the diff, then merge; a production deploy is started by hand afterwards."
