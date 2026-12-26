@@ -21,6 +21,19 @@ Use only the OpenOrbia accounts (the openorbia GitHub account and the personal C
   - `CLOUDFLARE_ACCOUNT_ID`: from the Cloudflare dashboard (Workers & Pages → Account details)
 - [ ] Revoke any older, broader Cloudflare tokens you no longer use, including any left in a computer's environment variables.
 
+## 2b. Read-only Cloudflare token for the usage report
+
+The usage report (`.github/workflows/usage-report.yml`) only reads, so it gets its own token, never the deploy token above.
+
+- [ ] Cloudflare → My Profile → API Tokens → Create token → Custom token:
+  - Permissions: **Account → Account Analytics → Read** and **Account → D1 → Read**. Add nothing else.
+  - Account resources: **Include → the OpenOrbia account only**
+  - TTL: an end date about 6 months out
+- [ ] GitHub → repo → Settings → Secrets and variables → Actions → New repository secret:
+  - `CF_READ_TOKEN`: the read-only token
+  - `CF_ACCOUNT_ID`: the same account ID as `CLOUDFLARE_ACCOUNT_ID`
+- [ ] GitHub → Actions → Usage report → Run workflow, to see the first report.
+
 ## 3. GitHub environments (deploy approvals)
 - [ ] Settings → Environments → New environment `production`:
   - Required reviewers: **none**, on purpose. The gate is the pull request: since 2026-12-03 the Deploy workflow deploys production on every push to main (a merged pull request) after the tests, so main must stay protected and nothing is merged without your say-so (README.md, "Deploy to production"). The repository went public on 2026-12-14, which makes required reviewers available; an old reviewer rule came back into force then and was removed the same day to keep automatic deploys.

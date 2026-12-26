@@ -73,7 +73,29 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-11-14",
+    "firstResult": {
+      "canFinish": "Chat with an open AI model running on your own computer, from the terminal.",
+      "needs": [
+        "macOS, Windows or Linux",
+        "Internet to download Ollama and the model",
+        "Disk space for the model you pick (sizes are listed at ollama.com/library)"
+      ],
+      "steps": [
+        "Install Ollama. On macOS or Linux: `curl -fsSL https://ollama.com/install.sh | sh`",
+        "On Windows, in PowerShell instead: `irm https://ollama.com/install.ps1 | iex` (or download the installer manually from the same README).",
+        "Run and chat with Gemma 4: `ollama run gemma4`",
+        "Type a question at the prompt and press Enter."
+      ],
+      "expected": "Gemma 4 answers your question in the terminal, running on your own computer.",
+      "catch": "The one-line install pipes a script from ollama.com into your shell; to read it first, use the manual download (macOS, Windows) or the manual Linux install instructions.",
+      "label": "docs",
+      "sources": [
+        "https://github.com/ollama/ollama#download",
+        "https://github.com/ollama/ollama#chat-with-a-model"
+      ],
+      "lastChecked": "2026-12-25"
+    }
   },
   {
     "repo": "n8n-io/n8n",
@@ -1962,7 +1984,30 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-12-03"
+    "lastChecked": "2026-12-03",
+    "firstResult": {
+      "canFinish": "Turn your own audio recordings into a text transcript and subtitle files, on your computer.",
+      "needs": [
+        "Python 3.8 to 3.11 (the versions the codebase is expected to work with)",
+        "ffmpeg, from your package manager",
+        "About 6 GB of GPU memory (VRAM) for the default turbo model; smaller models need less"
+      ],
+      "steps": [
+        "Install ffmpeg. On Ubuntu or Debian: `sudo apt update && sudo apt install ffmpeg` (on macOS with Homebrew: `brew install ffmpeg`).",
+        "Install Whisper: `pip install -U openai-whisper`",
+        "Transcribe your files with the turbo model: `whisper audio.flac audio.mp3 audio.wav --model turbo` (use your own file names)."
+      ],
+      "expected": "Whisper writes each transcript to the current folder in every format by default: txt, vtt, srt, tsv, json and jsonl.",
+      "catch": "The turbo model is not trained for translation: to translate non-English speech into English, use medium or large with --task translate.",
+      "label": "docs",
+      "sources": [
+        "https://github.com/openai/whisper#setup",
+        "https://github.com/openai/whisper#available-models-and-languages",
+        "https://github.com/openai/whisper#command-line-usage",
+        "https://github.com/openai/whisper/blob/main/whisper/transcribe.py"
+      ],
+      "lastChecked": "2026-12-25"
+    }
   },
   {
     "repo": "OHF-Voice/piper1-gpl",
@@ -7915,7 +7960,29 @@
     ],
     "lastChecked": "2026-12-09",
     "confidence": "medium",
-    "category": "biz"
+    "category": "biz",
+    "firstResult": {
+      "canFinish": "Remove the background from one of your own images, on your computer, with one command.",
+      "needs": [
+        "Python 3.12, 3.13 or 3.14",
+        "Internet for the install and for the model download on first use",
+        "Disk space for the model, saved under ~/.rembg/models/"
+      ],
+      "steps": [
+        "Install rembg with its command line, for CPU: `pip install \"rembg[cpu,cli]\"`",
+        "Remove the background from a local file: `rembg i path/to/input.png path/to/output.png` (put your image's path first, then the file to write).",
+        "Open the output file."
+      ],
+      "expected": "The output file is your image with the background removed.",
+      "catch": "The model is downloaded on first use, so the first run takes longer. For an NVIDIA GPU, install \"rembg[gpu,cli]\" instead of the CPU version.",
+      "label": "docs",
+      "sources": [
+        "https://github.com/danielgatis/rembg#requirements",
+        "https://github.com/danielgatis/rembg#installation",
+        "https://github.com/danielgatis/rembg#rembg-i"
+      ],
+      "lastChecked": "2026-12-25"
+    }
   },
   {
     "repo": "AISecurityConsortium/AIGoat",
