@@ -1290,6 +1290,32 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.up-dot{animation:none}}
 .ff-count{display:block;margin-top:4px;text-align:right;font:500 12px var(--mono);color:var(--muted)}
 .ff-count.near{color:#ffb36b}
+
+/* /stack/: Build my free AI stack (lib/stack.js, public/assets/stack.js) */
+.stk{max-width:980px;margin-inline:auto}
+.stk-form{display:grid;gap:18px}
+.stk-q{border:0;margin:0;padding:0}
+.stk-q legend{font-family:var(--display);font-weight:700;font-size:1.05rem;margin-bottom:10px}
+.stk-opts{display:flex;flex-wrap:wrap;gap:10px}
+.stk-opt{position:relative;cursor:pointer}
+.stk-opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.stk-opt span{display:inline-block;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);transition:border-color .15s,background .15s}
+.stk-opt input:checked+span{border-color:var(--blue-l);background:linear-gradient(135deg,rgba(91,124,255,.22),rgba(122,77,255,.22));box-shadow:0 0 0 1px var(--blue-l) inset}
+.stk-opt input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+.stk-out{margin-top:34px}
+.stk-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.stk-head h2{margin:0}.stk-head h2 span{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-left:8px}
+.stk-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.stk-item{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);display:grid;gap:8px;animation:stk-in .45s both;animation-delay:calc(var(--i)*70ms)}
+@keyframes stk-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.stk-item{animation:none}}
+.stk-job{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.stk-pick{display:grid;gap:4px;color:var(--ink);text-decoration:none}
+.stk-pick b{font-family:var(--display);font-size:1.15rem}.stk-pick:hover b{color:var(--blue-l)}
+.stk-pick span{color:var(--muted)}.stk-pick small{font-size:.82rem;color:var(--muted)}
+.stk-more{font-size:.85rem;color:var(--muted)}.stk-more a{color:var(--blue-l);display:inline-block;padding-block:6px}
+.stk-none{color:var(--muted)}
+.stk-note{color:var(--muted);font-size:.85rem;margin-top:14px}
 /* "Need help?" bubble on maker pages (lib/help-bubble.js, public/assets/help.js) */
 .hb{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60}
 .hb-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 16px 11px 12px;border-radius:999px;background:linear-gradient(135deg,#5b7cff,#a07bff);color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 8px 28px rgba(91,124,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
