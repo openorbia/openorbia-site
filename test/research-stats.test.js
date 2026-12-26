@@ -16,7 +16,7 @@ test('the card shows its source and list version, wraps its label in two short l
   for (const id of statIds()) {
     const svg = statSvg(statFor(id));
     assert.ok(svg.includes('Source: OpenOrbia AI Freedom Index · list version'), id);
-    const lines = [...svg.matchAll(/font-size="15" fill="[^"]+">([^<]*)</g)].map(m => m[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'"));
+    const lines = [...svg.matchAll(/font-size="15" fill="[^"]+">([^<]*)</g)].map(m => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
     assert.ok(lines.length <= 2 && lines.every(l => l.length <= 52), `${id}: ${lines}`);
     assert.ok(!/https?:\/\//.test(svg.replace('http://www.w3.org/2000/svg', '')), id);
   }
