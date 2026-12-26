@@ -112,7 +112,7 @@ test('six parts, in order: hero with search, featured tools, the launch column, 
   const trust = home.slice(order[5], home.indexOf('</section>', order[5]));
   assert.ok(trust.includes('<h2 class="sec-h" id="trust-h">Why trust OpenOrbia</h2>'));
   assert.match(trust, /<ul class="trust-list">/);
-  for (const label of ['free AI tools listed', 'run free, no paid service', 'paid rankings, ever', 'newest docs check']) assert.ok(trust.includes(`<span>${label}</span>`), label);
+  for (const label of ['free AI tools listed', 'run free, no paid service required', 'paid rankings, ever', 'newest docs check']) assert.ok(trust.includes(`<span>${label}</span>`), label);
   for (const m of home.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)) assert.ok(m[1].replace(/<[^>]+>/g, '').trim().length > 20, 'a section has text');
 });
 
