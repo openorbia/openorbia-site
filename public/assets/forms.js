@@ -124,19 +124,29 @@
     const svgEl = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
     const box = el('section', 'orb-ok'); box.setAttribute('aria-labelledby', 'orb-ok-h');
 
-    const ring = el('div', 'ok-ring');
-    const svg = svgEl('svg', { viewBox: '0 0 132 132', 'aria-hidden': 'true' });
-    const defs = svgEl('defs', {}), grad = svgEl('linearGradient', { id: 'okg' });
-    grad.append(svgEl('stop', { offset: '0', 'stop-color': '#7fe7ff' }), svgEl('stop', { offset: '1', 'stop-color': '#a07bff' }));
-    defs.append(grad);
-    svg.append(defs, svgEl('circle', { class: 'ring', cx: 66, cy: 66, r: 57 }), svgEl('circle', { class: 'arc', cx: 66, cy: 66, r: 57 }), svgEl('path', { class: 'tick', d: 'M44 68 l15 15 l30 -32' }));
-    const moon = el('div', 'moon'); moon.append(el('i'));
-    ring.append(svg, moon);
+    // The header is the "Stuck?" card's look (public/assets/launch.css, lib/stuck-help.js): a glassy card with a light running round its
+    // edge, a planet with a tilted ring and a gold moon (here with a checkmark drawn on the planet), leaning toward the pointer on hover.
+    const hero = el('div', 'stuck ok-hero');
+    const orb = el('div', 'stuck-orb'); orb.setAttribute('aria-hidden', 'true');
+    for (const c of ['stuck-glow', 'stuck-planet', 'stuck-ring', 'stuck-moon']) orb.append(el('i', c));
+    const tick = svgEl('svg', { class: 'ok-tick', viewBox: '0 0 52 52' }); tick.append(svgEl('path', { d: 'M15 27l7 7 15-16' })); orb.append(tick);
+    const body = el('div', 'stuck-body');
+    const wnum = r.week ? r.week.n : null;
+    const kicker = el('p', 'stuck-kicker', wnum ? `Launch slot held · Week ${wnum}` : 'In the launch queue');
 
     const h = el('h2', 'ok-h'); h.id = 'orb-ok-h'; h.tabIndex = -1;
     h.append('You’re in ', el('em', '', 'orbit'), '.');
     const lead = el('p', 'lead', 'We got your tool.');
     if (r.email) { lead.append(' A confirmation is on its way to ', el('b', '', r.email), '.'); }
+    body.append(kicker, h, lead);
+    hero.append(orb, body);
+    if (!still && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      hero.addEventListener('pointermove', ev => {
+        const b = hero.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width - 0.5, y = (ev.clientY - b.top) / b.height - 0.5;
+        hero.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-3px)`;
+      });
+      hero.addEventListener('pointerleave', () => { hero.style.transform = ''; });
+    }
 
     const tool = el('div', 'ok-tool');
     const lg = el('span', 'lg', (r.tool || '?').trim().charAt(0).toUpperCase()); lg.setAttribute('aria-hidden', 'true');
@@ -176,7 +186,7 @@
     const again = el('button', 'btn ghost', 'Submit another tool'); again.type = 'button';
     again.addEventListener('click', () => { box.remove(); form.hidden = false; say(''); const f = form.elements[0]; if (f) f.focus(); });
     acts.append(again);
-    box.append(ring, h, lead, tool, wk, next, acts, el('p', 'fine', statusOk ? 'Bookmark your status page. The link is also in your email.' : 'We’ll reply to the email you gave.'));
+    box.append(hero, tool, wk, next, acts, el('p', 'fine', statusOk ? 'Bookmark your status page. The link is also in your email.' : 'We’ll reply to the email you gave.'));
 
     form.hidden = true;
     form.after(box);

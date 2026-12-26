@@ -34,5 +34,8 @@ test('the screen is drawn with textContent, links only our own status page, and 
   assert.ok(part.length > 500 && !part.includes('innerHTML'));
   assert.ok(js.includes("out.status_url.startsWith('https://www.openorbia.com/submit/status/?t=')"));
   const css = readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8');
-  assert.ok(css.includes('@media (prefers-reduced-motion:reduce){.ok-ring .arc,.ok-ring .tick{animation:none;stroke-dashoffset:0}'));
+  assert.ok(css.includes('@media (prefers-reduced-motion:reduce){.ok-tick path{animation:none;stroke-dashoffset:0}.ok-tool .st::before,.ok-week::after{animation:none}'));
+  // the header is the "Stuck?" card (planet, tilted ring, gold moon), and its tilt only follows the pointer with motion on and a mouse
+  assert.ok(part.includes("el('div', 'stuck ok-hero')") && part.includes("'stuck-planet', 'stuck-ring', 'stuck-moon'"));
+  assert.ok(/if \(!still && window\.matchMedia && window\.matchMedia\('\(hover: hover\)'\)\.matches\)/.test(part));
 });

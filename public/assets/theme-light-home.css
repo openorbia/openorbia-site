@@ -338,6 +338,7 @@ html[data-theme="light"] .ok-week .sq{background:#0b1030;border-color:#0b1030}
 html[data-theme="light"] .ok-week .sq b{color:#fff}
 html[data-theme="light"] .ok-week .sq small{color:#7fe7ff}
 html[data-theme="light"] .ok-next h3{color:#0e7490}
+html[data-theme="light"] .ok-tick{stroke:#fff;filter:drop-shadow(0 0 4px rgba(15,20,60,.5))}
 html[data-theme="light"] .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.4);background:#fefce8}
 html[data-theme="light"] .ok-tool .st::before{background:#ca8a04;box-shadow:none}
 html[data-theme="light"] .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}

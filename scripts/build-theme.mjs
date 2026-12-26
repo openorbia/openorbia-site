@@ -88,6 +88,7 @@ ${LIGHT} .ok-week .sq{background:#0b1030;border-color:#0b1030}
 ${LIGHT} .ok-week .sq b{color:#fff}
 ${LIGHT} .ok-week .sq small{color:#7fe7ff}
 ${LIGHT} .ok-next h3{color:#0e7490}
+${LIGHT} .ok-tick{stroke:#fff;filter:drop-shadow(0 0 4px rgba(15,20,60,.5))}
 ${LIGHT} .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.4);background:#fefce8}
 ${LIGHT} .ok-tool .st::before{background:#ca8a04;box-shadow:none}
 ${LIGHT} .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}

@@ -690,11 +690,10 @@ html[data-theme="light"] .orbit{--r1:58px;--r2:98px}
 }
 html[data-theme="light"] .lcard-wrap{border-radius:16px;border:1px solid var(--line);box-shadow:0 0 40px rgba(15,20,35,0.022)}
 html[data-theme="light"] .orb-ok .ok-h{outline:none}
-html[data-theme="light"] .ok-ring .ring{fill:none;stroke:hsla(191,100%,25%,0.18)}
-html[data-theme="light"] .ok-ring .arc{fill:none;stroke:url(#okg)}
-html[data-theme="light"] .ok-ring .tick{fill:none;stroke:hsla(191,100%,25%,1)}
-html[data-theme="light"] .ok-ring .moon i{border-radius:50%;background:hsla(257,100%,50%,1);box-shadow:0 0 12px rgba(15,20,35,0.12)}
-html[data-theme="light"] .ok-ring::before{border-radius:50%;background:radial-gradient(circle,hsla(228,0%,45%,0.07),transparent 65%)}
+html[data-theme="light"] .orb-ok .ok-hero .ok-h{color:var(--ink)}
+html[data-theme="light"] .ok-tick{fill:none;stroke:hsla(0,0%,7%,1)}
+html[data-theme="light"] .ok-tool:hover,html[data-theme="light"] .ok-week:hover,html[data-theme="light"] .ok-next:hover{box-shadow:0 18px 40px -24px rgba(15,20,35,0.084);border-color:hsla(228,100%,50%,0.5)}
+html[data-theme="light"] .ok-week::after{border-radius:inherit;background:conic-gradient(from var(--stuck-a,0deg),transparent 0 70%,hsla(191,100%,25%,0.9),hsla(257,100%,50%,0.9),transparent)}
 html[data-theme="light"] .orb-ok .lead{color:var(--muted)}
 html[data-theme="light"] .orb-ok .lead b{color:var(--ink)}
 html[data-theme="light"] .ok-tool{border:1px solid var(--line);border-radius:16px;background:var(--surface)}
@@ -820,6 +819,7 @@ html[data-theme="light"] .ok-week .sq{background:#0b1030;border-color:#0b1030}
 html[data-theme="light"] .ok-week .sq b{color:#fff}
 html[data-theme="light"] .ok-week .sq small{color:#7fe7ff}
 html[data-theme="light"] .ok-next h3{color:#0e7490}
+html[data-theme="light"] .ok-tick{stroke:#fff;filter:drop-shadow(0 0 4px rgba(15,20,60,.5))}
 html[data-theme="light"] .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.4);background:#fefce8}
 html[data-theme="light"] .ok-tool .st::before{background:#ca8a04;box-shadow:none}
 html[data-theme="light"] .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}
