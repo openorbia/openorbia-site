@@ -1,0 +1,37 @@
+# Monday: how many upcoming Launch Weeks have a lineup (scripts/runway.mjs, lib/runway.js). When fewer than 4 are filled, opens the
+# "Launch Week runway" issue, or comments on the open one, so a week never arrives empty. Reads data/launches.json only.
+name: Launch Week runway
+
+on:
+  schedule:
+    - cron: '19 16 * * 1' # Mondays 16:19 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runway:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Count the filled weeks
+        run: node scripts/runway.mjs "$RUNNER_TEMP/runway.md"
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -f "$RUNNER_TEMP/runway.md" ] || exit 0
+          num=$(gh issue list --state open --search '"Launch Week runway" in:title' --json number --jq '.[0].number')
+          title=$(head -1 "$RUNNER_TEMP/runway.md" | sed 's/^# //')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file "$RUNNER_TEMP/runway.md"; else gh issue create --title "$title" --body-file "$RUNNER_TEMP/runway.md"; fi
