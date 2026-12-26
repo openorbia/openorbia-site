@@ -37,6 +37,7 @@
     "launch:draft": "node scripts/draft-launch.mjs",
     "audit:wording": "node scripts/audit-wording.mjs",
     "check:live": "node scripts/check-live.mjs",
+    "build:og": "node scripts/build-og.mjs",
     "build:static": "node scripts/build-static.mjs"
   }
 }
