@@ -59,7 +59,9 @@ p{font-size:34px;line-height:1.35;color:#c9d2ee;margin-top:22px;max-width:1040px
 </div></body></html>`;
 }
 
-const old = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
+// read in one step (no exists-then-read check): no manifest yet = draw everything
+let old = {};
+try { old = JSON.parse(readFileSync(manifestPath, 'utf8')); } catch { /* first run */ }
 const next = {}, todo = [];
 for (const t of TOOLS) {
   const fp = cardFingerprint(t);
