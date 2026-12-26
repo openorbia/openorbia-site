@@ -115,7 +115,15 @@ async function worker() {
 await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, worker));
 
 const ordered = targets.map(t => results.get(t.url));
-const report = buildReport(ordered, new Date().toISOString().slice(0, 10));
+// each listed tool's current facts and the line to edit, shown next to its pricing changes
+const toolsSrc = readFileSync(new URL('../public/assets/tools.js', import.meta.url), 'utf8').split('\n');
+const { TOOLS } = await import('../public/assets/tools.js');
+const listings = Object.fromEntries(TOOLS.map(t => {
+  const line = toolsSrc.findIndex(l => l.startsWith(`[${JSON.stringify(t.name)},`)) + 1;
+  return [t.name, { freeTier: t.facts.freeTier, cardRequired: t.facts.cardRequired, catch: t.facts.catch,
+    editUrl: line ? `https://github.com/openorbia/openorbia-site/blob/main/public/assets/tools.js#L${line}` : null }];
+}));
+const report = buildReport(ordered, new Date().toISOString().slice(0, 10), listings);
 if (!dryRun) {
   // a partial run (--only) saves its pages but doesn't count as the weekly run
   if (!only) store.checkedAt = new Date().toISOString();
