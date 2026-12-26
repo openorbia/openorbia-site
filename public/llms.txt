@@ -13,7 +13,7 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 353, in the list version of 2026-12-26. 322 run free, no paid service required: 112 need no paid service at all, and 210 offer a paid service only as an option. 305 need no payment card, 208 can run on your own computer, 250 are open source
+- Tools listed: 353, in the list version of 2026-12-25. 322 run free, no paid service required: 112 need no paid service at all, and 210 offer a paid service only as an option. 305 need no payment card, 208 can run on your own computer, 250 are open source
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
