@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sourceTargets, pageText, snapshotOf, compare, buildReport, capReport, needsLook, robotsPolicy, robotsAllows, tooSoon, byHost, USER_AGENT, MIN_DAYS_BETWEEN_RUNS } from '../lib/source-check.js';
+import { sourceTargets, pageText, snapshotOf, compare, sinceFor, buildReport, capReport, needsLook, robotsPolicy, robotsAllows, tooSoon, byHost, USER_AGENT, MIN_DAYS_BETWEEN_RUNS } from '../lib/source-check.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const FACTS = `${root}data/free-facts.json`;
@@ -49,6 +49,7 @@ if (tooSoon(store.checkedAt)) {
   process.exit(0);
 }
 
+const TODAY = new Date().toISOString().slice(0, 10), PREV_RUN_DAY = store.checkedAt ? String(store.checkedAt).slice(0, 10) : null;
 const facts = JSON.parse(readFileSync(FACTS, 'utf8'));
 const chosen = only ? facts.filter(t => `${t.name} ${t.repo}`.toLowerCase().includes(only)) : facts;
 if (!chosen.length) { console.error(`No tool matches "${only}".`); process.exit(1); }
@@ -95,7 +96,7 @@ async function checkHost({ host, targets: list }) {
       const now = await read(t);
       result = compare(store.pages[t.url], now);
       // A page that could not be read keeps its last good snapshot, so next week compares against it.
-      if (now.ok) store.pages[t.url] = { tools: t.tools, ...now.snapshot };
+      if (now.ok) store.pages[t.url] = { tools: t.tools, ...now.snapshot, since: sinceFor(store.pages[t.url], now.snapshot, TODAY, PREV_RUN_DAY), seen: TODAY };
     }
     results.set(t.url, { url: t.url, tools: t.tools, ...result });
     process.stderr.write(`${result.status.padEnd(9)} ${t.url}\n`);
