@@ -259,6 +259,19 @@ test('endpoint: a good link answers 200 JSON that is never cached or sniffed', a
   assert.deepEqual(body.topics, ['ai', 'notes', 'local-first']);
 });
 
+test('endpoint: a link that is already listed says so, even when the page itself cannot be read', async () => {
+  const { TOOLS } = await import('../public/assets/tools.js');
+  const t = TOOLS.find(x => x.repo && !x.repo.startsWith('web:'));
+  const api = `https://api.github.com/repos/${t.repo}`;
+  const { fetchImpl } = stub({ [api]: json({ message: 'Not Found' }, 404) });
+  const res = await handleLookup({ request: ask({ url: `https://github.com/${t.repo}` }), env: env(), now: NOW, fetchImpl });
+  const body = await res.json();
+  assert.equal(body.ok, false);
+  assert.deepEqual(body.already.listed, { name: t.name, href: `/tool/${t.slug}/`, where: 'tools' });
+  const ok = await (await handleLookup({ request: ask({ url: 'https://github.com/example/orbit-notes' }, { ip: '2.2.2.2' }), env: env(), now: NOW, fetchImpl: stub({ [API]: json(REPO), [AVATAR]: new Response(PNG) }).fetchImpl })).json();
+  assert.deepEqual(ok.already, { listed: null, submitted: null });
+});
+
 test('endpoint: refused links answer 400 without fetching anything', async () => {
   for (const url of ['http://orbit.example.com', 'https://127.0.0.1/', 'https://localhost/', 'https://[::1]/', 'https://printer.local/', 'https://db.internal/', '', 42]) {
     const { fetchImpl, calls } = stub({});
