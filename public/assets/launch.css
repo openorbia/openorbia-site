@@ -942,6 +942,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .ai-toggle:hover{background:rgba(91,124,255,.18)}
 .ai-toggle:focus-visible{outline:2px solid var(--blue-l);outline-offset:2px}
 .ai-toggle[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,#5b7cff,#a07bff);color:#fff;box-shadow:0 0 22px rgba(120,110,255,.45)}
+.rs-pick .btn[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,#5b7cff,#a07bff);color:#fff}
 .ai-spark{font-size:15px;line-height:1}
 .ai-note{font-size:13px;color:var(--muted);text-align:left}
 .ai-res{max-width:1100px;margin:26px auto 8px;padding:20px;border-radius:16px;border:1px solid rgba(143,166,255,.35);background:linear-gradient(135deg,rgba(91,124,255,.1),rgba(160,123,255,.06));box-shadow:0 0 40px rgba(91,124,255,.12)}
