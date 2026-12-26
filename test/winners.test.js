@@ -116,3 +116,14 @@ test('Hall of Fame medals follow the shared rank: gold, silver, bronze, a tie ke
   assert.equal((html.match(/<li class="hof-entry hof-first">/g) || []).length, 3, 'one #1 frame per category');
   assert.ok(html.includes('<ul class="hof-stats"><li><b>1</b> Launch Week</li><li><b>10</b> winners</li>'));
 });
+
+test('a launch with no upvotes never places: a week nobody voted in has no winners, and no badge', async () => {
+  const none = [{ slug: 'a', name: 'A', category: 'biz', votes: 0 }, { slug: 'b', name: 'B', category: 'biz', votes: 0 }];
+  assert.deepEqual(podiums(none), []);
+  assert.equal(placeOf(none, 'a'), null);
+  const some = [{ slug: 'a', name: 'A', category: 'biz', votes: 2 }, { slug: 'b', name: 'B', category: 'biz', votes: 0 }, { slug: 'c', name: 'C', category: 'biz', votes: 0 }];
+  assert.deepEqual(podiums(some)[0].entries.map(e => e.launch.slug), ['a'], 'the 0-vote launches tied for 2nd do not place');
+  addLaunch(db, { slug: 'z', name: 'Z', category: 'biz', launch_week: 1, launch_date: DATE });
+  const res = await winnerBadgeResponse({ env, params: { slug: 'z.svg' }, now: CLOSED });
+  assert.equal(res.status, 404);
+});
