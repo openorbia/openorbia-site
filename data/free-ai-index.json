@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "6f060ebe",
+ "toolsHash": "89a2454f",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2124,6 +2124,63 @@
     }
    ],
    "rechecked": 1,
+   "counts": {
+    "tools": 353,
+    "audiences": {
+     "biz": 288,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 305,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 31,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 353
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "chime-scheduler",
+     "name": "Chime Scheduler",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free on 14 of 15 networks, no post cap; X posts cost a few cents",
+       "to": "Free on 19 of 20 networks, no post cap; X posts cost a few cents"
+      }
+     ]
+    },
+    {
+     "slug": "unsloth",
+     "name": "Unsloth",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free open-source (Apache-2.0 core; Studio UI is AGPL-3.0)",
+       "to": "Free open-source (Apache-2.0 core; Desktop and Studio UI are AGPL-3.0)"
+      },
+      {
+       "field": "catch",
+       "from": "Training needs a capable GPU; the Studio desktop UI is under AGPL-3.0",
+       "to": "Training needs a capable GPU; the Desktop app and Studio UI are under AGPL-3.0"
+      }
+     ]
+    }
+   ],
+   "rechecked": 2,
    "counts": {
     "tools": 353,
     "audiences": {

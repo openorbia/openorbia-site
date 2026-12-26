@@ -1714,7 +1714,7 @@
   {
     "repo": "wednesday-solutions/chime-scheduler",
     "name": "Chime Scheduler",
-    "freeTier": "Free on 14 of 15 networks, no post cap; X posts cost a few cents",
+    "freeTier": "Free on 19 of 20 networks, no post cap; X posts cost a few cents",
     "cardRequired": "no",
     "dataLocation": "Vendor cloud (stores your network sign-ins and posts)",
     "setup": "Browser, ready to use",
@@ -1733,7 +1733,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
   },
   {
     "repo": "akii-technologies-ltd/akii-seo-ai-search-optimizer",
@@ -4912,11 +4912,11 @@
   {
     "repo": "unslothai/unsloth",
     "name": "Unsloth",
-    "freeTier": "Free open-source (Apache-2.0 core; Studio UI is AGPL-3.0)",
+    "freeTier": "Free open-source (Apache-2.0 core; Desktop and Studio UI are AGPL-3.0)",
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Desktop app",
-    "catch": "Training needs a capable GPU; the Studio desktop UI is under AGPL-3.0",
+    "catch": "Training needs a capable GPU; the Desktop app and Studio UI are under AGPL-3.0",
     "paidDeps": {
       "level": "optional",
       "what": "A GPU, local or rented"
@@ -4930,7 +4930,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-12-13"
+    "lastChecked": "2026-12-26"
   },
   {
     "repo": "LaurieWired/GhidraMCP",
