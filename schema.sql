@@ -169,3 +169,14 @@ CREATE TABLE IF NOT EXISTS claims (
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_claims_slug ON claims(slug, status);
+
+-- Questions sent from the "Need help?" bubble on maker pages (lib/help-bubble.js). Each is also emailed to the contact inbox, with
+-- Reply going to the maker; the founder marks it answered in Admin > Help messages. The email is only used to reply.
+CREATE TABLE IF NOT EXISTS help_messages (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  page        TEXT NOT NULL DEFAULT '',     -- the maker page it was sent from, e.g. /submit/
+  email       TEXT NOT NULL,
+  message     TEXT NOT NULL,
+  status      TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'answered')),
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
