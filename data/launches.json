@@ -12024,6 +12024,39 @@
         "what": "None with a local model; a hosted AI model in your MCP client may charge"
       },
       "lastChecked": "2026-12-24"
+    },
+    {
+      "slug": "skim",
+      "name": "Skim",
+      "tagline": "Turn YouTube lectures into study notes with the slides",
+      "description": "Skim is a browser extension that turns a YouTube lecture into study notes. Click \"Skim\" under the video, and a notes page opens with sections, the slides captured from the video, and timestamps that jump back to each part. You can ask the lecture questions, and each answer links to the moment it was said. Notes save as HTML or copy as Markdown.\n\nIt runs in your browser with no Skim server and no account. The captions and slide text go straight to Google Gemini or Groq, whichever you pick, using your own free API key. Your notes stay in your browser.\n\nWhat you need: Chrome, Edge, Brave or Arc, and a free Gemini or Groq key. It isn't in the extension stores yet, so you install it from a release zip with Developer mode on (3 steps in the README). It only works on videos that have captions; on Groq's free tier a long lecture can wait a minute or two on rate limits.",
+      "category": "job",
+      "repo_url": "https://github.com/sohammm-23/skim",
+      "website_url": "https://github.com/sohammm-23/skim",
+      "logo_url": null,
+      "screenshots": [],
+      "video_url": null,
+      "maker_name": "Soham Rawat",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sohammm-23"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (MIT); uses your own free Gemini or Groq API key",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer (captions go to Gemini or Groq)",
+      "setup": "Install & self-host",
+      "catch": "Only videos with captions. Installed from a zip with Developer mode until it's in the stores. Groq's free tier can slow long lectures.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None; your own free Gemini or Groq API key"
+      },
+      "lastChecked": "2026-12-26"
     }
   ]
 }
