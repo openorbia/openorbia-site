@@ -86,8 +86,12 @@ async function main() {
     pages.push(p);
     for (const h of [...p.links, ...p.imgs]) (from.get(h) || from.set(h, u).get(h));
   });
+  // a link to a sitemap page was just fetched above: reuse that status instead of asking the site again (each launch page read
+  // counts its week's upvotes in D1, and the free plan's daily reads are limited)
+  const seen = new Map(pages.map(p => [new URL(p.url).pathname, p.status]));
   const broken = [];
-  await pool([...from.keys()], 10, async path => {
+  for (const [path, status] of seen) if (from.has(path) && !(Number(status) >= 200 && Number(status) < 300)) broken.push([path, status, from.get(path)]);
+  await pool([...from.keys()].filter(path => !seen.has(path)), 10, async path => {
     try { const r = await getWithRetry(base + path, { method: 'HEAD', headers, redirect: 'manual' }); if (r.status >= 300) broken.push([path, r.status, from.get(path)]); } catch { broken.push([path, 'unreachable', from.get(path)]); }
   });
   const result = analyze(pages, broken);
