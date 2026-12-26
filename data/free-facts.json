@@ -7798,6 +7798,29 @@
     "category": "biz"
   },
   {
+    "repo": "web:pepys.co",
+    "name": "Pepys Transcribe",
+    "freeTier": "60 free minutes, one time, no card; they never expire",
+    "cardRequired": "no",
+    "dataLocation": "Vendor cloud",
+    "setup": "Browser, ready to use",
+    "catch": "The 60 free minutes never reset; after that you buy hours from $1.25 each, or $5 minimum",
+    "paidDeps": {
+      "level": "required",
+      "what": "Prepaid hours, from $1.25 each, after the first 60 minutes"
+    },
+    "task": "Turn a recording into a timestamped transcript or captions",
+    "level": "basic",
+    "accessType": "freemium",
+    "sources": [
+      "https://pepys.co/pricing",
+      "https://pepys.co/privacy"
+    ],
+    "lastChecked": "2026-12-26",
+    "confidence": "medium",
+    "category": "biz"
+  },
+  {
     "repo": "OpenWhispr/openwhispr",
     "name": "OpenWhispr",
     "freeTier": "On-device use is free: no account, no word limit",

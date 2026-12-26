@@ -12024,6 +12024,129 @@
         "what": "None with a local model; a hosted AI model in your MCP client may charge"
       },
       "lastChecked": "2026-12-24"
+    },
+    {
+      "video_url": null,
+      "maker_story": "",
+      "lastChecked": "2026-12-26",
+      "slug": "donezo-inbox",
+      "name": "Donezo Inbox",
+      "tagline": "Email client that lets Claude and ChatGPT draft your mail",
+      "description": "Donezo Inbox is a keyboard-first email client for Gmail, Google Workspace and Outlook, on the web, Mac, iPhone and iPad. It comes with a hosted MCP connector: add its address in Claude, ChatGPT or Codex, sign in with your browser, and they can search, read, triage and draft across your inbox. There's no key to copy.\n\nThe Free plan is one inbox, free forever, with the whole client: split inbox, snooze, send later, reminders and snippets. Its AI features run on your own key (OpenAI, OpenRouter, Groq or compatible), a model on your own computer, or the one built into Chrome. Your browser reads mail straight from Google or Microsoft, and Donezo keeps no copy of your mailbox, only your encrypted sign-in and what the features need.\n\nWhat's paid: Pro, $49 a year, adds unlimited inboxes, hosted AI, a background assistant that runs while the app is closed, and lets agents send, archive and snooze for you. New accounts get 21 days of Pro free, with no card.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://donezoinbox.com/",
+      "logo_url": "/launches/donezo-inbox/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/donezo-inbox/shot-1.jpg",
+          "alt": "The Donezo Inbox home page, with the inbox shown below"
+        },
+        {
+          "src": "/launches/donezo-inbox/shot-2.jpg",
+          "alt": "The demo: five inboxes in one window, with the Priority tab"
+        },
+        {
+          "src": "/launches/donezo-inbox/shot-3.jpg",
+          "alt": "Pricing: Free for one inbox, Pro and Team at $49 a year"
+        }
+      ],
+      "maker_name": "Ankur Shrestha",
+      "maker_links": [],
+      "license": "Proprietary (free plan)",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free forever for one inbox; AI clients can read, search and draft",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud (mail is read from Google or Microsoft, not copied)",
+      "setup": "Browser, ready to use",
+      "catch": "One inbox on Free. Agents sending or archiving, hosted AI and the background assistant are Pro, $49 a year.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Pro, $49 a year, for more inboxes, hosted AI and agents that send"
+      }
+    },
+    {
+      "video_url": null,
+      "maker_story": "",
+      "lastChecked": "2026-12-26",
+      "slug": "wepzy",
+      "name": "Wepzy",
+      "tagline": "Let ChatGPT, Claude or Gemini edit your WordPress text",
+      "description": "Wepzy is a WordPress plugin that connects your site to ChatGPT, Claude or Gemini over MCP. Activate it, copy your site's MCP link, and add it in your assistant's connector settings. Start read-only so it can inspect your pages, then turn on editing.\n\nOn the Free plan, your assistant can inspect published pages, change supported page and theme text, and undo a recent edit by its change ID. Wepzy doesn't touch your theme or plugin files: after each change it loads the public page to check the result, and restores the previous version if the check fails. There's no API key to copy; you connect your existing assistant account.\n\nWhat you need: a single HTTPS WordPress site at the root of its domain, WordPress 6.9 or later and PHP 8.2 or later, and an assistant plan or workspace that allows custom MCP connectors and write actions. What's paid: Pro adds layout and styling changes, new page designs and WooCommerce product edits; Agency covers up to 10 sites.",
+      "category": "biz",
+      "repo_url": null,
+      "website_url": "https://wepzy.com/",
+      "logo_url": "/launches/wepzy/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/wepzy/shot-1.jpg",
+          "alt": "The Wepzy home page: \"Your WordPress site. Control it from chat.\""
+        },
+        {
+          "src": "/launches/wepzy/shot-2.jpg",
+          "alt": "The guide to connecting ChatGPT to WordPress with MCP"
+        },
+        {
+          "src": "/launches/wepzy/shot-3.jpg",
+          "alt": "Plans: Free for text edits on one site, then Pro and Agency"
+        }
+      ],
+      "maker_name": "İlyas Kaynak",
+      "maker_links": [],
+      "license": "Free plan (GPL-3.0-or-later, per the maker)",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free forever for text edits on one site, with undo",
+      "cardRequired": "no",
+      "dataLocation": "Your server (your assistant receives the page content it reads)",
+      "setup": "Install & self-host",
+      "catch": "Your assistant plan must allow custom MCP connectors and write actions. Layouts and WooCommerce edits are Pro.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "An assistant plan with custom connectors; Wepzy Pro for layouts and WooCommerce"
+      }
+    },
+    {
+      "video_url": null,
+      "maker_story": "",
+      "lastChecked": "2026-12-26",
+      "slug": "uvilno",
+      "name": "Uvilno",
+      "tagline": "Build websites and apps by chatting with AI",
+      "description": "Uvilno is a browser-based AI website and app builder. Describe what you want, and it plans the build, then you revise it in chat with a live preview on desktop and mobile.\n\nThe Free plan needs no card. You build and preview within an AI allowance that renews monthly and is paced weekly; complex builds and longer chats use more of it, and when the weekly allowance runs out, new builds wait for the reset. You can share a 7-day preview link.\n\nWhat's paid: publishing with hosting, connecting your own domain, more saved projects and more AI allowance are on paid plans ($10, $20 or $60 a month). A one-time $4.99 source unlock lets you download one project's code or push it to GitHub. Uvilno isn't open source.",
+      "category": "dev",
+      "repo_url": null,
+      "website_url": "https://uvilno.com/",
+      "logo_url": "/launches/uvilno/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/uvilno/shot-1.jpg",
+          "alt": "The Uvilno home page, with a box to describe what to build"
+        },
+        {
+          "src": "/launches/uvilno/shot-2.jpg",
+          "alt": "Pricing: Free with no card, then Plus, Pro and Ultra"
+        },
+        {
+          "src": "/launches/uvilno/shot-3.jpg",
+          "alt": "App templates you can start from"
+        }
+      ],
+      "maker_name": "Antonio",
+      "maker_links": [],
+      "license": "Proprietary (free plan)",
+      "launch_week": 10,
+      "launch_date": "2027-01-25",
+      "freeTier": "Free plan: build and preview within a weekly AI allowance",
+      "cardRequired": "no",
+      "dataLocation": "Vendor cloud",
+      "setup": "Browser, ready to use",
+      "catch": "Free projects can't be published: only 7-day preview links. Hosting, your own domain and source export are paid.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Plans from $10 a month to publish and host; $4.99 to unlock a project's source"
+      }
     }
   ]
 }
