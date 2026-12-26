@@ -59,6 +59,22 @@ ${LIGHT} .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,
 /* "Verified maker" on tool pages and the claim page: colors that read on white */
 ${LIGHT} .tg.vmk{color:#0e7490;border-color:rgba(14,116,144,.4);background:#ecfeff}
 ${LIGHT} .claim-done{color:#047857}
+/* "Need help?" bubble: a white panel with the brand header kept */
+${LIGHT} .hb-panel{background:#fff;border-color:#dfe4f2;box-shadow:0 24px 60px rgba(15,20,35,.18)}
+${LIGHT} .hb-head{background:radial-gradient(ellipse at 20% 0,rgba(255,255,255,.22),transparent 70%),linear-gradient(135deg,#3a55d9,#7a4dff)}
+${LIGHT} .hb-orb,${LIGHT} .hb-dot{background:radial-gradient(circle at 34% 30%,#fff,#dfe6ff 45%,#9fb2ff)}
+${LIGHT} .hb-orb i{border-color:rgba(255,255,255,.7)}
+${LIGHT} .hb-btn{background:linear-gradient(135deg,#4562f0,#8a5cf5);color:#fff}
+${LIGHT} .hb-x{background:rgba(255,255,255,.2);color:#fff}
+${LIGHT} .hb-head h2{color:#fff}
+${LIGHT} .hb-head p{color:#eef1ff}
+${LIGHT} .hb-a summary{color:#141a33}
+${LIGHT} .hb-a p{color:#3b4566}
+${LIGHT} .hb-a a{color:#3a55d9}
+${LIGHT} .hb-find,${LIGHT} .hb-ask textarea,${LIGHT} .hb-ask input[type=email]{background:#fff;color:#141a33;border-color:#cfd6ea}
+${LIGHT} .hb-ask{background:#f3f8ff;border-color:#cfe0f5}
+${LIGHT} .hb-msg.ok{color:#047857}
+${LIGHT} .hb-msg.err{color:#b42318}
 /* "Site up" on tool pages: a green that reads on white */
 ${LIGHT} .tg.up{color:#047857;border-color:rgba(4,120,87,.35)}
 ${LIGHT} .up-dot{background:#10b981;box-shadow:none}
