@@ -6,7 +6,7 @@
 //
 // In GitHub Actions it sets the step outputs `linking` and `summary`, and writes the report to the run summary.
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
-import { dueLaunches, linksBack, buildReport } from '../lib/backlink-check.js';
+import { dueLaunches, linksBack, buildReport, buildListingsReport } from '../lib/backlink-check.js';
 import { capReport, USER_AGENT } from '../lib/link-check.js';
 
 const args = process.argv.slice(2);
@@ -32,7 +32,19 @@ const rows = await pool(due, 6, async launch => {
   }
 });
 
-const md = buildReport(rows, { date: new Date().toISOString().slice(0, 10) });
+const { pages } = JSON.parse(readFileSync(new URL('../data/listed-on.json', import.meta.url), 'utf8'));
+const listings = await pool(pages, 4, async page => {
+  try {
+    const res = await fetch(page.url, { headers: { 'user-agent': USER_AGENT, accept: 'text/html' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+    if (!res.ok) return { page, status: 'error', detail: `HTTP ${res.status}` };
+    const r = linksBack(await res.text());
+    return { page, status: r.dofollow ? 'dofollow' : r.found ? 'nofollow' : 'none', detail: r.found ? r.where : '' };
+  } catch (e) {
+    return { page, status: 'error', detail: e?.cause?.code || (e?.name === 'TimeoutError' ? 'timeout' : e?.name || 'error') };
+  }
+});
+
+const md = buildReport(rows, { date: new Date().toISOString().slice(0, 10) }) + buildListingsReport(listings);
 console.log(md);
 if (reportFile) writeFileSync(reportFile, capReport(md));
 const linking = rows.filter(r => r.status === 'dofollow').length;
