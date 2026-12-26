@@ -1,6 +1,7 @@
 // The weekly source check is polite and only reports: robots.txt, one request at a time per host, at most once a week,
 // a plain user agent, safe issue text, and a workflow that reads the repository and can only open issues.
 import { test } from 'node:test';
+import { changeHints, buildReport as buildSourceReport } from '../lib/source-check.js';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -112,4 +113,24 @@ test('the script fetches nothing when the last saved run is under 6 days old, an
     assert.deepEqual(JSON.parse(readFileSync(snaps, 'utf8')), saved, 'the saved snapshots are untouched');
     assert.match(readFileSync(body, 'utf8'), /skipped/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ---- pricing changes come with the listing and hints (2026-12-25) ----
+
+test('hints flag a new card requirement, a vanished free line, a trial, and a changed limit; never for an unrelated change', () => {
+  const l = { freeTier: '100 conversations a month', cardRequired: 'no', catch: 'x' };
+  assert.ok(changeHints(l, ['Credit card required to start'], []).some(h => h.includes('card being required')));
+  assert.ok(changeHints({ ...l, cardRequired: 'unknown' }, ['Start free, no credit card required'], []).some(h => h.includes('no card is needed')));
+  assert.ok(changeHints(l, ['Pro $20 a month'], ['Free plan: 100 conversations a month']).some(h => h.includes('"free" disappeared')));
+  assert.ok(changeHints(l, ['14-day free trial'], []).some(h => h.includes('trial')));
+  assert.ok(changeHints(l, ['Free plan: 50 conversations a month'], ['Free plan: 100 conversations a month']).some(h => h.includes('(100)')));
+  assert.deepEqual(changeHints(l, ['Team plan now $12'], ['Team plan $10']), []);
+  assert.deepEqual(changeHints(null, ['card required'], []), []);
+});
+
+test('the report shows each changed tool\'s listing, an edit link and its hints, all as code spans', () => {
+  const md = buildSourceReport([{ url: 'https://x.example/pricing', tools: ['Xtool'], status: 'pricing', added: ['Credit card required'], removed: [] }], '2026-12-28',
+    { Xtool: { freeTier: 'Free `plan`', cardRequired: 'no', catch: 'Limits', editUrl: 'https://github.com/openorbia/openorbia-site/blob/main/public/assets/tools.js#L9' } });
+  assert.match(md, /\*\*Xtool\*\* listing now: free tier `` Free `plan` ``, card ` no `, catch ` Limits ` \(\[edit\]\(https:\/\/github\.com\/openorbia\/openorbia-site\/blob\/main\/public\/assets\/tools\.js#L9\)\)/);
+  assert.match(md, /Hint: The page now mentions a card being required/);
 });
