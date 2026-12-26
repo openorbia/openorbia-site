@@ -15,6 +15,14 @@ The site is deployed with wrangler (direct upload); the Cloudflare project is no
 - A merge to main **deploys to production automatically** (since 2026-12-03, the founder's decision), after the tests: merging is the approval. See "Deploy to production" below.
 - Database migrations and seeding stay manual (below). One-time GitHub and Cloudflare settings are in `SECURITY-SETUP.md`; how to report a problem is in `SECURITY.md`.
 
+### Static pages (the free plan's daily limit)
+
+Pages that are the same for every visitor (every tool page, comparisons, "best" lists, alternatives, guides, the map, FAQ, about,
+privacy and the other info pages) are built into `public/` at deploy by `npm run build:static`, and `public/_routes.json` keeps them
+away from Pages Functions. On Cloudflare's free plan only Functions requests count against the daily limit (about 100,000); static
+files are free and unlimited. The list, and why each other page stays live, is in `lib/static-pages.js`. The generated files are in
+`.gitignore`; `npm run build:static -- --clean` removes them. A claim page is at `/claim/<slug>/` so `/tool/` can be all files.
+
 ### Deploy to production
 Production changes when a pull request is merged to `main`: the **Deploy** workflow runs on the push to `main`, and nothing is deployed from any other branch. Merging is the approval, so nothing is merged without Khaja's say-so.
 1. Merge the pull request to `main`. Wait for CI to be green first: a merge deploys at once.
