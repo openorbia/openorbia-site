@@ -505,6 +505,7 @@ html[data-theme="light"] .ai-toggle{border:1px solid rgba(15,20,35,0.26);border-
 html[data-theme="light"] .ai-toggle:hover{background:hsla(228,0%,45%,0.036)}
 html[data-theme="light"] .ai-toggle:focus-visible{outline:2px solid var(--blue-l);outline-offset:2px}
 html[data-theme="light"] .ai-toggle[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,hsla(228,100%,50%,1),hsla(257,100%,50%,1));color:#fff;box-shadow:0 0 22px rgba(15,20,35,0.054)}
+html[data-theme="light"] .rs-pick .btn[aria-pressed="true"]{border-color:transparent;background:linear-gradient(135deg,hsla(228,100%,50%,1),hsla(257,100%,50%,1));color:#fff}
 html[data-theme="light"] .ai-note{color:var(--muted)}
 html[data-theme="light"] .ai-res{border-radius:16px;border:1px solid rgba(15,20,35,0.26);background:linear-gradient(135deg,hsla(228,0%,45%,0.02),hsla(257,0%,45%,0.012));box-shadow:0 0 40px rgba(15,20,35,0.014)}
 html[data-theme="light"] .ai-res h2{color:var(--ink)}
