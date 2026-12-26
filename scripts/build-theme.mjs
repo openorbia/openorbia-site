@@ -28,6 +28,7 @@ html footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
 // What a mechanical flip gets wrong, fixed by hand. Added after the generated rules, so these win.
 const POLISH = `${LIGHT} body{background-image:none}
+${LIGHT} .tp-vf a{color:#fff}
 ${LIGHT}{--bg:#f4f6fb}
 ${LIGHT} body{background-color:#f4f6fb}
 ${LIGHT} .btn.ghost,${LIGHT} #hs-q,${LIGHT} .badge,${LIGHT} .mkbar,${LIGHT} .ft-ask,${LIGHT} .week,${LIGHT} .trust-list,${LIGHT} .join{background:#fff}
@@ -59,6 +60,22 @@ ${LIGHT} .hof-cat{box-shadow:0 1px 2px rgba(15,20,35,.04),0 4px 14px rgba(15,20,
 /* "Verified maker" on tool pages and the claim page: colors that read on white */
 ${LIGHT} .tg.vmk{color:#0e7490;border-color:rgba(14,116,144,.4);background:#ecfeff}
 ${LIGHT} .claim-done{color:#047857}
+/* "Need help?" bubble: a white panel with the brand header kept */
+${LIGHT} .hb-panel{background:#fff;border-color:#dfe4f2;box-shadow:0 24px 60px rgba(15,20,35,.18)}
+${LIGHT} .hb-head{background:radial-gradient(ellipse at 20% 0,rgba(255,255,255,.22),transparent 70%),linear-gradient(135deg,#3a55d9,#7a4dff)}
+${LIGHT} .hb-orb,${LIGHT} .hb-dot{background:radial-gradient(circle at 34% 30%,#fff,#dfe6ff 45%,#9fb2ff)}
+${LIGHT} .hb-orb i{border-color:rgba(255,255,255,.7)}
+${LIGHT} .hb-btn{background:linear-gradient(135deg,#4562f0,#8a5cf5);color:#fff}
+${LIGHT} .hb-x{background:rgba(255,255,255,.2);color:#fff}
+${LIGHT} .hb-head h2{color:#fff}
+${LIGHT} .hb-head p{color:#eef1ff}
+${LIGHT} .hb-a summary{color:#141a33}
+${LIGHT} .hb-a p{color:#3b4566}
+${LIGHT} .hb-a a{color:#3a55d9}
+${LIGHT} .hb-find,${LIGHT} .hb-ask textarea,${LIGHT} .hb-ask input[type=email]{background:#fff;color:#141a33;border-color:#cfd6ea}
+${LIGHT} .hb-ask{background:#f3f8ff;border-color:#cfe0f5}
+${LIGHT} .hb-msg.ok{color:#047857}
+${LIGHT} .hb-msg.err{color:#b42318}
 /* "Site up" on tool pages: a green that reads on white */
 ${LIGHT} .tg.up{color:#047857;border-color:rgba(4,120,87,.35)}
 ${LIGHT} .up-dot{background:#10b981;box-shadow:none}
@@ -95,7 +112,9 @@ function flip(prop, [r, g, b, a]) {
   if (line && a < 0.5 && l > 0.5) return `rgba(${GREY_LINE},${+Math.min(0.26, a * 1.15).toFixed(3)})`;   // grey, not blue, but clearly visible on white
   if (l < 0.22) { s = 0; l = 1; if (a > 0.3) a = 1; }                                        // page and panels: white
   else if (fill && a < 0.6 && s >= 0.55) { s = 0; l = 0.45; a = +(a * 0.2).toFixed(3); }     // colored washes: barely-there grey
-  else if (s >= 0.55 && l <= 0.85) l = h > 35 && h < 200 ? 0.3 : Math.min(l, 0.5);           // accents: still the same hue
+  // accents: still the same hue, dark enough for WCAG AA text (4.5:1) on the light panels (#edeff3), measured 2026-12-25: yellow, green
+  // and teal at 25% (30% gave 3.8-4.49:1), red and orange at most 32% (orange at 45% gave 2.65:1), blue and violet at most 50%
+  else if (s >= 0.55 && l <= 0.85) l = h > 35 && h < 200 ? 0.25 : h <= 35 || h >= 330 ? Math.min(l, 0.32) : Math.min(l, 0.5);
   else if (l > 0.72) { l = Math.max(0.07, (1 - l) * 0.9 + 0.05); s = Math.min(s, 0.15); }     // pale text: near black
   else if (l > 0.5) { l = 0.4; s = Math.min(s, 0.08); }                                       // muted text: grey
   return `hsla(${Math.round(h)},${Math.round(s * 100)}%,${Math.round(l * 100)}%,${a})`;
