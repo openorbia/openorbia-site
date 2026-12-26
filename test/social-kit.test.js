@@ -21,7 +21,7 @@ test('posts name the winners with their real votes and ties, link the results an
   const { x, linkedin } = postTexts(winners, nextLineup(launches, launchOpensAt, Date.parse('2026-12-28T15:00:00Z')));
   assert.equal(x.length, 2);
   assert.match(x[0], /Small businesses: Xtool \(1 upvote\)/); assert.match(x[0], /Job seekers: Y \(3 upvotes\), Z \(3 upvotes\), tied/);
-  assert.match(x[0], /https:\/\/www\.openorbia\.com\/launches\/week-5\/results\//);
+  assert.ok(x[0].includes('https://www.openorbia.com/launches/week-5/results/'), 'links the results page');
   assert.match(x[1], /Launch Week 6 is live: 2 free AI tools/); assert.match(linkedin, /• Alpha: Does A/);
   assert.deepEqual(postTexts({ ok: true, week: null, categories: [] }, null), { x: [], linkedin: '' }, 'no winners and no lineup: nothing to say');
 });
