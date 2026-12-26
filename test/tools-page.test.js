@@ -64,6 +64,14 @@ test('the sitemap lists finished weeks\' results pages, and every comparison tit
   for (const c of COMPARISONS) assert.ok(compareTitle(c).length <= 60, compareTitle(c));
 });
 
+test('a search of only symbols or an emoji is the full list, not "353 tools for “%”"', () => {
+  for (const q of ['%', '"', '💥', '  ']) {
+    assert.equal(toolsState(`?q=${encodeURIComponent(q)}`).q, '', JSON.stringify(q));
+    assert.ok(!renderToolsPage(`?q=${encodeURIComponent(q)}`).includes('tools for “'), JSON.stringify(q));
+  }
+  assert.equal(toolsState('?q=r%C3%A9sum%C3%A9').q, 'résumé');
+});
+
 test('a long list folds to the first 24 cards behind "Show all N tools", with every card still in the page; a short list has no button', async () => {
   const { renderToolsPage, TOOLS_SHOWN } = await import('../lib/tools-page.js');
   const all = renderToolsPage('');
