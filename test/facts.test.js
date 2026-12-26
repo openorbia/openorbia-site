@@ -10,6 +10,7 @@ import { factRows, formatChecked, isTested, needsPaidService, CARD_REQUIRED, DAT
 import { MIGRATIONS } from '../lib/migrations.js';
 import { launchOpensAt } from '../lib/time.js';
 import { createDb, addLaunch } from './helpers/d1.js';
+import { TOOL_COUNT } from './helpers/tool-count.js';
 
 const AFTER = launchOpensAt('2026-11-23') + 2 * 24 * 3600 * 1000;
 const FULL = { freeTier: 'Free forever', cardRequired: 'no', dataLocation: 'Your server', setup: 'Desktop app', catch: 'Team features are paid.', lastChecked: '2026-10-20' };
@@ -114,7 +115,7 @@ const factsFile = JSON.parse(readFileSync(new URL('data/free-facts.json', root),
 
 test('the list: every row has valid Free facts (allowed values only, no testedBy)', () => {
   const { rows } = listRows();
-  assert.equal(rows.length, 353);   // Twenty removed 2026-11-11; Open Notebook, Langflow, Agentic Security added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01; 5 security tools (Giskard, Presidio, Inspect AI, Granite Guardian, Adversarial Robustness Toolbox) added 2026-12-13; 25 candidate tools (batch 2) added 2026-12-13; 50 candidate tools (batch 3) added 2026-12-13; 50 candidate tools (batch 4) added 2026-12-13; 40 candidate tools (batch 5) added 2026-12-13; 48 website-only tools (batch 6) added 2026-12-13; 32 website-only tools (batch 7) added 2026-12-13; 3 website-only tools (batch 8) added 2026-12-13; Agenterm and Selvedge (maker submissions #95, #66) added 2026-12-13; 8 removed 2026-12-13 (6 archived repos: Flowise, Pot, Open Deep Research, UI-TARS Desktop, Tabby, Chainlit; DeepSeek V3.2 and Kokoro not updated in 6 months, models included); Kaeso and OSTUM Desktop (maker submissions #27, #65) added 2026-12-13; 21 launched tools (RefineCV from Week 2, 20 from Week 4) added 2026-12-21
+  assert.equal(rows.length, TOOL_COUNT);   // the count lives in test/helpers/tool-count.js (the history of additions is in git log)
   const allowed = ['freeTier', 'cardRequired', 'dataLocation', 'setup', 'catch', 'lastChecked', 'paidDeps', 'accessType', 'sources', 'task', 'level', 'featureOnHomepage', 'firstResult'];
   for (const r of rows) {
     const f = r[8];

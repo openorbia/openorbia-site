@@ -23,7 +23,7 @@ Use only the OpenOrbia accounts (the openorbia GitHub account and the personal C
 
 ## 2b. Read-only Cloudflare token for the usage report
 
-The usage report (`.github/workflows/usage-report.yml`) only reads, so it gets its own token, never the deploy token above.
+The usage report (`.github/workflows/usage-report.yml`) only reads, so it gets its own token, never the deploy token above. The hourly D1 allowance check (`.github/workflows/d1-budget.yml`) and the live checks in `live-watch.yml` and `deploy.yml` use the same token (Account Analytics: Read is enough for them).
 
 - [ ] Cloudflare → My Profile → API Tokens → Create token → Custom token:
   - Permissions: **Account → Account Analytics → Read** and **Account → D1 → Read**. Add nothing else.
