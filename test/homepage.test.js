@@ -216,9 +216,10 @@ test('phones: a two-line sale bar and a smaller wordmark, the featured tools swi
   assert.ok(home.includes('.rail-next{display:flex;'), 'the countdown line is inline on phones');
 });
 
-test('a slim "Made a free AI tool?" bar sits between the search and the featured tools: one URL box that sends the link to /submit/, with no claims beyond launching for free', () => {
+// moved 2026-12-25 (the founder's declutter): the top of the page is for visitors, so the bar sits after the categories
+test('a slim "Made a free AI tool?" bar sits after the categories: one URL box that sends the link to /submit/, with no claims beyond launching for free', () => {
   const start = home.indexOf('<section class="mkbar"');
-  assert.ok(start > home.indexOf('<section class="hsearch"') && start < home.indexOf('<section class="featured"'));
+  assert.ok(start > home.indexOf('<section class="cats"') && start < home.indexOf('<section class="flow"'));
   const bar = home.slice(start, home.indexOf('</section>', start));
   assert.match(bar, /<form class="mk-form mkbar-form" action="\/submit\/" method="get">/);
   assert.match(bar, /name="url" type="text" inputmode="url"/);
@@ -235,4 +236,9 @@ test('the homepage says what a check is not (not a security audit) and that cate
 test('on phones the Try: task chips scroll sideways in one row, and the search box says what it does', () => {
   assert.ok(home.includes('placeholder="Search free AI tools"'));
   assert.ok(home.includes('.hsearch .tasks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:0 2px 4px}'));
+});
+
+test('the homepage lists the same feeds as every other page, so a feed reader finds them from the address people paste', async () => {
+  const { FEED_LINKS } = await import('../lib/layout.js');
+  for (const line of FEED_LINKS.trim().split('\n')) assert.ok(home.includes(line.trim()), line);
 });

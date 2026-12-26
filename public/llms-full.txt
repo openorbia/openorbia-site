@@ -2993,19 +2993,19 @@ Library and command-line tool for object detection, segmentation and tracking wi
 Small open vision and voice models that see, hear and talk, and run on phones and laptops.
 
 - Page: https://www.openorbia.com/tool/minicpm-v/
-- Source code: https://github.com/OpenBMB/MiniCPM-V
+- Source code: https://github.com/OpenBMB/MiniCPM-o
 - License: Apache-2.0
-- Free tier: Free open models (Apache-2.0 code; separate model license)
+- Free tier: Free open models (code and weights Apache-2.0)
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Install & self-host
 - Paid service: None
-- The catch: The model weights have their own license and usage statement; read them before commercial use
+- The catch: The usage statement says the developers accept no liability for what the models generate. The hosted API on their own platform is separate from the free models
 - Helps you: Run a vision and voice AI model on your own device
 - Local AI: Works with local AI
-- Facts checked against the docs: Dec 13, 2026
+- Facts checked against the docs: Dec 25, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/OpenBMB/MiniCPM-V#readme, https://github.com/OpenBMB/MiniCPM-V/blob/HEAD/LICENSE
+- Official sources: https://github.com/OpenBMB/MiniCPM-o#readme, https://github.com/OpenBMB/MiniCPM-o/blob/HEAD/LICENSE, https://github.com/OpenBMB/MiniCPM-o/blob/HEAD/docs/project_en.md#model-license
 
 ### LiveKit Agents
 

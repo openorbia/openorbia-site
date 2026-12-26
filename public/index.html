@@ -14,6 +14,9 @@
 <link rel="canonical" href="https://www.openorbia.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="alternate" type="application/atom+xml" title="OpenOrbia Launch Week" href="/feeds/launches.xml">
+<link rel="alternate" type="application/feed+json" title="OpenOrbia Launch Week" href="/feeds/launches.json">
+<link rel="alternate" type="application/atom+xml" title="OpenOrbia free AI tools" href="/feeds/tools.xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#05070f">
 <meta property="og:type" content="website">
@@ -274,6 +277,12 @@ a.ft-more:hover{text-decoration:underline}
 .hs-check{display:inline-flex;gap:8px;align-items:center;min-height:40px}
 .hs-check input{width:18px;height:18px;accent-color:#5b7cff}
 .pledge{margin:12px 0 0;font:400 13.5px/1.5 var(--body);color:var(--muted)}
+.hs-more{margin-top:2px}
+.hs-more>summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;color:#c9d2ee;font-size:14px;list-style:none}
+.hs-more>summary::-webkit-details-marker{display:none}
+.hs-more>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.hs-more[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.hs-more .hs-filters{padding-top:6px}
 .wl{display:grid;gap:14px}
 .roles{border:0;padding:0;margin:0;display:grid;gap:8px}
 .roles legend{font-weight:600;margin-bottom:8px}
@@ -426,7 +435,6 @@ html:not(.nav-js) .mm:focus-within>.mm-panel{display:block}
 @media (prefers-reduced-motion:no-preference){.oc-orbit{animation:oc-spin 12s linear infinite}}
 @keyframes oc-spin{to{transform:rotate(360deg)}}
 @media (max-width:1199px){.orbit-clock{top:auto;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.oc-link{width:86px;height:86px;gap:1px}.oc-orbit{inset:-6px}.oc-moon{width:9px;height:9px;margin-left:-4.5px;top:-4.5px}.oc-k{font-size:7.5px;letter-spacing:.12em}.oc-t{font-size:13px}.oc-x{width:22px;height:22px;font-size:13px;top:-6px;right:-6px}}
-.week-promise{margin:12px auto 14px;max-width:56ch;font-size:14.5px;color:#c9d2ee}.week-promise b{color:#62e3a8}
 .week-coming{margin:0 0 8px;font:800 clamp(18px,3vw,24px)/1.1 var(--display)}
 .countdown{display:inline-grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,360px);margin-bottom:10px}
 .countdown div{background:rgba(5,7,15,.6);border:1px solid var(--line);border-radius:12px;padding:6px 4px}
@@ -501,19 +509,17 @@ main.wrap>.hero{padding-right:100px}
 @media (width<1600px){main.wrap>.hero{padding-right:40px;grid-template-columns:minmax(0,1fr) clamp(220px,20vw,320px);column-gap:24px}}
 .rail .countdown div{padding:4px 2px}.rail .countdown b{font-size:20px}
 .rail .mini-row{padding:6px 9px}
-.rail .week-promise{margin:6px 0 8px}
 .rail .mini-row{gap:9px;padding:8px 10px}
 .rail .mini-logo{width:32px;height:32px}
 .rail .mini-text>span:not(.mini-meta){display:none}
 .rail .mini-text b{font-size:15px}
-.rail .week-promise{margin:8px 0 10px;font-size:13px}
 .rail .week-intro,.rail .week-lineup,.rail .week-local,.rail .week-next{margin-inline:0;text-align:left;font-size:13.5px}
 .rail .btn{width:100%}
 .hero-sky b,.hero-pad .floor{right:calc(clamp(24px,3vw,72px) + 392px)}
 }
 /* ---- compact homepage sections: only what is needed, so the page scrolls less ---- */
 .ft .ft-task{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cats{padding-block:0 12px}
+.cats{padding-block:0 36px}
 .cats .cat{padding:14px 16px}
 .cats .cat p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;margin-block:4px}
 .cat-subs li:nth-child(n+4){display:none}
@@ -559,8 +565,6 @@ main.wrap>.hero{padding-right:100px}
 .hs-try{margin:14px 0 6px;color:var(--muted);font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .hsearch .tasks{margin:0 0 12px}
 .hsearch .tasks a{min-height:36px;padding:6px 13px;font-size:14px}
-.trustpts{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;color:#c9d2ee;font-size:14.5px}
-.trustpts span{color:#62e3a8;font-weight:800;margin-right:4px}
 .join{padding:20px 22px;margin-bottom:24px}
 .hs-stack{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:16px 0 4px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.16),rgba(122,77,255,.14));color:var(--ink);text-decoration:none;transition:border-color .15s}
 .hs-stack:hover{border-color:var(--blue-l)}
@@ -649,7 +653,7 @@ main.wrap>.hero{padding-right:100px}
 .boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
 .boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=a935be2ac5">
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=a7ed7fbad5">
 <script src="/assets/theme.js?v=75991c7b25"></script>
 </head>
 <body>
@@ -697,13 +701,16 @@ main.wrap>.hero{padding-right:100px}
     <h2 class="sr" id="hs-h">Search all tools</h2>
     <form class="hs" action="/tools/" method="get" role="search">
       <div class="hs-row"><input id="hs-q" name="q" type="search" placeholder="Search free AI tools" aria-label="Search free AI tools" maxlength="80" autocomplete="off"><button class="btn pri" type="submit">Search</button></div>
-      <div class="hs-filters">
-        <label>For <select name="for"><option value="">Everyone</option><option value="biz">Small businesses</option><option value="job">Job seekers</option><option value="sec">Security teams</option><option value="dev">Developers</option><option value="research">Researchers &amp; writers</option><option value="creators">Creators &amp; marketers</option></select></label>
-        <label>Setup <select name="setup"><option value="">Any setup</option><option value="browser">No install</option><option value="desktop">Desktop app</option><option value="selfhost">Self-hosted</option></select></label>
-        <label class="hs-check"><input type="checkbox" name="os" value="1"> Open source</label>
-        <label class="hs-check"><input type="checkbox" name="local" value="1"> Works with local AI</label>
-        <label class="hs-check"><input type="checkbox" name="free" value="1" checked> Runs free</label><input type="hidden" name="free" value="0">
-      </div>
+      <details class="hs-more">
+        <summary>Filters</summary>
+        <div class="hs-filters">
+          <label>For <select name="for"><option value="">Everyone</option><option value="biz">Small businesses</option><option value="job">Job seekers</option><option value="sec">Security teams</option><option value="dev">Developers</option><option value="research">Researchers &amp; writers</option><option value="creators">Creators &amp; marketers</option></select></label>
+          <label>Setup <select name="setup"><option value="">Any setup</option><option value="browser">No install</option><option value="desktop">Desktop app</option><option value="selfhost">Self-hosted</option></select></label>
+          <label class="hs-check"><input type="checkbox" name="os" value="1"> Open source</label>
+          <label class="hs-check"><input type="checkbox" name="local" value="1"> Works with local AI</label>
+          <label class="hs-check"><input type="checkbox" name="free" value="1" checked> Runs free</label><input type="hidden" name="free" value="0">
+        </div>
+      </details>
     </form>
     <p class="hs-try">Try:</p>
     <ul class="tasks" aria-label="Popular tasks">
@@ -715,21 +722,8 @@ main.wrap>.hero{padding-right:100px}
       <li><a href="/tools/?for=sec&amp;q=vulnerabilities">Test AI for vulnerabilities</a></li>
     </ul>
     <a class="hs-stack" href="/stack/"><span class="hs-stack-k">New</span><b>Build your $0 AI stack</b><span class="hs-stack-t">Four questions, one checked free tool for each job you do.</span><span aria-hidden="true">→</span></a>
-    <ul class="trustpts" aria-label="Why trust OpenOrbia">
-      <li><span aria-hidden="true">✓</span> Checked against official docs</li>
-      <li><span aria-hidden="true">✓</span> The card and the catch shown up front</li>
-    </ul>
-    <p class="pledge">Zero pay-to-play rankings. Every tool must pass our free-tier verification before it can ever be listed or featured. No affiliate links.</p>
   </section>
 
-  <section class="mkbar" aria-label="Launch your tool">
-    <p class="mkbar-q"><b>Made a free AI tool?</b> <span>Launch it on OpenOrbia for free.</span></p>
-    <form class="mk-form mkbar-form" action="/submit/" method="get">
-      <label class="sr" for="mkbar-url">Your tool's website or repo</label>
-      <input id="mkbar-url" name="url" type="text" inputmode="url" required maxlength="300" placeholder="https://yourtool.com" autocomplete="url">
-      <button class="btn pri" type="submit">Launch it free →</button>
-    </form>
-  </section>
 
   <div class="boosted" id="boosted" hidden></div>
 
@@ -766,7 +760,6 @@ main.wrap>.hero{padding-right:100px}
     </div>
     <p class="week-next" id="next-launch" role="timer" aria-live="off" hidden></p>
     <p class="week-local" id="week-local" hidden></p>
-    <p class="week-promise"><b>No pay-to-play rankings.</b> Every launch is free to enter, and nobody can buy a rank or a vote.</p>
   </section>
 
   </aside>
@@ -786,6 +779,15 @@ main.wrap>.hero{padding-right:100px}
         <ul class="cat-subs" aria-label="Security topics"><li><a href="/tools/?q=red-team">AI red teaming</a></li><li><a href="/tools/?q=jailbreak">Jailbreak testing</a></li><li><a href="/tools/?q=guardrails">AI guardrails</a></li><li><a href="/tools/?q=pentest">Penetration testing</a></li><li><a href="/tools/?q=triage">SOC &amp; alert triage</a></li><li><a href="/tools/?q=SOAR">Security automation</a></li><li><a href="/tools/?q=threats">Threat detection</a></li><li><a href="/tools/?q=capture-the-flag">CTF practice</a></li></ul></div>
     </div>
     <!-- categories:end -->
+  </section>
+
+  <section class="mkbar" aria-label="Launch your tool">
+    <p class="mkbar-q"><b>Made a free AI tool?</b> <span>Launch it on OpenOrbia for free.</span></p>
+    <form class="mk-form mkbar-form" action="/submit/" method="get">
+      <label class="sr" for="mkbar-url">Your tool's website or repo</label>
+      <input id="mkbar-url" name="url" type="text" inputmode="url" required maxlength="300" placeholder="https://yourtool.com" autocomplete="url">
+      <button class="btn pri" type="submit">Launch it free →</button>
+    </form>
   </section>
 
   <section class="flow" aria-labelledby="flow-h">
@@ -824,6 +826,7 @@ main.wrap>.hero{padding-right:100px}
     <ul class="trust-list"><li><b>353</b><span>free AI tools listed</span></li><li><b>322</b><span>run free, no paid service</span></li><li><b>0</b><span>paid rankings, ever</span></li><li><b>Dec 25, 2026</b><span>newest docs check</span></li></ul>
     <!-- trust:end -->
     <p class="trust-note">A documentation check, <b>not a security audit</b>: we read each tool's official docs, but we do not test or certify its code. <a href="/how-we-check/">How we check tools</a></p>
+    <p class="pledge">Zero pay-to-play rankings. Every tool must pass our free-tier verification before it can ever be listed or featured. No affiliate links.</p>
   </section>
 
   <section class="join" id="join" aria-labelledby="join-h">
@@ -873,8 +876,8 @@ main.wrap>.hero{padding-right:100px}
 <script src="/assets/home.js?v=ff1f8adb31" defer></script>
 <script src="/assets/local-time.js?v=826a7a7bb9" defer></script>
 <script src="/assets/turnstile.js?v=6059a88729" defer></script>
-<script src="/assets/launch.js?v=a5e3483282" defer></script>
-<script src="/assets/nav.js?v=a26e54e7e5" defer></script>
+<script src="/assets/launch.js?v=e5b4d82c56" defer></script>
+<script src="/assets/nav.js?v=45101e4809" defer></script>
 <!--/email_off-->
 </body>
 </html>
