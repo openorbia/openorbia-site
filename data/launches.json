@@ -10228,6 +10228,52 @@
       "lastChecked": "2026-12-21"
     },
     {
+      "slug": "openorion",
+      "name": "OpenOrion",
+      "tagline": "A Windows voice assistant that runs local AI on your own PC",
+      "description": "OpenOrion (the app is called ORION) is a voice and desktop assistant for Windows 10 and 11. Say \"ORION\" and a request, and it opens and arranges programs, finds and organizes files, writes and tests code, researches the web and remembers what you teach it.\n\nIt runs local models through Ollama or llama.cpp, so there's no account and your chats stay on your PC. It always asks before deleting, installing or sending anything. The interface and docs are in Spanish.\n\nWhat you need: Windows 10 or 11 (64-bit). The default Qwen 9B model wants 16 GB RAM and a GPU with 10 GB VRAM; a lighter local mode runs on 8 GB RAM with no GPU, and the installer picks models that fit your PC. Releases list a sha256 for each installer, because Windows shows a SmartScreen warning until it's signed.",
+      "category": "biz",
+      "repo_url": "https://github.com/joakxx7/OpenOrion",
+      "website_url": "https://github.com/joakxx7/OpenOrion",
+      "logo_url": "/launches/openorion/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/openorion/shot-1.jpg",
+          "alt": "ORION's main screen, with its light orb in the center"
+        },
+        {
+          "src": "/launches/openorion/shot-2.jpg",
+          "alt": "The chat: ORION wrote a game, found a bug while testing it and fixed it, with the code open beside it"
+        },
+        {
+          "src": "/launches/openorion/shot-3.jpg",
+          "alt": "The five-step plan for a long task, waiting for Yes or No"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Joakxx7 (Jx7)",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/joakxx7"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 9,
+      "launch_date": "2027-01-18",
+      "freeTier": "Free and open source (MIT); local models need no account or subscription",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Desktop app",
+      "catch": "Early release in Spanish, tested on one PC, unsigned installer. Default model: 16 GB RAM and a 10 GB GPU; light mode: 8 GB RAM, no GPU.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "A cloud AI provider key, if you choose cloud mode instead of local models"
+      },
+      "lastChecked": "2026-12-25"
+    },
+    {
       "slug": "windmill",
       "name": "Windmill",
       "tagline": "Code-first platform for workflows, apps and AI agents",
