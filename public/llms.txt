@@ -13,7 +13,7 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 353, of which 322 run free with no paid service at all
+- Tools listed: 354, of which 322 run free with no paid service at all
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
@@ -296,6 +296,7 @@ About OpenOrbia:
 - [Kaeso](https://www.openorbia.com/tool/kaeso/): Self-hosted AI gateway: one OpenAI- or Anthropic-compatible API with budgets and request logs. License: MIT. Setup: Install & self-host. Free tier: Everything: self-hosted gateway (MIT), no paid edition. The catch: Needs a Linux server or computer with Docker; you pay the AI providers you connect, or run local models with Ollama or vLLM (works with local AI)
 - [OSTUM Desktop](https://www.openorbia.com/tool/ostum-desktop/): Offline Windows AI assistant, in Russian, for chat, documents, photos and meeting notes. License: MIT. Setup: Desktop app. Free tier: Free desktop app (MIT) with local chat; no account. The catch: Windows only and the app is in Russian; setup downloads about 13 GB of models; Pro needs a subscription to the developer's Telegram channel (works with local AI)
 - [RefineCV](https://www.openorbia.com/tool/refinecv/): Formats candidate CVs into your recruitment agency's own template. License: Proprietary. Setup: Browser, ready to use. Free tier: 10 CVs in total (one time), no card, they never expire. The catch: Only 10 free CVs ever, then you pay per CV; the AI provider that reads candidate CVs is not named
+- [Pepys Transcribe](https://www.openorbia.com/tool/pepys-transcribe/): Turns recorded audio and video into editable, timestamped transcripts and captions. License: Proprietary. Setup: Browser, ready to use. Free tier: 60 free minutes, one time, no card; they never expire. The catch: The 60 free minutes never reset; after that you buy hours from $1.25 each, or $5 minimum
 - [OpenWhispr](https://www.openorbia.com/tool/openwhispr/): Dictate anywhere on your desktop; speech-to-text runs offline. License: MIT. Setup: Desktop app. Free tier: On-device use is free: no account, no word limit. The catch: Free cloud allowance is 2,000 words a week; paid cloud plans add a mobile app, workspace roles and SSO (works with local AI)
 - [Vibe](https://www.openorbia.com/tool/vibe/): Transcribe audio and video files offline on your desktop. License: MIT. Setup: Desktop app. Free tier: Free and open source (MIT), fully offline. The catch: Model downloads are large; summaries need Ollama set up separately (works with local AI)
 - [Abogen](https://www.openorbia.com/tool/abogen/): Turn EPUB, PDF and text files into audiobooks with captions. License: MIT. Setup: Install & self-host. Free tier: Free and open source (MIT), runs locally. The catch: Needs Python and espeak-ng; GPU setup can be fiddly (no ROCm on Windows) (works with local AI)

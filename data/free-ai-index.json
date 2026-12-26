@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "6f060ebe",
+ "toolsHash": "148b430c",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2145,6 +2145,40 @@
     "localAI": 208,
     "openSource": 250,
     "checkedWithin3Months": 353
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "added": [
+    {
+     "slug": "pepys-transcribe",
+     "name": "Pepys Transcribe"
+    }
+   ],
+   "removed": [],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 354,
+    "audiences": {
+     "biz": 289,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 306,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 32,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 354
    }
   }
  ]
