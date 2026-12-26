@@ -1309,7 +1309,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
    Launch Week card has the same light running round its edge */
 .orb-ok .ok-hero{text-align:left;margin:4px 0 16px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s}
 .ok-hero .stuck-kicker{margin-bottom:6px}
-.orb-ok .ok-hero .ok-h{font-size:clamp(28px,5.5vw,40px);margin:0 0 8px;color:var(--ink);overflow-wrap:anywhere}
+.orb-ok .ok-hero .ok-h{font-size:clamp(30px,6vw,42px);margin:0 0 8px;color:var(--ink)}
 .orb-ok .ok-hero .lead{margin:0;text-align:left;font-size:16px}
 .ok-tick{position:absolute;left:30px;top:30px;width:60px;height:60px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(127,231,255,.9));z-index:1}
 .ok-tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:okdraw .5s .5s ease-out forwards}

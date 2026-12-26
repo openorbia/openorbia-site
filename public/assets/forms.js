@@ -135,9 +135,7 @@
     const kicker = el('p', 'stuck-kicker', wnum ? `Launch slot held · Week ${wnum}` : 'In the launch queue');
 
     const h = el('h2', 'ok-h'); h.id = 'orb-ok-h'; h.tabIndex = -1;
-    // "Wepzy is in orbit." with the tool's own name (plain text); "You’re in orbit." when there is no name
-    const name = (r.tool || '').trim();
-    h.append(name ? `${name} is in ` : 'You’re in ', el('em', '', 'orbit'), '.');
+    h.append('You’re in ', el('em', '', 'orbit'), '.');
     const lead = el('p', 'lead', 'We got your tool.');
     if (r.email) { lead.append(' A confirmation is on its way to ', el('b', '', r.email), '.'); }
     body.append(kicker, h, lead);
