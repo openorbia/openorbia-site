@@ -13,12 +13,12 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 353, of which 322 run free with no paid service at all
+- Tools listed: 353, in the list version of 2026-12-26. 322 run free, no paid service required: 112 need no paid service at all, and 210 offer a paid service only as an option. 305 need no payment card, 208 can run on your own computer, 250 are open source
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
 - Featured in Cybersecurity Insiders: "How to Evaluate the Privacy and Security Claims of Free AI Tools", December 9, 2026 (https://www.cybersecurity-insiders.com/how-to-evaluate-the-privacy-and-security-claims-of-free-ai-tools/)
-- Cost: free to use, and launching a tool is free. Nobody can pay to be listed or ranked higher. A listed tool can have a 7-day homepage spotlight labeled Promoted.
+- Cost: free to use, and launching a tool is free. Nobody can pay to be listed, to launch, or for a rank, a vote, a check result or a badge. Two things are paid, both optional and labeled: Launchpad Boost (a 7-day homepage spotlight labeled Promoted, which never changes a rank or vote) and a directory-submission service to other sites. Details: https://www.openorbia.com/about/#paid-h
 - What it offers: the tool directory (https://www.openorbia.com/tools/), Launch Week with community voting (https://www.openorbia.com/launches/), the Hall of Fame of Launch Week winners (https://www.openorbia.com/hall-of-fame/), Find my free setup (https://www.openorbia.com/request/), side-by-side comparisons (https://www.openorbia.com/compare/), open stats (https://www.openorbia.com/stats/), Atom and JSON feeds (https://www.openorbia.com/feeds/) and free tool submissions (https://www.openorbia.com/submit/)
 - Open data: the Free AI Index at https://www.openorbia.com/free-ai-index/ (JSON: https://www.openorbia.com/api/free-ai-index.json) and the Tools API at https://www.openorbia.com/api/tools.json
 

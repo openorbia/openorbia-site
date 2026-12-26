@@ -43,7 +43,7 @@ test('/makers/ gives the Week 1 dates, what happens after submitting, the maker 
     'After you submit', 'We reply within 2 days with a decision or any questions.',
     'Your maker kit', 'ready-to-post text for X and LinkedIn', 'You get it as soon as your launch page is set up from your assets, before launch day',
     "Launch Week makers in security and AI are featured in Khaja's Cyber Chronicle newsletter.",
-    'No paid queue-skipping, no premium spots: every launch gets the same treatment.',
+    'No paid queue-skipping and no paid ranks: every launch gets the same treatment. The one paid spot, the labeled Promoted row on the homepage, never changes a rank or a vote',
   ]) assert.ok(t.includes(s), s);
 });
 
