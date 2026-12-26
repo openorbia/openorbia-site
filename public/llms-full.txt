@@ -444,12 +444,12 @@ Open-source Windows browser with an optional AI chat sidebar.
 
 ### Chime Scheduler
 
-Schedule posts to LinkedIn, X and 13 more networks from your AI chat.
+Schedule posts to LinkedIn, X and 18 more networks from your AI chat.
 
 - Page: https://www.openorbia.com/tool/chime-scheduler/
 - Source code: https://github.com/wednesday-solutions/chime-scheduler
 - License: Free-use license
-- Free tier: Free on 14 of 15 networks, no post cap; X posts cost a few cents
+- Free tier: Free on 19 of 20 networks, no post cap; X posts cost a few cents
 - Card required: No
 - Your data: Vendor cloud (stores your network sign-ins and posts)
 - Setup: Browser, ready to use
@@ -457,7 +457,7 @@ Schedule posts to LinkedIn, X and 13 more networks from your AI chat.
 - The catch: X posts cost 5¢, or 75¢ with a link, from prepaid credit; Pinterest needs a business account; not open source
 - Helps you: Write a post in your AI chat and schedule it on LinkedIn, X or Bluesky
 - Local AI: Not listed
-- Facts checked against the docs: Dec 20, 2026
+- Facts checked against the docs: Dec 26, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/wednesday-solutions/chime-scheduler#readme, https://schedule.getchime.co/, https://schedule.getchime.co/pricing
 
@@ -2938,15 +2938,15 @@ Fine-tune and run open models faster with less memory, with a desktop app and Py
 - Page: https://www.openorbia.com/tool/unsloth/
 - Source code: https://github.com/unslothai/unsloth
 - License: Apache-2.0
-- Free tier: Free open-source (Apache-2.0 core; Studio UI is AGPL-3.0)
+- Free tier: Free open-source (Apache-2.0 core; Desktop and Studio UI are AGPL-3.0)
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Desktop app
 - Paid service: Optional: A GPU, local or rented
-- The catch: Training needs a capable GPU; the Studio desktop UI is under AGPL-3.0
+- The catch: Training needs a capable GPU; the Desktop app and Studio UI are under AGPL-3.0
 - Helps you: Fine-tune an open AI model on your own computer
 - Local AI: Works with local AI
-- Facts checked against the docs: Dec 13, 2026
+- Facts checked against the docs: Dec 26, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/unslothai/unsloth#readme, https://github.com/unslothai/unsloth/blob/HEAD/LICENSE
 
