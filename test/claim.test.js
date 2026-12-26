@@ -88,7 +88,7 @@ test('turnstile, origin and a missing table are handled; unclaimed pages invite 
   assert.equal((await handleClaim({ request: foreign, env: env(db), now: NOW, fetchImpl })).status, 403);
   db.sql('DROP TABLE claims');
   assert.equal(await isVerified(db, 'n8n'), false);
-  assert.ok(renderTool(repoOnly).includes('<a href="/tool/n8n/claim/">Claim this listing</a>'));
+  assert.ok(renderTool(repoOnly).includes('<a href="/claim/n8n/">Claim this listing</a>'));
 });
 
 test('the claim page: badges link to the tool page, noindex, forms.js and no inline script', () => {
