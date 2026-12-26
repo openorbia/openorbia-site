@@ -57,6 +57,9 @@ jobs:
         run: |
           mkdir -p public/launches
           cp -R test/fixtures/launches/. public/launches/
+      # Pages that are the same for every visitor become files (lib/static-pages.js): free and unlimited on Cloudflare's free plan
+      - name: Build the static pages
+        run: npm run build:static
       - name: Deploy the preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -91,6 +94,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Build the static pages
+        run: npm run build:static
       - name: Deploy production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

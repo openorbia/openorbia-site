@@ -303,7 +303,7 @@ test('launch pages keep their real addresses and are not counted: they have no d
 
 test('/go/ and /api/click are both documented, and crawlers are kept out of /go/ only', () => {
   const robots = file('public/robots.txt');
-  assert.deepEqual(robots.split('\n').filter(l => l.startsWith('Disallow:')), ['Disallow: /go/']);
+  assert.deepEqual([...new Set(robots.split('\n').filter(l => l.startsWith('Disallow:')))], ['Disallow: /go/']);
   assert.ok(robots.includes('Allow: /') && robots.includes('Sitemap: https://www.openorbia.com/sitemap.xml'));
   assert.ok(!robots.includes('/api/'), '/api/ is not listed');
 });

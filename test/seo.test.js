@@ -24,7 +24,11 @@ test('robots.txt allows everything and links to the sitemap', () => {
   assert.match(t, /^Allow: \/$/m);
   assert.match(t, /^Sitemap: https:\/\/www\.openorbia\.com\/sitemap\.xml$/m);
   // /go/ is for email and newsletter links, so crawlers are asked to stay out of it; nothing else is disallowed
-  assert.deepEqual(t.split('\n').filter(l => l.startsWith('Disallow:')), ['Disallow: /go/']);
+  assert.deepEqual([...new Set(t.split('\n').filter(l => l.startsWith('Disallow:')))], ['Disallow: /go/']);
+  // SEO crawlers are slowed (each page is a server request with a daily limit); search engines never are
+  assert.match(t, /^User-agent: AhrefsBot$/m);
+  assert.match(t, /^Crawl-delay: 10$/m);
+  assert.ok(!/googlebot|bingbot/i.test(t));
 });
 
 test('the sitemap lists the fixed pages and every announced launch, and nothing else', async () => {
