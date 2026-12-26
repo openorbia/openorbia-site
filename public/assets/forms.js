@@ -140,6 +140,33 @@
     if (r.email) { lead.append(' A confirmation is on its way to ', el('b', '', r.email), '.'); }
     body.append(kicker, h, lead);
     hero.append(orb, body);
+    // The power-up as the screen appears: a bolt strikes the planet from above, the card flashes and jolts, then lightning cracks out
+    // across it in three strikes while the edge light races and the planet glows charged. About 2 seconds; with motion turned down,
+    // none of it is drawn.
+    if (!still) {
+      const bolts = svgEl('svg', { class: 'ok-bolts', viewBox: '0 0 600 600', 'aria-hidden': 'true' });
+      const jag = (x0, y0, x1, y1, steps, spread) => {
+        const pts = [];
+        for (let k = 0; k <= steps; k++) {
+          const t = k / steps, j = k && k < steps ? (Math.random() - 0.5) * spread : 0;
+          pts.push(`${(x0 + (x1 - x0) * t + j).toFixed(1)},${(y0 + (y1 - y0) * t + j * 0.4).toFixed(1)}`);
+        }
+        return pts.join(' ');
+      };
+      bolts.append(svgEl('polyline', { class: 'yay-bolt ok-sky', points: jag(300 + (Math.random() - 0.5) * 80, 0, 300, 262, 9, 34) }));
+      for (let n = 0; n < 9; n++) {
+        const angle = (Math.PI * 2 * n) / 9 + (Math.random() - 0.5) * 0.5;
+        const pts = [];
+        for (let r = 44, k = 0; r <= 290; r += 20 + Math.random() * 16, k++) {
+          const w = k ? (Math.random() - 0.5) * 0.34 : 0;
+          pts.push(`${(300 + Math.cos(angle + w) * r).toFixed(1)},${(300 + Math.sin(angle + w) * r).toFixed(1)}`);
+        }
+        bolts.append(svgEl('polyline', { class: `yay-bolt ${['', 'yay-bolt2', 'ok-bolt3'][n % 3]}`, points: pts.join(' ') }));
+      }
+      orb.append(el('i', 'ok-flash'), bolts);
+      hero.classList.add('ok-charge');
+      setTimeout(() => { hero.classList.remove('ok-charge'); bolts.remove(); }, 2600);
+    }
     if (!still && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
       hero.addEventListener('pointermove', ev => {
         const b = hero.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width - 0.5, y = (ev.clientY - b.top) / b.height - 0.5;

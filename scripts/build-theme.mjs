@@ -89,6 +89,11 @@ ${LIGHT} .ok-week .sq b{color:#fff}
 ${LIGHT} .ok-week .sq small{color:#7fe7ff}
 ${LIGHT} .ok-next h3{color:#0e7490}
 ${LIGHT} .ok-tick{stroke:#fff;filter:drop-shadow(0 0 4px rgba(15,20,60,.5))}
+/* the power-up's lightning stays electric on white: blue, violet and amber strokes with a glow, and a cyan flash (not gray cracks) */
+${LIGHT} .ok-bolts .yay-bolt{stroke:#2f54ff;filter:drop-shadow(0 0 3px #7fe7ff) drop-shadow(0 0 8px #5b7cff)}
+${LIGHT} .ok-bolts .yay-bolt2{stroke:#7c3aed;filter:drop-shadow(0 0 3px #c4b5fd) drop-shadow(0 0 8px #a07bff)}
+${LIGHT} .ok-bolts .ok-bolt3{stroke:#f59e0b;filter:drop-shadow(0 0 3px #fde68a) drop-shadow(0 0 8px #ffb800)}
+${LIGHT} .stuck-orb i.ok-flash{background:radial-gradient(circle,rgba(127,231,255,.6),rgba(91,124,255,.16) 22%,transparent 52%)}
 ${LIGHT} .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.4);background:#fefce8}
 ${LIGHT} .ok-tool .st::before{background:#ca8a04;box-shadow:none}
 ${LIGHT} .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}
