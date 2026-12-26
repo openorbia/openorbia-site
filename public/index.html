@@ -14,6 +14,9 @@
 <link rel="canonical" href="https://www.openorbia.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="alternate" type="application/atom+xml" title="OpenOrbia Launch Week" href="/feeds/launches.xml">
+<link rel="alternate" type="application/feed+json" title="OpenOrbia Launch Week" href="/feeds/launches.json">
+<link rel="alternate" type="application/atom+xml" title="OpenOrbia free AI tools" href="/feeds/tools.xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#05070f">
 <meta property="og:type" content="website">
@@ -516,7 +519,7 @@ main.wrap>.hero{padding-right:100px}
 }
 /* ---- compact homepage sections: only what is needed, so the page scrolls less ---- */
 .ft .ft-task{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cats{padding-block:0 12px}
+.cats{padding-block:0 36px}
 .cats .cat{padding:14px 16px}
 .cats .cat p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;margin-block:4px}
 .cat-subs li:nth-child(n+4){display:none}
@@ -563,6 +566,11 @@ main.wrap>.hero{padding-right:100px}
 .hsearch .tasks{margin:0 0 12px}
 .hsearch .tasks a{min-height:36px;padding:6px 13px;font-size:14px}
 .join{padding:20px 22px;margin-bottom:24px}
+.hs-stack{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:16px 0 4px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(91,124,255,.16),rgba(122,77,255,.14));color:var(--ink);text-decoration:none;transition:border-color .15s}
+.hs-stack:hover{border-color:var(--blue-l)}
+.hs-stack b{font-family:var(--display);font-size:1.05rem}
+.hs-stack-t{color:var(--muted);flex:1 1 220px}
+.hs-stack-k{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid currentColor;border-radius:999px;padding:3px 9px}
 .mkbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 0 22px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(255,140,60,.1),rgba(91,124,255,.08))}
 .mkbar-q{margin:0;color:#c9d2ee;font-size:15px}
 .mkbar-q b{color:var(--ink)}
@@ -645,7 +653,7 @@ main.wrap>.hero{padding-right:100px}
 .boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
 .boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=8a91284669">
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=a7ed7fbad5">
 <script src="/assets/theme.js?v=75991c7b25"></script>
 </head>
 <body>
@@ -713,6 +721,7 @@ main.wrap>.hero{padding-right:100px}
       <li><a href="/tools/?for=sec&amp;q=triage">Triage security alerts</a></li>
       <li><a href="/tools/?for=sec&amp;q=vulnerabilities">Test AI for vulnerabilities</a></li>
     </ul>
+    <a class="hs-stack" href="/stack/"><span class="hs-stack-k">New</span><b>Build your $0 AI stack</b><span class="hs-stack-t">Four questions, one checked free tool for each job you do.</span><span aria-hidden="true">→</span></a>
   </section>
 
 
@@ -867,8 +876,8 @@ main.wrap>.hero{padding-right:100px}
 <script src="/assets/home.js?v=ff1f8adb31" defer></script>
 <script src="/assets/local-time.js?v=826a7a7bb9" defer></script>
 <script src="/assets/turnstile.js?v=6059a88729" defer></script>
-<script src="/assets/launch.js?v=756597ec51" defer></script>
-<script src="/assets/nav.js?v=f25885b10c" defer></script>
+<script src="/assets/launch.js?v=e5b4d82c56" defer></script>
+<script src="/assets/nav.js?v=45101e4809" defer></script>
 <!--/email_off-->
 </body>
 </html>
