@@ -247,6 +247,8 @@ html[data-theme="light"] .form-msg.err{color:var(--red)}
 html[data-theme="light"] .lookup-msg{color:var(--muted)}
 html[data-theme="light"] .lookup-msg.ok{color:var(--green)}
 html[data-theme="light"] .lookup-msg.err{color:var(--red)}
+html[data-theme="light"] .lookup-dup{border:1px solid rgba(15,20,35,0.26);border-radius:12px;background:hsla(43,0%,45%,0.016);color:var(--ink)}
+html[data-theme="light"] .lookup-dup a{color:inherit}
 html[data-theme="light"] .lookup-card{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 html[data-theme="light"] .lc-img{border-radius:12px;background:hsla(0,0%,7%,0.04)}
 html[data-theme="light"] .lc-desc{color:var(--ink)}
@@ -795,3 +797,5 @@ html[data-theme="light"] .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.
 html[data-theme="light"] .ok-tool .st::before{background:#ca8a04;box-shadow:none}
 html[data-theme="light"] .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}
 html[data-theme="light"] .ok-next li.done i{background:#22b8d6;color:#fff}
+/* "already listed" on /submit/: the amber note stays amber on white */
+html[data-theme="light"] .lookup-dup{background:#fffbeb;border-color:#f5c451}
