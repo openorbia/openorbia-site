@@ -872,6 +872,9 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .tp-results{margin-top:22px}
 .tp-count{margin:0 0 14px;font-size:18px}
 .tp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.tp-grid.tp-folded>.tp-card:nth-child(n+25){display:none}
+.tp-more{margin:22px 0 0;text-align:center}
+.tp-more .btn{min-height:48px;padding-inline:26px}
 .tp-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
 .tp-card:hover{border-color:rgba(143,166,255,.45)}
 .tp-go{position:absolute;top:14px;right:16px;color:var(--muted);text-decoration:none}
