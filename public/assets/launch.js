@@ -192,6 +192,21 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   }
 
+  // A short star burst from the button the moment an upvote is given (public/assets/launch.css "Liftoff"; hidden with motion turned down).
+  // Decoration only, so any failure is ignored and the upvote goes on.
+  const burst = btn => { try {
+    const fx = document.createElement('span');
+    fx.className = 'vote-burst'; fx.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 10; i++) {
+      const s = document.createElement('i');
+      s.style.setProperty('--a', `${i * 36 + Math.round(Math.random() * 14)}deg`);
+      s.style.setProperty('--d', `${38 + Math.round(Math.random() * 22)}px`);
+      fx.appendChild(s);
+    }
+    btn.appendChild(fx);
+    setTimeout(() => fx.remove(), 1200);
+  } catch { /* decoration only: never in the way of the upvote */ } };
+
   document.addEventListener('click', async e => {
     const btn = e.target.closest && e.target.closest('button.vote');
     if (!btn || btn.disabled || btn.dataset.state !== 'ready') return;
@@ -203,6 +218,7 @@
     const before = countEl ? Number(countEl.textContent.replace(/\D/g, '')) : NaN;
     const srBefore = (btn.querySelector('[data-sr]') || {}).textContent;
     markVoted(slug, Number.isFinite(before) ? before + 1 : NaN);
+    burst(btn);
     say('Counting your upvote…');
     const undo = msg => {
       document.querySelectorAll('button.vote').forEach(b => {
