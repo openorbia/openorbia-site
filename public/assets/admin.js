@@ -580,8 +580,34 @@ async function claimsView() {
   );
 }
 
-const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, submissions: submissionsView, claims: claimsView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', submissions: 'Submissions', claims: 'Maker claims', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+async function helpView() {
+  const d = await api('help');
+  const row = r => {
+    const out = h('span', { class: 'note' });
+    const next = r.status === 'new' ? 'answered' : 'new';
+    const btn = h('button', { class: 'adm-btn small', type: 'button', text: r.status === 'new' ? 'Mark answered' : 'Mark new', onclick: async () => {
+      btn.disabled = true; out.textContent = '';
+      try { await api('help/update', { method: 'POST', body: { id: r.id, status: next } }); out.textContent = ` ${next === 'answered' ? 'Answered' : 'Back to new'}`; }
+      catch (err) { out.textContent = ` ${err.message}`; btn.disabled = false; }
+    } });
+    return h('tr', {},
+      timeCell(r.created_at),
+      h('td', { class: 'wrap' }, r.message),
+      h('td', { class: 'wrap' }, h('a', { href: `mailto:${r.email}?subject=${encodeURIComponent('Re: your question to OpenOrbia')}`, text: r.email })),
+      h('td', { class: 'wrap', text: r.page || '—' }),
+      h('td', { text: r.status }), h('td', {}, btn, out));
+  };
+  const head = ['Sent', 'Question', 'Reply to', 'Page', 'Status', ''].map(t => h('th', { text: t }));
+  const body = d.messages.length ? d.messages.map(row) : [h('tr', {}, h('td', { colspan: 6, text: 'No messages yet.' }))];
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The help_messages table is not in the database yet. Run npm run db:migrate:remote.' }) : null,
+    h('div', { class: 'callout', text: 'Questions from the "Need help?" bubble on maker pages. Each one is also in the hello@ inbox, where Reply goes straight to the maker. Mark it answered once you have replied.' }),
+    panel('Help messages', h('div', { class: 'tbl-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, head)), h('tbody', {}, body)))),
+  );
+}
+
+const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
+const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {
