@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sourceTargets, pageText, snapshotOf, compare, buildReport, capReport, needsLook, robotsPolicy, robotsAllows, tooSoon, byHost, USER_AGENT, MIN_DAYS_BETWEEN_RUNS } from '../lib/source-check.js';
+import { sourceTargets, pageText, snapshotOf, compare, sinceFor, buildReport, capReport, needsLook, robotsPolicy, robotsAllows, tooSoon, byHost, USER_AGENT, MIN_DAYS_BETWEEN_RUNS } from '../lib/source-check.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const FACTS = `${root}data/free-facts.json`;
@@ -49,6 +49,7 @@ if (tooSoon(store.checkedAt)) {
   process.exit(0);
 }
 
+const TODAY = new Date().toISOString().slice(0, 10), PREV_RUN_DAY = store.checkedAt ? String(store.checkedAt).slice(0, 10) : null;
 const facts = JSON.parse(readFileSync(FACTS, 'utf8'));
 const chosen = only ? facts.filter(t => `${t.name} ${t.repo}`.toLowerCase().includes(only)) : facts;
 if (!chosen.length) { console.error(`No tool matches "${only}".`); process.exit(1); }
@@ -95,7 +96,7 @@ async function checkHost({ host, targets: list }) {
       const now = await read(t);
       result = compare(store.pages[t.url], now);
       // A page that could not be read keeps its last good snapshot, so next week compares against it.
-      if (now.ok) store.pages[t.url] = { tools: t.tools, ...now.snapshot };
+      if (now.ok) store.pages[t.url] = { tools: t.tools, ...now.snapshot, since: sinceFor(store.pages[t.url], now.snapshot, TODAY, PREV_RUN_DAY), seen: TODAY };
     }
     results.set(t.url, { url: t.url, tools: t.tools, ...result });
     process.stderr.write(`${result.status.padEnd(9)} ${t.url}\n`);
@@ -115,7 +116,15 @@ async function worker() {
 await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, worker));
 
 const ordered = targets.map(t => results.get(t.url));
-const report = buildReport(ordered, new Date().toISOString().slice(0, 10));
+// each listed tool's current facts and the line to edit, shown next to its pricing changes
+const toolsSrc = readFileSync(new URL('../public/assets/tools.js', import.meta.url), 'utf8').split('\n');
+const { TOOLS } = await import('../public/assets/tools.js');
+const listings = Object.fromEntries(TOOLS.map(t => {
+  const line = toolsSrc.findIndex(l => l.startsWith(`[${JSON.stringify(t.name)},`)) + 1;
+  return [t.name, { freeTier: t.facts.freeTier, cardRequired: t.facts.cardRequired, catch: t.facts.catch,
+    editUrl: line ? `https://github.com/openorbia/openorbia-site/blob/main/public/assets/tools.js#L${line}` : null }];
+}));
+const report = buildReport(ordered, new Date().toISOString().slice(0, 10), listings);
 if (!dryRun) {
   // a partial run (--only) saves its pages but doesn't count as the weekly run
   if (!only) store.checkedAt = new Date().toISOString();

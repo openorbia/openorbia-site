@@ -46,9 +46,12 @@ test('every tool page has the full picture: name, description, category, license
     const box = get(html, /(<section class="ffacts"[\s\S]*?<\/section>)/);
     assert.ok(box, `${t.name}: Free facts box`);
     const boxText = textOf(box);
-    for (const label of ['Free tier', 'Card required', 'Your data', 'Setup', 'The catch', 'Free facts checked']) assert.ok(boxText.includes(label), `${t.name}: ${label}`);
-    for (const v of [f.freeTier, f.dataLocation, f.setup, f.catch]) assert.ok(boxText.includes(v), `${t.name}: ${v}`);
-    assert.ok(boxText.includes(`Free facts checked ${formatChecked(f.lastChecked)}`), `${t.name}: date`);
+    // each fact once per page (2026-12-25): the box has the free tier and the catch; card, data, setup and the date are in Quick facts
+    for (const label of ['Free tier', 'The catch']) assert.ok(boxText.includes(label), `${t.name}: ${label}`);
+    for (const v of [f.freeTier, f.catch]) assert.ok(boxText.includes(v), `${t.name}: ${v}`);
+    for (const label of ['Card required', 'Your data', 'Setup', 'Free facts checked']) assert.ok(!boxText.includes(label), `${t.name}: ${label} only in Quick facts`);
+    const quick = textOf(get(html, /(<section class="about launch-strip"[\s\S]*?<\/section>)/));
+    for (const v of [f.dataLocation, f.setup, formatChecked(f.lastChecked)]) assert.ok(quick.includes(v), `${t.name}: ${v} in Quick facts`);
   }
 });
 
