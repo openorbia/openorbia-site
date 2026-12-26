@@ -135,16 +135,20 @@
   }
 
   // ---- live vote pulse on /launches/ while voting is open (lib/pulse.js) ----
-  // About every 30 seconds while the tab is visible: new upvotes light a trail across their row and float a "+N" off the button, the
+  const PULSE_EVERY_MS = 60000, PULSE_MAX_CHECKS = 20;
+  // About once a minute while the tab is visible, for at most 20 minutes a page view (each check is a server request, and the
+  // free plan has a daily limit; reloading starts it again): new upvotes light a trail across their row and float a "+N" off the button, the
   // board re-sorts, and up to 3 launches with the most upvotes in the last hour wear "Trending". Counts only ever go up here, so an
   // upvote just made on this page is never taken back by a slightly older cached answer.
   if (board && typeof board.querySelectorAll === 'function' && typeof fetch === 'function' && [...board.querySelectorAll('button.vote')].some(b => b.dataset.state === 'ready' || b.dataset.state === 'voted')) {
     const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fmtN = n => new Intl.NumberFormat('en-US').format(n);
     const rowOf = slug => [...board.querySelectorAll('.lrow')].find(r => { const b = r.querySelector('button.vote'); return b && b.dataset.slug === slug; });
-    let timer = 0;
+    let timer = 0, last = 0, left = PULSE_MAX_CHECKS;
     const tick = async () => {
-      if (document.hidden) return;
+      if (document.hidden || Date.now() - last < 30000) return;
+      if (left-- <= 0) { clearInterval(timer); return; }
+      last = Date.now();
       let d;
       try { d = await (await fetch('/api/pulse', { headers: { accept: 'application/json' } })).json(); } catch { return; }
       if (!d || !d.ok) return;
@@ -179,7 +183,7 @@
       });
       if (moved) reorderBoard();
     };
-    timer = setInterval(tick, 30000);
+    timer = setInterval(tick, PULSE_EVERY_MS);
     setTimeout(tick, 1500);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   }

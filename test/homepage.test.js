@@ -216,9 +216,10 @@ test('phones: a two-line sale bar and a smaller wordmark, the featured tools swi
   assert.ok(home.includes('.rail-next{display:flex;'), 'the countdown line is inline on phones');
 });
 
-test('a slim "Made a free AI tool?" bar sits between the search and the featured tools: one URL box that sends the link to /submit/, with no claims beyond launching for free', () => {
+// moved 2026-12-25 (the founder's declutter): the top of the page is for visitors, so the bar sits after the categories
+test('a slim "Made a free AI tool?" bar sits after the categories: one URL box that sends the link to /submit/, with no claims beyond launching for free', () => {
   const start = home.indexOf('<section class="mkbar"');
-  assert.ok(start > home.indexOf('<section class="hsearch"') && start < home.indexOf('<section class="featured"'));
+  assert.ok(start > home.indexOf('<section class="cats"') && start < home.indexOf('<section class="flow"'));
   const bar = home.slice(start, home.indexOf('</section>', start));
   assert.match(bar, /<form class="mk-form mkbar-form" action="\/submit\/" method="get">/);
   assert.match(bar, /name="url" type="text" inputmode="url"/);
