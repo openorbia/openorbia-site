@@ -27,5 +27,6 @@ node_modules
 /public/developers/
 /public/free-ai-apis/
 /public/embed/
+/public/stack/
 /public/_routes.json
 /public/_redirects
