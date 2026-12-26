@@ -2,7 +2,7 @@
    the form still submits to the server as before. Typing narrows the cards on screen at once; the placeholder types example tasks while
    the box is empty and unfocused; cards tilt toward a mouse. A sentence is read as filters by the server when Search is pressed
    (lib/understand.js), so the live hint says so. Reduced motion turns off the typing and the tilt; touch screens get no tilt. */
-import { searchWords } from './launch-filters.js?v=fd6615516c';
+import { searchWords } from './launch-filters.js?v=38003e6c6e';
 
 const input = document.getElementById('q');
 const live = document.getElementById('tp-live');
