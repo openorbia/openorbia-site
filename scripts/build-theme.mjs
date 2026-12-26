@@ -92,6 +92,12 @@ ${LIGHT} .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.4);background:#f
 ${LIGHT} .ok-tool .st::before{background:#ca8a04;box-shadow:none}
 ${LIGHT} .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}
 ${LIGHT} .ok-next li.done i{background:#22b8d6;color:#fff}
+/* the maker's checklist on /submit/status/: the current step keeps its color on white */
+${LIGHT} .checklist .ck-now i{border-color:#0e7490;color:#0e7490}
+${LIGHT} .checklist .ck-wait i{border-color:#ca8a04;color:#a16207}
+${LIGHT} .checklist a{color:#3b4fd8}
+/* "already listed" on /submit/: the amber note stays amber on white */
+${LIGHT} .lookup-dup{background:#fffbeb;border-color:#f5c451}
 `;
 
 function toHsl(r, g, b) {
