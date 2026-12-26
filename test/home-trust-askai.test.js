@@ -9,11 +9,13 @@ import { asset } from '../lib/asset-versions.js';
 const file = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const home = file('public/index.html');
 
-test('the promise and the time-zone line sit outside #week-live, which launch.js replaces when it shows the cards', () => {
+// 2026-12-25: the week box no longer repeats "No pay-to-play rankings" (the pledge is under Why trust OpenOrbia and in the footer)
+test('the time-zone line sits outside #week-live, which launch.js replaces when it shows the cards', () => {
   const live = home.indexOf('<div id="week-live">');
   const liveEnd = home.indexOf('\n    </div>\n', live);
   const sectionEnd = home.indexOf('</section>', live);
-  for (const needle of ['<p class="week-local" id="week-local" hidden></p>', '<p class="week-promise"><b>No pay-to-play rankings.</b>']) {
+  assert.ok(!home.includes('class="week-promise"'));
+  for (const needle of ['<p class="week-local" id="week-local" hidden></p>']) {
     const at = home.indexOf(needle);
     assert.ok(at > liveEnd && at < sectionEnd, needle);
   }
