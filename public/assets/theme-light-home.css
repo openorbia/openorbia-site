@@ -236,6 +236,10 @@ html[data-theme="light"] .trust-list li:nth-child(3){border-left:0}
 html[data-theme="light"] .trust-list li:nth-child(n+3){border-top:1px solid var(--line)}
 }
 html[data-theme="light"] .hs-try{color:var(--muted)}
+html[data-theme="light"] .hs-stack{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,hsla(228,0%,45%,0.032),hsla(255,0%,45%,0.028));color:var(--ink)}
+html[data-theme="light"] .hs-stack:hover{border-color:var(--blue-l)}
+html[data-theme="light"] .hs-stack-t{color:var(--muted)}
+html[data-theme="light"] .hs-stack-k{color:var(--cyan);border:1px solid currentColor;border-radius:999px}
 html[data-theme="light"] .mkbar{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,hsla(25,0%,45%,0.02),hsla(228,0%,45%,0.016))}
 html[data-theme="light"] .mkbar-q{color:hsla(225,15%,18%,1)}
 html[data-theme="light"] .mkbar-q b{color:var(--ink)}
