@@ -13,7 +13,7 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 353, of which 322 run free with no paid service at all
+- Tools listed: 354, of which 322 run free with no paid service at all
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
@@ -5191,6 +5191,25 @@ Formats candidate CVs into your recruitment agency's own template.
 - Facts checked against the docs: Nov 30, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://refine-cv.com, https://www.openorbia.com/launch/refinecv/
+
+### Pepys Transcribe
+
+Turns recorded audio and video into editable, timestamped transcripts and captions.
+
+- Page: https://www.openorbia.com/tool/pepys-transcribe/
+- Source code: Not published (closed source)
+- License: Proprietary
+- Free tier: 60 free minutes, one time, no card; they never expire
+- Card required: No
+- Your data: Vendor cloud
+- Setup: Browser, ready to use
+- Paid service: Required: Prepaid hours, from $1.25 each, after the first 60 minutes
+- The catch: The 60 free minutes never reset; after that you buy hours from $1.25 each, or $5 minimum
+- Helps you: Turn a recording into a timestamped transcript or captions
+- Local AI: Not listed
+- Facts checked against the docs: Dec 26, 2026
+- Hands-on tested by OpenOrbia: No
+- Official sources: https://pepys.co/pricing, https://pepys.co/privacy
 
 ### OpenWhispr
 
