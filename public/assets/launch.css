@@ -202,6 +202,7 @@ img.logo{background:#fff}
 .lhero h1{font:800 clamp(30px,5vw,52px)/1.04 var(--display);letter-spacing:-.01em;margin:10px 0 6px}
 .tagline{margin:0;font-size:clamp(17px,2.2vw,20px);color:#c9d2ee;max-width:60ch}
 .lhero-vote{flex:none;display:flex;flex-direction:column;align-items:center;max-width:180px}
+.try-btn{margin:12px 0 4px;width:100%;justify-content:center;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 .actions{display:flex;gap:12px;flex-wrap:wrap;padding-block:12px}
 .video,.shots,.about,.comments,.ffacts{padding-block:14px}
 /* "Free facts": the box that sets OpenOrbia apart, directly above the description */
@@ -276,7 +277,8 @@ img.logo{background:#fff}
 @media (max-width:820px){
   .lhero{flex-direction:column;align-items:stretch}
   .lhero-vote{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:4px;align-items:center;max-width:none}
-  .lhero-vote .vote{grid-row:1/span 4}
+  .lhero-vote .vote{grid-row:1/span 6}
+  .lhero-vote .try-btn{width:auto;justify-self:start;margin:0 0 6px}
   .lhero-vote .vote-note{text-align:left;margin:0}
 }
 @media (max-width:560px){
