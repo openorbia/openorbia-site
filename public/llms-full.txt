@@ -345,7 +345,7 @@ Make AI images and video on your own computer with a node-based editor.
 - Local AI: Works with local AI
 - Facts checked against the docs: Nov 29, 2026
 - Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/Comfy-Org/ComfyUI#readme, https://docs.comfy.org/installation/desktop/windows, https://www.comfy.org/pricing
+- Official sources: https://github.com/Comfy-Org/ComfyUI#readme, https://docs.comfy.org/installation/desktop/install, https://www.comfy.org/pricing
 
 ### InvokeAI
 
@@ -4694,7 +4694,7 @@ Web search API for AI apps, free to try through MCP without an account.
 - The catch: The free queries work through MCP only; production use needs a paid API key
 - Helps you: Add web search to an AI assistant through MCP
 - Local AI: Not listed
-- Facts checked against the docs: Dec 13, 2026
+- Facts checked against the docs: Dec 27, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://you.com/pricing/web-search-apis
 
@@ -6401,15 +6401,15 @@ See what your AI coding agents did on your Mac, with each risky action explained
 - Page: https://www.openorbia.com/tool/excellent-for-mac/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
-- Free tier: Manual scans and findings history, no account; a year of agent logs kept
+- Free tier: Free for one person, no account: scans, alerts, blocking, a year of agent logs
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Desktop app
-- Paid service: Optional: Pro, $6 a month, for blocking, background scans and alerts
-- The catch: Mac app for Apple silicon and macOS 14+ (a command-line version runs on Linux); blocking, background scans and alerts need Pro
+- Paid service: Optional: Backup past 5 GB, $12 a year per 50 GB; Team plan, $299 a month per workspace
+- The catch: Apple silicon Mac or Linux; blocking works only in agents that support it; teams pay $299 a month per workspace
 - Helps you: Scan your AI coding agents' logs and get each risky action explained
 - Local AI: Not listed
-- Facts checked against the docs: Dec 1, 2026
+- Facts checked against the docs: Dec 27, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://www.excellent.so/, https://www.excellent.so/pricing
 

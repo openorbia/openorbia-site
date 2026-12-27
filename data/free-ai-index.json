@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "6afbf9d2",
+ "toolsHash": "3bb02c0c",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2229,9 +2229,25 @@
        "to": "Needs a Riffwise account and desktop Chrome or the iPhone app; the text you reply to is sent to its servers to write the draft"
       }
      ]
+    },
+    {
+     "slug": "excellent-for-mac",
+     "name": "Excellent for Mac",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Manual scans and findings history, no account; a year of agent logs kept",
+       "to": "Free for one person, no account: scans, alerts, blocking, a year of agent logs"
+      },
+      {
+       "field": "catch",
+       "from": "Mac app for Apple silicon and macOS 14+ (a command-line version runs on Linux); blocking, background scans and alerts need Pro",
+       "to": "Apple silicon Mac or Linux; blocking works only in agents that support it; teams pay $299 a month per workspace"
+      }
+     ]
     }
    ],
-   "rechecked": 1,
+   "rechecked": 3,
    "counts": {
     "tools": 354,
     "audiences": {
