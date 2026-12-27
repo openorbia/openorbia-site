@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { entryFor, guessTopics, missing, COUNT_PINS } from '../scripts/close-week.mjs';
+import { entryFor, guessTopics, missing } from '../scripts/close-week.mjs';
 import { TOPICS } from '../public/assets/tools.js';
 
 const launch = {
@@ -31,9 +31,8 @@ test('topics are known topics, at most three, with local-ai kept when it fits', 
   assert.deepEqual(guessTopics({ ...launch, tagline: 'x', description: 'y' }), ['automation'], 'falls back by category');
 });
 
-test('only closed weeks count, and the pinned tool counts it updates exist', () => {
+test('only closed weeks count', () => {
   assert.deepEqual(missing([launch], new Set(), Date.parse('2026-12-23T00:00:00Z')).length, 0);
   assert.deepEqual(missing([launch], new Set(), Date.parse('2026-12-29T00:00:00Z')).length, 1);
   assert.deepEqual(missing([launch], new Set(['demo-tool']), Date.parse('2026-12-29T00:00:00Z')).length, 0);
-  for (const f of COUNT_PINS) assert.match(readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'), /assert\.equal\((?:ROWS|rows|data|TOOLS)\.length, \d+\);/, f);
 });

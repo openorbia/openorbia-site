@@ -15,7 +15,7 @@ test('/tools/ lists every tool by default, paid-service ones labeled, with one b
   const html = await res.text();
   assert.equal(cards(html).length, TOOLS.length);
   assert.ok(html.includes('<form class="tp-search" action="/tools/" method="get" role="search">'));
-  assert.ok(html.includes('<h1>Find your <em>AI tool</em></h1>'));
+  assert.ok(html.includes('<h1>Find your <em>free AI tool</em></h1>'));
   for (const t of TOOLS.filter(t => needsPaidService(t.facts))) assert.ok(html.slice(html.indexOf(`href="/tool/${t.slug}/"`)).split('</li>')[0].includes('Needs paid service'), t.slug);
   assert.ok(sitemapXml().includes('https://www.openorbia.com/tools/'));
   assert.ok(!html.includes('noindex'), 'the plain page is indexable');

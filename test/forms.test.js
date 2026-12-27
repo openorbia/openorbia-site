@@ -220,6 +220,51 @@ test('submit: any other database error is not swallowed by the fallback', async 
   assert.equal(res.status, 500);
 });
 
+test('submit: when the database cannot save it, the whole submission is emailed to the launch inbox and the maker is told it arrived', async () => {
+  const { db, env } = setup();
+  db.sql('DROP TABLE submissions');
+  env.BREVO_API_KEY = 'k';
+  const { fetchImpl, calls } = stubFetch();
+  const res = await handleSubmit({ request: post('/api/submit', submission({ pricing_url: 'https://orbit.example.com/pricing', catch_note: '100 notes a month' })), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 200);
+  const out = await res.json();
+  assert.equal(out.saved_by, 'email');
+  assert.match(out.message, /nothing to resend/);
+  const mails = calls.filter(c => c.url === BREVO_URL).map(c => JSON.parse(c.init.body));
+  const notice = mails.find(m => m.to[0].email === 'launch@openorbia.com');
+  assert.ok(notice, 'the submission goes to the launch inbox');
+  assert.equal(notice.replyTo.email, 'sam@example.com', 'Reply goes to the maker');
+  for (const want of ['Orbit Notes', 'https://github.com/example/orbit-notes', 'https://orbit.example.com/pricing', '100 notes a month']) assert.ok(notice.textContent.includes(want), want);
+  assert.ok(mails.some(m => m.to[0].email === 'sam@example.com'), 'the maker gets the usual confirmation');
+});
+
+test('submit: without a working email either, a database failure is still an error (never a false "we got it")', async () => {
+  const { db, env } = setup();
+  db.sql('DROP TABLE submissions');
+  env.BREVO_API_KEY = 'k';
+  const fetchImpl = async (url, init) => String(url) === SITEVERIFY_URL ? new Response(JSON.stringify({ success: true }), { status: 200 }) : new Response('no', { status: 500 });
+  const res = await handleSubmit({ request: post('/api/submit', submission()), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 500);
+});
+
+test('submit: the pricing page and the catch are saved with what is free, and have limits', async () => {
+  const { env, rows } = setup();
+  const { fetchImpl } = stubFetch();
+  await handleSubmit({ request: post('/api/submit', submission({ free_tier: 'Free for one inbox', pricing_url: 'https://orbit.example.com/pricing', catch_note: 'Sending by AI is paid' })), env, now: NOW, fetchImpl });
+  assert.equal(rows('submissions')[0].free_tier, 'Free for one inbox\nPricing page: https://orbit.example.com/pricing\nCatch: Sending by AI is paid');
+  await rejects(SUBMIT, submission({ pricing_url: 'http://orbit.example.com/pricing' }), 'pricing_url', /https/);
+  await rejects(SUBMIT, submission({ catch_note: 'x'.repeat(161) }), 'catch_note', /160 characters/);
+});
+
+test('submit page: asks for the pricing page and the catch, and lists what the launch page needs', () => {
+  const html = renderSubmit({ siteKey: 'k' });
+  assert.match(html, /name="pricing_url"/);
+  assert.match(html, /name="catch_note"/);
+  assert.match(html, /For your launch page/);
+  assert.match(html, /3 to 5 screenshots/);
+  assert.match(html, /60 characters or fewer/);
+});
+
 test('submit: optional fields still have limits and allowed values', async () => {
   await rejects(SUBMIT, submission({ category: 'games' }), 'category', /Choose a category, or leave it empty/);
   await rejects(SUBMIT, submission({ setup: 'cloud' }), 'setup', /Choose how it is set up, or leave it empty/);

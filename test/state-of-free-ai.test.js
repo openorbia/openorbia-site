@@ -63,3 +63,12 @@ test('chart images are served as SVG; anything else is a 404', async () => {
   assert.equal(ok.headers.get('content-type'), 'image/svg+xml; charset=utf-8');
   for (const chart of ['paid', 'nope.svg', '../x.svg', '']) assert.equal(chartResponse({ params: { chart } }).status, 404, chart);
 });
+
+test('the Dataset markup names its license (Search Console: Missing field "license")', async () => {
+  const { renderState } = await import('../lib/state-of-free-ai.js');
+  const html = renderState();
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).flat();
+  const ds = ld.find(x => x['@type'] === 'Dataset');
+  assert.equal(ds.license, 'https://creativecommons.org/licenses/by/4.0/');
+  assert.ok(html.includes('CC BY 4.0'));
+});

@@ -19,7 +19,7 @@ const LIGHT = 'html[data-theme="light"]';
 const BUTTON = `.theme-btn{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
 .theme-btn svg{width:20px;height:20px;fill:currentColor}
 /* phones: a floating button covers the search box and cards, so it sits under the header and scrolls away with it */
-@media (max-width:820px){header{position:relative}header>.theme-btn{position:absolute;left:auto;right:14px;bottom:auto;top:100%;z-index:1;width:40px;height:40px;box-shadow:none}}
+@media (max-width:820px){header{position:relative}header:has(.mm.open)>.theme-btn{visibility:hidden}header>.theme-btn{position:absolute;left:auto;right:14px;bottom:auto;top:100%;z-index:1;width:40px;height:40px;box-shadow:none}}
 .theme-btn .t-moon,${LIGHT} .theme-btn .t-sun{display:none}
 ${LIGHT} .theme-btn .t-moon{display:block}
 ${LIGHT}{color-scheme:light}
@@ -88,10 +88,29 @@ ${LIGHT} .ok-week .sq{background:#0b1030;border-color:#0b1030}
 ${LIGHT} .ok-week .sq b{color:#fff}
 ${LIGHT} .ok-week .sq small{color:#7fe7ff}
 ${LIGHT} .ok-next h3{color:#0e7490}
+${LIGHT} .ok-tick{stroke:#fff;filter:drop-shadow(0 0 4px rgba(15,20,60,.5))}
+/* the planets and moons (the "Stuck?" card, "You're in orbit", the launch-page orbit, the other forms' celebration) keep the brand's
+   own colors on white, the same lilac planet and gold moon as on dark, instead of the darkened versions the converter makes */
+${LIGHT} .stuck-planet{background:radial-gradient(circle at 34% 30%,#c9d6ff,#7d93ff 38%,#5b5fe0 70%,#2a2c7a);box-shadow:inset -8px -10px 18px rgba(10,12,40,.45),0 0 22px rgba(124,147,255,.45)}
+${LIGHT} .yay-planet{background:radial-gradient(circle at 34% 30%,#d9e2ff,#7d93ff 38%,#5b5fe0 70%,#2a2c7a);box-shadow:inset -10px -12px 22px rgba(10,12,40,.45),0 0 34px rgba(124,147,255,.6)}
+${LIGHT} .stuck-moon,${LIGHT} .lift-moon,${LIGHT} .yay-moon{background:radial-gradient(circle at 35% 35%,#fff6c2,#ffd84d 60%,#d49a00);box-shadow:0 0 10px rgba(230,170,0,.7)}
+${LIGHT} .stuck-ring,${LIGHT} .lift-ring{border-color:rgba(34,184,214,.95);border-left-color:transparent;border-bottom-color:rgba(34,184,214,.4);box-shadow:0 0 10px rgba(34,184,214,.35)}
+${LIGHT} .lift-done .lift-ring{border-color:rgba(212,154,0,.85);border-left-color:transparent;border-bottom-color:rgba(212,154,0,.35);box-shadow:0 0 10px rgba(212,154,0,.3)}
+/* the power-up's lightning stays electric on white: blue, violet and amber strokes with a glow, and a cyan flash (not gray cracks) */
+${LIGHT} .ok-bolts .yay-bolt{stroke:#2f54ff;filter:drop-shadow(0 0 3px #7fe7ff) drop-shadow(0 0 8px #5b7cff)}
+${LIGHT} .ok-bolts .yay-bolt2{stroke:#7c3aed;filter:drop-shadow(0 0 3px #c4b5fd) drop-shadow(0 0 8px #a07bff)}
+${LIGHT} .ok-bolts .ok-bolt3{stroke:#f59e0b;filter:drop-shadow(0 0 3px #fde68a) drop-shadow(0 0 8px #ffb800)}
+${LIGHT} .stuck-orb i.ok-flash{background:radial-gradient(circle,rgba(127,231,255,.6),rgba(91,124,255,.16) 22%,transparent 52%)}
 ${LIGHT} .ok-tool .st{color:#a16207;border-color:rgba(161,98,7,.4);background:#fefce8}
 ${LIGHT} .ok-tool .st::before{background:#ca8a04;box-shadow:none}
 ${LIGHT} .ok-next li i{background:#fff;color:#0e7490;border-color:#22b8d6}
 ${LIGHT} .ok-next li.done i{background:#22b8d6;color:#fff}
+/* the maker's checklist on /submit/status/: the current step keeps its color on white */
+${LIGHT} .checklist .ck-now i{border-color:#0e7490;color:#0e7490}
+${LIGHT} .checklist .ck-wait i{border-color:#ca8a04;color:#a16207}
+${LIGHT} .checklist a{color:#3b4fd8}
+/* "already listed" on /submit/: the amber note stays amber on white */
+${LIGHT} .lookup-dup{background:#fffbeb;border-color:#f5c451}
 `;
 
 function toHsl(r, g, b) {

@@ -9,12 +9,13 @@ import { ACCESS_TYPES, ACCESS_TYPE_LABELS, accessType, accessTypeLabel, accessTy
 import { compareRows } from '../public/assets/compare-rows.js';
 import { renderToolsPage } from '../lib/tools-page.js';
 import { beforeYouLaunch } from '../lib/tool-pages.js';
+import { TOOL_COUNT } from './helpers/tool-count.js';
 
 const factsFile = JSON.parse(readFileSync(new URL('../data/free-facts.json', import.meta.url), 'utf8'));
 const byRepo = new Map(factsFile.map(x => [x.repo.toLowerCase(), x]));
 
 test('every row has an allowed accessType that matches the data file', () => {
-  assert.equal(ROWS.length, 353);   // 21 launched tools added 2026-12-21
+  assert.equal(ROWS.length, TOOL_COUNT);   // the count lives in test/helpers/tool-count.js (the history of additions is in git log)
   for (const r of ROWS) {
     const f = r[8], x = byRepo.get(r[1].toLowerCase());
     assert.ok(ACCESS_TYPES.includes(f.accessType), `${r[0]}: accessType "${f.accessType}"`);

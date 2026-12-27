@@ -422,3 +422,23 @@ test('lists load the small logo copy, and every non-SVG launch logo has one', as
     if (t !== l.logo_url) assert.ok(existsSync(new URL(`../public${t}`, import.meta.url)), `${l.slug}: run python scripts/make-logo-thumbs.py`);
   }
 });
+
+test('a launch page puts the logo in an orbit: on the launch pad before voting, lifting off while live, resting after', () => {
+  const launch = { slug: 's', name: 'S', tagline: 't', description: 'd', category: 'sec', repo_url: null, website_url: null, logo_url: null,
+    screenshots: [], video_url: null, maker_name: 'M', maker_links: [], maker_story: '', license: 'MIT', launch_week: 1, launch_date: '2026-11-23', votes: 0 };
+  const soon = renderLaunch({ launch, now: BEFORE });
+  assert.match(soon, /class="lift lift-soon"/);
+  assert.match(soon, /On the launch pad/);
+  assert.match(soon, /lift-pad/);
+  assert.doesNotMatch(soon, /lift-star/);
+  const live = renderLaunch({ launch, now: AFTER });
+  assert.match(live, /class="lift lift-live"/);
+  assert.match(live, /Lifted off · Launch Week 1 is live/);
+  assert.equal((live.match(/class="lift-star/g) || []).length, 8);
+  const done = renderLaunch({ launch, now: AFTER + 30 * 24 * 3600 * 1000 });
+  assert.match(done, /class="lift lift-done"/);
+  assert.match(done, /Landed · final results/);
+  // decoration only: hidden from screen readers, and the logo is still there
+  assert.match(live, /<span class="lift-fx" aria-hidden="true">/);
+  assert.match(live, /logo-initial/);
+});
