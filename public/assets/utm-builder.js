@@ -36,6 +36,11 @@
       copy.dataset.copy = out.ok ? out.url : '';
       copy.textContent = 'Copy link';
     };
+    // Pre-fill from the link that opened the page (the maker kit links here). Plain names, not utm_*, so OpenOrbia's own link is
+    // never read as a campaign. Values only go into the form fields.
+    const q = new URLSearchParams(location.search);
+    const pre = { url: q.get('page'), utm_source: q.get('source'), utm_medium: q.get('medium'), utm_campaign: q.get('campaign'), utm_content: q.get('content') };
+    for (const [k, v] of Object.entries(pre)) if (v && form.elements[k] && !form.elements[k].value) form.elements[k].value = v.slice(0, k === 'url' ? 2000 : 200);
     form.addEventListener('input', update);
     form.addEventListener('submit', e => { e.preventDefault(); update(); });
     update();
