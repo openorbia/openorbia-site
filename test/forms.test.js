@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { asset } from '../lib/asset-versions.js';
 import { handleSubmit, handleRequest, FORM_LIMIT } from '../lib/forms.js';
+import { weekSlots } from '../lib/slots.js';
 import { verifyTurnstile, SITEVERIFY_URL } from '../lib/turnstile.js';
 import { renderSubmit, renderRequest, submitResponse } from '../lib/form-pages.js';
 import { confirmationEmail, BREVO_URL } from '../lib/email.js';
@@ -460,4 +461,27 @@ test('character counters: the description box is marked for a counter, and forms
   const js = readFileSync(new URL('../public/assets/forms.js', import.meta.url), 'utf8');
   assert.ok(js.includes("form.querySelectorAll('textarea[maxlength], input[maxlength][data-count]')"));
   assert.ok(js.includes("out.className = 'ff-count'; out.setAttribute('aria-hidden', 'true');"));
+});
+
+test('submit: every saved submission is emailed to the launch inbox, with the Launch Week the maker picked', async () => {
+  const { env } = setup();
+  env.BREVO_API_KEY = 'k';
+  const NOW = Date.parse('2026-12-27T12:00:00Z'); // during the Launch Weeks (week numbers start Nov 23, 2026)
+  const week = weekSlots({ now: NOW, booked: {} }).find(s => !s.full && s.left > 0) || weekSlots({ now: NOW, booked: {} })[0];
+  const { fetchImpl, calls } = stubFetch();
+  const res = await handleSubmit({ request: post('/api/submit', submission({ week_date: week.date })), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 200);
+  const mails = calls.filter(c => c.url === BREVO_URL).map(c => JSON.parse(c.init.body));
+  const notice = mails.find(m => m.to[0].email === 'launch@openorbia.com');
+  assert.ok(notice, 'the launch inbox hears about it');
+  assert.match(notice.subject, /^New launch submission: Orbit Notes · Week \d+ \(/);
+  assert.equal(notice.replyTo.email, 'sam@example.com', 'Reply goes to the maker');
+  assert.match(notice.textContent, /waiting on the admin page: https:\/\/www\.openorbia\.com\/admin\/ \./, 'it points to the admin page');
+  assert.ok(mails.some(m => m.to[0].email === 'sam@example.com'), 'the maker still gets the confirmation');
+
+  // no week picked: the subject says so
+  const { fetchImpl: f2, calls: c2 } = stubFetch();
+  await handleSubmit({ request: post('/api/submit', submission({ week_date: '' }), { ip: '8.8.8.8' }), env, now: NOW, fetchImpl: f2 });
+  const n2 = c2.filter(c => c.url === BREVO_URL).map(c => JSON.parse(c.init.body)).find(m => m.to[0].email === 'launch@openorbia.com');
+  assert.match(n2.subject, /any week with room$/);
 });
