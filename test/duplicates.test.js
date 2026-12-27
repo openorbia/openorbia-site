@@ -34,7 +34,7 @@ test('findListed: a listed site at its root matches its other pages; a page deep
 });
 
 test('findListed: a Launch Week tool is found and points to its launch page', () => {
-  const l = data.launches.find(x => x.repo_url && /github\.com\/[^/]+\/[^/]+/.test(x.repo_url) && !TOOLS.some(t => linkKey(`https://github.com/${t.repo}`)?.key === linkKey(x.repo_url).key));
+  const l = data.launches.find(x => x.repo_url && /^https:\/\/github\.com\/[^/]+\/[^/]+/.test(x.repo_url) && !TOOLS.some(t => linkKey(`https://github.com/${t.repo}`)?.key === linkKey(x.repo_url).key));
   const hit = findListed(l.repo_url);
   assert.equal(hit.name, l.name);
   assert.equal(hit.where, 'launch');
