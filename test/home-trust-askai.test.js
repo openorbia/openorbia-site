@@ -48,7 +48,7 @@ test('in another zone: the next opening (Mon 12:00 AM Central) and closing (Sun 
   const { el } = runLocal({ mine: 'Asia/Kolkata', now: WED });
   assert.equal(el.hidden, false);
   // Mon Nov 30 06:00 UTC and Mon Nov 30 05:59 UTC, read in India (UTC+5:30)
-  assert.equal(el.textContent, 'In your time zone: this week’s voting closes Monday, 11:29 AM GMT+5:30, and the next launches open one minute later.');
+  assert.equal(el.textContent, 'Your time: voting closes Monday, 11:29 AM GMT+5:30; new launches open a minute later.');
 });
 
 test('on the launch clock already: the line stays hidden (the Central times above say it)', () => {

@@ -38,7 +38,7 @@ test('every tool page has a Quick facts strip from its own facts and a compare l
     const html = renderTool(t);
     assert.ok(html.includes('id="bl-h">Quick facts<'), t.slug);
     const strip = beforeYouLaunch(t);
-    for (const k of ['Access', 'Card required', 'Your data', 'Setup', 'Docs checked']) assert.ok(strip.includes(`<dt>${k}</dt>`), `${t.slug}: ${k}`);
+    for (const k of ['Plans', 'Card required', 'Your data', 'Setup'])   // Access and Docs checked are the badges at the top (2026-12-27) assert.ok(strip.includes(`<dt>${k}</dt>`), `${t.slug}: ${k}`);
     assert.ok(strip.includes(`href="/compare/?tools=${t.slug}"`), t.slug);
     assert.ok(html.includes(`data-tool="${t.slug}"`), `${t.slug}: the tool page's own link is counted`);
     assert.ok(!/utm_|affiliate/i.test(strip), t.slug);

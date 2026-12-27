@@ -34,7 +34,7 @@ try{
       const closes=nextHour('Sun',23,59);
       const mineFmt=new Intl.DateTimeFormat(undefined,{weekday:'long',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
       if(opens&&closes){
-        el.textContent='In your time zone: this week’s voting closes '+mineFmt.format(closes)+', and the next launches open one minute later.';   // closing first, as it happens (2026-12-01 review)
+        el.textContent='Your time: voting closes '+mineFmt.format(closes)+'; new launches open a minute later.';   // closing first, as it happens (2026-12-01 review)
         el.hidden=false;
       }
     }
