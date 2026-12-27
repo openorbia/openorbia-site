@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "6e3d724d",
+ "toolsHash": "3bb02c0c",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2247,7 +2247,7 @@
      ]
     }
    ],
-   "rechecked": 2,
+   "rechecked": 3,
    "counts": {
     "tools": 354,
     "audiences": {

@@ -4694,7 +4694,7 @@ Web search API for AI apps, free to try through MCP without an account.
 - The catch: The free queries work through MCP only; production use needs a paid API key
 - Helps you: Add web search to an AI assistant through MCP
 - Local AI: Not listed
-- Facts checked against the docs: Dec 13, 2026
+- Facts checked against the docs: Dec 27, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://you.com/pricing/web-search-apis
 
