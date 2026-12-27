@@ -739,6 +739,9 @@ html[data-theme="light"] .hb-ask textarea,html[data-theme="light"] .hb-ask input
 html[data-theme="light"] .hb-msg.ok{color:var(--green)}
 html[data-theme="light"] .hb-msg.err{color:var(--red)}
 html[data-theme="light"] .hb-fine{color:var(--muted)}
+html[data-theme="light"] .next-lineup-list a{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+html[data-theme="light"] .next-lineup-list a:hover{border-color:var(--blue-l)}
+html[data-theme="light"] .next-lineup-list span{color:var(--muted)}
 html[data-theme="light"] body{background-image:none}
 html[data-theme="light"] .tp-vf a{color:#fff}
 html[data-theme="light"]{--bg:#f4f6fb}

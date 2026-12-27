@@ -1403,3 +1403,11 @@ html.cr .lrow{font-size:1.08rem}
 .hb-ask.sent label,.hb-ask.sent textarea,.hb-ask.sent input,.hb-ask.sent .hb-send{display:none}
 @media (max-width:480px){.hb-btn{padding:9px}.hb-btn-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hb-dot{width:28px;height:28px}.hb-dot::after{font-size:16px}.hb-panel{position:fixed;left:12px;right:12px;bottom:76px;width:auto;max-height:calc(100vh - 100px)}}
 @media print{.hb{display:none}}
+
+/* /launches/: next week's lineup as plain links, once announced (SEO review 2026-12-27) */
+.next-lineup{margin:28px auto 0;max-width:900px}
+.next-lineup h2{text-align:center;margin:0 0 4px}
+.next-lineup-list{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.next-lineup-list a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none}
+.next-lineup-list a:hover{border-color:var(--blue-l)}
+.next-lineup-list span{color:var(--muted);font-size:13px}
