@@ -52,7 +52,9 @@ test('every tool page has the full picture: name, description, category, license
     for (const v of [f.freeTier, f.catch]) assert.ok(boxText.includes(v), `${t.name}: ${v}`);
     for (const label of ['Card required', 'Your data', 'Setup', 'Free facts checked']) assert.ok(!boxText.includes(label), `${t.name}: ${label} only in Quick facts`);
     const quick = textOf(get(html, /(<section class="about launch-strip"[\s\S]*?<\/section>)/));
-    for (const v of [f.dataLocation, f.setup, formatChecked(f.lastChecked)]) assert.ok(quick.includes(v), `${t.name}: ${v} in Quick facts`);
+    for (const v of [f.dataLocation, f.setup]) assert.ok(quick.includes(v), `${t.name}: ${v} in Quick facts`);
+    // the date is the Docs checked badge at the top (2026-12-27 declutter), not repeated in Quick facts
+    if (f.lastChecked) assert.ok(html.includes(`Docs checked ${formatChecked(f.lastChecked)}</a>`) && !quick.includes(formatChecked(f.lastChecked)), `${t.name}: date once, in the badge`);
   }
 });
 

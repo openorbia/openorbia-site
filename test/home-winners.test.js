@@ -75,9 +75,10 @@ test('the homepage section: hidden with no closed week; filled from /api/winners
   assert.equal(r['winners-results'].href, '/launches/week-1/results/');
 });
 
-test('the homepage markup: no winners block or script (removed from the homepage 2026-11-30), the countdown line and local-time.js stay', () => {
+test('the homepage markup: no winners block or script (removed from the homepage 2026-11-30), local-time.js stays', () => {
   assert.ok(!home.includes('id="winners"') && !home.includes('winners.js'));
-  assert.ok(home.includes('<p class="week-next" id="next-launch" role="timer" aria-live="off" hidden></p>'));
+  // 2026-12-27 declutter: no #next-launch line on the homepage; the header pill and Next week's launches already count down to it
+  assert.ok(!home.includes('id="next-launch"'));
   assert.ok(home.includes(`<script src="${asset('local-time.js')}" defer></script>`));
   const js = file('public/assets/winners.js');
   assert.ok(!js.includes('innerHTML') && js.includes("fetch('/api/winners'"), 'the script itself is kept, for any page that shows winners');
