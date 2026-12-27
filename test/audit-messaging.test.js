@@ -31,7 +31,7 @@ test('the FAQ answers the questions visitors misread: free tiers vs optional pai
 test('About says why OpenOrbia exists and that the paid directory service is optional and separate', () => {
   const html = renderAbout();
   assert.ok(html.includes('id="why-h">Why OpenOrbia exists<') && html.includes('makes those limits visible before you commit'));
-  assert.ok(html.includes('an optional, separate service') && html.includes('never affects an OpenOrbia listing, launch eligibility, ranking or votes'));
+  assert.ok(html.includes('an optional, separate service') && html.includes('It has no effect on anything on OpenOrbia.'));
 });
 
 test('How we check lists the five checks and three levels, and says a security audit is not part of the standard check', () => {
