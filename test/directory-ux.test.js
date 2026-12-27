@@ -74,7 +74,7 @@ test('"Zero pay-to-play rankings. Every tool must pass our free-tier verificatio
   assert.ok(renderMakers().includes(`<p class="pledge">${PLEDGE}</p>`));
   const hwc = renderHowWeCheck();
   assert.ok(hwc.includes(`<p class="pledge">${PLEDGE}</p>`));
-  assert.ok(hwc.includes('If OpenOrbia ever takes a sponsor, it will never appear in listings, the Finder, launches or rankings, and it will always be labeled Sponsor.'));
+  assert.ok(hwc.includes('If OpenOrbia ever takes a sponsor, it will never appear in listings, search results, the Finder, launches or rankings, and it will always be labeled Sponsor.'));
 });
 
 test('nothing in the site code contradicts it: no ad scripts, affiliate or referral parameters, or sponsored spots', () => {
