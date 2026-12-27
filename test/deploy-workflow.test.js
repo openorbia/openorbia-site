@@ -34,14 +34,16 @@ test('previews are unchanged: pull requests from this repo only, never productio
   assert.ok(prev.includes('--branch "pr-${{ github.event.pull_request.number }}"'));
 });
 
-test('no other workflow can deploy: only deploy.yml and seed.yml use the Cloudflare token, and only deploy.yml runs on a push (to main)', () => {
+test('no other workflow can deploy: only deploy.yml, seed.yml and migrate.yml use the Cloudflare token, and only deploy.yml runs on a push (to main)', () => {
   for (const f of readdirSync(dir).filter(n => /\.ya?ml$/.test(n))) {
     const wf = read(f), uses = /CLOUDFLARE_API_TOKEN|pages deploy/.test(wf);
     if (!uses) continue;
-    assert.ok(['deploy.yml', 'seed.yml'].includes(f), `${f} uses the Cloudflare token`);
+    assert.ok(['deploy.yml', 'seed.yml', 'migrate.yml'].includes(f), `${f} uses the Cloudflare token`);
     if (f !== 'deploy.yml') assert.ok(!/^\s+push:/m.test(triggers(wf)), `${f} does not run on a push`);
   }
   assert.ok(/^\s+workflow_dispatch:/m.test(triggers(read('seed.yml'))));
+  assert.ok(/^\s+workflow_dispatch:/m.test(triggers(read('migrate.yml'))));
+  assert.ok(!/pages deploy/.test(read('migrate.yml')), 'the database upgrade never deploys');
 });
 
 test('the deployment procedure is documented: a merge deploys, and Run workflow still redeploys', () => {

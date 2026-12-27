@@ -1,0 +1,99 @@
+# Database upgrade: applies the migrations in lib/migrations.js that the live database (openorbia-db) is missing, from GitHub, so
+# nobody needs wrangler signed in on a computer. The same script as `npm run db:migrate:remote` (scripts/migrate.mjs).
+#
+#   Actions -> Database upgrade -> Run workflow (on main)
+#     mode "check" (the default): read-only, lists what would be applied, changes nothing
+#     mode "apply": first saves a Time Travel restore point (D1 keeps 7 days on the free plan) and prints the one-line restore
+#                   command, then applies. A migration that rebuilds tables (its name says "rebuilds") also needs the confirm box
+#                   set to "rebuild": run those late at night, when few people vote.
+#
+# Every Wednesday it also runs a check by itself and opens an issue when an upgrade is waiting, so a launch that needs one (a new
+# category, say) is never a surprise on launch day. Needs CLOUDFLARE_API_TOKEN with Account -> D1 -> Edit, like "Seed launches".
+name: Database upgrade
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: check (read-only) or apply
+        type: choice
+        options: [check, apply]
+        default: check
+      confirm:
+        description: Type "rebuild" to allow a migration that rebuilds tables (only needed when the check says so)
+        type: string
+        default: ''
+  schedule:
+    - cron: '29 16 * * 3' # Wednesdays 16:29 UTC: a read-only check
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_VERSION: 4.156.2
+
+jobs:
+  migrate:
+    name: Upgrade the live database
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: migrate-production
+      cancel-in-progress: false # never cut an upgrade off halfway
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      MODE: ${{ github.event_name == 'schedule' && 'check' || inputs.mode }}
+      CONFIRM: ${{ inputs.confirm }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Install wrangler (pinned, not a dependency of the site)
+        run: npm install --no-save --no-package-lock --no-audit --no-fund "wrangler@${WRANGLER_VERSION}"
+      - name: Check what would be applied (read-only)
+        run: |
+          node scripts/migrate.mjs --remote --dry-run | tee "$RUNNER_TEMP/check.txt"
+          { echo '### Database upgrade check'; echo '```'; cat "$RUNNER_TEMP/check.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Open an issue when an upgrade is waiting (weekly check)
+        if: ${{ github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          grep '^  would apply:' "$RUNNER_TEMP/check.txt" | sed 's/^  would apply: /- /' > "$RUNNER_TEMP/waiting.txt" || true
+          if [ ! -s "$RUNNER_TEMP/waiting.txt" ]; then echo "Nothing waiting."; exit 0; fi
+          {
+            echo 'The live database is missing these upgrades (lib/migrations.js):'; echo; cat "$RUNNER_TEMP/waiting.txt"; echo
+            echo 'Run Actions -> Database upgrade -> Run workflow, mode "apply". A line that says "rebuilds" also needs confirm set to "rebuild"; run those late at night.'
+          } > "$RUNNER_TEMP/issue.md"
+          num=$(gh issue list --state open --search '"Database upgrade waiting" in:title' --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file "$RUNNER_TEMP/issue.md"; else gh issue create --title "Database upgrade waiting" --body-file "$RUNNER_TEMP/issue.md"; fi
+      - name: Save a restore point, then apply
+        if: ${{ env.MODE == 'apply' }}
+        run: |
+          if ! grep -q '^  would apply:' "$RUNNER_TEMP/check.txt"; then echo "Nothing to apply."; exit 0; fi
+          if grep '^  would apply:' "$RUNNER_TEMP/check.txt" | grep -q 'rebuilds' && [ "$CONFIRM" != "rebuild" ]; then
+            echo "::error::A waiting migration rebuilds tables. Run again with confirm set to \"rebuild\" (late at night, when few people vote)."
+            exit 1
+          fi
+          # Cloudflare docs, D1 > Reference > Time Travel, "Retrieve a bookmark" and "Restore a database"
+          npx wrangler d1 time-travel info openorbia-db | tee "$RUNNER_TEMP/bookmark.txt"
+          bookmark=$(grep -o "bookmark is '[^']*'" "$RUNNER_TEMP/bookmark.txt" | sed "s/bookmark is '//; s/'$//")
+          if [ -z "$bookmark" ]; then echo "::error::Could not read a Time Travel restore point, so nothing was applied."; exit 1; fi
+          {
+            echo '### Restore point saved before the upgrade'
+            echo "Bookmark \`$bookmark\`. To undo the upgrade within 7 days, on a computer with wrangler signed in:"
+            echo '```'; echo "npx wrangler d1 time-travel restore openorbia-db --bookmark=$bookmark"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          node scripts/migrate.mjs --remote | tee -a "$RUNNER_TEMP/apply.txt"
+          { echo '### Applied'; echo '```'; cat "$RUNNER_TEMP/apply.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
