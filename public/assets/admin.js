@@ -505,6 +505,22 @@ async function feedbackView() {
   );
 }
 
+// Searches on /tools/ that found no exact match (lib/search-misses.js): what people look for that the list doesn't cover yet
+async function searchesView() {
+  const d = await api('searches');
+  const terms = table([
+    { key: 'term', label: 'Search', wrap: true, render: r => h('td', {}, h('a', { href: `/tools/?q=${encodeURIComponent(r.term)}`, target: '_blank', rel: 'noopener', text: r.term })) },
+    { key: 'searches', label: 'Searches', num: true, render: r => fmt(r.searches) },
+    { key: 'nothing', label: 'Result', render: r => (r.nothing ? 'Nothing found' : 'Only close matches') },
+    { key: 'last_day', label: 'Last searched' },
+  ], d.terms, { search: r => r.term, empty: 'No searches yet.' });
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The search_misses table is not in the database yet. Run Actions -> Database upgrade (apply).' }) : null,
+    h('div', { class: 'callout', text: 'The last 30 days of searches on /tools/ that found no exact match, most searched first. Only the words are kept (never anything that looks like an email, link or long number), with no data about the person; rows go after 90 days. A popular search here is a tool worth adding.' }),
+    panel('Searches not found', terms),
+  );
+}
+
 // Submissions and launch slots (lib/slots.js): badge first, then oldest. Change the status, the week or the note to the maker, then Save.
 // The maker sees all three on their private status page; nothing is emailed from here (maker emails are written by hand).
 const subsState = { status: '' };
@@ -606,8 +622,8 @@ async function helpView() {
   );
 }
 
-const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
+const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {
