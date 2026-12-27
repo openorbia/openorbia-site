@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sourceTargets, pageText, snapshotOf, compare, sinceFor, buildReport, capReport, needsLook, robotsPolicy, robotsAllows, tooSoon, byHost, USER_AGENT, MIN_DAYS_BETWEEN_RUNS } from '../lib/source-check.js';
+import { sourceTargets, pageText, snapshotOf, compare, sinceFor, buildReport, capReport, needsLook, robotsPolicy, robotsAllows, tooSoon, byHost, readmeAlternatives, USER_AGENT, MIN_DAYS_BETWEEN_RUNS } from '../lib/source-check.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const FACTS = `${root}data/free-facts.json`;
@@ -65,7 +65,9 @@ async function get(url) {
 }
 
 async function read(target) {
-  const r = await get(target.fetchUrl);
+  let r = await get(target.fetchUrl);
+  // a README with another name (Readme.md, README.MD...): try those before calling the link broken
+  for (const alt of readmeAlternatives(target.fetchUrl)) { if (r.ok || r.httpStatus !== 404) break; r = await get(alt); }
   if (!r.ok) return { ok: false, httpStatus: r.httpStatus, error: r.error };
   try {
     const text = pageText(await r.res.text(), r.res.headers.get('content-type') || '');
