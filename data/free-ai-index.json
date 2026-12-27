@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "b7dba7a5",
+ "toolsHash": "6afbf9d2",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2186,6 +2186,52 @@
     }
    ],
    "rechecked": 2,
+   "counts": {
+    "tools": 354,
+    "audiences": {
+     "biz": 289,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 306,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 32,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 354
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "riffwise",
+     "name": "Riffwise",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "40 reply drafts a month, no card",
+       "to": "100 reply drafts a month, no card"
+      },
+      {
+       "field": "catch",
+       "from": "Needs a Riffwise account and desktop Chrome; the text you reply to is sent to its servers to write the draft",
+       "to": "Needs a Riffwise account and desktop Chrome or the iPhone app; the text you reply to is sent to its servers to write the draft"
+      }
+     ]
+    }
+   ],
+   "rechecked": 1,
    "counts": {
     "tools": 354,
     "audiences": {

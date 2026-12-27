@@ -5,6 +5,10 @@
 // "unknown" is for tools whose card requirement we could not confirm; it is shown as "Not confirmed"
 export const CARD_REQUIRED = ['yes', 'no', 'unknown'];
 const CARD_LABELS = { yes: 'Yes', no: 'No', unknown: 'Not confirmed' };
+// "account": whether the free version needs an account, only when the tool's own docs say so (2026-12-27); no value = not confirmed,
+// and then no row is shown
+export const ACCOUNT = ['yes', 'no'];
+const ACCOUNT_LABELS = { yes: 'Yes', no: 'No' };
 export const DATA_LOCATIONS = ['Runs on your computer', 'Your server', 'Vendor cloud'];
 export const SETUPS = ['Browser, ready to use', 'Desktop app', 'Install & self-host'];
 
@@ -18,8 +22,8 @@ export const isDataLocation = v => typeof v === 'string' && DATA_LOCATIONS.some(
   v === base || (v.startsWith(base + ' (') && v.endsWith(')') && v.length - base.length - 3 >= 1 && v.length - base.length - 3 <= DATA_LOCATION_NOTE_MAX && !v.slice(base.length + 2, -1).includes('(')));
 export const TESTED_BY = 'OpenOrbia';
 
-const LABELS = { freeTier: 'Free tier', cardRequired: 'Card required', dataLocation: 'Your data', setup: 'Setup', catch: 'The catch' };
-const ORDER = ['freeTier', 'cardRequired', 'dataLocation', 'setup', 'catch'];
+const LABELS = { freeTier: 'Free tier', cardRequired: 'Card required', account: 'Account required', dataLocation: 'Your data', setup: 'Setup', catch: 'The catch' };
+const ORDER = ['freeTier', 'cardRequired', 'account', 'dataLocation', 'setup', 'catch'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const text = v => (typeof v === 'string' ? v.trim() : '');
@@ -30,7 +34,7 @@ export function factRows(facts) {
   const f = facts && typeof facts === 'object' ? facts : {};
   const rows = [];
   for (const key of ORDER) {
-    const raw = key === 'cardRequired' ? CARD_LABELS[f[key]] : f[key];
+    const raw = key === 'cardRequired' ? CARD_LABELS[f[key]] : key === 'account' ? ACCOUNT_LABELS[f[key]] : f[key];
     const value = text(raw);
     if (value) rows.push({ key, label: LABELS[key], value });
   }

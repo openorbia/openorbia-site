@@ -116,13 +116,14 @@ const factsFile = JSON.parse(readFileSync(new URL('data/free-facts.json', root),
 test('the list: every row has valid Free facts (allowed values only, no testedBy)', () => {
   const { rows } = listRows();
   assert.equal(rows.length, TOOL_COUNT);   // the count lives in test/helpers/tool-count.js (the history of additions is in git log)
-  const allowed = ['freeTier', 'cardRequired', 'dataLocation', 'setup', 'catch', 'lastChecked', 'paidDeps', 'accessType', 'sources', 'task', 'level', 'featureOnHomepage', 'firstResult'];
+  const allowed = ['freeTier', 'cardRequired', 'account', 'dataLocation', 'setup', 'catch', 'lastChecked', 'paidDeps', 'accessType', 'sources', 'task', 'level', 'featureOnHomepage', 'firstResult'];
   for (const r of rows) {
     const f = r[8];
     assert.ok(f && typeof f === 'object', r[0]);
     assert.deepEqual(Object.keys(f).filter(k => !allowed.includes(k)), [], `${r[0]}: only the known fields (no confidence, no testedBy)`);
     assert.ok(f.freeTier && f.freeTier.length <= 80, `${r[0]}: freeTier`);
     if ('cardRequired' in f) assert.ok(CARD_REQUIRED.includes(f.cardRequired), `${r[0]}: cardRequired`);
+    if ('account' in f) assert.ok(['yes', 'no'].includes(f.account), `${r[0]}: account`);
     if ('dataLocation' in f) assert.ok(isDataLocation(f.dataLocation), `${r[0]}: dataLocation "${f.dataLocation}"`);
     if ('setup' in f) assert.ok(SETUPS.includes(f.setup), `${r[0]}: setup`);
     if ('catch' in f) assert.ok(f.catch.length > 0 && f.catch.length <= CATCH_MAX, `${r[0]}: catch`);
@@ -150,6 +151,7 @@ test('the list: rows carry exactly the facts in the data file, matched by repo, 
     assert.equal(f.catch, x.catch, `${r[0]}: catch`);
     assert.equal(f.lastChecked, x.lastChecked, `${r[0]}: lastChecked`);
     assert.equal(f.cardRequired, x.cardRequired, `${r[0]}: cardRequired`);
+    assert.equal(f.account, x.account, `${r[0]}: account`);
     assert.deepEqual({ ...f.paidDeps }, x.paidDeps, `${r[0]}: paidDeps`);
     assert.deepEqual([...f.sources], x.sources, `${r[0]}: sources`);
     assert.equal(f.task, x.task, `${r[0]}: task`);

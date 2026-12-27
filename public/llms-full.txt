@@ -13,7 +13,7 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 354, in the list version of 2026-12-26. 322 run free, no paid service required: 112 need no paid service at all, and 210 offer a paid service only as an option. 306 need no payment card, 208 can run on your own computer, 250 are open source
+- Tools listed: 354, in the list version of 2026-12-27. 322 run free, no paid service required: 112 need no paid service at all, and 210 offer a paid service only as an option. 306 need no payment card, 208 can run on your own computer, 250 are open source
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
@@ -525,15 +525,15 @@ Chrome extension that drafts replies for X, Threads, Bluesky and Gmail.
 - Page: https://www.openorbia.com/tool/riffwise/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
-- Free tier: 40 reply drafts a month, no card
+- Free tier: 100 reply drafts a month, no card
 - Card required: No
 - Your data: Vendor cloud (AI provider not named)
 - Setup: Browser, ready to use
 - Paid service: Optional: Pro, €5.99 a month, for 500 drafts a month
-- The catch: Needs a Riffwise account and desktop Chrome; the text you reply to is sent to its servers to write the draft
+- The catch: Needs a Riffwise account and desktop Chrome or the iPhone app; the text you reply to is sent to its servers to write the draft
 - Helps you: Draft a reply to a post on X, Threads or Bluesky in your own voice
 - Local AI: Not listed
-- Facts checked against the docs: Dec 1, 2026
+- Facts checked against the docs: Dec 27, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://riffwise.app/
 
