@@ -476,7 +476,7 @@ test('submit: every saved submission is emailed to the launch inbox, with the La
   assert.ok(notice, 'the launch inbox hears about it');
   assert.match(notice.subject, /^New launch submission: Orbit Notes · Week \d+ \(/);
   assert.equal(notice.replyTo.email, 'sam@example.com', 'Reply goes to the maker');
-  assert.ok(notice.textContent.includes('https://www.openorbia.com/admin/'), 'it points to the admin page');
+  assert.match(notice.textContent, /waiting on the admin page: https:\/\/www\.openorbia\.com\/admin\/ \./, 'it points to the admin page');
   assert.ok(mails.some(m => m.to[0].email === 'sam@example.com'), 'the maker still gets the confirmation');
 
   // no week picked: the subject says so
