@@ -122,6 +122,16 @@ CREATE TABLE IF NOT EXISTS tool_feedback (
   PRIMARY KEY (slug, visitor_hash)
 );
 
+-- Searches on /tools/ with no exact match (lib/search-misses.js): the words (lowercased, never personal details), the day and a count.
+-- Nothing about the person. Rows older than 90 days are deleted. Listed at /admin/#searches.
+CREATE TABLE IF NOT EXISTS search_misses (
+  term   TEXT NOT NULL,
+  day    TEXT NOT NULL,
+  kind   TEXT NOT NULL CHECK (kind IN ('none','close')),
+  count  INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (term, day)
+);
+
 -- Admin vote adjustments (/admin/, lib/admin-api.js). Kept apart from votes on purpose: visitor votes are never inserted, changed or
 -- deleted by an admin, and the public pages keep counting the votes table only. Every row says who made it, when and why. A mistake is
 -- undone by marking the row reverted (with its own reason), never by deleting it. No foreign key, so the record outlives a launch.
