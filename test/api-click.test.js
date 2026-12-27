@@ -293,12 +293,28 @@ test('/tools/ and the tool pages link straight to the tool and carry data-tool; 
   assert.ok(layout({ title: 't', description: 'd', path: '/', body: '' }).includes(`<script src="${asset('click-beacon.js')}" defer></script>`));
 });
 
-test('launch pages keep their real addresses and are not counted: they have no data-tool', () => {
+test('launch pages keep their real addresses, and their links are counted by the launch slug (the "Try" button next to the vote)', () => {
   const launch = { slug: 'real-launch', name: 'Real Launch', tagline: 't', description: 'd', category: 'job', repo_url: 'https://github.com/real/launch', website_url: 'https://real.example/', logo_url: null,
     screenshots: [], video_url: null, maker_name: 'M', maker_links: [], maker_story: '', license: 'MIT', launch_week: 1, launch_date: '2026-11-23', facts: {}, votes: 0 };
   const html = renderLaunch({ launch, now: Date.UTC(2026, 10, 25), voted: false });
-  assert.ok(html.includes('href="https://real.example/"') && html.includes('href="https://github.com/real/launch"'));
-  assert.ok(!html.includes('data-tool') && !html.includes('/go/'));
+  assert.ok(html.includes('<a class="btn pri try-btn" href="https://real.example/" data-tool="real-launch" target="_blank" rel="noopener">Try Real Launch ↗</a>'));
+  assert.ok(html.includes('href="https://github.com/real/launch" data-tool="real-launch"'));
+  assert.ok(!html.includes('/go/'));
+  assert.ok(html.indexOf('try-btn') > html.indexOf('class="vote'), 'right after the vote button');
+  // with only a repository, the repository is the Try button and isn't repeated below
+  const repoOnly = renderLaunch({ launch: { ...launch, website_url: null }, now: Date.UTC(2026, 10, 25), voted: false });
+  assert.equal((repoOnly.match(/href="https:\/\/github\.com\/real\/launch"/g) || []).length, 1);
+});
+
+test('the click counter accepts real launch slugs as well as Launch List tools, never samples or made-up slugs', async () => {
+  const { countableSlug } = await import('../lib/click.js');
+  const { launches } = JSON.parse(file('data/launches.json'));
+  const real = launches.find(l => !l.sample);
+  assert.equal(countableSlug(real.slug), true);
+  assert.equal(countableSlug('anythingllm'), true);
+  assert.equal(countableSlug('not-a-real-thing-xyz'), false);
+  assert.equal(countableSlug('x'.repeat(65)), false);
+  assert.equal(countableSlug(42), false);
 });
 
 test('/go/ and /api/click are both documented, and crawlers are kept out of /go/ only', () => {
