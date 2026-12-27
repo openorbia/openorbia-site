@@ -1830,6 +1830,7 @@
     "name": "UVs Background Remover",
     "freeTier": "Free, no account; JPG, PNG or WebP up to 20 MB and 12 MP",
     "cardRequired": "no",
+    "account": "no",
     "dataLocation": "Runs on your computer (in your browser)",
     "setup": "Browser, ready to use",
     "catch": "The best-quality model is a ~192 MB first download; HEIC and AVIF need converting first; closed source",
@@ -1850,11 +1851,12 @@
   {
     "repo": "web:riffwise.app",
     "name": "Riffwise",
-    "freeTier": "40 reply drafts a month, no card",
+    "freeTier": "100 reply drafts a month, no card",
     "cardRequired": "no",
+    "account": "yes",
     "dataLocation": "Vendor cloud (AI provider not named)",
     "setup": "Browser, ready to use",
-    "catch": "Needs a Riffwise account and desktop Chrome; the text you reply to is sent to its servers to write the draft",
+    "catch": "Needs a Riffwise account and desktop Chrome or the iPhone app; the text you reply to is sent to its servers to write the draft",
     "paidDeps": {
       "level": "optional",
       "what": "Pro, €5.99 a month, for 500 drafts a month"
@@ -1867,7 +1869,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-12-01"
+    "lastChecked": "2026-12-27"
   },
   {
     "repo": "web:excellent.so",
@@ -6762,6 +6764,7 @@
     "name": "AIVA",
     "freeTier": "3 downloads a month, tracks up to 3 minutes; no card",
     "cardRequired": "no",
+    "account": "yes",
     "dataLocation": "Vendor cloud",
     "setup": "Browser, ready to use",
     "catch": "Free tracks are for non-commercial use only, AIVA owns the copyright, and you must credit AIVA",
@@ -7048,6 +7051,7 @@
     "name": "Exa",
     "freeTier": "$10 of credits a month (about 2,500 Lite searches), no payment method",
     "cardRequired": "no",
+    "account": "yes",
     "dataLocation": "Vendor cloud",
     "setup": "Browser, ready to use",
     "catch": "Needs some coding to use the API; more searches are pay-as-you-go",
@@ -7070,6 +7074,7 @@
     "name": "Tavily",
     "freeTier": "1,000 API credits a month; no card",
     "cardRequired": "no",
+    "account": "yes",
     "dataLocation": "Vendor cloud",
     "setup": "Browser, ready to use",
     "catch": "Needs some coding to use the API",
@@ -7802,6 +7807,7 @@
     "name": "Pepys Transcribe",
     "freeTier": "60 free minutes, one time, no card; they never expire",
     "cardRequired": "no",
+    "account": "yes",
     "dataLocation": "Vendor cloud",
     "setup": "Browser, ready to use",
     "catch": "The 60 free minutes never reset; after that you buy hours from $1.25 each, or $5 minimum",
