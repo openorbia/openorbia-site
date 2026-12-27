@@ -145,12 +145,10 @@ jobs:
       - name: Add the audit to the run summary
         if: ${{ !cancelled() }}
         run: cat "$RUNNER_TEMP/audit.md" >> "$GITHUB_STEP_SUMMARY" || true
-      # IndexNow (scripts/indexnow.mjs): once the live site passes, tell search engines which pages were added, removed or rechecked
-      # since the last successful deploy. Only changed pages, as IndexNow asks. A refusal is shown in the run but never fails it: this
-      # is a hint to search engines, not a check of the site.
-      - name: Tell search engines which pages changed (IndexNow)
-        if: ${{ success() }}
-        continue-on-error: true
+      # The last successful production deploy's commit, checked out beside this one: the launch-page check and IndexNow compare with it
+      - name: Find the last deployed commit
+        id: base
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -158,9 +156,22 @@ jobs:
         run: |
           base=$(gh run list --workflow deploy.yml --branch main --status success --limit 20 --json databaseId,headSha \
             --jq "[.[] | select(.databaseId != ${RUN_ID})][0].headSha // empty")
-          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}"; then echo "No earlier successful deploy found; nothing sent."; exit 0; fi
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}"; then echo "No earlier successful deploy found."; exit 0; fi
           git worktree add --detach "$RUNNER_TEMP/base" "$base"
-          node scripts/indexnow.mjs --base "$RUNNER_TEMP/base"
+          echo "dir=$RUNNER_TEMP/base" >> "$GITHUB_OUTPUT"
+      # Every launch this deploy added must have a working launch page (scripts/check-launch-pages.mjs). Future weeks aren't in the
+      # sitemap, so the checks above don't reach them; a launch the live database refuses (a category that needs "Database upgrade"
+      # first, as on 2026-12-27) is caught here, and the issue below is opened.
+      - name: Check the launch pages this deploy added
+        if: ${{ !cancelled() && steps.base.outputs.dir != '' }}
+        run: node scripts/check-launch-pages.mjs --base "${{ steps.base.outputs.dir }}"
+      # IndexNow (scripts/indexnow.mjs): once the live site passes, tell search engines which pages were added, removed or rechecked
+      # since the last successful deploy. Only changed pages, as IndexNow asks. A refusal is shown in the run but never fails it: this
+      # is a hint to search engines, not a check of the site.
+      - name: Tell search engines which pages changed (IndexNow)
+        if: ${{ success() && steps.base.outputs.dir != '' }}
+        continue-on-error: true
+        run: node scripts/indexnow.mjs --base "${{ steps.base.outputs.dir }}"
       - name: Open an issue when the live site fails a check
         if: ${{ failure() }}
         env:

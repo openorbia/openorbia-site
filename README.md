@@ -50,7 +50,9 @@ Security headers (Content Security Policy and others) come from `lib/security-he
   `npx wrangler pages secret put VOTE_SECRET --project-name openorbia`
 - Secret `BREVO_API_KEY` (optional): a Brevo API key. With it, each new waitlist signup that passes the Turnstile check gets a welcome email from launch@openorbia.com (`lib/email.js`); without it signups still work and no email is sent. The waitlist only accepts posts from our own pages and allows 5 signups an hour per visitor; a signup without JavaScript (no Turnstile token) is saved but gets no email, so the form cannot be used to send email to strangers. launch@openorbia.com must be a verified sender in Brevo:
   `npx wrangler pages secret put BREVO_API_KEY --project-name openorbia`
+  The same key is also a GitHub repository secret, `BREVO_API_KEY` (Settings → Secrets and variables → Actions), for the Monday launch-day email (`.github/workflows/launch-day-email.yml`). If you change the key, change it in both places.
 - First time on a database: `npm run db:schema:remote` (safe to re-run)
+- Database upgrades (lib/migrations.js) can run from GitHub instead of a computer: Actions → **Database upgrade** → Run workflow. Mode `check` is read-only; mode `apply` first saves a D1 Time Travel restore point and prints the restore command. A migration that rebuilds tables also needs confirm set to `rebuild`. It checks by itself every Wednesday and opens an issue when an upgrade is waiting.
 
 
 ### Restore the database

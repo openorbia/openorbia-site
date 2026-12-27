@@ -50,9 +50,10 @@ test('the deploy submits changed pages only after the live checks pass, and a re
   const verify = wf.slice(wf.indexOf('  verify:'));
   const step = verify.slice(verify.indexOf('Tell search engines which pages changed'));
   assert.ok(verify.indexOf('Check the key pages and the sitemap') < verify.indexOf('Tell search engines which pages changed'));
-  assert.match(step, /if: \$\{\{ success\(\) \}\}/);
+  assert.match(step, /if: \$\{\{ success\(\) && steps\.base\.outputs\.dir != '' \}\}/);
   assert.match(step, /continue-on-error: true/);
-  assert.match(step, /node scripts\/indexnow\.mjs --base "\$RUNNER_TEMP\/base"/);
+  assert.match(step, /node scripts\/indexnow\.mjs --base "\$\{\{ steps\.base\.outputs\.dir \}\}"/);
+  assert.match(verify, /git worktree add --detach "\$RUNNER_TEMP\/base" "\$base"/);
   assert.match(verify, /actions: read/);
   assert.match(verify, /fetch-depth: 0/);
   const all = file('.github/workflows/indexnow-all.yml');
