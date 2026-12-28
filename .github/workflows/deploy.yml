@@ -172,6 +172,30 @@ jobs:
         if: ${{ success() && steps.base.outputs.dir != '' }}
         continue-on-error: true
         run: node scripts/indexnow.mjs --base "${{ steps.base.outputs.dir }}"
+      # The security promises on the live site (scripts/check-live-security.mjs): the admin area never answers an anonymous visitor
+      # with data, and every security header is served. A failure opens the issue below.
+      - name: Check the live security headers and that the admin is closed to anonymous visitors
+        if: ${{ !cancelled() }}
+        run: node scripts/check-live-security.mjs
+      # The admin dashboard must be behind Cloudflare Access (scripts/check-admin-access.mjs). It never fails the deploy: the public
+      # site is fine either way. When it isn't covered, one issue is opened (or kept open) so the locked dashboard is seen.
+      - name: Check the admin dashboard is behind Cloudflare Access
+        id: admin
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: node scripts/check-admin-access.mjs
+      - name: Open an issue when the admin dashboard is not behind Cloudflare Access
+        if: ${{ !cancelled() && steps.admin.outputs.locked == 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Admin dashboard is not behind Cloudflare Access"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then echo "Issue #$open is already open."; exit 0; fi
+          gh issue create --title "$title" --body "After a production deploy, https://www.openorbia.com/admin/ did not redirect to a Cloudflare Access sign-in, so no one can open the dashboard. Fix: Cloudflare Zero Trust -> Access -> Applications, cover www.openorbia.com/admin and www.openorbia.com/api/admin (README.md, Admin dashboard). Details: $RUN_URL"
       - name: Open an issue when the live site fails a check
         if: ${{ failure() }}
         env:
