@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mcpResponse, makerText, MAKER_TEXT_NOTE, mcpVisitor, countCall, TOOL_DEFS, SERVER_INFO, MODERN_VERSIONS, LEGACY_VERSIONS, MCP_LIMIT, searchTools, callTool } from '../lib/mcp.js';
+import { mcpResponse, makerText, MAKER_TEXT_NOTE, mcpVisitor, countCall, TOOL_DEFS, SERVER_INFO, MODERN_VERSIONS, LEGACY_VERSIONS, MCP_LIMIT, searchTools, callTool, LAUNCHES_FRESH_SECONDS } from '../lib/mcp.js';
 import { apiTool } from '../lib/tools-api.js';
 import { TOOLS, toolBySlug } from '../public/assets/tools.js';
 import { createDb } from './helpers/d1.js';
@@ -130,6 +130,35 @@ test('this_weeks_launches: hidden before the lineup, by name with no votes while
   const text = JSON.stringify(open);
   assert.ok(!/vote(s|_count)?"\s*:\s*\d/.test(text) && !text.includes('Maker Person') && !text.includes('maker_') && !text.includes('mailto'), 'no votes, no maker details');
   assert.equal((await callTool('this_weeks_launches', {}, { env: {} })).isError, true);
+});
+
+// added 2026-12-28: agent traffic must not eat the free daily database reads
+test('this_weeks_launches is kept in the edge cache for 5 minutes, with a last good copy for when the database fails', async () => {
+  assert.equal(LAUNCHES_FRESH_SECONDS, 300);
+  const store = new Map();
+  const cache = {
+    match: async req => { const v = store.get(req.url); return v ? new Response(v.body, { headers: v.headers }) : undefined; },
+    put: async (req, res) => { store.set(req.url, { body: await res.text(), headers: Object.fromEntries(res.headers) }); },
+  };
+  const db = createDb();
+  await db.prepare("INSERT INTO launches (slug, name, tagline, description, category, maker_name, license, launch_week, launch_date) VALUES ('alpha', 'Alpha', 'Tag', 'Desc', 'job', 'M', 'MIT', 1, '2026-11-23')").run();
+  const now = Date.parse('2026-11-25T18:00:00Z');
+  let reads = 0;
+  const counted = { prepare: (...a) => { reads++; return db.prepare(...a); } };
+  const first = await callTool('this_weeks_launches', {}, { env: { DB: counted }, now, cache });
+  assert.deepEqual(first.structuredContent.launches.map(l => l.name), ['Alpha']);
+  assert.ok(reads > 0);
+  assert.equal(store.size, 2, 'a fresh copy and a last good copy');
+  assert.match(store.get('https://www.openorbia.com/__mcp/this-weeks-launches').headers['cache-control'], /max-age=300\b/);
+  const before = reads;
+  const second = await callTool('this_weeks_launches', {}, { env: { DB: counted }, now, cache });
+  assert.equal(reads, before, 'served from the cache: no database read');
+  assert.deepEqual(second, first);
+  // the fresh copy expired and the database fails: the last good copy answers
+  store.delete('https://www.openorbia.com/__mcp/this-weeks-launches');
+  const broken = { prepare: () => { throw new Error('D1 daily limit'); } };
+  const kept = await callTool('this_weeks_launches', {}, { env: { DB: broken }, now, cache });
+  assert.deepEqual(kept.structuredContent.launches.map(l => l.name), ['Alpha']);
 });
 
 test('wired up: the function, its middleware, the developers page', () => {
