@@ -667,13 +667,15 @@ main.wrap>.hero{padding-right:100px}
 .dash-doors{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.dash-doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dash-door{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.dash-door>span:last-child{min-width:0;overflow-wrap:anywhere}
+@media (max-width:360px){.dash-door{padding:10px;gap:8px}.dash-door .dash-ic{width:32px;height:32px}}
 .dash-door b{display:block;font-family:var(--display);font-size:1rem}.dash-door small{display:block;margin-top:3px;color:var(--muted);font-size:.82rem;line-height:1.35}
 .dash-door:hover{border-color:rgba(143,166,255,.5)}
 @media (prefers-reduced-motion:no-preference){.dash-door:hover{transform:translateY(-2px)}}
 .dash-cards{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .dash-cards .dc-find{grid-column:1/-1}
 @media (max-width:700px){.dash-cards{grid-template-columns:minmax(0,1fr)}}
-.dash-card{display:grid;gap:10px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none}
+.dash-card{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:10px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none}
 .dash-card h3{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--display);font-size:1.12rem}.dash-card h3 .dash-ic{width:34px;height:34px}
 .dash-card p{margin:0;color:var(--muted)}
 .dc-find{background:linear-gradient(160deg,rgba(91,124,255,.14),rgba(255,255,255,.02))}
