@@ -641,6 +641,26 @@ function hideButton(l, after) {
   } });
 }
 
+// "You're live" and "final results" emails, only to makers who ticked the box (lib/maker-updates.js). Shows who first, then sends once.
+function updatesBox(c) {
+  const out = h('div', { class: 'out' });
+  const go = kind => async e => {
+    const btn = e.target; btn.disabled = true; out.replaceChildren();
+    try {
+      const p = await api(`updates?kind=${kind}`);
+      if (!p.tools.length) { say(out, 'ok', `Nobody is waiting for this email${p.unmatched.length ? ` (not matched to a launch: ${p.unmatched.join(', ')})` : ''}.`); btn.disabled = false; return; }
+      if (!confirm(`Send the "${kind === 'live' ? 'you are live' : 'final results'}" email to the makers of: ${p.tools.join(', ')}?\n\nEach maker gets it once. They asked for it, and it links where to stop.`)) { btn.disabled = false; return; }
+      const r = await api('updates/send', { method: 'POST', body: { kind } });
+      say(out, r.failed ? 'err' : 'ok', `Sent ${r.sent}${r.failed ? `, ${r.failed} failed (try again)` : ''}${r.left ? `, ${r.left} left: press again` : ''}.`);
+    } catch (err) { say(out, 'err', err.message); }
+    btn.disabled = false;
+  };
+  return h('div', {},
+    h('p', { class: 'note', text: 'Only makers who asked for launch emails get these, each one once, with a link to stop them. You see who before anything is sent.' }),
+    h('button', { class: 'adm-btn small', type: 'button', disabled: !c.open || c.closed, text: 'Send "you\'re live"', onclick: go('live') }), ' ',
+    h('button', { class: 'adm-btn small', type: 'button', text: 'Send "final results" (last closed week)', onclick: go('results') }), out);
+}
+
 async function weekView() {
   const d = await api('week');
   const c = d.current;
@@ -664,6 +684,7 @@ async function weekView() {
         h('td', {}, h('a', { class: 'adm-btn small ghost', href: `/launch/${encodeURIComponent(l.slug)}/`, target: '_blank', rel: 'noopener', text: 'View' }), ' ', hideButton(l, () => route())),
       )) : [h('tr', {}, h('td', { colspan: 5, text: 'No launches in this week.' }))])));
     parts.push(panel(`Launch Week ${c.week} · ${c.launch_date}`, t));
+    parts.push(panel('Launch emails to makers who asked', updatesBox(c)));
   }
   const draftBox = h('div', { class: 'draft-box', hidden: true });
   const showDraft = async r => {
