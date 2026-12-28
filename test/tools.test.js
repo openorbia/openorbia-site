@@ -113,7 +113,7 @@ test('Alternatives follow the job, not the category: Jan suggests other local ch
   assert.equal(toolBySlug('twenty'), null);
   // changed 2026-12-01: Chime Scheduler (LinkedIn posts from your AI chat) joined, so Postiz now has one peer; a tool with no peer
   // still has none (Akii SEO is the only SEO tool)
-  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler', 'riffwise'], 'the social posting tools suggest each other');
+  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler', 'riffwise', 'postmill'], 'the social posting tools suggest each other');
   assert.deepEqual(alternatives(toolBySlug('akii-seo')), [], 'a tool with no peer has no alternatives');
   assert.ok(alternatives(toolBySlug('grillkit')).every(a => TOPICS[a.slug].includes('interview')), 'interview tools suggest interview tools');
 });

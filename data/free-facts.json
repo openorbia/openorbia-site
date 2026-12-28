@@ -8997,7 +8997,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Install & self-host",
-    "catch": "A Python developer tool installed from GitHub with pip. Setup edits test and CI files, so try it on a copy of your project first.",
+    "catch": "A Python developer tool installed from GitHub with pip. Installing it edits test and CI files, so try it on a copy of your project first.",
     "paidDeps": {
       "level": "none",
       "what": "None"
