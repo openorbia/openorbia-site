@@ -1,6 +1,8 @@
-// Cloudflare Pages Function: GET /launches/week-<n>/results/ : the final ranks of a launch week (see lib/results.js)
+// Cloudflare Pages Function: GET /launches/week-<n>/results/ : the final ranks of a launch week (see lib/results.js; a closed week's
+// page is cached, lib/final-cache.js)
 
 import { resultsResponse } from '../../../lib/results.js';
 
-export const onRequestGet = ctx => resultsResponse(ctx);
-export const onRequestHead = ctx => resultsResponse(ctx);
+const handle = ctx => resultsResponse({ env: ctx.env, params: ctx.params, waitUntil: p => ctx.waitUntil(p) });
+export const onRequestGet = handle;
+export const onRequestHead = handle;

@@ -58,7 +58,7 @@ test('every tool has a change-alerts feed: valid Atom, one entry per change with
   assert.equal(res.status, 200); assert.match(res.headers.get('content-type'), /application\/atom\+xml/);
   assert.equal(changesResponse('changes-no-such-tool.xml').status, 404);
   assert.equal(changesResponse('tools.xml'), null, 'other feeds are left to lib/feeds.js');
-  for (const t of TOOLS) assert.ok(renderTool(t).includes(`<a href="/feeds/changes-${t.slug}.xml">Get alerts when this tool's listing changes</a>`), t.slug);
+  for (const t of TOOLS) assert.ok(renderTool(t).includes(`<a href="/feeds/changes-${t.slug}.xml">Change alerts (feed)</a>`), t.slug);
 });
 
 test('one site-wide change feed: valid Atom, newest first, unique ids, capped at 100, served at /feeds/changes.xml', async () => {

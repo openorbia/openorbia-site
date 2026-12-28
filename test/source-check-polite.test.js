@@ -1,6 +1,7 @@
 // The weekly source check is polite and only reports: robots.txt, one request at a time per host, at most once a week,
 // a plain user agent, safe issue text, and a workflow that reads the repository and can only open issues.
 import { test } from 'node:test';
+import { changeHints, buildReport as buildSourceReport, sinceFor, renewable } from '../lib/source-check.js';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -112,4 +113,54 @@ test('the script fetches nothing when the last saved run is under 6 days old, an
     assert.deepEqual(JSON.parse(readFileSync(snaps, 'utf8')), saved, 'the saved snapshots are untouched');
     assert.match(readFileSync(body, 'utf8'), /skipped/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ---- renewing "Docs checked" only when the checked text is still there (2026-12-25) ----
+test('a page keeps the day its text was first seen, and a change resets it', () => {
+  assert.equal(sinceFor({ hash: 'a', since: '2026-11-02' }, { hash: 'a' }, '2026-12-28', '2026-12-21'), '2026-11-02');
+  assert.equal(sinceFor({ hash: 'a' }, { hash: 'a' }, '2026-12-28', '2026-12-21'), '2026-12-21', 'old snapshot: the previous run');
+  assert.equal(sinceFor({ hash: 'a', since: '2026-11-02' }, { hash: 'b' }, '2026-12-28', '2026-12-21'), '2026-12-28');
+  assert.equal(sinceFor(undefined, { hash: 'a' }, '2026-12-28', null), '2026-12-28');
+});
+
+test('a tool is renewed only when every source was read in the latest run, unchanged since on or before its check, and the check is old enough', () => {
+  const facts = [
+    { repo: 'a/a', name: 'A', lastChecked: '2026-10-20', sources: ['u1', 'u2'] },
+    { repo: 'b/b', name: 'B', lastChecked: '2026-10-20', sources: ['u1', 'u3'] },   // u3 changed this week
+    { repo: 'c/c', name: 'C', lastChecked: '2026-10-20', sources: ['u4'] },         // text first seen after the check
+    { repo: 'd/d', name: 'D', lastChecked: '2026-12-10', sources: ['u1'] },         // checked recently
+    { repo: 'e/e', name: 'E', lastChecked: '2026-10-20', sources: ['u5'] },         // not read this run (robots, error)
+    { repo: 'f/f', name: 'F', lastChecked: '2026-10-20', sources: [] },
+  ];
+  const store = { checkedAt: '2026-12-28T15:02:00Z', pages: { u1: { since: '2026-10-01', seen: '2026-12-28' }, u2: { since: '2026-10-20', seen: '2026-12-28' },
+    u3: { since: '2026-12-28', seen: '2026-12-28' }, u4: { since: '2026-11-01', seen: '2026-12-28' }, u5: { since: '2026-10-01', seen: '2026-12-21' } } };
+  assert.deepEqual(renewable(facts, store, '2026-12-28'), [{ repo: 'a/a', name: 'A', from: '2026-10-20' }]);
+  assert.deepEqual(renewable(facts, store, '2027-01-10'), [], 'a run over a week old says nothing about now');
+  assert.deepEqual(renewable(facts, null, '2026-12-28'), []);
+});
+
+test('the renewal workflow only reads the snapshots (no fetch of any page) and opens a draft pull request', () => {
+  const wf = readFileSync(join(root, '.github/workflows/renew-checks.yml'), 'utf8');
+  assert.match(wf, /actions\/cache\/restore@[0-9a-f]{40}/); assert.ok(!/actions\/cache\/save|check-sources\.mjs|curl /.test(wf));
+  assert.match(wf, /gh pr create --draft/);
+});
+
+// ---- pricing changes come with the listing and hints (2026-12-25) ----
+
+test('hints flag a new card requirement, a vanished free line, a trial, and a changed limit; never for an unrelated change', () => {
+  const l = { freeTier: '100 conversations a month', cardRequired: 'no', catch: 'x' };
+  assert.ok(changeHints(l, ['Credit card required to start'], []).some(h => h.includes('card being required')));
+  assert.ok(changeHints({ ...l, cardRequired: 'unknown' }, ['Start free, no credit card required'], []).some(h => h.includes('no card is needed')));
+  assert.ok(changeHints(l, ['Pro $20 a month'], ['Free plan: 100 conversations a month']).some(h => h.includes('"free" disappeared')));
+  assert.ok(changeHints(l, ['14-day free trial'], []).some(h => h.includes('trial')));
+  assert.ok(changeHints(l, ['Free plan: 50 conversations a month'], ['Free plan: 100 conversations a month']).some(h => h.includes('(100)')));
+  assert.deepEqual(changeHints(l, ['Team plan now $12'], ['Team plan $10']), []);
+  assert.deepEqual(changeHints(null, ['card required'], []), []);
+});
+
+test('the report shows each changed tool\'s listing, an edit link and its hints, all as code spans', () => {
+  const md = buildSourceReport([{ url: 'https://x.example/pricing', tools: ['Xtool'], status: 'pricing', added: ['Credit card required'], removed: [] }], '2026-12-28',
+    { Xtool: { freeTier: 'Free `plan`', cardRequired: 'no', catch: 'Limits', editUrl: 'https://github.com/openorbia/openorbia-site/blob/main/public/assets/tools.js#L9' } });
+  assert.match(md, /\*\*Xtool\*\* listing now: free tier `` Free `plan` ``, card ` no `, catch ` Limits ` \(\[edit\]\(https:\/\/github\.com\/openorbia\/openorbia-site\/blob\/main\/public\/assets\/tools\.js#L9\)\)/);
+  assert.match(md, /Hint: The page now mentions a card being required/);
 });

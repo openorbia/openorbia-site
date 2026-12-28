@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { MAIN_CATEGORIES, CATEGORY_PATHS, categoryTopics, categoryTools, emptyTopics, categoriesForTool, renderCategory, categoryResponse, categoryJsonLd } from '../lib/categories.js';
+import { MAIN_CATEGORIES, CATEGORY_PATHS, topicBlocks, CARDS_SHOWN, categoryTopics, categoryTools, emptyTopics, categoriesForTool, renderCategory, categoryResponse, categoryJsonLd } from '../lib/categories.js';
 import { CATEGORY_LINKS } from '../lib/footer.js';
 import { renderTool, toolJsonLd } from '../lib/tool-pages.js';
 import { TOOLS, toolBySlug } from '../public/assets/tools.js';
@@ -38,7 +38,7 @@ test('no empty sections or filler: a topic with no checked tools is left off the
     for (const label of emptyTopics(cat)) assert.ok(!renderCategory(cat).includes(`>${label}</h2>`), `${cat.key} / ${label}`);
     for (const t of categoryTopics(cat)) assert.ok(t.tools.length > 0, `${cat.key} / ${t.label}`);
     const html = renderCategory(cat);
-    for (const section of html.split('<section class="alts cat-topic"').slice(1)) assert.match(section.slice(0, section.indexOf('</section>')), /<li class="tp-card">/, `${cat.key}: no empty section`);
+    for (const section of html.split('<section class="alts cat-topic"').slice(1)) assert.match(section.slice(0, section.indexOf('</section>')), /<li class="tp-card">|<p class="cat-also">[^<]*<a href="\/tool\//, `${cat.key}: no empty section`);
     for (const [, slug] of html.matchAll(/href="\/tool\/([^/"]+)\/"/g)) assert.ok(slugs.has(slug), `${cat.key}: /tool/${slug}/`);
   }
 });
@@ -101,4 +101,19 @@ test('a tool page links to the categories it is listed in and marks up its bread
 
 test('the four category pages are in the sitemap source', () => {
   assert.match(readFileSync(new URL('../lib/seo.js', import.meta.url), 'utf8'), /CATEGORY_PATHS/);
+});
+
+test('each tool has one full card per category page; later topics name it in an "Also fits" line, and long topics fold after 6', () => {
+  for (const cat of MAIN_CATEGORIES) {
+    const html = renderCategory(cat);
+    const main = html.slice(html.indexOf('<nav class="cat-jump"'), html.indexOf('<section class="about cat-more"'));
+    for (const t of categoryTools(cat)) {
+      const cards = main.split('<li class="tp-card">').slice(1).filter(c => c.slice(0, c.indexOf('</li>')).includes(`href="/tool/${t.slug}/"`)).length;
+      assert.equal(cards, 1, `${cat.key}: ${t.name} has one card`);
+    }
+    for (const b of topicBlocks(categoryTopics(cat))) {
+      for (const x of b.also) assert.ok(main.includes(`<a href="/tool/${x.slug}/">${x.name.replace(/&/g, '&amp;')}</a>`) , `${cat.key} / ${b.label}: ${x.name} still named`);
+      if (b.cards.length > CARDS_SHOWN) assert.ok(main.includes(`<summary>Show ${b.cards.length - CARDS_SHOWN} more</summary>`), `${cat.key} / ${b.label}: folded`);
+    }
+  }
 });

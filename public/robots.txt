@@ -2,4 +2,19 @@ User-agent: *
 Allow: /
 Disallow: /go/
 
+# SEO crawlers: welcome, one page every 10 seconds (each page is built on our server, which has a daily request limit).
+# Search engines (Google, Bing) are not slowed.
+User-agent: AhrefsBot
+User-agent: AhrefsSiteAudit
+User-agent: SemrushBot
+User-agent: SiteAuditBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: PetalBot
+User-agent: DataForSeoBot
+User-agent: BLEXBot
+Crawl-delay: 10
+Allow: /
+Disallow: /go/
+
 Sitemap: https://www.openorbia.com/sitemap.xml

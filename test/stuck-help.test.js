@@ -128,7 +128,7 @@ test('the tool used in these tests is a real listed tool', () => {
 test('a sent form celebrates in a dialog with a Done button, and nothing flies when motion is turned down', () => {
   const js = readFileSync(new URL('../public/assets/forms.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8');
-  assert.ok(js.includes("celebrate(form.dataset.kind === 'submit' ? 'Tool submitted!' : 'Question sent!'"));
+  assert.ok(js.includes("celebrate(form.dataset.kind === 'submit' ? 'Tool submitted!' : form.dataset.kind === 'claim' ? 'Verified maker ✓' : 'Question sent!'"));
   assert.ok(js.includes("wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true')"));
   assert.ok(js.includes("matchMedia('(prefers-reduced-motion: reduce)')") && js.includes('if (!still) {'));
   assert.ok(js.includes("if (ev.key === 'Escape') close();"));

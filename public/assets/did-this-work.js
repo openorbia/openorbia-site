@@ -79,7 +79,9 @@
   card.hidden = false;
   mark(remembered());
 
-  fetch(`/api/feedback?slug=${encodeURIComponent(slug)}`, { headers: { accept: 'application/json' } })
+  // The counts and notes are fetched only when the card is about to come into view: most visitors never scroll this far, and every
+  // fetch is a Functions request on the free plan's daily limit.
+  const load = () => fetch(`/api/feedback?slug=${encodeURIComponent(slug)}`, { headers: { accept: 'application/json' } })
     .then(r => (r.ok ? r.json() : null))
     .then(data => {
       if (!data || !data.ok) return;
@@ -100,4 +102,12 @@
       notesEl.hidden = notes.length === 0;
     })
     .catch(() => { /* the buttons still work without the counts */ });
+
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const seen = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    seen.disconnect();
+    load();
+  }, { rootMargin: '600px 0px' });
+  seen.observe(card);
 })();

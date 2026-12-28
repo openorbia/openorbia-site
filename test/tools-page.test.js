@@ -1,6 +1,7 @@
 // /tools/ (lib/tools-page.js): every tool on one search-first page, filtered on the server with the Launch List's rules
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { renderToolsPage, toolsState, toolsMatching, toolsPageResponse, TOOLS_PATH } from '../lib/tools-page.js';
 import { TOOLS, ROWS } from '../public/assets/tools.js';
 import { needsPaidService } from '../public/assets/facts.js';
@@ -14,7 +15,7 @@ test('/tools/ lists every tool by default, paid-service ones labeled, with one b
   const html = await res.text();
   assert.equal(cards(html).length, TOOLS.length);
   assert.ok(html.includes('<form class="tp-search" action="/tools/" method="get" role="search">'));
-  assert.ok(html.includes('<h1>Find your <em>AI tool</em></h1>'));
+  assert.ok(html.includes('<h1>Find your <em>free AI tool</em></h1>'));
   for (const t of TOOLS.filter(t => needsPaidService(t.facts))) assert.ok(html.slice(html.indexOf(`href="/tool/${t.slug}/"`)).split('</li>')[0].includes('Needs paid service'), t.slug);
   assert.ok(sitemapXml().includes('https://www.openorbia.com/tools/'));
   assert.ok(!html.includes('noindex'), 'the plain page is indexable');
@@ -28,7 +29,7 @@ test('filters work like the Launch List: search words, audience, setup, local AI
   assert.equal(n('?local=1'), TOOLS.filter(t => t.localAI).length);
   assert.equal(n('?free=1'), TOOLS.filter(t => !needsPaidService(t.facts)).length);
   assert.ok(renderToolsPage('?q=zzzz-nothing').includes('No tool matches yet.'));
-  assert.ok(renderToolsPage('?for=job').includes('<a class="tp-chip on" href="/tools/?for=job" aria-current="true">Job seekers</a>'));
+  assert.ok(renderToolsPage('?for=job').includes('<a rel="nofollow" class="tp-chip on" href="/tools/?for=job" aria-current="true">Job seekers</a>'));
   assert.ok(renderToolsPage('?q=resume').includes('noindex'), 'filtered views are not indexed');
 });
 
@@ -61,4 +62,25 @@ test('the sitemap lists finished weeks\' results pages, and every comparison tit
   assert.ok(!sitemapXml([], []).includes('/results/'), 'no results page before a week has closed');
   const { COMPARISONS, compareTitle } = await import('../lib/compare.js');
   for (const c of COMPARISONS) assert.ok(compareTitle(c).length <= 60, compareTitle(c));
+});
+
+test('a search of only symbols or an emoji is the full list, not "353 tools for “%”"', () => {
+  for (const q of ['%', '"', '💥', '  ']) {
+    assert.equal(toolsState(`?q=${encodeURIComponent(q)}`).q, '', JSON.stringify(q));
+    assert.ok(!renderToolsPage(`?q=${encodeURIComponent(q)}`).includes('tools for “'), JSON.stringify(q));
+  }
+  assert.equal(toolsState('?q=r%C3%A9sum%C3%A9').q, 'résumé');
+});
+
+test('a long list folds to the first 24 cards behind "Show all N tools", with every card still in the page; a short list has no button', async () => {
+  const { renderToolsPage, TOOLS_SHOWN } = await import('../lib/tools-page.js');
+  const all = renderToolsPage('');
+  const n = all.split('<li class="tp-card">').length - 1;
+  assert.ok(n > TOOLS_SHOWN);
+  assert.ok(all.includes(`<p class="tp-more"><button class="btn ghost" id="tp-more" type="button" hidden>Show all ${n} tools</button></p>`));
+  const css = readFileSync(new URL('../public/assets/launch.css', import.meta.url), 'utf8');
+  assert.ok(css.includes(`.tp-grid.tp-folded>.tp-card:nth-child(n+${TOOLS_SHOWN + 1}){display:none}`), 'the CSS folds after the same number');
+  const js = readFileSync(new URL('../public/assets/tools-fx.js', import.meta.url), 'utf8');
+  assert.ok(js.includes(`const SHOWN = ${TOOLS_SHOWN}`), 'and so does the script');
+  assert.ok(!renderToolsPage('?q=garak').includes('id="tp-more"'));
 });

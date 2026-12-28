@@ -1,0 +1,33 @@
+# Launch day email: on Monday mornings, once the new Launch Week is open, email the launch inbox the list of tools that launched
+# (scripts/launch-day-email.mjs, lib/launch-day.js). It reads data/launches.json only: no database, no deploy, nothing posted anywhere.
+# Needs the repository secret BREVO_API_KEY (the same Brevo key the site uses); without it the run prints the email and sends nothing.
+name: Launch day email
+
+on:
+  schedule:
+    - cron: '17 13 * * 1' # Mondays 13:17 UTC (7:17 AM Central in winter, 8:17 AM in summer): the week opened at midnight
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: launch-day-email
+  cancel-in-progress: false
+
+jobs:
+  email:
+    name: Email the launch inbox
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Send the launch-day email
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: node scripts/launch-day-email.mjs

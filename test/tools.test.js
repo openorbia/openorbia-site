@@ -10,6 +10,7 @@ import { renderMakers } from '../lib/makers.js';
 import { layout } from '../lib/layout.js';
 import { renderNotFound } from '../lib/pages.js';
 import { renderToolsPage } from '../lib/tools-page.js';
+import { TOOL_COUNT } from './helpers/tool-count.js';
 
 const root = new URL('../', import.meta.url);
 const file = f => readFileSync(new URL(f, root), 'utf8');
@@ -20,7 +21,7 @@ const textOf = html => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').repl
 
 test('there is one tool per Launch List row, each with its own URL-safe slug', () => {
   assert.equal(TOOLS.length, ROWS.length);
-  assert.equal(TOOLS.length, 382);   // 29 Launch Week 5 tools added 2026-12-28; 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01; 5 security tools (Giskard, Presidio, Inspect AI, Granite Guardian, Adversarial Robustness Toolbox) added 2026-12-13; 25 candidate tools (batch 2) added 2026-12-13; 50 candidate tools (batch 3) added 2026-12-13; 50 candidate tools (batch 4) added 2026-12-13; 40 candidate tools (batch 5) added 2026-12-13; 48 website-only tools (batch 6) added 2026-12-13; 32 website-only tools (batch 7) added 2026-12-13; 3 website-only tools (batch 8) added 2026-12-13; Agenterm and Selvedge (maker submissions #95, #66) added 2026-12-13; 8 removed 2026-12-13 (6 archived repos: Flowise, Pot, Open Deep Research, UI-TARS Desktop, Tabby, Chainlit; DeepSeek V3.2 and Kokoro not updated in 6 months, models included); Kaeso and OSTUM Desktop (maker submissions #27, #65) added 2026-12-13; 21 launched tools (RefineCV from Week 2, 20 from Week 4) added 2026-12-21
+  assert.equal(TOOLS.length, TOOL_COUNT);   // the count lives in test/helpers/tool-count.js (the history of additions is in git log)
   assert.equal(new Set(TOOLS.map(t => t.slug)).size, TOOLS.length);
   for (const t of TOOLS) assert.match(t.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, t.name);
   assert.equal(slugOf('Open WebUI'), 'open-webui');
@@ -46,9 +47,14 @@ test('every tool page has the full picture: name, description, category, license
     const box = get(html, /(<section class="ffacts"[\s\S]*?<\/section>)/);
     assert.ok(box, `${t.name}: Free facts box`);
     const boxText = textOf(box);
-    for (const label of ['Free tier', 'Card required', 'Your data', 'Setup', 'The catch', 'Free facts checked']) assert.ok(boxText.includes(label), `${t.name}: ${label}`);
-    for (const v of [f.freeTier, f.dataLocation, f.setup, f.catch]) assert.ok(boxText.includes(v), `${t.name}: ${v}`);
-    assert.ok(boxText.includes(`Free facts checked ${formatChecked(f.lastChecked)}`), `${t.name}: date`);
+    // each fact once per page (2026-12-25): the box has the free tier and the catch; card, data, setup and the date are in Quick facts
+    for (const label of ['Free tier', 'The catch']) assert.ok(boxText.includes(label), `${t.name}: ${label}`);
+    for (const v of [f.freeTier, f.catch]) assert.ok(boxText.includes(v), `${t.name}: ${v}`);
+    for (const label of ['Card required', 'Your data', 'Setup', 'Free facts checked']) assert.ok(!boxText.includes(label), `${t.name}: ${label} only in Quick facts`);
+    const quick = textOf(get(html, /(<section class="about launch-strip"[\s\S]*?<\/section>)/));
+    for (const v of [f.dataLocation, f.setup]) assert.ok(quick.includes(v), `${t.name}: ${v} in Quick facts`);
+    // the date is the Docs checked badge at the top (2026-12-27 declutter), not repeated in Quick facts
+    if (f.lastChecked) assert.ok(html.includes(`Docs checked ${formatChecked(f.lastChecked)}</a>`) && !quick.includes(formatChecked(f.lastChecked)), `${t.name}: date once, in the badge`);
   }
 });
 
@@ -107,7 +113,7 @@ test('Alternatives follow the job, not the category: Jan suggests other local ch
   assert.equal(toolBySlug('twenty'), null);
   // changed 2026-12-01: Chime Scheduler (LinkedIn posts from your AI chat) joined, so Postiz now has one peer; a tool with no peer
   // still has none (Akii SEO is the only SEO tool)
-  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler', 'riffwise', 'postmill'], 'the social posting tools suggest each other');
+  assert.deepEqual(alternatives(toolBySlug('postiz')).map(a => a.slug), ['chime-scheduler', 'riffwise'], 'the social posting tools suggest each other');
   assert.deepEqual(alternatives(toolBySlug('akii-seo')), [], 'a tool with no peer has no alternatives');
   assert.ok(alternatives(toolBySlug('grillkit')).every(a => TOPICS[a.slug].includes('interview')), 'interview tools suggest interview tools');
 });
@@ -126,13 +132,13 @@ test('tags: local AI, the founder label and the "Not confirmed" note appear only
 });
 
 test('/tool/<slug>/ answers 200 for a tool and a noindex 404 for anything else', async () => {
-  const ok = toolResponse({ params: { slug: 'meetily' } });
+  const ok = (await toolResponse({ params: { slug: 'meetily' } }));
   assert.equal(ok.status, 200);
   assert.match(ok.headers.get('content-type'), /text\/html/);
   assert.ok((await ok.text()).includes('Meetily'));
-  assert.equal(toolResponse({ params: { slug: 'meetily/' } }).status, 200);
+  assert.equal((await toolResponse({ params: { slug: 'meetily/' } })).status, 200);
   for (const slug of ['nope', '', '../etc', 'MEETILY', 'meetily%00']) {
-    const res = toolResponse({ params: { slug } });
+    const res = (await toolResponse({ params: { slug } }));
     assert.equal(res.status, 404, slug);
     assert.match(await res.text(), /noindex/);
   }

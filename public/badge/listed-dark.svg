@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="Listed on OpenOrbia">
+<defs><linearGradient id="lp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fa6ff"/><stop offset=".55" stop-color="#5b7cff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient><linearGradient id="lr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fb2ff"/><stop offset="1" stop-color="#7fe7ff"/></linearGradient></defs>
+<rect x=".75" y=".75" width="198.5" height="46.5" rx="12" fill="#0b1020" stroke="#3a4678" stroke-width="1.5"/>
+<g transform="translate(26 25) rotate(-24)"><path d="M-15 0A15 5.5 0 0 1 15 0" fill="none" stroke="url(#lr)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="26 60"/><circle r="7.5" fill="url(#lp)"/><path d="M-15 0A15 5.5 0 0 0 15 0" fill="none" stroke="url(#lr)" stroke-width="2.2" stroke-linecap="round"/></g>
+<circle cx="37" cy="13" r="2.6" fill="#ffd84d"/>
+<g font-family="Segoe UI,system-ui,sans-serif"><text x="50" y="21" font-size="12" fill="#9fb2ff" textLength="44">Listed on</text><text x="50" y="37" font-size="15" font-weight="700" fill="#eef2ff" textLength="84">OpenOrbia</text></g>
+</svg>

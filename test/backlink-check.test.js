@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { linksBack, dueLaunches, buildReport } from '../lib/backlink-check.js';
+import { linksBack, dueLaunches, buildReport, buildListingsReport } from '../lib/backlink-check.js';
 import { launchOpensAt } from '../lib/time.js';
 
 test('finds a link to openorbia.com and tells dofollow from nofollow', () => {
@@ -46,4 +46,20 @@ test('the workflow is weekly, read-only on the repository, and keeps one issue',
   assert.match(wf, /permissions:\n\s+contents: read\n\s+issues: write\n/);
   assert.match(wf, /persist-credentials: false/);
   assert.doesNotMatch(wf, /git push|gh pr |contents: write|send|mail/i);
+});
+
+test('listings: lost links are listed to ask back, unreadable pages are never called lost, and the page list is public URLs only', () => {
+  const page = n => ({ name: n, url: `https://example.com/${n}` });
+  const md = buildListingsReport([
+    { page: page('a'), status: 'dofollow', detail: '/' },
+    { page: page('b'), status: 'none', detail: '' },
+    { page: page('c'), status: 'error', detail: 'HTTP 403' },
+  ]);
+  assert.match(md, /### Link gone: ask for it back\n\n- \*\*b\*\*/);
+  assert.ok(!/Link gone[\s\S]*\*\*c\*\*[\s\S]*<details>/.test(md.split('<details>')[0].replace(/[\s\S]*Link gone/, '')), 'c is not in the lost list');
+  assert.match(md, /Could not be read \(1\)/);
+  assert.equal(buildListingsReport([]), '');
+  const { pages } = JSON.parse(readFileSync(new URL('../data/listed-on.json', import.meta.url), 'utf8'));
+  assert.ok(pages.length >= 1);
+  for (const p of pages) { assert.ok(p.name && new URL(p.url).protocol === 'https:', p.url); assert.ok(!/openorbia\.com$/.test(new URL(p.url).hostname), 'pages on other sites only'); }
 });

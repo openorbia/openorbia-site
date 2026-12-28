@@ -32,7 +32,7 @@ test('the FAQ structured data is valid JSON with every question and a plain-text
 
 test('the answers match the site rules: free, no paid placement, the recheck policy, the founder rule and both emails', () => {
   const text = JSON.stringify(faqJsonLd());
-  assert.ok(text.includes('There are no paid rankings'));
+  assert.ok(text.includes('nobody can pay to be listed, to launch, or for a rank, a vote, a search position or a check result'));
   assert.ok(text.includes(RECHECK_POLICY));
   assert.ok(text.includes('kept off the Launch Week leaderboard'));
   assert.ok(text.includes('Needs paid service') && text.includes('Runs free'));

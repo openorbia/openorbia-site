@@ -75,3 +75,23 @@ test('middleware: loads, then hands over to the next handler; no database still 
   const res = await loadLaunches({ env: {}, next: async () => new Response('ok') });
   assert.equal(await res.text(), 'ok');
 });
+
+test('one launch the database refuses does not keep the others out, and is not retried every minute', async () => {
+  const db = createDb();
+  const [a, c] = real.slice(-2);
+  // a category the table's CHECK doesn't allow (as when a new category still needs its migration in lib/migrations.js)
+  const b = { ...a, slug: 'refused-one', category: 'not-a-category' };
+  let selects = 0;
+  const counting = { ...db, prepare: sql => { if (/^SELECT slug FROM launches/.test(sql)) selects++; return db.prepare(sql); } };
+  const ensure = selfSeeder([a, b, c]);
+  const errors = console.error; const logged = []; console.error = m => logged.push(m);
+  try {
+    await ensure(counting, 0);
+    await ensure(counting, 10 * 60_000);
+  } finally { console.error = errors; }
+  const slugs = (await db.prepare('SELECT slug FROM launches').all()).results.map(r => r.slug);
+  assert.ok(slugs.includes(a.slug) && slugs.includes(c.slug));
+  assert.ok(!slugs.includes('refused-one'));
+  assert.equal(selects, 1);
+  assert.ok(logged.some(m => /refused-one was refused/.test(m)));
+});

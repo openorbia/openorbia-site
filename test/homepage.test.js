@@ -62,12 +62,12 @@ test('each featured card has the task line, the Free, Card and Catch rows, the d
 });
 
 
-test('the six task links are filtered or search URLs that each return results', () => {
+test('the four task links are filtered or search URLs that each return results', () => {
   // the task links in the page itself (the footer's site map has filter links of its own)
   // (the category cards have topic links of their own, checked in test/categories.test.js)
   const tasks = home.slice(home.indexOf('<ul class="tasks"'), home.indexOf('</ul>', home.indexOf('<ul class="tasks"')));
   const links = [...tasks.matchAll(/<li><a href="(\/tools\/\?[^"]+)">([^<]+)<\/a><\/li>/g)].map(m => [m[1].replace(/&amp;/g, '&'), m[2]]);
-  assert.deepEqual(links.map(l => l[1]), ['Transcribe meetings', 'Tailor a resume', 'Chat with documents', 'Automate small-business tasks', 'Triage security alerts', 'Test AI for vulnerabilities']);
+  assert.deepEqual(links.map(l => l[1]), ['Transcribe meetings', 'Tailor a resume', 'Chat with documents', 'Test AI for vulnerabilities']);   // four since the 2026-12-27 declutter
   for (const [href, label] of links) {
     const state = parseFilters(new URL(href, 'https://www.openorbia.com').search);
     const hits = ROWS.filter(r => matchesRow(r, state));
@@ -81,17 +81,21 @@ test('the search also matches the plain-language task line', () => {
   assert.ok(!ROWS.some(r => matchesRow(r, { ...parseFilters(''), q: 'zzzz-no-such-task' })));
 });
 
-test('the hero: the same headline, the discovery lede, "Explore free AI tools" and "How we check tools" (Find my free setup stays as a link); the signup stays further down', () => {
+test('the hero: the same headline, the discovery lede, "Explore free AI tools" and "How we check tools" (Find my free setup has its card further down); the signup stays further down', () => {
   // the founder's headline stays; changed 2026-11-19 (platform positioning): the lede names every kind of task, not three
   // audiences, and says what is free and what is not
   assert.ok(home.includes('<h1>Where free AI tools <em>take off</em>.</h1>'));
   // changed 2026-12-01 (outside audit): the hero says it is a place to find AI tools that are actually free, then what you get;
   // shortened 2026-12-02 (founder): one line, then three checked pills for what every tool shows
-  assert.ok(home.includes('<p class="lede"><b class="lede-lead">Find AI tools that are <span class="grad">actually free</span>.</b> Open source or a real free plan, for productivity, automation, careers and security.<span class="lede-ticks"><span>What’s free</span><span>What needs a paid API</span><span>The catch, up front</span></span></p>'));
+  // 2026-12-27 declutter (founder): the three pills became part of one plain sentence, so the first screen holds less
+  assert.ok(home.includes('<p class="lede"><b class="lede-lead">Free AI tools, <span class="grad">verified</span>. The catch, spelled out. Rankings nobody can buy.</b> Open source or a real free plan, for productivity, automation, careers and security, each checked against its official docs, with what needs a paid API shown up front. <a href="/why-openorbia/">How we’re different</a></p>'));
+  assert.ok(!home.includes('lede-ticks'));
   const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('</section>', home.indexOf('<section class="hero">')));
   assert.deepEqual([...hero.matchAll(/<a class="btn (pri|ghost)" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2], m[3]]),
     [['pri', '/tools/', 'Explore free AI tools'], ['ghost', '/how-we-check/', 'How we check tools']]);
-  assert.ok(hero.includes('<a class="hero-setup" href="/request/">Not sure? Find my free setup →</a>'), 'the setup helper stays, as a link');
+  // 2026-12-27 declutter: the setup helper left the hero; it keeps its card under Free tools to try first
+  assert.ok(!hero.includes('/request/'), 'not in the hero');
+  assert.ok(home.includes('<a class="ft ft-ask" href="/request/">'), 'Find my free setup keeps its card');
   assert.ok(!hero.includes('Get launch updates') && !hero.includes('href="#join"'), 'the launch-updates link is out of the hero');
   assert.match(home, /<section class="join" id="join"/, 'the waitlist section stays');
   // changed 2026-11-23 (founder: bigger 3D hero): on phones the planet sits above the headline, kept to 136px so the buttons
@@ -112,7 +116,7 @@ test('six parts, in order: hero with search, featured tools, the launch column, 
   const trust = home.slice(order[5], home.indexOf('</section>', order[5]));
   assert.ok(trust.includes('<h2 class="sec-h" id="trust-h">Why trust OpenOrbia</h2>'));
   assert.match(trust, /<ul class="trust-list">/);
-  for (const label of ['free AI tools listed', 'run free, no paid service', 'paid rankings, ever', 'newest docs check']) assert.ok(trust.includes(`<span>${label}</span>`), label);
+  for (const label of ['free AI tools listed', 'run free, no paid service required', 'paid rankings, ever', 'newest docs check']) assert.ok(trust.includes(`<span>${label}</span>`), label);
   for (const m of home.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/g)) assert.ok(m[1].replace(/<[^>]+>/g, '').trim().length > 20, 'a section has text');
 });
 
@@ -216,9 +220,10 @@ test('phones: a two-line sale bar and a smaller wordmark, the featured tools swi
   assert.ok(home.includes('.rail-next{display:flex;'), 'the countdown line is inline on phones');
 });
 
-test('a slim "Made a free AI tool?" bar sits between the search and the featured tools: one URL box that sends the link to /submit/, with no claims beyond launching for free', () => {
+// moved 2026-12-25 (the founder's declutter): the top of the page is for visitors, so the bar sits after the categories
+test('a slim "Made a free AI tool?" bar sits after the categories: one URL box that sends the link to /submit/, with no claims beyond launching for free', () => {
   const start = home.indexOf('<section class="mkbar"');
-  assert.ok(start > home.indexOf('<section class="hsearch"') && start < home.indexOf('<section class="featured"'));
+  assert.ok(start > home.indexOf('<section class="cats"') && start < home.indexOf('<section class="flow"'));
   const bar = home.slice(start, home.indexOf('</section>', start));
   assert.match(bar, /<form class="mk-form mkbar-form" action="\/submit\/" method="get">/);
   assert.match(bar, /name="url" type="text" inputmode="url"/);
@@ -229,10 +234,15 @@ test('a slim "Made a free AI tool?" bar sits between the search and the featured
 
 test('the homepage says what a check is not (not a security audit) and that category counts overlap', () => {
   assert.match(home, /<p class="trust-note">A documentation check, <b>not a security audit<\/b>/);
-  assert.match(home, /<p class="cat-note">Some tools fit more than one category, so these counts add up to more than the number of tools\.<\/p>/);
+  assert.match(home, /<p class="cat-note">A tool can be in more than one category\.<\/p>/);
 });
 
 test('on phones the Try: task chips scroll sideways in one row, and the search box says what it does', () => {
   assert.ok(home.includes('placeholder="Search free AI tools"'));
   assert.ok(home.includes('.hsearch .tasks{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-2px;padding:0 2px 4px}'));
+});
+
+test('the homepage lists the same feeds as every other page, so a feed reader finds them from the address people paste', async () => {
+  const { FEED_LINKS } = await import('../lib/layout.js');
+  for (const line of FEED_LINKS.trim().split('\n')) assert.ok(home.includes(line.trim()), line);
 });

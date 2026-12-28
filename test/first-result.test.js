@@ -8,12 +8,12 @@ import { renderTool } from '../lib/tool-pages.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/free-facts.json', import.meta.url), 'utf8'));
 const withResult = TOOLS.filter(t => t.facts.firstResult);
-const SLUGS = ['anythingllm', 'meetily', 'resume-matcher', 'garak', 'jan'];
+const SLUGS = ['anythingllm', 'meetily', 'resume-matcher', 'garak', 'jan', 'ollama', 'rembg', 'whisper'];
 
-test('exactly the five chosen tools have a first result, in both data files, and they match', () => {
+test('exactly the chosen tools have a first result, in both data files, and they match', () => {
   assert.deepEqual(withResult.map(t => t.slug).sort(), [...SLUGS].sort());
   const inJson = data.filter(x => x.firstResult);
-  assert.equal(inJson.length, 5);
+  assert.equal(inJson.length, SLUGS.length);
   for (const x of inJson) {
     const t = TOOLS.find(t => t.repo.toLowerCase() === x.repo.toLowerCase());
     assert.deepEqual(JSON.parse(JSON.stringify(t.facts.firstResult)), x.firstResult, x.name);
@@ -144,7 +144,7 @@ test('the strip escapes names and text, and skips tools whose first result is mi
   const html = renderFirstResultStrip([evil, bad, TOOLS.find(t => !t.facts.firstResult)]);
   assert.ok(!html.includes('<img') && html.includes('&lt;b&gt;x&lt;/b&gt;'));
   assert.equal((html.match(/<li>/g) || []).length, 1, 'only the valid one');
-  assert.equal(toolsWithFirstResult(TOOLS).length, 5);
+  assert.equal(toolsWithFirstResult(TOOLS).length, SLUGS.length);
 });
 
 // Every command on a page is copied from the tool's official docs, never written by us. This pins each one to where it was copied
@@ -159,6 +159,22 @@ const COPIED_FROM_DOCS = {
   garak: {
     'python -m pip install -U garak': 'README, Install: Standard install with pip',
     'python3 -m garak --target_type huggingface --target_name gpt2 --spec probes.dan.Dan_11_0': 'README, Examples',
+  },
+  // added 2026-12-25, copied from each project's README on GitHub
+  ollama: {
+    'curl -fsSL https://ollama.com/install.sh | sh': 'README, Download: macOS and Linux',
+    'irm https://ollama.com/install.ps1 | iex': 'README, Download: Windows',
+    'ollama run gemma4': 'README, Get started: Chat with a model',
+  },
+  rembg: {
+    'pip install "rembg[cpu,cli]"': 'README, Installation: CPU support',
+    'rembg i path/to/input.png path/to/output.png': 'README, Usage as a CLI: rembg i, remove background from a local file',
+  },
+  whisper: {
+    'sudo apt update && sudo apt install ffmpeg': 'README, Setup: ffmpeg on Ubuntu or Debian',
+    'brew install ffmpeg': 'README, Setup: ffmpeg on macOS using Homebrew',
+    'pip install -U openai-whisper': 'README, Setup',
+    'whisper audio.flac audio.mp3 audio.wav --model turbo': 'README, Command-line usage',
   },
 };
 

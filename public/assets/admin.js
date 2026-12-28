@@ -505,6 +505,88 @@ async function feedbackView() {
   );
 }
 
+// Searches on /tools/ that found no exact match (lib/search-misses.js): what people look for that the list doesn't cover yet
+async function searchesView() {
+  const d = await api('searches');
+  const terms = table([
+    { key: 'term', label: 'Search', wrap: true, render: r => h('td', {}, h('a', { href: `/tools/?q=${encodeURIComponent(r.term)}`, target: '_blank', rel: 'noopener', text: r.term })) },
+    { key: 'searches', label: 'Searches', num: true, render: r => fmt(r.searches) },
+    { key: 'nothing', label: 'Result', render: r => (r.nothing ? 'Nothing found' : 'Only close matches') },
+    { key: 'last_day', label: 'Last searched' },
+  ], d.terms, { search: r => r.term, empty: 'No searches yet.' });
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The search_misses table is not in the database yet. Run Actions -> Database upgrade (apply).' }) : null,
+    h('div', { class: 'callout', text: 'The last 30 days of searches on /tools/ that found no exact match, most searched first. Only the words are kept (never anything that looks like an email, link or long number), with no data about the person; rows go after 90 days. A popular search here is a tool worth adding.' }),
+    panel('Searches not found', terms),
+  );
+}
+
+// Maker sharing (lib/share-tracking.js): per launch, visits from each place and the websites that show its live badge, last 30 days
+async function sharesView() {
+  const d = await api('shares');
+  const MAIN = ['x', 'linkedin', 'reddit'];
+  const n = (o, k) => o[k] || 0;
+  const others = r => Object.entries(r.visits).filter(([k]) => !MAIN.includes(k)).sort((a, b) => b[1] - a[1]);
+  const list = pairs => pairs.map(([k, v]) => `${k} (${fmt(v)})`).join(', ') || '—';
+  const rows = d.launches.map(r => ({ ...r, x: n(r.visits, 'x'), linkedin: n(r.visits, 'linkedin'), reddit: n(r.visits, 'reddit'), badge_sites: Object.keys(r.badges).length }));
+  const t = table([
+    { key: 'name', label: 'Launch', wrap: true, render: r => h('td', {}, h('a', { href: `/launch/${encodeURIComponent(r.slug)}/`, target: '_blank', rel: 'noopener', text: r.name })) },
+    { key: 'week', label: 'Week', num: true, render: r => (r.week ? fmt(r.week) : '—') },
+    { key: 'x', label: 'From X', num: true, render: r => fmt(r.x) },
+    { key: 'linkedin', label: 'From LinkedIn', num: true, render: r => fmt(r.linkedin) },
+    { key: 'reddit', label: 'From Reddit', num: true, render: r => fmt(r.reddit) },
+    { key: 'other', label: 'From elsewhere', wrap: true, render: r => list(others(r)) },
+    { key: 'badge_sites', label: 'Live badge shown on', wrap: true, render: r => list(Object.entries(r.badges).sort((a, b) => b[1] - a[1])) },
+    { key: 'last_day', label: 'Last seen' },
+  ], rows, { search: r => `${r.name} ${r.slug}`, empty: 'Nothing counted yet.' });
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The share_counts table is not in the database yet. Run Actions -> Database upgrade (apply).' }) : null,
+    h('div', { class: 'callout', text: 'The last 30 days. "From X" counts visits to the launch page from X, including clicks on the kit\'s ready-to-post text (it carries ?via=x). "Live badge shown on" lists the websites that loaded the badge; "github" means a README. Only site names are kept, never anything about the person. Many phone apps send no referrer, so a missing count does not prove a maker did not share.' }),
+    panel('Maker sharing', t),
+  );
+}
+
+// Submissions and launch slots (lib/slots.js): badge first, then oldest. Change the status, the week or the note to the maker, then Save.
+// The maker sees all three on their private status page; nothing is emailed from here (maker emails are written by hand).
+const subsState = { status: '' };
+async function submissionsView() {
+  const d = await api(`submissions${subsState.status ? `?status=${subsState.status}` : ''}`);
+  const pick = h('select', { 'aria-label': 'Which submissions', onchange: e => { subsState.status = e.target.value; route(); } },
+    h('option', { value: '', selected: !subsState.status, text: 'Open (in review, fact-check, needs changes, confirmed)' }),
+    Object.entries(d.statuses).map(([v, s]) => h('option', { value: v, selected: v === subsState.status, text: s.label })));
+  const weekLabel = w => `Week ${w.week} · ${w.label} · ${w.full ? 'full' : `${w.left} left`}`;
+  const row = r => {
+    const status = h('select', { 'aria-label': `Status of ${r.tool_name}` }, Object.entries(d.statuses).map(([v, s]) => h('option', { value: v, selected: v === r.status, text: s.label })));
+    const week = h('select', { 'aria-label': `Week of ${r.tool_name}` }, h('option', { value: '', text: 'No week' }),
+      r.week_date && !d.weeks.some(w => w.date === r.week_date) ? h('option', { value: r.week_date, selected: true, text: `Week ${r.week} (closed)` }) : null,
+      d.weeks.map(w => h('option', { value: w.date, selected: w.date === r.week_date, disabled: w.full && w.date !== r.week_date, text: weekLabel(w) })));
+    const note = h('textarea', { rows: 2, maxlength: 500, 'aria-label': `Note to the maker of ${r.tool_name}`, placeholder: 'Note shown to the maker (optional)' });
+    note.value = r.review_note || '';
+    const out = h('span', { class: 'note' });
+    const save = h('button', { class: 'adm-btn small', type: 'button', text: 'Save', onclick: async () => {
+      save.disabled = true; out.textContent = '';
+      try { await api('submissions/update', { method: 'POST', body: { id: r.id, status: status.value, week_date: week.value, note: note.value } }); out.textContent = ' Saved'; }
+      catch (err) { out.textContent = ` ${err.message}`; }
+      save.disabled = false;
+    } });
+    return h('tr', {},
+      timeCell(r.created_at),
+      h('td', { class: 'wrap' }, h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer', text: r.tool_name }), h('br'), h('small', { text: `${r.free_kind || '?'} · card ${r.card_required || '?'} · paid ${r.paid_level || '?'}` }), r.maker_story ? h('details', {}, h('summary', { text: 'Why they built it' }), h('p', { text: r.maker_story })) : null),
+      h('td', { class: 'wrap' }, r.maker_name, h('br'), h('a', { href: `mailto:${r.email}`, text: r.email })),
+      h('td', {}, r.badge_url ? h('a', { href: r.badge_url, target: '_blank', rel: 'noopener noreferrer', text: 'Badge ✓' }) : '—'),
+      h('td', {}, status), h('td', {}, week), h('td', { class: 'wrap' }, note), h('td', {}, save, out));
+  };
+  const head = ['Sent', 'Tool', 'Maker', 'Badge', 'Status', 'Week', 'Note to maker', ''].map(t => h('th', { text: t }));
+  const body = d.submissions.length ? d.submissions.map(row) : [h('tr', {}, h('td', { colspan: 8, text: 'No submissions here.' }))];
+  const weeks = h('div', { class: 'adm-cards' }, d.weeks.map(w => stat(`Week ${w.week}`, w.full ? 'Full' : `${w.left} left`, `${w.label} · ${w.taken} taken`)));
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The launch-slot columns are not in the database yet. Run npm run db:migrate:remote.' }) : null,
+    h('div', { class: 'callout', text: 'Badge makers come first, then oldest. Every tool still needs its facts checked against the official docs before you confirm it. The maker sees the status, week and note on their private status page. Every change is in the audit log.' }),
+    panel('Launch weeks', weeks),
+    panel('Submissions', h('div', { class: 'tbl-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, head)), h('tbody', {}, body))), h('div', { class: 'filters' }, pick)),
+  );
+}
+
 async function auditView() {
   const d = await api('audit?limit=500');
   setView(panel('Audit log (append-only)', activityTable(d.entries)));
@@ -512,8 +594,61 @@ async function auditView() {
 
 // ---- router ----
 
-const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+async function claimsView() {
+  const d = await api('claims');
+  const row = r => {
+    const out = h('span', { class: 'note' });
+    const next = r.status === 'verified' ? 'revoked' : 'verified';
+    const btn = h('button', { class: 'adm-btn small', type: 'button', text: r.status === 'verified' ? 'Revoke' : 'Restore', onclick: async () => {
+      btn.disabled = true; out.textContent = '';
+      try { await api('claims/update', { method: 'POST', body: { id: r.id, status: next } }); out.textContent = ` ${next === 'revoked' ? 'Revoked' : 'Restored'}`; }
+      catch (err) { out.textContent = ` ${err.message}`; btn.disabled = false; }
+    } });
+    return h('tr', {},
+      timeCell(r.created_at),
+      h('td', { class: 'wrap' }, h('a', { href: `/tool/${encodeURIComponent(r.slug)}/`, target: '_blank', rel: 'noopener', text: r.slug })),
+      h('td', { class: 'wrap' }, h('a', { href: `mailto:${r.email}`, text: r.email })),
+      h('td', { class: 'wrap' }, r.source_url ? h('a', { href: r.source_url, target: '_blank', rel: 'noopener noreferrer', text: 'Where the link is' }) : '—'),
+      h('td', { class: 'wrap' }, r.note || '—'),
+      h('td', { text: r.status }), h('td', {}, btn, out));
+  };
+  const head = ['Claimed', 'Tool', 'Maker email', 'Badge', 'Change asked for', 'Status', ''].map(t => h('th', { text: t }));
+  const body = d.claims.length ? d.claims.map(row) : [h('tr', {}, h('td', { colspan: 7, text: 'No claims yet.' }))];
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The claims table is not in the database yet. Run npm run db:migrate:remote.' }) : null,
+    h('div', { class: 'callout', text: 'A claim is verified when the tool\'s own site or README links to its OpenOrbia page. The tool page then shows Verified maker. Check any change asked for against the official docs before you edit the listing. Every revoke is in the audit log.' }),
+    panel('Maker claims', h('div', { class: 'tbl-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, head)), h('tbody', {}, body)))),
+  );
+}
+
+async function helpView() {
+  const d = await api('help');
+  const row = r => {
+    const out = h('span', { class: 'note' });
+    const next = r.status === 'new' ? 'answered' : 'new';
+    const btn = h('button', { class: 'adm-btn small', type: 'button', text: r.status === 'new' ? 'Mark answered' : 'Mark new', onclick: async () => {
+      btn.disabled = true; out.textContent = '';
+      try { await api('help/update', { method: 'POST', body: { id: r.id, status: next } }); out.textContent = ` ${next === 'answered' ? 'Answered' : 'Back to new'}`; }
+      catch (err) { out.textContent = ` ${err.message}`; btn.disabled = false; }
+    } });
+    return h('tr', {},
+      timeCell(r.created_at),
+      h('td', { class: 'wrap' }, r.message),
+      h('td', { class: 'wrap' }, h('a', { href: `mailto:${r.email}?subject=${encodeURIComponent('Re: your question to OpenOrbia')}`, text: r.email })),
+      h('td', { class: 'wrap', text: r.page || '—' }),
+      h('td', { text: r.status }), h('td', {}, btn, out));
+  };
+  const head = ['Sent', 'Question', 'Reply to', 'Page', 'Status', ''].map(t => h('th', { text: t }));
+  const body = d.messages.length ? d.messages.map(row) : [h('tr', {}, h('td', { colspan: 6, text: 'No messages yet.' }))];
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The help_messages table is not in the database yet. Run npm run db:migrate:remote.' }) : null,
+    h('div', { class: 'callout', text: 'Questions from the "Need help?" bubble on maker pages. Each one is also in the hello@ inbox, where Reply goes straight to the maker. Mark it answered once you have replied.' }),
+    panel('Help messages', h('div', { class: 'tbl-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, head)), h('tbody', {}, body)))),
+  );
+}
+
+const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, shares: sharesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
+const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', shares: 'Maker sharing', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {

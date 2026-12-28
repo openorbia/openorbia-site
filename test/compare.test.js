@@ -82,7 +82,7 @@ test('an unknown comparison is a noindex 404, and the address without a slash re
 test('every compared tool page links to each comparison it is in', async () => {
   for (const c of COMPARISONS) for (const t of c.tools) {
     assert.ok(comparisonsFor(t).includes(c));
-    const html = await toolResponse({ params: { slug: t.slug } }).text();
+    const html = await (await toolResponse({ params: { slug: t.slug } })).text();
     assert.ok(html.includes(`href="/compare/${c.slug}/"`), `${t.slug} -> ${c.slug}`);
   }
 });

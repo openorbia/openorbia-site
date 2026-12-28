@@ -47,7 +47,7 @@ test('Launch Week still votes in the three categories only', () => {
 });
 
 test('the /tools/ chips offer exactly the live views, and the header and the footer never link a hidden one', () => {
-  const tabs = [...list.slice(list.indexOf('aria-label="Filter the tools">')).matchAll(/<a class="tp-chip[^"]*" href="\/tools\/(?:\?for=([a-z]+))?"/g)].map(m => m[1] || 'all');
+  const tabs = [...list.slice(list.indexOf('aria-label="Filter the tools">')).matchAll(/<a rel="nofollow" class="tp-chip[^"]*" href="\/tools\/(?:\?for=([a-z]+))?"/g)].map(m => m[1] || 'all');
   assert.deepEqual(tabs, ['all', ...Object.keys(FOR_OPTIONS)]);
   for (const html of [headerHtml(MARK), footerHtml(2026)]) {
     for (const key of Object.keys(AUDIENCES)) if (!Object.hasOwn(LIVE_AUDIENCES, key)) assert.ok(!html.includes(`?for=${key}"`), `${key} is hidden`);

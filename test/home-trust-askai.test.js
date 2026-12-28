@@ -9,11 +9,13 @@ import { asset } from '../lib/asset-versions.js';
 const file = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const home = file('public/index.html');
 
-test('the promise and the time-zone line sit outside #week-live, which launch.js replaces when it shows the cards', () => {
+// 2026-12-25: the week box no longer repeats "No pay-to-play rankings" (the pledge is under Why trust OpenOrbia and in the footer)
+test('the time-zone line sits outside #week-live, which launch.js replaces when it shows the cards', () => {
   const live = home.indexOf('<div id="week-live">');
   const liveEnd = home.indexOf('\n    </div>\n', live);
   const sectionEnd = home.indexOf('</section>', live);
-  for (const needle of ['<p class="week-local" id="week-local" hidden></p>', '<p class="week-promise"><b>No pay-to-play rankings.</b>']) {
+  assert.ok(!home.includes('class="week-promise"'));
+  for (const needle of ['<p class="week-local" id="week-local" hidden></p>']) {
     const at = home.indexOf(needle);
     assert.ok(at > liveEnd && at < sectionEnd, needle);
   }
@@ -46,7 +48,7 @@ test('in another zone: the next opening (Mon 12:00 AM Central) and closing (Sun 
   const { el } = runLocal({ mine: 'Asia/Kolkata', now: WED });
   assert.equal(el.hidden, false);
   // Mon Nov 30 06:00 UTC and Mon Nov 30 05:59 UTC, read in India (UTC+5:30)
-  assert.equal(el.textContent, 'In your time zone: this week’s voting closes Monday, 11:29 AM GMT+5:30, and the next launches open one minute later.');
+  assert.equal(el.textContent, 'Your time: voting closes Monday, 11:29 AM GMT+5:30; new launches open a minute later.');
 });
 
 test('on the launch clock already: the line stays hidden (the Central times above say it)', () => {

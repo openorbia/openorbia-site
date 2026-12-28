@@ -1,0 +1,77 @@
+# Monday after a Launch Week closes: adds that week's launches to the /tools/ directory (the founder's rule, 2026-12-21; the check is
+# test/launched-in-directory.test.js). scripts/close-week.mjs copies each tool's checked facts from data/launches.json, then the
+# stars, the search vectors and the generated pages are rebuilt, the tests run, and a pull request is opened. Topics and the
+# one-line task are first guesses, and some tests ask for a person's call (wording, homepage lists, sources): the pull request lists
+# any test that still fails, so it is finished by hand before merging. It never merges and never deploys.
+#
+# Needs "Allow GitHub Actions to create and approve pull requests" (Settings > Actions > General). A pull request opened with the
+# workflow's token does not start CI by itself: close and reopen it to run the usual checks.
+name: Launch Week into the directory
+
+on:
+  schedule:
+    - cron: '23 15 * * 1' # Mondays 15:23 UTC, the morning after a week's voting closes (US Central)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: close-week
+  cancel-in-progress: false
+
+jobs:
+  close:
+    name: Add the closed week's launches to /tools/
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Add the launches and rebuild
+        id: add
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/close-week.mjs > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md"
+          if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          npm install --no-save --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps chromium
+          npm run fetch:stars
+          npm run fetch:logos || true
+          npm run build:vectors
+          npm run build:index
+          npm run build:home
+          npm run stamp
+      - name: Run the tests (the result goes in the pull request)
+        if: steps.add.outputs.changed == 'true'
+        run: |
+          if npm test > "$RUNNER_TEMP/test.txt" 2>&1; then
+            printf '\n\n## Tests\n\nAll tests pass.\n' >> "$RUNNER_TEMP/report.md"
+          else
+            { printf '\n\n## Tests that still fail (finish these by hand before merging)\n\n'; grep '^not ok' "$RUNNER_TEMP/test.txt" | sed 's/^not ok [0-9]* - /- /'; } >> "$RUNNER_TEMP/report.md"
+          fi
+      - name: Open the pull request
+        if: steps.add.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          branch="close-week-$(date -u +%F)-run$GITHUB_RUN_NUMBER"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "Directory: add the launches of the Launch Week that closed"
+          git push origin "$branch"
+          printf '\n\nMade by .github/workflows/close-week.yml. Check the topics and tasks, finish any failing test, close and reopen this pull request to run CI, then merge.\n' >> "$RUNNER_TEMP/report.md"
+          gh pr create --draft --title "Launch Week into the directory, $(date -u +%F)" --body-file "$RUNNER_TEMP/report.md"

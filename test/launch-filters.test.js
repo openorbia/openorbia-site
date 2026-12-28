@@ -115,7 +115,7 @@ test('paidSummary reads the level and what it is', () => {
 });
 
 test('the data file has the docs facts for every listed tool, with sources', () => {
-  assert.equal(data.length, 382);   // 29 Launch Week 5 tools added 2026-12-28; 3 tools added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01; 5 security tools (Giskard, Presidio, Inspect AI, Granite Guardian, Adversarial Robustness Toolbox) added 2026-12-13; 25 candidate tools (batch 2) added 2026-12-13; 50 candidate tools (batch 3) added 2026-12-13; 50 candidate tools (batch 4) added 2026-12-13; 40 candidate tools (batch 5) added 2026-12-13; 48 website-only tools (batch 6) added 2026-12-13; 32 website-only tools (batch 7) added 2026-12-13; 3 website-only tools (batch 8) added 2026-12-13; Agenterm and Selvedge (maker submissions #95, #66) added 2026-12-13; 8 removed 2026-12-13 (6 archived repos: Flowise, Pot, Open Deep Research, UI-TARS Desktop, Tabby, Chainlit; DeepSeek V3.2 and Kokoro not updated in 6 months, models included); Kaeso and OSTUM Desktop (maker submissions #27, #65) added 2026-12-13; 21 launched tools (RefineCV from Week 2, 20 from Week 4) added 2026-12-21
+  assert.equal(data.length, TOOL_COUNT);   // the count lives in test/helpers/tool-count.js (the history of additions is in git log)
   for (const e of data) {
     assert.ok(PAID_LEVELS.includes(e.paidDeps.level) && e.paidDeps.what, e.name);
     assert.equal(e.level, 'basic', e.name);
@@ -129,9 +129,9 @@ test('the data file has the docs facts for every listed tool, with sources', () 
 
 test('/tools/ has the Setup and Runs free chips, keeps the filters in the URL, and shows the label', () => {
   const html = renderToolsPage('?for=job&q=resume');
-  for (const [key, label] of Object.entries(SETUP_FILTERS)) assert.ok(html.includes(`<a class="tp-chip" href="/tools/?setup=${key}&amp;q=resume">${label}</a>`), label);
-  assert.ok(renderToolsPage().includes('<a class="tp-chip" href="/tools/?free=1">Runs free</a>'), 'Runs free starts off on /tools/');
-  assert.ok(renderToolsPage('?free=1').includes('<a class="tp-chip on" href="/tools/?free=1" aria-current="true">Runs free</a>'));
+  for (const [key, label] of Object.entries(SETUP_FILTERS)) assert.ok(html.includes(`<a rel="nofollow" class="tp-chip" href="/tools/?setup=${key}&amp;q=resume">${label}</a>`), label);
+  assert.ok(renderToolsPage().includes('<a rel="nofollow" class="tp-chip" href="/tools/?free=1">Runs free</a>'), 'Runs free starts off on /tools/');
+  assert.ok(renderToolsPage('?free=1').includes('<a rel="nofollow" class="tp-chip on" href="/tools/?free=1" aria-current="true">Runs free</a>'));
   assert.ok(html.includes('<input type="hidden" name="for" value="job">'), 'a new search keeps the chips that are on');
   assert.deepEqual(toolsMatching(toolsState('?for=job&q=resume')).map(t => t.slug), ROWS.filter(r => matchesRow(r, { ...parseFilters('?for=job&q=resume'), free: false })).map(r => slugOf(r[0])));
   assert.ok(renderToolsPage().includes('<span class="tg paid">Needs paid service</span>'), 'the label on the card');
@@ -172,6 +172,7 @@ test('tool pages: the label only where a paid service is required, and "Paid par
 // ---- sorting (added 2026-12-01 after an outside audit) ----
 import { SORTS, sortRows } from '../public/assets/launch-filters.js';
 import { slugOf } from '../public/assets/tools.js';
+import { TOOL_COUNT } from './helpers/tool-count.js';
 
 test('sort is read from the address, only the three known keys are accepted, and the default is the list order', () => {
   assert.deepEqual(Object.keys(SORTS), ['verified', 'new', 'az']);
@@ -200,8 +201,8 @@ test('sortRows: recently verified first, newest additions first, A to Z; ties an
 
 test('/tools/ has the sort links (they work without a script and keep the filters), the compare and claim links on every card, and added.js matches the Free AI Index', async () => {
   const html = renderToolsPage('?for=job');
-  assert.ok(html.includes('<nav class="tp-sort" aria-label="Sort the tools"><span class="tp-sort-l">Sort</span><a href="/tools/?for=job" class="on" aria-current="true">Default order</a><a href="/tools/?for=job&amp;sort=verified">Recently verified</a><a href="/tools/?for=job&amp;sort=new">Newest additions</a><a href="/tools/?for=job&amp;sort=az">A to Z</a></nav>'));
-  assert.ok(renderToolsPage('?sort=az').includes('<a href="/tools/?sort=az" class="on" aria-current="true">A to Z</a>'));
+  assert.ok(html.includes('<nav class="tp-sort" aria-label="Sort the tools"><span class="tp-sort-l">Sort</span><a rel="nofollow" href="/tools/?for=job" class="on" aria-current="true">Default order</a><a rel="nofollow" href="/tools/?for=job&amp;sort=verified">Recently verified</a><a rel="nofollow" href="/tools/?for=job&amp;sort=new">Newest additions</a><a rel="nofollow" href="/tools/?for=job&amp;sort=az">A to Z</a></nav>'));
+  assert.ok(renderToolsPage('?sort=az').includes('<a rel="nofollow" href="/tools/?sort=az" class="on" aria-current="true">A to Z</a>'));
   assert.ok(renderToolsPage('?sort=new&q=resume').includes('<input type="hidden" name="sort" value="new">'), 'a new search keeps the order');
   for (const k of Object.keys(SORTS)) assert.deepEqual(toolsMatching(toolsState(`?sort=${k}`)).map(t => t.slug), sortRows(ROWS, k, ADDED, slugOf).map(r => slugOf(r[0])), k);
   const cards = renderToolsPage();

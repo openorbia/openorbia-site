@@ -10,6 +10,7 @@ import { factRows, formatChecked, isTested, needsPaidService, CARD_REQUIRED, DAT
 import { MIGRATIONS } from '../lib/migrations.js';
 import { launchOpensAt } from '../lib/time.js';
 import { createDb, addLaunch } from './helpers/d1.js';
+import { TOOL_COUNT } from './helpers/tool-count.js';
 
 const AFTER = launchOpensAt('2026-11-23') + 2 * 24 * 3600 * 1000;
 const FULL = { freeTier: 'Free forever', cardRequired: 'no', dataLocation: 'Your server', setup: 'Desktop app', catch: 'Team features are paid.', lastChecked: '2026-10-20' };
@@ -114,14 +115,15 @@ const factsFile = JSON.parse(readFileSync(new URL('data/free-facts.json', root),
 
 test('the list: every row has valid Free facts (allowed values only, no testedBy)', () => {
   const { rows } = listRows();
-  assert.equal(rows.length, 382);   // 29 Launch Week 5 tools added 2026-12-28; Twenty removed 2026-11-11; Open Notebook, Langflow, Agentic Security added 2026-11-19; ComfyUI, InvokeAI, Krita AI Diffusion and Buzz added 2026-11-29; 7 Week 2 launches (HOL Guard, Orkas, Akii SEO, Resume Claim Guard, LastBrowser, Chime Scheduler, ALR) added 2026-12-01; UVs Background Remover, Riffwise, Excellent for Mac (closed source, "web:" ids) added 2026-12-01; 13 Launch Week 3 tools added 2026-12-01; 5 security tools (Giskard, Presidio, Inspect AI, Granite Guardian, Adversarial Robustness Toolbox) added 2026-12-13; 25 candidate tools (batch 2) added 2026-12-13; 50 candidate tools (batch 3) added 2026-12-13; 50 candidate tools (batch 4) added 2026-12-13; 40 candidate tools (batch 5) added 2026-12-13; 48 website-only tools (batch 6) added 2026-12-13; 32 website-only tools (batch 7) added 2026-12-13; 3 website-only tools (batch 8) added 2026-12-13; Agenterm and Selvedge (maker submissions #95, #66) added 2026-12-13; 8 removed 2026-12-13 (6 archived repos: Flowise, Pot, Open Deep Research, UI-TARS Desktop, Tabby, Chainlit; DeepSeek V3.2 and Kokoro not updated in 6 months, models included); Kaeso and OSTUM Desktop (maker submissions #27, #65) added 2026-12-13; 21 launched tools (RefineCV from Week 2, 20 from Week 4) added 2026-12-21
-  const allowed = ['freeTier', 'cardRequired', 'dataLocation', 'setup', 'catch', 'lastChecked', 'paidDeps', 'accessType', 'sources', 'task', 'level', 'featureOnHomepage', 'firstResult'];
+  assert.equal(rows.length, TOOL_COUNT);   // the count lives in test/helpers/tool-count.js (the history of additions is in git log)
+  const allowed = ['freeTier', 'cardRequired', 'account', 'dataLocation', 'setup', 'catch', 'lastChecked', 'paidDeps', 'accessType', 'sources', 'task', 'level', 'featureOnHomepage', 'firstResult'];
   for (const r of rows) {
     const f = r[8];
     assert.ok(f && typeof f === 'object', r[0]);
     assert.deepEqual(Object.keys(f).filter(k => !allowed.includes(k)), [], `${r[0]}: only the known fields (no confidence, no testedBy)`);
     assert.ok(f.freeTier && f.freeTier.length <= 80, `${r[0]}: freeTier`);
     if ('cardRequired' in f) assert.ok(CARD_REQUIRED.includes(f.cardRequired), `${r[0]}: cardRequired`);
+    if ('account' in f) assert.ok(['yes', 'no'].includes(f.account), `${r[0]}: account`);
     if ('dataLocation' in f) assert.ok(isDataLocation(f.dataLocation), `${r[0]}: dataLocation "${f.dataLocation}"`);
     if ('setup' in f) assert.ok(SETUPS.includes(f.setup), `${r[0]}: setup`);
     if ('catch' in f) assert.ok(f.catch.length > 0 && f.catch.length <= CATCH_MAX, `${r[0]}: catch`);
@@ -149,6 +151,7 @@ test('the list: rows carry exactly the facts in the data file, matched by repo, 
     assert.equal(f.catch, x.catch, `${r[0]}: catch`);
     assert.equal(f.lastChecked, x.lastChecked, `${r[0]}: lastChecked`);
     assert.equal(f.cardRequired, x.cardRequired, `${r[0]}: cardRequired`);
+    assert.equal(f.account, x.account, `${r[0]}: account`);
     assert.deepEqual({ ...f.paidDeps }, x.paidDeps, `${r[0]}: paidDeps`);
     assert.deepEqual([...f.sources], x.sources, `${r[0]}: sources`);
     assert.equal(f.task, x.task, `${r[0]}: task`);
@@ -168,7 +171,7 @@ test('/tools/: the count is every listed tool, and each tool that needs a paid s
   const { html, rows } = listRows();
   const paid = rows.filter(r => needsPaidService(r[8])).length;
   assert.ok(paid >= 1 && rows.length - paid >= 1);
-  assert.ok(html.includes(`<p class="tp-eyebrow">${rows.length} AI tools · free to use, free plans or open source`));
+  assert.equal(Number(html.match(/<h2 id="tp-h" class="tp-count">(\d+) tools?/)[1]), rows.length);
   assert.equal((html.match(/<span class="tg paid">Needs paid service<\/span>/g) || []).length, paid);
 });
 
@@ -184,7 +187,7 @@ test('the list: the cards show the facts, with Card required and the catch where
 test('/tools/: the local-AI tag and filter chip say "Works with local AI", never "Runs locally"', () => {
   const html = renderToolsPage();
   assert.ok(!/>Runs locally</i.test(html), 'no tag or chip says Runs locally (a fact like "runs locally with Docker" is fine)');
-  assert.match(html, /<a class="tp-chip" href="\/tools\/\?local=1">Works with local AI</);
+  assert.match(html, /<a rel="nofollow" class="tp-chip" href="\/tools\/\?local=1">Works with local AI</);
   assert.match(html, /<span class="tg[^"]*">Works with local AI<\/span>/);
 });
 
@@ -197,9 +200,8 @@ test('cardRequired "unknown" is valid: "Not confirmed yet" on launch pages, "Not
   const unknown = rows.filter(r => r[8].cardRequired === 'unknown').map(r => r[0]).sort();
   // Reactive Resume: its README and docs say "no paid tier" but neither states whether a card is needed (re-checked 2026-11-14)
   // Orkas: its README says the packaged app signs you in with 500 free credits, but not whether a card is needed (checked 2026-11-30)
-  // Fathom and FeedLog (Launch Week 5): their pricing pages do not say whether the free plan asks for a card (checked 2026-12-11)
   // 22 website-only tools (batch 6) 19 (batch 7) and 3 (batch 8), 2026-12-13: their vendor pages do not say whether the free plan asks for a card
-  assert.deepEqual([...unknown], ['Adobe Podcast', 'Amazon Q Developer', 'AskYourPDF', 'Auphonic', 'Bardeen', 'Bolt.new', 'Botpress', 'Brave Leo', 'Careerflow', 'ChatPDF', 'Cleanup.pictures', 'Clipdrop', 'Devin Desktop', 'ElevenLabs', 'Fathom', 'FeedLog', 'Gemini Notebook', 'Google Colab', 'Grammarly', 'Grok', 'Grok Build', 'Groq', 'HuggingChat', 'Huru', 'Immersive Translate', 'Jobscan', 'Jules', 'Kimi', 'LM Studio', 'Le Chat', 'LoopCV', 'Moises', 'Msty Studio', 'Mubert', 'NVIDIA API Catalog', 'Napkin', 'Orkas', 'Otter', 'Qwen Chat', 'Reactive Resume', 'Recraft', 'Replit', 'Resume Worded', 'Simplify Copilot', 'Suno', 'Uizard', 'Vocal Remover', 'v0']);
+  assert.deepEqual([...unknown], ['Adobe Podcast', 'Amazon Q Developer', 'AskYourPDF', 'Auphonic', 'Bardeen', 'Bolt.new', 'Botpress', 'Brave Leo', 'Careerflow', 'ChatPDF', 'Cleanup.pictures', 'Clipdrop', 'Devin Desktop', 'ElevenLabs', 'Gemini Notebook', 'Google Colab', 'Grammarly', 'Grok', 'Grok Build', 'Groq', 'HuggingChat', 'Huru', 'Immersive Translate', 'Jobscan', 'Jules', 'Kimi', 'LM Studio', 'Le Chat', 'LoopCV', 'Moises', 'Msty Studio', 'Mubert', 'NVIDIA API Catalog', 'Napkin', 'Orkas', 'Otter', 'Qwen Chat', 'Reactive Resume', 'Recraft', 'Replit', 'Resume Worded', 'Simplify Copilot', 'Suno', 'Uizard', 'Vocal Remover', 'v0']);
 });
 
 test('the list: AI Job Hunter is a Job Seekers row with the exact facts, also in the data file', () => {

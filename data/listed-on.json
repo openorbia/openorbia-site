@@ -1,0 +1,7 @@
+{
+  "note": "Pages outside openorbia.com that list or mention OpenOrbia and should link to it. The weekly \"Who links to OpenOrbia\" check reads each one (GET, once a week) and reports any page where the link is gone or turned nofollow, so a lost link can be asked back. Add a page here when a new listing goes live; public listing pages only, never anything private.",
+  "pages": [
+    { "name": "Indie Hackers product page", "url": "https://www.indiehackers.com/product/openorbia" },
+    { "name": "Glama MCP connector", "url": "https://glama.ai/mcp/connectors/com.openorbia/open-orbia" }
+  ]
+}

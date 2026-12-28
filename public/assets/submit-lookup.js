@@ -92,6 +92,26 @@
     card.hidden = false;
   };
 
+  // the same link is already on OpenOrbia, or already submitted (lib/duplicates.js): say so, with the way forward, but never block the form
+  const dup = $('lookup-dup');
+  const duplicate = a => {
+    if (!dup) return;
+    dup.textContent = '';
+    dup.hidden = true;
+    const listed = a && a.listed, sent = a && a.submitted;
+    if (listed && typeof listed.href === 'string' && /^\/(tool|launch|launches)\//.test(listed.href)) {
+      dup.append(listed.where === 'launch' ? 'This tool is already in a Launch Week: ' : 'This tool is already listed on OpenOrbia: ');
+      const link = document.createElement('a');
+      link.href = listed.href;
+      link.textContent = String(listed.name || 'see its page');
+      dup.append(link, '. To change its listing, email launch@openorbia.com instead of submitting again.');
+      dup.hidden = false;
+    } else if (sent) {
+      dup.textContent = `We already have a submission for this link${/^\d{4}-\d{2}-\d{2}$/.test(sent.date || '') ? ` from ${sent.date}` : ''}. No need to send it again: we reply by email within 2 days, and you can reply there with any changes.`;
+      dup.hidden = false;
+    }
+  };
+
   let busy = false;
   const run = async () => {
     if (busy) return;
@@ -110,6 +130,7 @@
     try {
       const res = await fetch('/api/lookup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: link }) });
       const d = await res.json().catch(() => ({}));
+      duplicate(d.already);
       if (res.ok && d.ok) {
         preview(d);
         fill('tool_name', d.name); fill('description', d.description); fill('license', d.license);

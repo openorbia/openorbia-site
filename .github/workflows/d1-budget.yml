@@ -1,0 +1,69 @@
+# Every hour: how much of the free plan's daily D1 allowance (5 million rows read, for the whole account) is used today
+# (scripts/d1-budget.mjs, lib/d1-budget.js). At 50% it opens an issue, "Database use high on <date>", so the founder gets an email
+# from GitHub hours before reads would stop; at 60% it comments that the merge queue waits for 00:00 UTC (6 PM Central). The
+# issue is closed by the first check of the next day that is back under 50%. Read-only: a GraphQL analytics query, which costs no
+# D1 rows. The live watch and the deploy check read only a sample of the sitemap while the level is warn or stop.
+name: D1 allowance
+
+on:
+  schedule:
+    - cron: '47 * * * *' # every hour at 47 minutes past
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-budget
+  cancel-in-progress: true
+
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Read today's D1 use
+        id: b
+        env:
+          CF_READ_TOKEN: ${{ secrets.CF_READ_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: node scripts/d1-budget.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Tell the founder when it is high
+        if: ${{ steps.b.outputs.level == 'warn' || steps.b.outputs.level == 'stop' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LEVEL: ${{ steps.b.outputs.level }}
+          PCT: ${{ steps.b.outputs.pct }}
+        run: |
+          today=$(date -u +%F)
+          title="Database use high on $today"
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$num" ]; then
+            body="Today's D1 use is at $PCT of the free plan's 5 million rows read (level: $LEVEL), at $(date -u '+%H:%M UTC').
+          At 100% every page that reads the database fails until 00:00 UTC (6 PM Central), as on 2026-12-26.
+          While it is high, the live watch and the deploy check read only a sample of pages. At 60% the merge queue waits for tomorrow.
+          This issue closes by itself once the next day's use is back under 50%."
+            gh issue create --title "$title" --body "$body"
+          elif [ "$LEVEL" = "stop" ] && ! gh issue view "$num" --json comments --jq '.comments[].body' | grep -q 'Level: stop'; then
+            gh issue comment "$num" --body "Now at $PCT. Level: stop. The merge queue waits for 00:00 UTC (6 PM Central)."
+          fi
+      - name: Close the issues of earlier days once it is back under 50%
+        if: ${{ steps.b.outputs.level == 'ok' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PCT: ${{ steps.b.outputs.pct }}
+        run: |
+          today=$(date -u +%F)
+          gh issue list --state open --search '"Database use high on" in:title' --json number,title --jq ".[] | select(.title | endswith(\"$today\") | not) | .number" |
+            while read -r n; do gh issue close "$n" --comment "Back to normal: today's use is $PCT."; done

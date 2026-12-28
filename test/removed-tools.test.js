@@ -11,12 +11,12 @@ test('every removed tool points at a listed tool, and no removed tool is listed 
   }
 });
 
-test('a removed tool page is a permanent redirect to its replacement; other unknown pages stay 404', () => {
-  const res = toolResponse({ params: { slug: 'flowise' } });
+test('a removed tool page is a permanent redirect to its replacement; other unknown pages stay 404', async () => {
+  const res = (await toolResponse({ params: { slug: 'flowise' } }));
   assert.equal(res.status, 301);
   assert.equal(res.headers.get('location'), '/tool/langflow/');
-  assert.equal(toolResponse({ params: { slug: 'kokoro/' } }).headers.get('location'), '/tool/piper/');
-  assert.equal(toolResponse({ params: { slug: 'no-such-tool' } }).status, 404);
+  assert.equal((await toolResponse({ params: { slug: 'kokoro/' } })).headers.get('location'), '/tool/piper/');
+  assert.equal((await toolResponse({ params: { slug: 'no-such-tool' } })).status, 404);
   assert.equal(removedToolRedirect('constructor'), null);
-  assert.equal(toolResponse({ params: { slug: 'langflow' } }).status, 200);
+  assert.equal((await toolResponse({ params: { slug: 'langflow' } })).status, 200);
 });

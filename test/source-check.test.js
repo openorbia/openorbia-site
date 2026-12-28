@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { sourceTargets, toFetchUrl, pageText, pricingLines, snapshotOf, compare, buildReport, needsLook, robotsRules, robotsAllows, robotsPolicy, tooSoon, byHost, codeSpan, capReport, ISSUE_BODY_MAX, USER_AGENT } from '../lib/source-check.js';
+import { sourceTargets, toFetchUrl, pageText, pricingLines, snapshotOf, compare, buildReport, needsLook, robotsRules, robotsAllows, robotsPolicy, tooSoon, byHost, readmeAlternatives, README_NAMES, codeSpan, capReport, ISSUE_BODY_MAX, USER_AGENT } from '../lib/source-check.js';
 
 test('GitHub README and blob links are fetched as raw files; other pages lose their #hash', () => {
   assert.equal(toFetchUrl('https://github.com/ollama/ollama#readme'), 'https://raw.githubusercontent.com/ollama/ollama/HEAD/README.md');
@@ -54,4 +54,14 @@ test('the report leads with listings to check and asks for a look only when one 
   assert.equal(needsLook(results), true);
   assert.equal(needsLook([{ status: 'changed' }, { status: 'error' }, { status: 'unchanged' }]), false);
   assert.match(buildReport([{ url: 'https://c.test/', tools: ['C'], status: 'new' }], '2026-11-09'), /First run/);
+});
+
+test('a README named Readme.md or README.MD is tried before a repository link counts as broken', () => {
+  const alts = readmeAlternatives(toFetchUrl('https://github.com/msoedov/agentic_security#readme'));
+  assert.ok(alts.includes('https://raw.githubusercontent.com/msoedov/agentic_security/HEAD/Readme.md'));
+  assert.ok(alts.includes('https://raw.githubusercontent.com/msoedov/agentic_security/HEAD/README.MD'));
+  assert.equal(alts.length, README_NAMES.length - 1);
+  assert.ok(!alts.some(u => u.endsWith('/README.md')), 'README.md itself was the first try');
+  assert.deepEqual(readmeAlternatives(toFetchUrl('https://github.com/twentyhq/twenty/blob/main/packages/docs/pricing.mdx')), [], 'a named file is never guessed');
+  assert.deepEqual(readmeAlternatives('https://ollama.com/pricing'), []);
 });

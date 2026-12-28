@@ -1,6 +1,6 @@
 /* /request/: shows up to three Launch List tools that match what the person types, before they send anything. Nothing typed leaves the browser. */
-import { suggest } from './free-setup.js?v=673d387fde';
-import { accessLabel } from './facts.js?v=3513624924';
+import { suggest } from './free-setup.js?v=28e8a471e2';
+import { accessLabel } from './facts.js?v=893d940c6e';
 
 const form = document.getElementById('form');
 const box = document.getElementById('suggest');

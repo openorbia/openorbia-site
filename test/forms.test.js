@@ -2,11 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { asset } from '../lib/asset-versions.js';
 import { handleSubmit, handleRequest, FORM_LIMIT } from '../lib/forms.js';
+import { weekSlots } from '../lib/slots.js';
 import { verifyTurnstile, SITEVERIFY_URL } from '../lib/turnstile.js';
 import { renderSubmit, renderRequest, submitResponse } from '../lib/form-pages.js';
 import { confirmationEmail, BREVO_URL } from '../lib/email.js';
 import { MIGRATIONS } from '../lib/migrations.js';
 import { createDb } from './helpers/d1.js';
+import { readFileSync } from 'node:fs';
 
 const NOW = Date.parse('2026-11-01T18:00:00Z');
 const ORIGIN = 'https://www.openorbia.com';
@@ -219,6 +221,51 @@ test('submit: any other database error is not swallowed by the fallback', async 
   assert.equal(res.status, 500);
 });
 
+test('submit: when the database cannot save it, the whole submission is emailed to the launch inbox and the maker is told it arrived', async () => {
+  const { db, env } = setup();
+  db.sql('DROP TABLE submissions');
+  env.BREVO_API_KEY = 'k';
+  const { fetchImpl, calls } = stubFetch();
+  const res = await handleSubmit({ request: post('/api/submit', submission({ pricing_url: 'https://orbit.example.com/pricing', catch_note: '100 notes a month' })), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 200);
+  const out = await res.json();
+  assert.equal(out.saved_by, 'email');
+  assert.match(out.message, /nothing to resend/);
+  const mails = calls.filter(c => c.url === BREVO_URL).map(c => JSON.parse(c.init.body));
+  const notice = mails.find(m => m.to[0].email === 'launch@openorbia.com');
+  assert.ok(notice, 'the submission goes to the launch inbox');
+  assert.equal(notice.replyTo.email, 'sam@example.com', 'Reply goes to the maker');
+  for (const want of ['Orbit Notes', 'https://github.com/example/orbit-notes', 'https://orbit.example.com/pricing', '100 notes a month']) assert.ok(notice.textContent.includes(want), want);
+  assert.ok(mails.some(m => m.to[0].email === 'sam@example.com'), 'the maker gets the usual confirmation');
+});
+
+test('submit: without a working email either, a database failure is still an error (never a false "we got it")', async () => {
+  const { db, env } = setup();
+  db.sql('DROP TABLE submissions');
+  env.BREVO_API_KEY = 'k';
+  const fetchImpl = async (url, init) => String(url) === SITEVERIFY_URL ? new Response(JSON.stringify({ success: true }), { status: 200 }) : new Response('no', { status: 500 });
+  const res = await handleSubmit({ request: post('/api/submit', submission()), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 500);
+});
+
+test('submit: the pricing page and the catch are saved with what is free, and have limits', async () => {
+  const { env, rows } = setup();
+  const { fetchImpl } = stubFetch();
+  await handleSubmit({ request: post('/api/submit', submission({ free_tier: 'Free for one inbox', pricing_url: 'https://orbit.example.com/pricing', catch_note: 'Sending by AI is paid' })), env, now: NOW, fetchImpl });
+  assert.equal(rows('submissions')[0].free_tier, 'Free for one inbox\nPricing page: https://orbit.example.com/pricing\nCatch: Sending by AI is paid');
+  await rejects(SUBMIT, submission({ pricing_url: 'http://orbit.example.com/pricing' }), 'pricing_url', /https/);
+  await rejects(SUBMIT, submission({ catch_note: 'x'.repeat(161) }), 'catch_note', /160 characters/);
+});
+
+test('submit page: asks for the pricing page and the catch, and lists what the launch page needs', () => {
+  const html = renderSubmit({ siteKey: 'k' });
+  assert.match(html, /name="pricing_url"/);
+  assert.match(html, /name="catch_note"/);
+  assert.match(html, /For your launch page/);
+  assert.match(html, /3 to 5 screenshots/);
+  assert.match(html, /60 characters or fewer/);
+});
+
 test('submit: optional fields still have limits and allowed values', async () => {
   await rejects(SUBMIT, submission({ category: 'games' }), 'category', /Choose a category, or leave it empty/);
   await rejects(SUBMIT, submission({ setup: 'cloud' }), 'setup', /Choose how it is set up, or leave it empty/);
@@ -363,12 +410,13 @@ test('/request/ has the task, audience, the three constraints, an optional email
 test('without a site key the pages say the form is not on yet instead of showing a form that cannot work', async () => {
   for (const page of [renderSubmit(), renderRequest()]) {
     // the header's search box is a form on every page; the page itself must have none
-    const html = page.slice(page.indexOf('</header>'));
+    // (the "Need help?" bubble has its own small form, tested in test/help-bubble.test.js)
+    const html = page.slice(page.indexOf('</header>')).split('<div class="hb" id="hb">')[0];
     assert.ok(!html.includes('<form') && !html.includes('cf-turnstile'));
     assert.match(html, /not switched on yet/);
     assert.ok(html.includes('mailto:launch@openorbia.com'));
   }
-  const res = submitResponse({ TURNSTILE_SITE_KEY: 'k' });
+  const res = await submitResponse({ TURNSTILE_SITE_KEY: 'k' });
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /text\/html/);
   assert.match(await res.text(), /data-sitekey="k"/);
@@ -405,4 +453,35 @@ test('wrangler.toml: previews use the Turnstile test site key, production keeps 
   assert.match(prod, /^\[vars\]\nTURNSTILE_SITE_KEY = "0x4[\w-]+"$/m);
   assert.match(preview, /^TURNSTILE_SITE_KEY = "1x00000000000000000000AA"$/m);
   assert.ok(!/SECRET/.test(toml.replace(/^#.*$/gm, '')), 'no secret value in the file');
+});
+
+test('character counters: the description box is marked for a counter, and forms.js counts every limited text box', () => {
+  const html = renderSubmit({ siteKey: 'x' });
+  assert.match(html, /<input id="description" name="description" type="text" maxlength="160" data-count/);
+  const js = readFileSync(new URL('../public/assets/forms.js', import.meta.url), 'utf8');
+  assert.ok(js.includes("form.querySelectorAll('textarea[maxlength], input[maxlength][data-count]')"));
+  assert.ok(js.includes("out.className = 'ff-count'; out.setAttribute('aria-hidden', 'true');"));
+});
+
+test('submit: every saved submission is emailed to the launch inbox, with the Launch Week the maker picked', async () => {
+  const { env } = setup();
+  env.BREVO_API_KEY = 'k';
+  const NOW = Date.parse('2026-12-27T12:00:00Z'); // during the Launch Weeks (week numbers start Nov 23, 2026)
+  const week = weekSlots({ now: NOW, booked: {} }).find(s => !s.full && s.left > 0) || weekSlots({ now: NOW, booked: {} })[0];
+  const { fetchImpl, calls } = stubFetch();
+  const res = await handleSubmit({ request: post('/api/submit', submission({ week_date: week.date })), env, now: NOW, fetchImpl });
+  assert.equal(res.status, 200);
+  const mails = calls.filter(c => c.url === BREVO_URL).map(c => JSON.parse(c.init.body));
+  const notice = mails.find(m => m.to[0].email === 'launch@openorbia.com');
+  assert.ok(notice, 'the launch inbox hears about it');
+  assert.match(notice.subject, /^New launch submission: Orbit Notes · Week \d+ \(/);
+  assert.equal(notice.replyTo.email, 'sam@example.com', 'Reply goes to the maker');
+  assert.match(notice.textContent, /waiting on the admin page: https:\/\/www\.openorbia\.com\/admin\/ \./, 'it points to the admin page');
+  assert.ok(mails.some(m => m.to[0].email === 'sam@example.com'), 'the maker still gets the confirmation');
+
+  // no week picked: the subject says so
+  const { fetchImpl: f2, calls: c2 } = stubFetch();
+  await handleSubmit({ request: post('/api/submit', submission({ week_date: '' }), { ip: '8.8.8.8' }), env, now: NOW, fetchImpl: f2 });
+  const n2 = c2.filter(c => c.url === BREVO_URL).map(c => JSON.parse(c.init.body)).find(m => m.to[0].email === 'launch@openorbia.com');
+  assert.match(n2.subject, /any week with room$/);
 });

@@ -2,6 +2,7 @@
 # reports which ones link to openorbia.com, for example with the Live or Verified Free badge (scripts/check-backlinks.mjs,
 # lib/backlink-check.js). Read-only: one GET per site, never contacts anyone, never edits a listing; a listing never depends on a
 # link back. It keeps one open issue ("Who links to OpenOrbia") with this week's list. Scheduled runs only happen from main.
+# It also reads the pages on other sites that list OpenOrbia (data/listed-on.json) and reports any whose link is gone or nofollow.
 name: Who links to OpenOrbia
 
 on:

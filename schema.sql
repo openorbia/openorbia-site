@@ -84,8 +84,14 @@ CREATE TABLE IF NOT EXISTS submissions (
   created_at    TEXT NOT NULL DEFAULT (datetime('now')),
   free_kind     TEXT NOT NULL DEFAULT '',    -- open_source | free_plan ('' on rows from before the paste-a-link form)
   description   TEXT NOT NULL DEFAULT '',    -- one line, as the maker left it (often filled in from their page; not checked)
-  image_url     TEXT NOT NULL DEFAULT ''     -- https link to a logo or image the maker kept (from their page; not checked)
+  image_url     TEXT NOT NULL DEFAULT '',    -- https link to a logo or image the maker kept (from their page; not checked)
+  week_date     TEXT NOT NULL DEFAULT '',    -- the Launch Week the maker picked (its Monday), or '' (lib/slots.js)
+  status_token  TEXT NOT NULL DEFAULT '',    -- random; the private status link /submit/status/?t=... (lib/submit-status.js)
+  badge_url     TEXT NOT NULL DEFAULT '',    -- https page where the maker added the OpenOrbia badge, or '' (reviewed first)
+  review_note   TEXT NOT NULL DEFAULT '',    -- the founder's note to the maker, shown on the status page
+  maker_story   TEXT NOT NULL DEFAULT ''     -- why the maker built it (optional), opens the Discussion on the launch page
 );
+CREATE INDEX IF NOT EXISTS idx_submissions_token ON submissions(status_token);
 
 -- "Find me a free tool" questions from /request/ (POST /api/request). email is optional; publish_ok is 1 only when the visitor agreed that the
 -- question may be published (without the email).
@@ -114,6 +120,28 @@ CREATE TABLE IF NOT EXISTS tool_feedback (
   created_at    TEXT NOT NULL DEFAULT (datetime('now')),
   updated_at    TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (slug, visitor_hash)
+);
+
+-- Searches on /tools/ with no exact match (lib/search-misses.js): the words (lowercased, never personal details), the day and a count.
+-- Nothing about the person. Rows older than 90 days are deleted. Listed at /admin/#searches.
+CREATE TABLE IF NOT EXISTS search_misses (
+  term   TEXT NOT NULL,
+  day    TEXT NOT NULL,
+  kind   TEXT NOT NULL CHECK (kind IN ('none','close')),
+  count  INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (term, day)
+);
+
+-- Where launch visitors come from and which sites show the live badge (lib/share-tracking.js): the launch, the day, the kind, the
+-- source (a place such as x or linkedin, or a website's hostname) and a count. Nothing about the person. Rows go after 90 days.
+-- Listed at /admin/#shares.
+CREATE TABLE IF NOT EXISTS share_counts (
+  slug    TEXT NOT NULL,
+  day     TEXT NOT NULL,
+  kind    TEXT NOT NULL CHECK (kind IN ('visit','badge')),
+  source  TEXT NOT NULL,
+  count   INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (slug, day, kind, source)
 );
 
 -- Admin vote adjustments (/admin/, lib/admin-api.js). Kept apart from votes on purpose: visitor votes are never inserted, changed or
@@ -149,3 +177,28 @@ CREATE INDEX IF NOT EXISTS idx_admin_audit_created ON admin_audit_log(created_at
 CREATE TABLE IF NOT EXISTS boosts (id INTEGER PRIMARY KEY AUTOINCREMENT, tool_slug TEXT NOT NULL, kind TEXT NOT NULL CHECK (kind IN ('paid','free')), is_featured INTEGER NOT NULL DEFAULT 0, featured_until TEXT, stripe_session_id TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')));
 CREATE UNIQUE INDEX IF NOT EXISTS idx_boosts_one_free ON boosts(tool_slug) WHERE kind = 'free';
 CREATE UNIQUE INDEX IF NOT EXISTS idx_boosts_session ON boosts(stripe_session_id);
+
+-- Makers who claimed their tool listing by linking to its OpenOrbia page from the tool's own site or README (lib/claim.js). The
+-- email is for us only and never shown; note is what they asked us to change. The tool page shows "Verified maker" while a claim
+-- is verified; the founder can revoke one in Admin > Claims.
+CREATE TABLE IF NOT EXISTS claims (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug        TEXT NOT NULL,
+  email       TEXT NOT NULL,
+  note        TEXT NOT NULL DEFAULT '',
+  source_url  TEXT NOT NULL DEFAULT '',     -- where the link was found: the website, or the GitHub README
+  status      TEXT NOT NULL DEFAULT 'verified' CHECK (status IN ('verified', 'revoked')),
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_claims_slug ON claims(slug, status);
+
+-- Questions sent from the "Need help?" bubble on maker pages (lib/help-bubble.js). Each is also emailed to the contact inbox, with
+-- Reply going to the maker; the founder marks it answered in Admin > Help messages. The email is only used to reply.
+CREATE TABLE IF NOT EXISTS help_messages (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  page        TEXT NOT NULL DEFAULT '',     -- the maker page it was sent from, e.g. /submit/
+  email       TEXT NOT NULL,
+  message     TEXT NOT NULL,
+  status      TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'answered')),
+  created_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);

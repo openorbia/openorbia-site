@@ -1,0 +1,59 @@
+# Daily free-plan check and Monday usage report. Reads Cloudflare with a READ-ONLY token (repository secrets CF_READ_TOKEN, with
+# Account Analytics: Read and D1: Read only, and CF_ACCOUNT_ID; SECURITY-SETUP.md section 2b). Every day: if yesterday used 70% or more
+# of the free plan's 100,000 Functions requests, it opens (or updates) the "Free plan: near the daily limit" issue. Mondays: it opens
+# the "Weekly usage" issue. Counts only, no data about any person. Without the secrets it skips and says so. It never writes to
+# Cloudflare, never commits and never deploys.
+name: Usage report
+
+on:
+  schedule:
+    - cron: '7 1 * * *' # 01:07 UTC daily, just after the free plan's daily reset, so "yesterday" is a full day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: usage-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: Read usage and report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Read the counts
+        env:
+          CF_READ_TOKEN: ${{ secrets.CF_READ_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_READ_TOKEN" ] || [ -z "$CF_ACCOUNT_ID" ]; then
+            echo "::notice::Add the CF_READ_TOKEN and CF_ACCOUNT_ID repository secrets (SECURITY-SETUP.md, 2b) to turn on the usage report."
+            exit 0
+          fi
+          node scripts/usage-report.mjs "$RUNNER_TEMP/usage"
+          cat "$RUNNER_TEMP/usage/weekly.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          [ -d "$RUNNER_TEMP/usage" ] || exit 0
+          if [ -f "$RUNNER_TEMP/usage/quota.md" ]; then
+            title="Free plan: near the daily limit"
+            num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+            if [ -n "$num" ]; then gh issue comment "$num" --body-file "$RUNNER_TEMP/usage/quota.md"; else gh issue create --title "$title" --body-file "$RUNNER_TEMP/usage/quota.md"; fi
+          fi
+          if [ "$(date -u +%u)" = "1" ] || [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            gh issue create --title "Weekly usage, $(date -u +%F)" --body-file "$RUNNER_TEMP/usage/weekly.md"
+          fi

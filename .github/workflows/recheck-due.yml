@@ -1,0 +1,61 @@
+# Weekly recheck reminder: lists the tools whose Free facts are overdue for their re-check against the official docs, or come due in
+# the next two weeks (scripts/recheck-due.mjs, lib/recheck.js; the promise is "at least every 3 months" on /how-we-check/).
+# Read-only: it never edits a listing, commits or deploys. It keeps one open issue ("Recheck due") up to date, and closes it when
+# nothing is due. Scheduled runs only happen from the default branch (main).
+name: Recheck due
+
+on:
+  schedule:
+    - cron: '23 15 * * 2' # Tuesdays 15:23 UTC, away from Monday's checks and Wednesday's link watch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: recheck-due
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: List the tools due for a re-check
+        id: due
+        run: node scripts/recheck-due.mjs --report "$RUNNER_TEMP/recheck-due.md"
+
+      - name: Open or update the issue when tools are due
+        if: ${{ steps.due.outputs.due != '' && steps.due.outputs.due != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SUMMARY: ${{ steps.due.outputs.summary }}
+        run: |
+          open=$(gh issue list --state open --search 'in:title "Recheck due"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue edit "$open" --title "Recheck due: $SUMMARY" --body-file "$RUNNER_TEMP/recheck-due.md"
+            gh issue comment "$open" --body "Updated $(date -u +%F): $SUMMARY."
+          else
+            gh issue create --title "Recheck due: $SUMMARY" --body-file "$RUNNER_TEMP/recheck-due.md"
+          fi
+
+      - name: Close the open issue when nothing is due
+        if: ${{ steps.due.outputs.due == '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          open=$(gh issue list --state open --search 'in:title "Recheck due"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Nothing due at $(date -u +%F)."
+            gh issue close "$open"
+          fi

@@ -1,0 +1,60 @@
+# Monday, after the weekly source check: renews "Docs checked" for tools whose official pages all still show exactly the text a
+# person checked their facts against (scripts/renew-checks.mjs, renewable() in lib/source-check.js). It restores the source check's
+# snapshots read-only and uses only their hashes and dates: it fetches no page and reads no page text. The source check itself stays
+# read-only. Opens a draft pull request; never merges, never deploys. Close and reopen the pull request to run CI.
+name: Renew unchanged docs checks
+
+on:
+  schedule:
+    - cron: '37 16 * * 1' # Mondays 16:37 UTC, after the source check (15:00)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renew-checks
+  cancel-in-progress: false
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Restore the source check's snapshots (read only)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ops-cache/source-snapshots.json
+          key: source-snapshots-none
+          restore-keys: source-snapshots-
+      - name: Move the dates and rebuild
+        run: |
+          node scripts/renew-checks.mjs .ops-cache/source-snapshots.json > "$RUNNER_TEMP/renew.md"
+          cat "$RUNNER_TEMP/renew.md"
+          if git diff --quiet -- public/assets/tools.js data/free-facts.json; then exit 0; fi
+          npm run build:index && npm run build:home && npm run stamp
+          npm test
+      - name: Open a draft pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if git diff --quiet -- public/assets/tools.js data/free-facts.json; then echo "Nothing to renew."; exit 0; fi
+          branch="renew-checks-$(date -u +%F)-run$GITHUB_RUN_NUMBER"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add public/assets/tools.js data/free-facts.json data public lib
+          git commit -qm "Docs checked: renew tools whose official pages did not change"
+          git push -q origin "$branch"
+          printf '\n\nMade by .github/workflows/renew-checks.yml. Close and reopen this pull request to run CI, then merge.\n' >> "$RUNNER_TEMP/renew.md"
+          gh pr create --draft --title "Docs checked $(date -u +%F): unchanged official pages" --body-file "$RUNNER_TEMP/renew.md"

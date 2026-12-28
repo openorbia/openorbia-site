@@ -49,7 +49,7 @@ test('a launch page shows everything: logo, tagline, screenshots, description, l
   const { status, html } = await page(await launchResponse({ request: req('/launch/full-tool/'), env, params: { slug: 'full-tool' }, now: AFTER }));
   assert.equal(status, 200);
   for (const text of ['<h1>Full Tool</h1>', 'Does everything', 'First paragraph.', 'Second paragraph.', 'Apache-2.0', 'Job seekers', 'Mia Maker',
-    'I built this for my sister.', 'It is free.', 'The editor', 'The report', 'Visit website', 'View on GitHub']) {
+    'I built this for my sister.', 'It is free.', 'The editor', 'The report', 'Try Full Tool ↗', 'View on GitHub']) {
     assert.ok(html.includes(text), `missing: ${text}`);
   }
   assert.match(html, /<img class="logo" src="\/launches\/full-tool\/logo\.png"/);
@@ -69,7 +69,7 @@ test('external links open safely, and only https links are rendered', async () =
   const { html } = await page(await launchResponse({ request: req('/x'), env, params: { slug: 'links-tool' }, now: AFTER }));
   assert.ok(!html.includes('javascript:'));
   assert.ok(!html.includes('insecure.example'));
-  assert.ok(!html.includes('Visit website'));
+  assert.ok(!html.includes('try-btn'));
   for (const m of html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)) assert.match(m[0], /rel="(?:me )?noopener"/, m[0]);
   // changed 2026-11-06: Discussion is always there with the Community link; with no maker story there is no maker comment
   assert.ok(!html.includes('class="comment"'), 'no maker story, no maker comment');
@@ -216,7 +216,7 @@ test('once launch day has opened the leaderboard is ranked by votes, ties by nam
   assert.match(html, /class="lrow top top-1"/);
   assert.match(html, /class="lrow top top-2"/);
   assert.ok(!/lrow top top-3/.test(html) && !/lrow top top-4/.test(html));
-  assert.match(html, /Ranked by upvotes\. You get one upvote for each launch for the whole week\./);
+  assert.match(html, /Ranked by community upvotes: what people like, not a quality score\. You get one upvote for each launch for the whole week\./);
 });
 
 const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
@@ -378,11 +378,11 @@ test('a launch page shows its rank in the week once voting is open and it has an
   for (const who of ['1.1.1.1', '1.1.1.2']) await castVote('zeta-tool', who);
   await castVote('mid-tool', '1.1.1.1');
   const at = async (slug, now) => (await page(await launchResponse({ request: req('/x'), env, params: { slug }, now }))).html;
-  assert.ok((await at('zeta-tool', AFTER)).includes('#1 of 3 in Launch Week 1'));
-  assert.ok((await at('mid-tool', AFTER)).includes('#2 of 3 in Launch Week 1'));
+  assert.ok((await at('zeta-tool', AFTER)).includes('#1 of 3 in community votes, Launch Week 1'));
+  assert.ok((await at('mid-tool', AFTER)).includes('#2 of 3 in community votes, Launch Week 1'));
   assert.ok(!(await at('alpha-tool', AFTER)).includes('class="rank-badge"'), 'no upvotes yet: no rank');
   assert.ok(!(await at('zeta-tool', BEFORE)).includes('class="rank-badge"'), 'before launch day: no rank');
-  assert.ok((await at('zeta-tool', launchClosesAt('2026-11-23') + 1000)).includes('Finished #1 of 3 in Launch Week 1'));
+  assert.ok((await at('zeta-tool', launchClosesAt('2026-11-23') + 1000)).includes('Finished #1 of 3 in community votes, Launch Week 1'));
 });
 
 test('the podium: a lone leader keeps gold, a tie for 2nd that spills past 3rd gets no medal, and the order never changes', async () => {
@@ -405,9 +405,9 @@ test('a tied launch page says so: "Tied #2 of 3", and "Finished tied #2" after t
   await castVote('alpha-tool', '1.1.1.2');
   const at = async (slug, now) => (await page(await launchResponse({ request: req('/x'), env, params: { slug }, now }))).html;
   const zeta = await at('zeta-tool', AFTER);
-  assert.ok(zeta.includes('#1 of 3 in Launch Week 1') && !zeta.includes('Tied'));
-  assert.ok((await at('mid-tool', AFTER)).includes('Tied #2 of 3 in Launch Week 1'));
-  assert.ok((await at('alpha-tool', launchClosesAt('2026-11-23') + 1000)).includes('Finished tied #2 of 3 in Launch Week 1'));
+  assert.ok(zeta.includes('#1 of 3 in community votes, Launch Week 1') && !zeta.includes('Tied'));
+  assert.ok((await at('mid-tool', AFTER)).includes('Tied #2 of 3 in community votes, Launch Week 1'));
+  assert.ok((await at('alpha-tool', launchClosesAt('2026-11-23') + 1000)).includes('Finished tied #2 of 3 in community votes, Launch Week 1'));
 });
 
 test('lists load the small logo copy, and every non-SVG launch logo has one', async () => {
@@ -421,4 +421,24 @@ test('lists load the small logo copy, and every non-SVG launch logo has one', as
     const t = thumbUrl(l.logo_url);
     if (t !== l.logo_url) assert.ok(existsSync(new URL(`../public${t}`, import.meta.url)), `${l.slug}: run python scripts/make-logo-thumbs.py`);
   }
+});
+
+test('a launch page puts the logo in an orbit: on the launch pad before voting, lifting off while live, resting after', () => {
+  const launch = { slug: 's', name: 'S', tagline: 't', description: 'd', category: 'sec', repo_url: null, website_url: null, logo_url: null,
+    screenshots: [], video_url: null, maker_name: 'M', maker_links: [], maker_story: '', license: 'MIT', launch_week: 1, launch_date: '2026-11-23', votes: 0 };
+  const soon = renderLaunch({ launch, now: BEFORE });
+  assert.match(soon, /class="lift lift-soon"/);
+  assert.match(soon, /On the launch pad/);
+  assert.match(soon, /lift-pad/);
+  assert.doesNotMatch(soon, /lift-star/);
+  const live = renderLaunch({ launch, now: AFTER });
+  assert.match(live, /class="lift lift-live"/);
+  assert.match(live, /Lifted off · Launch Week 1 is live/);
+  assert.equal((live.match(/class="lift-star/g) || []).length, 8);
+  const done = renderLaunch({ launch, now: AFTER + 30 * 24 * 3600 * 1000 });
+  assert.match(done, /class="lift lift-done"/);
+  assert.match(done, /Landed · final results/);
+  // decoration only: hidden from screen readers, and the logo is still there
+  assert.match(live, /<span class="lift-fx" aria-hidden="true">/);
+  assert.match(live, /logo-initial/);
 });

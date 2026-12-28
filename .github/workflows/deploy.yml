@@ -57,6 +57,9 @@ jobs:
         run: |
           mkdir -p public/launches
           cp -R test/fixtures/launches/. public/launches/
+      # Pages that are the same for every visitor become files (lib/static-pages.js): free and unlimited on Cloudflare's free plan
+      - name: Build the static pages
+        run: npm run build:static
       - name: Deploy the preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -91,6 +94,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Build the static pages
+        run: npm run build:static
       - name: Deploy production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -117,7 +122,15 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+      - name: Read today's D1 use (lib/d1-budget.js)
+        id: budget
+        env:
+          CF_READ_TOKEN: ${{ secrets.CF_READ_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: node scripts/d1-budget.mjs
       - name: Check the key pages and the sitemap
+        env:
+          SITEMAP_SAMPLE: ${{ steps.budget.outputs.sample || 0 }}
         run: |
           for attempt in 1 2 3; do
             sleep 60
@@ -126,16 +139,16 @@ jobs:
           done
           exit 1
       - name: Audit every page, link and image in the sitemap
+        env:
+          SITEMAP_SAMPLE: ${{ steps.budget.outputs.sample || 0 }}
         run: node scripts/audit-live.mjs --report "$RUNNER_TEMP/audit.md"
       - name: Add the audit to the run summary
         if: ${{ !cancelled() }}
         run: cat "$RUNNER_TEMP/audit.md" >> "$GITHUB_STEP_SUMMARY" || true
-      # IndexNow (scripts/indexnow.mjs): once the live site passes, tell search engines which pages were added, removed or rechecked
-      # since the last successful deploy. Only changed pages, as IndexNow asks. A refusal is shown in the run but never fails it: this
-      # is a hint to search engines, not a check of the site.
-      - name: Tell search engines which pages changed (IndexNow)
-        if: ${{ success() }}
-        continue-on-error: true
+      # The last successful production deploy's commit, checked out beside this one: the launch-page check and IndexNow compare with it
+      - name: Find the last deployed commit
+        id: base
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -143,9 +156,46 @@ jobs:
         run: |
           base=$(gh run list --workflow deploy.yml --branch main --status success --limit 20 --json databaseId,headSha \
             --jq "[.[] | select(.databaseId != ${RUN_ID})][0].headSha // empty")
-          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}"; then echo "No earlier successful deploy found; nothing sent."; exit 0; fi
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}"; then echo "No earlier successful deploy found."; exit 0; fi
           git worktree add --detach "$RUNNER_TEMP/base" "$base"
-          node scripts/indexnow.mjs --base "$RUNNER_TEMP/base"
+          echo "dir=$RUNNER_TEMP/base" >> "$GITHUB_OUTPUT"
+      # Every launch this deploy added must have a working launch page (scripts/check-launch-pages.mjs). Future weeks aren't in the
+      # sitemap, so the checks above don't reach them; a launch the live database refuses (a category that needs "Database upgrade"
+      # first, as on 2026-12-27) is caught here, and the issue below is opened.
+      - name: Check the launch pages this deploy added
+        if: ${{ !cancelled() && steps.base.outputs.dir != '' }}
+        run: node scripts/check-launch-pages.mjs --base "${{ steps.base.outputs.dir }}"
+      # IndexNow (scripts/indexnow.mjs): once the live site passes, tell search engines which pages were added, removed or rechecked
+      # since the last successful deploy. Only changed pages, as IndexNow asks. A refusal is shown in the run but never fails it: this
+      # is a hint to search engines, not a check of the site.
+      - name: Tell search engines which pages changed (IndexNow)
+        if: ${{ success() && steps.base.outputs.dir != '' }}
+        continue-on-error: true
+        run: node scripts/indexnow.mjs --base "${{ steps.base.outputs.dir }}"
+      # The security promises on the live site (scripts/check-live-security.mjs): the admin area never answers an anonymous visitor
+      # with data, and every security header is served. A failure opens the issue below.
+      - name: Check the live security headers and that the admin is closed to anonymous visitors
+        if: ${{ !cancelled() }}
+        run: node scripts/check-live-security.mjs
+      # The admin dashboard must be behind Cloudflare Access (scripts/check-admin-access.mjs). It never fails the deploy: the public
+      # site is fine either way. When it isn't covered, one issue is opened (or kept open) so the locked dashboard is seen.
+      - name: Check the admin dashboard is behind Cloudflare Access
+        id: admin
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: node scripts/check-admin-access.mjs
+      - name: Open an issue when the admin dashboard is not behind Cloudflare Access
+        if: ${{ !cancelled() && steps.admin.outputs.locked == 'true' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Admin dashboard is not behind Cloudflare Access"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then echo "Issue #$open is already open."; exit 0; fi
+          gh issue create --title "$title" --body "After a production deploy, https://www.openorbia.com/admin/ did not redirect to a Cloudflare Access sign-in, so no one can open the dashboard. Fix: Cloudflare Zero Trust -> Access -> Applications, cover www.openorbia.com/admin and www.openorbia.com/api/admin (README.md, Admin dashboard). Details: $RUN_URL"
       - name: Open an issue when the live site fails a check
         if: ${{ failure() }}
         env:

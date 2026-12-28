@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "bd68a50e",
+ "toolsHash": "3bb02c0c",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2052,152 +2052,6 @@
   },
   {
    "date": "2026-12-24",
-   "added": [
-    {
-     "slug": "paperless-ai",
-     "name": "Paperless-AI"
-    },
-    {
-     "slug": "docling",
-     "name": "Docling"
-    },
-    {
-     "slug": "dograh",
-     "name": "Dograh"
-    },
-    {
-     "slug": "presenton",
-     "name": "Presenton"
-    },
-    {
-     "slug": "upscayl",
-     "name": "Upscayl"
-    },
-    {
-     "slug": "opencontracts",
-     "name": "OpenContracts"
-    },
-    {
-     "slug": "khoj",
-     "name": "Khoj"
-    },
-    {
-     "slug": "surfsense",
-     "name": "SurfSense"
-    },
-    {
-     "slug": "rowboat",
-     "name": "Rowboat"
-    },
-    {
-     "slug": "docsgpt",
-     "name": "DocsGPT"
-    },
-    {
-     "slug": "wilson-open-accountant",
-     "name": "Wilson Open Accountant"
-    },
-    {
-     "slug": "moneyprinterturbo",
-     "name": "MoneyPrinterTurbo"
-    },
-    {
-     "slug": "sim",
-     "name": "Sim"
-    },
-    {
-     "slug": "paddleocr",
-     "name": "PaddleOCR"
-    },
-    {
-     "slug": "pipecat",
-     "name": "Pipecat"
-    },
-    {
-     "slug": "fathom",
-     "name": "Fathom"
-    },
-    {
-     "slug": "feedlog",
-     "name": "FeedLog"
-    },
-    {
-     "slug": "doctr",
-     "name": "docTR"
-    },
-    {
-     "slug": "marker",
-     "name": "Marker"
-    },
-    {
-     "slug": "unstructured",
-     "name": "Unstructured"
-    },
-    {
-     "slug": "postmill",
-     "name": "Postmill"
-    },
-    {
-     "slug": "agent-desk",
-     "name": "Agent Desk"
-    },
-    {
-     "slug": "minthcm",
-     "name": "MintHCM"
-    },
-    {
-     "slug": "rasa-open-source",
-     "name": "Rasa Open Source"
-    },
-    {
-     "slug": "zero-email",
-     "name": "Zero Email"
-    },
-    {
-     "slug": "quipx",
-     "name": "Quipx"
-    },
-    {
-     "slug": "aigov-core",
-     "name": "AIGov Core"
-    },
-    {
-     "slug": "suparagent",
-     "name": "Suparagent"
-    },
-    {
-     "slug": "flowguard",
-     "name": "FlowGuard"
-    }
-   ],
-   "removed": [],
-   "changed": [],
-   "rechecked": 0,
-   "counts": {
-    "tools": 382,
-    "audiences": {
-     "biz": 316,
-     "job": 29,
-     "sec": 37
-    },
-    "card": {
-     "no": 332,
-     "yes": 2,
-     "notConfirmed": 48
-    },
-    "paidService": {
-     "none": 120,
-     "optional": 231,
-     "required": 31,
-     "notStated": 0
-    },
-    "localAI": 231,
-    "openSource": 277,
-    "checkedWithin3Months": 382
-   }
-  },
-  {
-   "date": "2026-12-25",
    "added": [],
    "removed": [],
    "changed": [
@@ -2208,38 +2062,213 @@
       {
        "field": "freeTier",
        "from": "Free open-source editor (Apache-2.0)",
-       "to": "Free open-source editor (MIT)"
+       "to": "Free open-source editor (MIT); team sync is $20/seat/mo"
       },
       {
        "field": "license",
        "from": "Apache-2.0",
        "to": "MIT"
+      },
+      {
+       "field": "catch",
+       "from": "You connect your own model: a provider API key, or a local model",
+       "to": "Bring your own model (API key or local). Realtime team sync and shared memory need the paid Team plan"
       }
      ]
     }
    ],
    "rechecked": 1,
    "counts": {
-    "tools": 382,
+    "tools": 353,
     "audiences": {
-     "biz": 316,
+     "biz": 288,
      "job": 29,
-     "sec": 37
+     "sec": 36
     },
     "card": {
-     "no": 332,
+     "no": 305,
      "yes": 2,
-     "notConfirmed": 48
+     "notConfirmed": 46
     },
     "paidService": {
-     "none": 120,
-     "optional": 231,
+     "none": 112,
+     "optional": 210,
      "required": 31,
      "notStated": 0
     },
-    "localAI": 231,
-    "openSource": 277,
-    "checkedWithin3Months": 382
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 353
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "minicpm-v",
+     "name": "MiniCPM-V",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free open models (Apache-2.0 code; separate model license)",
+       "to": "Free open models (code and weights Apache-2.0)"
+      },
+      {
+       "field": "catch",
+       "from": "The model weights have their own license and usage statement; read them before commercial use",
+       "to": "The usage statement says the developers accept no liability for what the models generate. The hosted API on their own platform is separate from the free models"
+      }
+     ]
+    }
+   ],
+   "rechecked": 1,
+   "counts": {
+    "tools": 353,
+    "audiences": {
+     "biz": 288,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 305,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 31,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 353
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "added": [
+    {
+     "slug": "pepys-transcribe",
+     "name": "Pepys Transcribe"
+    }
+   ],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "chime-scheduler",
+     "name": "Chime Scheduler",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free on 14 of 15 networks, no post cap; X posts cost a few cents",
+       "to": "Free on 19 of 20 networks, no post cap; X posts cost a few cents"
+      }
+     ]
+    },
+    {
+     "slug": "unsloth",
+     "name": "Unsloth",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free open-source (Apache-2.0 core; Studio UI is AGPL-3.0)",
+       "to": "Free open-source (Apache-2.0 core; Desktop and Studio UI are AGPL-3.0)"
+      },
+      {
+       "field": "catch",
+       "from": "Training needs a capable GPU; the Studio desktop UI is under AGPL-3.0",
+       "to": "Training needs a capable GPU; the Desktop app and Studio UI are under AGPL-3.0"
+      }
+     ]
+    }
+   ],
+   "rechecked": 2,
+   "counts": {
+    "tools": 354,
+    "audiences": {
+     "biz": 289,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 306,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 32,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 354
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "riffwise",
+     "name": "Riffwise",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "40 reply drafts a month, no card",
+       "to": "100 reply drafts a month, no card"
+      },
+      {
+       "field": "catch",
+       "from": "Needs a Riffwise account and desktop Chrome; the text you reply to is sent to its servers to write the draft",
+       "to": "Needs a Riffwise account and desktop Chrome or the iPhone app; the text you reply to is sent to its servers to write the draft"
+      }
+     ]
+    },
+    {
+     "slug": "excellent-for-mac",
+     "name": "Excellent for Mac",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Manual scans and findings history, no account; a year of agent logs kept",
+       "to": "Free for one person, no account: scans, alerts, blocking, a year of agent logs"
+      },
+      {
+       "field": "catch",
+       "from": "Mac app for Apple silicon and macOS 14+ (a command-line version runs on Linux); blocking, background scans and alerts need Pro",
+       "to": "Apple silicon Mac or Linux; blocking works only in agents that support it; teams pay $299 a month per workspace"
+      }
+     ]
+    }
+   ],
+   "rechecked": 3,
+   "counts": {
+    "tools": 354,
+    "audiences": {
+     "biz": 289,
+     "job": 29,
+     "sec": 36
+    },
+    "card": {
+     "no": 306,
+     "yes": 2,
+     "notConfirmed": 46
+    },
+    "paidService": {
+     "none": 112,
+     "optional": 210,
+     "required": 32,
+     "notStated": 0
+    },
+    "localAI": 208,
+    "openSource": 250,
+    "checkedWithin3Months": 354
    }
   }
  ]

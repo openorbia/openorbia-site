@@ -1,0 +1,61 @@
+# Monday social kit: images of the closed Launch Week's winners and the new week's lineup, plus post texts for X and LinkedIn
+# (scripts/build-social.mjs, lib/social-kit.js). It reads https://www.openorbia.com/api/winners once, keeps the images on a
+# branch named social-kit/<date> (never merged), and opens an issue that shows them with the texts. It never posts anywhere and
+# never deploys: the founder downloads the images and posts by hand.
+name: Monday social kit
+
+on:
+  schedule:
+    - cron: '41 14 * * 1' # Mondays 14:41 UTC (8:41 AM Central): the new week is live, the old week's results are final
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-kit
+  cancel-in-progress: false
+
+jobs:
+  kit:
+    name: Draw the social kit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - name: Draw the images and write the posts
+        run: |
+          curl -fsS --max-time 20 https://www.openorbia.com/api/winners -o "$RUNNER_TEMP/winners.json" || echo '{}' > "$RUNNER_TEMP/winners.json"
+          npm install --no-save --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node scripts/build-social.mjs "$RUNNER_TEMP/kit" "$RUNNER_TEMP/winners.json"
+      - name: Keep the images on a branch and open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          day=$(date -u +%F)
+          branch="social-kit/$day-run$GITHUB_RUN_NUMBER"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "$branch"
+          git rm -rq --cached .
+          mkdir -p kit && cp "$RUNNER_TEMP"/kit/* kit/
+          git add kit
+          git commit -qm "Social kit $day"
+          git push -q origin "$branch"
+          raw="https://raw.githubusercontent.com/$GH_REPO/$branch/kit"
+          {
+            for f in "$RUNNER_TEMP"/kit/*.png; do n=$(basename "$f"); printf '![%s](%s/%s)\n\n' "$n" "$raw" "$n"; done
+            printf 'Full size: open each image, or download the branch `%s`.\n\n' "$branch"
+            cat "$RUNNER_TEMP/kit/post.md"
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Social kit for $day: winners and this week's lineup" --body-file "$RUNNER_TEMP/issue.md"

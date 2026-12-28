@@ -101,6 +101,127 @@
     if (!still && navigator.vibrate) { try { navigator.vibrate([30, 40, 60]); } catch { /* not allowed: fine */ } }
   };
 
+  // ---- character counters: "38/160" under each text box with a limit (textareas, and inputs marked data-count). The limit itself is
+  // the maxlength the browser already enforces, so the counter is a visual aid only (aria-hidden); it turns amber in the last 10%.
+  form.querySelectorAll('textarea[maxlength], input[maxlength][data-count]').forEach(box => {
+    const max = Number(box.getAttribute('maxlength'));
+    if (!max) return;
+    const out = document.createElement('span');
+    out.className = 'ff-count'; out.setAttribute('aria-hidden', 'true');
+    const show = () => { const n = box.value.length; out.textContent = `${n}/${max}`; out.classList.toggle('near', n >= max * 0.9); };
+    box.after(out); show();
+    box.addEventListener('input', show);
+    form.addEventListener('reset', () => setTimeout(show, 0));
+  });
+
+  // ---- "You're in orbit": after a tool is submitted, the form gives way to a receipt built from the server's answer (lib/forms.js
+  // submitReceipt): the tool, its Launch Week, what happens next and the status page. Text only (textContent), never markup.
+  const orbitScreen = (out, statusOk) => {
+    const r = out.receipt;
+    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+    const NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+    const box = el('section', 'orb-ok'); box.setAttribute('aria-labelledby', 'orb-ok-h');
+
+    // The header is the "Stuck?" card's look (public/assets/launch.css, lib/stuck-help.js): a glassy card with a light running round its
+    // edge, a planet with a tilted ring and a gold moon (here with a checkmark drawn on the planet), leaning toward the pointer on hover.
+    const hero = el('div', 'stuck ok-hero');
+    const orb = el('div', 'stuck-orb'); orb.setAttribute('aria-hidden', 'true');
+    for (const c of ['stuck-glow', 'stuck-planet', 'stuck-ring', 'stuck-moon']) orb.append(el('i', c));
+    const tick = svgEl('svg', { class: 'ok-tick', viewBox: '0 0 52 52' }); tick.append(svgEl('path', { d: 'M15 27l7 7 15-16' })); orb.append(tick);
+    const body = el('div', 'stuck-body');
+    const wnum = r.week ? r.week.n : null;
+    const kicker = el('p', 'stuck-kicker', wnum ? `Launch slot held · Week ${wnum}` : 'In the launch queue');
+
+    const h = el('h2', 'ok-h'); h.id = 'orb-ok-h'; h.tabIndex = -1;
+    h.append('You’re in ', el('em', '', 'orbit'), '.');
+    const lead = el('p', 'lead', 'We got your tool.');
+    if (r.email) { lead.append(' A confirmation is on its way to ', el('b', '', r.email), '.'); }
+    body.append(kicker, h, lead);
+    hero.append(orb, body);
+    // The power-up as the screen appears: a bolt strikes the planet from above, the card flashes and jolts, then lightning cracks out
+    // across it in three strikes while the edge light races and the planet glows charged. About 2 seconds; with motion turned down,
+    // none of it is drawn.
+    if (!still) {
+      const bolts = svgEl('svg', { class: 'ok-bolts', viewBox: '0 0 600 600', 'aria-hidden': 'true' });
+      const jag = (x0, y0, x1, y1, steps, spread) => {
+        const pts = [];
+        for (let k = 0; k <= steps; k++) {
+          const t = k / steps, j = k && k < steps ? (Math.random() - 0.5) * spread : 0;
+          pts.push(`${(x0 + (x1 - x0) * t + j).toFixed(1)},${(y0 + (y1 - y0) * t + j * 0.4).toFixed(1)}`);
+        }
+        return pts.join(' ');
+      };
+      bolts.append(svgEl('polyline', { class: 'yay-bolt ok-sky', points: jag(300 + (Math.random() - 0.5) * 80, 0, 300, 262, 9, 34) }));
+      for (let n = 0; n < 9; n++) {
+        const angle = (Math.PI * 2 * n) / 9 + (Math.random() - 0.5) * 0.5;
+        const pts = [];
+        for (let r = 44, k = 0; r <= 290; r += 20 + Math.random() * 16, k++) {
+          const w = k ? (Math.random() - 0.5) * 0.34 : 0;
+          pts.push(`${(300 + Math.cos(angle + w) * r).toFixed(1)},${(300 + Math.sin(angle + w) * r).toFixed(1)}`);
+        }
+        bolts.append(svgEl('polyline', { class: `yay-bolt ${['', 'yay-bolt2', 'ok-bolt3'][n % 3]}`, points: pts.join(' ') }));
+      }
+      orb.append(el('i', 'ok-flash'), bolts);
+      hero.classList.add('ok-charge');
+      setTimeout(() => { hero.classList.remove('ok-charge'); bolts.remove(); }, 2600);
+    }
+    if (!still && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      hero.addEventListener('pointermove', ev => {
+        const b = hero.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width - 0.5, y = (ev.clientY - b.top) / b.height - 0.5;
+        hero.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-3px)`;
+      });
+      hero.addEventListener('pointerleave', () => { hero.style.transform = ''; });
+    }
+
+    const tool = el('div', 'ok-tool');
+    const lg = el('span', 'lg', (r.tool || '?').trim().charAt(0).toUpperCase()); lg.setAttribute('aria-hidden', 'true');
+    const tt = el('div', 'tt'); tt.append(el('b', '', r.tool || 'Your tool')); if (r.line) tt.append(el('span', '', r.line));
+    tool.append(lg, tt, el('span', 'st', 'In review'));
+
+    const wk = el('div', 'ok-week');
+    const sq = el('div', 'sq'); sq.setAttribute('aria-hidden', 'true');
+    const wn = r.week ? r.week.n : r.next ? r.next.n : null;
+    sq.append(el('small', '', r.week ? 'WEEK' : 'AUTO'), el('b', '', wn ? String(wn) : '✦'));
+    const wt = el('div', 'wt');
+    if (r.week) {
+      const t = el('strong', '', `Launch Week ${r.week.n}`); if (r.week.range) { t.append(' · '); t.append(el('span', 'nw', r.week.range)); }
+      wt.append(t, el('span', '', `Your slot is held while we check your tool.${Number.isFinite(r.week.left) ? ` ${r.week.left} of ${r.week.total} slots left.` : ''}`));
+    } else {
+      wt.append(el('strong', '', 'We’ll pick your week'), el('span', '', r.next ? `The first open Launch Week once your tool passes the check: the next starts ${r.next.opens}.` : 'The first open Launch Week once your tool passes the check.'));
+    }
+    wk.append(sq, wt);
+
+    const next = el('div', 'ok-next'); next.append(el('h3', '', 'What happens next'));
+    const ol = el('ol');
+    const steps = [
+      ['✓', 'Submitted', r.week ? `Your slot in Week ${r.week.n} is held.` : 'Your tool is in the queue.', true],
+      ['2', 'We check it within 2 days', 'Against its official docs: what’s free, the catch, how to set it up.'],
+      ['3', 'Send your launch assets', r.week ? `Logo and screenshots by ${r.week.assets}.` : 'Logo and screenshots, a week before your launch day.'],
+      ['4', r.week ? `Launch day: ${r.week.opens}` : 'Launch day: a Monday', 'Your maker kit, launch card and badge are ready.'],
+    ];
+    for (const [n, title, text, done] of steps) {
+      const li = el('li', done ? 'done' : ''); const i = el('i', '', n); i.setAttribute('aria-hidden', 'true');
+      const d = el('div'); d.append(el('b', '', title), el('span', '', text)); li.append(i, d); ol.append(li);
+    }
+    next.append(ol);
+
+    const acts = el('div', 'acts');
+    if (statusOk) { const a = el('a', 'btn pri', 'Open your status page →'); a.href = out.status_url; acts.append(a); }
+    if (!r.badge) { const a = el('a', `btn ${statusOk ? 'ghost' : 'pri'}`, 'Add the badge for faster review'); a.href = '/makers/#badge-h'; acts.append(a); }
+    const again = el('button', 'btn ghost', 'Submit another tool'); again.type = 'button';
+    again.addEventListener('click', () => { box.remove(); form.hidden = false; say(''); const f = form.elements[0]; if (f) f.focus(); });
+    acts.append(again);
+    box.append(hero, tool, wk, next, acts, el('p', 'fine', statusOk ? 'Bookmark your status page. The link is also in your email.' : 'We’ll reply to the email you gave.'));
+
+    form.hidden = true;
+    form.after(box);
+    box.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+    h.focus({ preventScroll: true });
+    if (!still && navigator.vibrate) { try { navigator.vibrate([30, 40, 60]); } catch { /* not allowed: fine */ } }
+  };
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     clearErrors(); say('');
@@ -125,11 +246,26 @@
       const out = await res.json().catch(() => ({}));
       if (res.ok && out.ok) {
         form.reset(); resetCheck();
+        const statusOk = typeof out.status_url === 'string' && out.status_url.startsWith('https://www.openorbia.com/submit/status/?t=');
+        if (form.dataset.kind === 'submit' && out.receipt && typeof out.receipt === 'object') {
+          say(out.message || 'Thanks, we got it.', true);
+          orbitScreen(out, statusOk);
+          const offer = document.getElementById('boost-offer');
+          if (offer) offer.hidden = false;
+          btn.disabled = false; btn.textContent = label;
+          return;
+        }
         say(out.message || 'Thanks, we got it.', true);
+        // the private status page (lib/submit-status.js); only our own address is ever linked
+        if (typeof out.status_url === 'string' && out.status_url.startsWith('https://www.openorbia.com/submit/status/?t=')) {
+          const a = document.createElement('a');
+          a.href = out.status_url; a.textContent = 'Open your status page';
+          msg.append(' ', a);
+        }
         msg.scrollIntoView({ block: 'nearest' });
         const offer = document.getElementById('boost-offer');
         if (offer) offer.hidden = false;
-        celebrate(form.dataset.kind === 'submit' ? 'Tool submitted!' : 'Question sent!', out.message || 'Thanks, we got it.');
+        celebrate(form.dataset.kind === 'submit' ? 'Tool submitted!' : form.dataset.kind === 'claim' ? 'Verified maker ✓' : 'Question sent!', out.message || 'Thanks, we got it.');
       } else {
         resetCheck(); // a token works once
         if (out.field) showError(out.field, out.error); else say(out.error || 'Something went wrong. Please try again.', false);
