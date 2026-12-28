@@ -1,5 +1,134 @@
 {
   "_readme": "OpenSSF Scorecard results for the listed open-source tools (scripts/fetch-scorecard.mjs, from api.scorecard.dev, CDLA Permissive 2.0). An independent maintenance score, not an audit and not OpenOrbia's check.",
-  "checkedOn": null,
-  "scores": {}
+  "checkedOn": "2026-12-28",
+  "scores": {
+    "arc53/DocsGPT": {
+      "score": 9.4,
+      "date": "2026-12-28"
+    },
+    "arm/metis": {
+      "score": 8.5,
+      "date": "2026-12-23"
+    },
+    "beenuar/AiSOC": {
+      "score": 5.6,
+      "date": "2026-12-28"
+    },
+    "BerriAI/litellm": {
+      "score": 5.7,
+      "date": "2026-12-28"
+    },
+    "camel-ai/camel": {
+      "score": 6.8,
+      "date": "2026-12-24"
+    },
+    "danielgatis/rembg": {
+      "score": 4.5,
+      "date": "2026-12-07"
+    },
+    "deepset-ai/haystack": {
+      "score": 9.4,
+      "date": "2026-12-21"
+    },
+    "deezer/spleeter": {
+      "score": 3.1,
+      "date": "2026-11-30"
+    },
+    "EleutherAI/lm-evaluation-harness": {
+      "score": 5.8,
+      "date": "2026-12-21"
+    },
+    "hashgraph-online/hol-guard": {
+      "score": 8.4,
+      "date": "2026-12-28"
+    },
+    "Khaja-syed-786/soc-range": {
+      "score": 6.1,
+      "date": "2026-12-21"
+    },
+    "langchain-ai/langchain": {
+      "score": 5.9,
+      "date": "2026-11-16"
+    },
+    "LearningCircuit/local-deep-research": {
+      "score": 8.6,
+      "date": "2026-12-27"
+    },
+    "logicplanes/kaeso": {
+      "score": 7.8,
+      "date": "2026-12-28"
+    },
+    "meta-llama/PurpleLlama": {
+      "score": 5.4,
+      "date": "2026-11-30"
+    },
+    "mindee/doctr": {
+      "score": 5,
+      "date": "2026-11-16"
+    },
+    "n8n-io/n8n": {
+      "score": 7,
+      "date": "2026-11-30"
+    },
+    "neuml/txtai": {
+      "score": 5.4,
+      "date": "2026-10-19"
+    },
+    "openai/codex": {
+      "score": 6,
+      "date": "2026-11-16"
+    },
+    "openai/gpt-oss": {
+      "score": 5.8,
+      "date": "2026-11-16"
+    },
+    "openai/whisper": {
+      "score": 4.1,
+      "date": "2026-11-23"
+    },
+    "oraios/serena": {
+      "score": 6.5,
+      "date": "2026-12-27"
+    },
+    "PaddlePaddle/PaddleOCR": {
+      "score": 4,
+      "date": "2026-11-30"
+    },
+    "pipelab-org/pipelock": {
+      "score": 8.3,
+      "date": "2026-12-28"
+    },
+    "QData/TextAttack": {
+      "score": 4.3,
+      "date": "2026-11-30"
+    },
+    "QwenLM/qwen-code": {
+      "score": 4.2,
+      "date": "2026-11-30"
+    },
+    "QwenLM/Qwen3-Coder": {
+      "score": 0.8,
+      "date": "2026-11-30"
+    },
+    "RasaHQ/rasa": {
+      "score": 5.3,
+      "date": "2026-11-30"
+    },
+    "Rikorose/DeepFilterNet": {
+      "score": 2,
+      "date": "2026-11-30"
+    },
+    "Trusted-AI/adversarial-robustness-toolbox": {
+      "score": 6.7,
+      "date": "2026-11-30"
+    },
+    "unitaryai/detoxify": {
+      "score": 5.2,
+      "date": "2026-11-30"
+    },
+    "unslothai/unsloth": {
+      "score": 4.9,
+      "date": "2026-09-01"
+    }
+  }
 }

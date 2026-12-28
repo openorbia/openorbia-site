@@ -5,7 +5,7 @@
 // Free facts is optional and holds only what we know: freeTier, cardRequired, dataLocation, setup, catch, lastChecked, testedBy
 // (data/free-facts.json keeps the same facts, plus how sure we are of each tool's)
 
-import { LOGOS } from './logos.js?v=fccca33c8e';
+import { LOGOS } from './logos.js?v=19fbca1f71';
 
 export const CATEGORIES = { biz: 'Small businesses', job: 'Job seekers', sec: 'Security teams' };
 
