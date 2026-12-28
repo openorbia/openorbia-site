@@ -163,6 +163,13 @@ SELECT * FROM waitlist ORDER BY created_at DESC;
 
 **Suspicious-pattern checks** (Voting analytics): bursts of 5 or more votes for one launch within a minute, launches with 10 or more votes that got at least half of them in one hour, voter hashes that upvoted most of a week's launches, votes stored outside the voting window, and duplicate rows (which the primary key prevents). The voter hash is a week-salted HMAC and no IP is stored, so these checks point at things to review by hand. They prove nothing on their own, and nothing is removed automatically (see How voting works).
 
+**Launch Week board and Site switches** (`#week`, `#site`; `lib/site-settings.js`). Live without a deploy, within a minute:
+- **Hide / Unhide** a launch: it leaves its page, the week lists, the ranking, voting, the feeds and the sitemap; every vote is kept. A reason is required and logged.
+- **Announcement bar** on every page (tag, message, link to a page on this site or an https address), read by `public/assets/nav.js` from `GET /api/site`.
+- **Pause** voting, submissions, "Need help?" messages or "Did this work for you?" notes: that form's API answers 503 with a plain message.
+- **Draft entry** for a booked submission: a `data/launches.json` starting point (never the maker's email) with what is still missing. A launch still goes live only through a merged entry with facts checked against the docs.
+Needs the `site_settings` table: after merging, run Actions -> **Database upgrade** (apply). Until then everything stays on and nothing can be saved. During a D1 outage the pages fall back to `data/launches.json` and cannot see the hidden list.
+
 ## Launchpad Boost (off by default)
 
 A 7-day homepage spotlight, labeled Promoted (`lib/boost.js`). Nothing shows unless `BOOST_ENABLED` is `1`. Before switching it on:
