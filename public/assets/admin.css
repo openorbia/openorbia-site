@@ -170,3 +170,29 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);cursor:poin
 @keyframes gate-spin{to{transform:rotate(360deg)}}
 @keyframes gate-drift{to{transform:translate(300px,300px)}}
 @media (prefers-reduced-motion:reduce){.gate-stars,.gate-ring-a,.gate-ring-b{animation:none}}
+/* Launch Week board and Site switches (#week, #site) */
+.adm-btn.danger{background:color-mix(in srgb,var(--red) 18%,transparent);border-color:color-mix(in srgb,var(--red) 55%,transparent);color:var(--red)}
+tr.is-hidden td{opacity:.6}
+.week-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.week-slot{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel-2)}
+.week-slot header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:4px}
+.week-slot header .tag{margin-left:auto}
+.slot-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.slot-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.draft-box{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+.draft-box h3{margin:0 0 6px}
+.draft-box .todo{margin:8px 0;padding-left:20px;color:var(--amber)}
+.draft-json{max-height:340px;overflow:auto;padding:12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line);font:12px/1.5 var(--mono, ui-monospace, monospace);white-space:pre}
+.form .field{display:grid;gap:4px;margin:0 0 12px}
+.form .field>span{font-size:13px;color:var(--muted)}
+.form input[type=text]{width:100%;max-width:560px}
+.switch-row{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:600}
+.switch-row input{width:20px;height:20px}
+.an-preview{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;max-width:560px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,rgba(91,124,255,.26),rgba(160,123,255,.22) 50%,rgba(255,168,76,.2));font-size:14px}
+.an-tag{padding:3px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font:600 11px var(--mono, ui-monospace, monospace);letter-spacing:.12em;text-transform:uppercase;color:#ffd84d;background:rgba(5,7,15,.4)}
+.an-go{font-weight:600;text-decoration:underline}
+.switch-list{display:grid;gap:10px;margin-bottom:10px}
+.switch-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel-2);display:grid;gap:6px}
+.switch-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.switch-head .adm-btn{margin-left:auto}
+.switch-row{justify-content:flex-start;text-align:left}

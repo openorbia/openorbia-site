@@ -1,0 +1,160 @@
+// The admin dashboard's Launch Week board and Site switches (#week, #site): the announcement bar, the form switches and hidden
+// launches (lib/site-settings.js, lib/admin-api.js), and how the public site follows them.
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { handleAdmin } from '../lib/admin-api.js';
+import { resetKeyCache } from '../lib/admin-auth.js';
+import { getLaunch, listWeek } from '../lib/launches.js';
+import { handleVote } from '../lib/vote.js';
+import { cleanAnnouncement, cleanLink, whenOn, siteResponse, readSettings, SWITCHES } from '../lib/site-settings.js';
+import { sitemapResponse } from '../lib/seo.js';
+import { launchOpensAt } from '../lib/time.js';
+import { NAV } from '../lib/admin-page.js';
+import { createDb, addLaunch } from './helpers/d1.js';
+
+const TEAM = 'openorbia-test.cloudflareaccess.com', AUD = 'aud-tag-0123456789', ADMIN = 'founder@example.com';
+const NOW = launchOpensAt('2026-11-23') + 2 * 86400000;
+const b64url = buf => Buffer.from(buf).toString('base64url');
+const RSA = { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' };
+const key = await crypto.subtle.generateKey(RSA, true, ['sign', 'verify']);
+const jwk = { ...(await crypto.subtle.exportKey('jwk', key.publicKey)), kid: 'k1' };
+const fetcher = async () => new Response(JSON.stringify({ keys: [jwk] }), { headers: { 'content-type': 'application/json' } });
+async function token() {
+  const header = b64url(JSON.stringify({ alg: 'RS256', kid: 'k1', typ: 'JWT' }));
+  const payload = b64url(JSON.stringify({ aud: [AUD], email: ADMIN, iss: `https://${TEAM}`, iat: Math.floor(NOW / 1000) - 10, exp: Math.floor(NOW / 1000) + 3600 }));
+  const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key.privateKey, new TextEncoder().encode(`${header}.${payload}`));
+  return `${header}.${payload}.${b64url(sig)}`;
+}
+
+let db, env;
+beforeEach(() => {
+  resetKeyCache();
+  db = createDb();
+  addLaunch(db, { slug: 'alpha-tool', name: 'Alpha Tool', category: 'sec', launch_week: 1, launch_date: '2026-11-23' });
+  addLaunch(db, { slug: 'beta-tool', name: 'Beta Tool', category: 'sec', launch_week: 1, launch_date: '2026-11-23' });
+  env = { ACCESS_TEAM_DOMAIN: TEAM, ACCESS_AUD: AUD, ADMIN_EMAILS: ADMIN, VOTE_SECRET: 'test-secret-0123456789abcdef', DB: db };
+});
+
+async function call(path, body) {
+  const headers = new Headers({ 'Cf-Access-Jwt-Assertion': await token() });
+  if (body !== undefined) { headers.set('content-type', 'application/json'); headers.set('origin', 'https://www.openorbia.com'); }
+  const request = new Request(`https://www.openorbia.com/api/admin/${path}`, { method: body === undefined ? 'GET' : 'POST', headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  const res = await handleAdmin({ request, env, now: NOW, fetcher });
+  return { status: res.status, json: await res.json() };
+}
+const audit = () => db.rows('SELECT action, target FROM admin_audit_log ORDER BY id').map(r => `${r.action} ${r.target}`);
+
+test('the dashboard has the Launch Week board and Site switches', () => {
+  const keys = NAV.map(([k]) => k);
+  assert.ok(keys.includes('week') && keys.includes('site'));
+});
+
+test('with nothing saved (or before the migration) everything is on and nothing is hidden', async () => {
+  const s = await readSettings(db);
+  assert.deepEqual(s.switches, Object.fromEntries(Object.keys(SWITCHES).map(k => [k, true])));
+  assert.deepEqual(s.hidden, []);
+  assert.equal(s.announcement.on, false);
+  const broken = { prepare: () => ({ all: async () => { throw new Error('no such table: site_settings'); } }) };
+  assert.equal((await readSettings(broken)).switches.voting, true);
+  let ran = false;
+  await whenOn('voting', () => { ran = true; return new Response('ok'); })({ env: { DB: broken } });
+  assert.ok(ran, 'a form works as before when the table is missing');
+});
+
+test('the announcement is checked: length, a link on this site or https only, and a message before it goes on', () => {
+  assert.equal(cleanLink('/launches/'), '/launches/');
+  assert.equal(cleanLink('https://example.com/x'), 'https://example.com/x');
+  for (const bad of ['javascript:alert(1)', '//evil.example', 'http://example.com', '/x"onmouseover=1', 'data:text/html,hi']) assert.equal(cleanLink(bad), null, bad);
+  assert.match(cleanAnnouncement({ on: true, text: '' }).problem, /message/);
+  assert.match(cleanAnnouncement({ on: true, text: 'x'.repeat(161) }).problem, /160/);
+  assert.match(cleanAnnouncement({ on: true, text: 'Hi', link: 'javascript:x' }).problem, /link/);
+  assert.deepEqual(cleanAnnouncement({ on: true, label: '  Live   now ', text: ' Week 6\nis live ', link: '/launches/' }), { value: { on: true, label: 'Live now', text: 'Week 6 is live', link: '/launches/' }, problem: '' });
+});
+
+test('saving the announcement puts it in GET /api/site, logs it, and the public answer carries nothing else', async () => {
+  const r = await call('site/announcement', { on: true, label: 'Live now', text: 'Week 6 is live', link: '/launches/' });
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  await call('site/hide', { slug: 'beta-tool', reason: 'Spam check pending' });
+  const pub = await (await siteResponse({ env })).json();
+  assert.deepEqual(pub.announcement, { label: 'Live now', text: 'Week 6 is live', link: '/launches/' });
+  assert.deepEqual(Object.keys(pub).sort(), ['announcement', 'ok', 'switches']);
+  assert.ok(!JSON.stringify(pub).includes('beta-tool') && !JSON.stringify(pub).includes(ADMIN), 'no hidden list, no admin email');
+  assert.deepEqual(audit(), ['site.announcement on', 'launch.hide beta-tool']);
+  assert.equal((await call('site/announcement', { on: true, text: 'x', link: 'javascript:alert(1)' })).status, 400);
+});
+
+test('a paused switch stops its form with a plain 503, and turning it back on restores it', async () => {
+  assert.equal((await call('site/switch', { key: 'voting', on: false })).status, 200);
+  let ran = false;
+  const handler = whenOn('voting', () => { ran = true; return new Response('ok'); });
+  const res = await handler({ env });
+  assert.equal(res.status, 503);
+  assert.equal((await res.json()).code, 'voting_paused');
+  assert.equal(ran, false);
+  assert.equal((await call('site/switch', { key: 'voting', on: true })).status, 200);
+  assert.equal((await handler({ env })).status, 200);
+  assert.equal((await call('site/switch', { key: 'everything', on: false })).status, 400);
+  assert.equal((await call('site/switch', { key: 'voting', on: 'no' })).status, 400);
+  assert.deepEqual(audit(), ['site.switch voting', 'site.switch voting']);
+});
+
+test('every public form is behind its switch', () => {
+  for (const [file, key] of [['vote', 'voting'], ['submit', 'submissions'], ['help', 'help'], ['feedback', 'feedback']]) {
+    const src = readFileSync(new URL(`../functions/api/${file}.js`, import.meta.url), 'utf8');
+    assert.match(src, new RegExp(`onRequestPost = whenOn\\('${key}'`), file);
+  }
+});
+
+test('a hidden launch leaves its page, the week, the ranking, voting and the sitemap, keeps its votes, and comes back on unhide', async () => {
+  db.prepare('INSERT INTO votes (launch_slug, voter_hash, created_at) VALUES (?, ?, ?)').bind('beta-tool', 'h1', new Date(NOW).toISOString()).run();
+  assert.equal((await call('site/hide', { slug: 'beta-tool', reason: 'no' })).status, 400, 'a reason is required');
+  assert.equal((await call('site/hide', { slug: 'nope-tool', reason: 'Spam check pending' })).status, 404);
+  assert.equal((await call('site/hide', { slug: 'beta-tool', reason: 'Spam check pending' })).status, 200);
+  assert.equal((await call('site/hide', { slug: 'beta-tool', reason: 'Spam check pending' })).status, 409);
+  assert.equal(await getLaunch(db, 'beta-tool'), null);
+  assert.ok(await getLaunch(db, 'beta-tool', { includeHidden: true }));
+  assert.deepEqual((await listWeek(db, 1, { now: NOW })).map(l => l.slug), ['alpha-tool']);
+  assert.equal((await listWeek(db, 1, { now: NOW, includeHidden: true })).length, 2);
+  const vote = await handleVote({ request: new Request('https://www.openorbia.com/api/vote', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.openorbia.com', 'cf-connecting-ip': '203.0.113.9', 'user-agent': 't' }, body: JSON.stringify({ slug: 'beta-tool' }) }), env, now: NOW });
+  assert.equal(vote.status, 404);
+  const xml = await (await sitemapResponse({ env, now: NOW })).text();
+  assert.ok(xml.includes('/launch/alpha-tool/') && !xml.includes('/launch/beta-tool/'));
+  assert.equal(db.rows("SELECT COUNT(*) AS n FROM votes WHERE launch_slug = 'beta-tool'")[0].n, 1, 'votes are kept');
+  const detail = await call('launches/beta-tool');
+  assert.equal(detail.json.launch.hidden.reason, 'Spam check pending');
+  assert.equal((await call('site/unhide', { slug: 'beta-tool', reason: 'Checked: it is fine' })).status, 200);
+  assert.ok(await getLaunch(db, 'beta-tool'));
+  assert.deepEqual(audit(), ['launch.hide beta-tool', 'launch.unhide beta-tool']);
+});
+
+test('the Launch Week board shows the week, its launches with ranks and hidden flags, and the next weeks', async () => {
+  await call('site/hide', { slug: 'beta-tool', reason: 'Spam check pending' });
+  const r = await call('week');
+  assert.equal(r.status, 200);
+  assert.equal(r.json.current.week, 1);
+  assert.equal(r.json.current.open, true);
+  assert.deepEqual(r.json.current.launches.map(l => [l.slug, l.hidden]).sort(), [['alpha-tool', false], ['beta-tool', true]]);
+  assert.ok(Array.isArray(r.json.weeks) && r.json.weeks.length > 0 && 'submissions' in r.json.weeks[0]);
+});
+
+test('a submission\'s draft entry never carries the maker\'s email, and lists what is still missing', async () => {
+  db.prepare(`INSERT INTO submissions (tool_name, url, maker_name, email, category, license, free_tier, card_required, setup, paid_level, week_date)
+    VALUES ('Cool Tool', 'https://github.com/acme/cool-tool', 'Ada', 'ada@example.com', 'biz', 'MIT', '100 a day', 'no', 'selfhost', 'none', '2027-01-11')`).run();
+  const r = await call('submissions/1/draft');
+  assert.equal(r.status, 200);
+  assert.equal(r.json.entry.slug, 'cool-tool');
+  assert.equal(r.json.entry.repo_url, 'https://github.com/acme/cool-tool');
+  assert.ok(!JSON.stringify(r.json).includes('ada@example.com'));
+  assert.ok(r.json.todo.some(t => /lastChecked/.test(t)), 'facts must still be checked against the docs');
+  assert.equal((await call('submissions/x/draft')).status, 400);
+  assert.equal((await call('submissions/99/draft')).status, 404);
+});
+
+test('the announcement bar is built with textContent only, so a message can never become markup', () => {
+  const nav = readFileSync(new URL('../public/assets/nav.js', import.meta.url), 'utf8');
+  const start = nav.indexOf("fetch('/api/site'") > 0 ? nav.lastIndexOf('(() => {', nav.indexOf("fetch('/api/site'")) : -1;
+  assert.ok(start > 0);
+  const block = nav.slice(start, nav.indexOf('})();', start));
+  assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write/.test(block));
+});
