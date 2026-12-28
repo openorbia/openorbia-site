@@ -1,6 +1,6 @@
 // /stack/: answer four questions, get a free AI stack (public/assets/stack-pick.js does the picking). The answers live in the
 // address, so a stack can be shared as a link. Runs entirely in the browser: no request is made for it.
-import { TOOLS, TOPICS } from './tools.js?v=0c1da99a74';
+import { TOOLS, TOPICS } from './tools.js?v=c1a6db50fa';
 import { readAnswers, answersQuery, buildStack } from './stack-pick.js?v=b41c280fb3';
 
 const root = document.getElementById('stk');

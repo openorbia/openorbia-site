@@ -6349,7 +6349,7 @@ Prompt that keeps AI resume edits true to your facts.
 - The catch: A copy-paste prompt, not an app; the full docs are mostly in Chinese
 - Helps you: Tailor your resume to a job without the AI inventing what you did
 - Local AI: Not listed
-- Facts checked against the docs: Nov 30, 2026
+- Facts checked against the docs: Dec 28, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/korey2028-prog/resume-claim-guard#readme
 
@@ -6617,7 +6617,7 @@ Scans AI chatbots and LLM apps for jailbreaks, prompt injection and data leaks.
 - The catch: Needs a target model to test: a local Hugging Face model, or an API (OpenAI, Cohere, Groq and others) with your own key
 - Helps you: Scan AI chatbots and language models for jailbreaks, leaks and other weaknesses
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 28, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/NVIDIA/garak#readme, https://github.com/NVIDIA/garak/blob/main/LICENSE
 
