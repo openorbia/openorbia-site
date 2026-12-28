@@ -9,7 +9,7 @@ import { TOOLS } from '../public/assets/tools.js';
 const html = renderWhy();
 
 test('/why-openorbia/ gives the tagline, the tool count from the Launch List and seven questions, each linking to its proof', () => {
-  assert.match(html, new RegExp(TAGLINE.replace(/[.]/g, '\\.')));
+  assert.ok(html.includes(TAGLINE));
   assert.ok(html.includes(`<b>${TOOLS.length}</b>`));
   assert.equal(QUESTIONS.length, 7);
   for (const [, , , href] of QUESTIONS) assert.ok(html.includes(`href="${href}"`), href);
