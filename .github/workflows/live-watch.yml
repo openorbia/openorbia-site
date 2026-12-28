@@ -63,18 +63,26 @@ jobs:
           done
           exit 1
 
+      # The admin never answers an anonymous visitor with data, and the security headers are served (scripts/check-live-security.mjs)
+      - name: Check the live security headers and that the admin is closed to anonymous visitors
+        id: security
+        continue-on-error: true
+        run: node scripts/check-live-security.mjs
+
       - name: Open or update the issue when a check fails
-        if: ${{ steps.check.outcome == 'failure' || steps.redirect.outcome == 'failure' }}
+        if: ${{ steps.check.outcome == 'failure' || steps.redirect.outcome == 'failure' || steps.security.outcome == 'failure' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PAGES: ${{ steps.check.outcome }}
           REDIRECT: ${{ steps.redirect.outcome }}
+          SECURITY: ${{ steps.security.outcome }}
         run: |
           body="The scheduled read-only check of https://www.openorbia.com failed at $(date -u '+%F %H:%M UTC').
           - Pages and sitemap: $PAGES
           - openorbia.com redirects to www: $REDIRECT
+          - Admin closed to anonymous visitors, security headers: $SECURITY
           Details: $RUN_URL"
           open=$(gh issue list --state open --search 'in:title "Live site watch"' --json number --jq '.[0].number // empty')
           if [ -n "$open" ]; then gh issue comment "$open" --body "$body"
@@ -82,7 +90,7 @@ jobs:
           exit 1
 
       - name: Close the open issue when the site passes again
-        if: ${{ steps.check.outcome == 'success' && steps.redirect.outcome == 'success' }}
+        if: ${{ steps.check.outcome == 'success' && steps.redirect.outcome == 'success' && steps.security.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
