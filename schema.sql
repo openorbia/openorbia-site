@@ -132,6 +132,18 @@ CREATE TABLE IF NOT EXISTS search_misses (
   PRIMARY KEY (term, day)
 );
 
+-- Where launch visitors come from and which sites show the live badge (lib/share-tracking.js): the launch, the day, the kind, the
+-- source (a place such as x or linkedin, or a website's hostname) and a count. Nothing about the person. Rows go after 90 days.
+-- Listed at /admin/#shares.
+CREATE TABLE IF NOT EXISTS share_counts (
+  slug    TEXT NOT NULL,
+  day     TEXT NOT NULL,
+  kind    TEXT NOT NULL CHECK (kind IN ('visit','badge')),
+  source  TEXT NOT NULL,
+  count   INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (slug, day, kind, source)
+);
+
 -- Admin vote adjustments (/admin/, lib/admin-api.js). Kept apart from votes on purpose: visitor votes are never inserted, changed or
 -- deleted by an admin, and the public pages keep counting the votes table only. Every row says who made it, when and why. A mistake is
 -- undone by marking the row reverted (with its own reason), never by deleting it. No foreign key, so the record outlives a launch.

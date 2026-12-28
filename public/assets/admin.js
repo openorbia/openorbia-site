@@ -521,6 +521,31 @@ async function searchesView() {
   );
 }
 
+// Maker sharing (lib/share-tracking.js): per launch, visits from each place and the websites that show its live badge, last 30 days
+async function sharesView() {
+  const d = await api('shares');
+  const MAIN = ['x', 'linkedin', 'reddit'];
+  const n = (o, k) => o[k] || 0;
+  const others = r => Object.entries(r.visits).filter(([k]) => !MAIN.includes(k)).sort((a, b) => b[1] - a[1]);
+  const list = pairs => pairs.map(([k, v]) => `${k} (${fmt(v)})`).join(', ') || '—';
+  const rows = d.launches.map(r => ({ ...r, x: n(r.visits, 'x'), linkedin: n(r.visits, 'linkedin'), reddit: n(r.visits, 'reddit'), badge_sites: Object.keys(r.badges).length }));
+  const t = table([
+    { key: 'name', label: 'Launch', wrap: true, render: r => h('td', {}, h('a', { href: `/launch/${encodeURIComponent(r.slug)}/`, target: '_blank', rel: 'noopener', text: r.name })) },
+    { key: 'week', label: 'Week', num: true, render: r => (r.week ? fmt(r.week) : '—') },
+    { key: 'x', label: 'From X', num: true, render: r => fmt(r.x) },
+    { key: 'linkedin', label: 'From LinkedIn', num: true, render: r => fmt(r.linkedin) },
+    { key: 'reddit', label: 'From Reddit', num: true, render: r => fmt(r.reddit) },
+    { key: 'other', label: 'From elsewhere', wrap: true, render: r => list(others(r)) },
+    { key: 'badge_sites', label: 'Live badge shown on', wrap: true, render: r => list(Object.entries(r.badges).sort((a, b) => b[1] - a[1])) },
+    { key: 'last_day', label: 'Last seen' },
+  ], rows, { search: r => `${r.name} ${r.slug}`, empty: 'Nothing counted yet.' });
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The share_counts table is not in the database yet. Run Actions -> Database upgrade (apply).' }) : null,
+    h('div', { class: 'callout', text: 'The last 30 days. "From X" counts visits to the launch page from X, including clicks on the kit\'s ready-to-post text (it carries ?via=x). "Live badge shown on" lists the websites that loaded the badge; "github" means a README. Only site names are kept, never anything about the person. Many phone apps send no referrer, so a missing count does not prove a maker did not share.' }),
+    panel('Maker sharing', t),
+  );
+}
+
 // Submissions and launch slots (lib/slots.js): badge first, then oldest. Change the status, the week or the note to the maker, then Save.
 // The maker sees all three on their private status page; nothing is emailed from here (maker emails are written by hand).
 const subsState = { status: '' };
@@ -622,8 +647,8 @@ async function helpView() {
   );
 }
 
-const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, shares: sharesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
+const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', shares: 'Maker sharing', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {
