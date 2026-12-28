@@ -158,3 +158,20 @@ test('the announcement bar is built with textContent only, so a message can neve
   const block = nav.slice(start, nav.indexOf('})();', start));
   assert.ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write/.test(block));
 });
+
+test('Today lists what needs the founder: new submissions, help, feedback, GitHub issues and pull requests, a failed deploy, paused forms', async () => {
+  db.prepare(`INSERT INTO submissions (tool_name, url, maker_name, email, category, license, free_tier, card_required, setup, paid_level) VALUES ('T', 'https://t.example', 'M', 'm@example.com', 'biz', 'MIT', 'x', 'no', 'selfhost', 'none')`).run();
+  db.prepare("INSERT INTO help_messages (page, email, message) VALUES ('/makers/', 'a@example.com', 'How do I add my badge?')").run();
+  await call('site/switch', { key: 'submissions', on: false });
+  const gh = async url => new Response(JSON.stringify(url.includes('/issues')
+    ? [{ number: 471, title: 'Admin not behind Access', html_url: 'https://github.com/x/471', created_at: 'x' }, { number: 474, title: 'Admin board', html_url: 'https://github.com/x/474', created_at: 'x', pull_request: {} }]
+    : url.includes('/actions/') ? { workflow_runs: [{ status: 'completed', conclusion: 'failure', html_url: 'https://github.com/x/run', updated_at: 'x', display_title: 'Deploy' }] }
+    : { keys: [jwk] }), { headers: { 'content-type': 'application/json' } });
+  const headers = new Headers({ 'Cf-Access-Jwt-Assertion': await token() });
+  const res = await handleAdmin({ request: new Request('https://www.openorbia.com/api/admin/today', { headers }), env, now: NOW, fetcher: gh });
+  const d = await res.json();
+  assert.equal(res.status, 200, JSON.stringify(d));
+  const labels = d.todo.map(t => t.label).join(' | ');
+  for (const want of ['new tool submissions', 'Need help?', 'GitHub issue #471', 'Pull request #474', 'last deploy did not succeed', 'paused on the site: submissions']) assert.ok(labels.includes(want), want);
+  assert.equal(d.week.week, 1);
+});
