@@ -88,7 +88,7 @@ test('the hero: the same headline, the discovery lede, "Explore free AI tools" a
   // changed 2026-12-01 (outside audit): the hero says it is a place to find AI tools that are actually free, then what you get;
   // shortened 2026-12-02 (founder): one line, then three checked pills for what every tool shows
   // 2026-12-27 declutter (founder): the three pills became part of one plain sentence, so the first screen holds less
-  assert.ok(home.includes('<p class="lede"><b class="lede-lead">Find AI tools that are <span class="grad">actually free</span>.</b> Open source or a real free plan, for productivity, automation, careers and security. Each one shows what’s free, what needs a paid API and the catch.</p>'));
+  assert.ok(home.includes('<p class="lede"><b class="lede-lead">Free AI tools, <span class="grad">verified</span>. The catch, spelled out. Rankings nobody can buy.</b> Open source or a real free plan, for productivity, automation, careers and security, each checked against its official docs, with what needs a paid API shown up front. <a href="/why-openorbia/">How we’re different</a></p>'));
   assert.ok(!home.includes('lede-ticks'));
   const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('</section>', home.indexOf('<section class="hero">')));
   assert.deepEqual([...hero.matchAll(/<a class="btn (pri|ghost)" href="([^"]+)">([^<]+)<\/a>/g)].map(m => [m[1], m[2], m[3]]),
