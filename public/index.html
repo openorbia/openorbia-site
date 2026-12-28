@@ -649,8 +649,18 @@ main.wrap>.hero{padding-right:100px}
 .boost-card .boost-tags{display:flex;flex-wrap:wrap;gap:6px}
 .boost-tags span{padding:2px 8px;border-radius:999px;font:700 11px var(--mono);border:1px solid}
 .boost-promo{color:var(--yellow)}.boost-verified{color:#62e3a8}
+/* Upvote star burst, the same as on launch pages (copied from public/assets/launch.css "Liftoff"; drawn by launch.js) */
+.vote{position:relative}
+.vote-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.vote-burst i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#ffd84d;box-shadow:0 0 10px #ffd84d}
+.vote-burst i:nth-child(3n+1){background:#7fe7ff;box-shadow:0 0 10px #7fe7ff}.vote-burst i:nth-child(3n+2){background:#eef2ff;box-shadow:0 0 10px #9fb2ff}
+@media (prefers-reduced-motion:no-preference){
+  .vote-burst i{animation:vote-burst 1.1s cubic-bezier(.1,.8,.3,1) forwards}
+}
+@media (prefers-reduced-motion:reduce){.vote-burst{display:none}}
+@keyframes vote-burst{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}65%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d,46px)) scale(.3)}}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=eb8b05ed83">
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=8d6252be9b">
 <script src="/assets/theme.js?v=75991c7b25"></script>
 </head>
 <body>
