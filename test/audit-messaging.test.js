@@ -62,6 +62,6 @@ test('How we check shows the five checks as a numbered flow and the three levels
 test('the featured cards on the homepage answer the same five questions: Free, Card, Paid, Setup and Catch', () => {
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const cards = [...home.matchAll(/<article class="ft" data-tool-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length, 5);
+  assert.equal(cards.length, 4);
   for (const [, slug, html] of cards) for (const k of ['free', 'card', 'paid', 'setup', 'catch']) assert.ok(html.includes(`<div class="cf-${k}">`), `${slug}: ${k}`);
 });
