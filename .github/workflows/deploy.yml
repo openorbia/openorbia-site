@@ -18,6 +18,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      override:
+        description: Deploy even inside the launch window (10 PM Sunday to 2 AM Monday, Central)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -93,6 +98,11 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+      # No deploys two hours either side of a Monday opening, when one week closes and the next opens (lib/launch-window.js)
+      - name: Check the launch window
+        env:
+          OVERRIDE: ${{ github.event_name == 'workflow_dispatch' && inputs.override }}
+        run: node scripts/check-launch-window.mjs
       - run: npm test
       - name: Build the static pages
         run: npm run build:static
