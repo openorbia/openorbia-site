@@ -29,6 +29,7 @@ Production changes when a pull request is merged to `main`: the **Deploy** workf
 2. The Production job runs the tests, then uploads with wrangler (`--branch main`) in the `production` environment. To redeploy by hand: GitHub → Actions → **Deploy** → **Run workflow**, branch **main**.
 3. Open https://www.openorbia.com and check the change. To roll back, revert the pull request (the revert deploys by itself), or Cloudflare → Workers & Pages → openorbia → Deployments → Rollback for an immediate rollback.
 The workflow refuses to run production from any branch other than `main`.
+**Launch window:** no production deploys from 10 PM Sunday to 2 AM Monday, Central (two hours either side of a Launch Week opening; `lib/launch-window.js`, `scripts/check-launch-window.mjs`). A merge then fails the Production job with "Launch window" and stays merged but not live: after 2 AM, GitHub → Actions → **Deploy** → **Run workflow** on **main**. If it cannot wait, tick **override** in that form.
 4. After the deploy, the **Verify the live site** job (the same workflow) waits for the edge servers, then runs `scripts/check-live.mjs` and `scripts/audit-live.mjs` (every page in the sitemap: status, title, description, canonical, one h1, image alt text, every internal link and image). It only reads, and opens an issue if something fails; it never deploys or changes anything. Run the audit yourself with `node scripts/audit-live.mjs`.
 5. Between deploys, `.github/workflows/live-watch.yml` runs the same `scripts/check-live.mjs` every 6 hours and checks that openorbia.com still redirects to https://www.openorbia.com/ (a Cloudflare redirect rule, set in the dashboard). On a failure it opens one "Live site watch" issue, or comments on the open one; when the site passes again it closes it. It only reads. Start it by hand from the Actions tab to check the site now.
 5b. Every hour, `.github/workflows/d1-budget.yml` (`scripts/d1-budget.mjs`, `lib/d1-budget.js`) reads how much of the free plan's daily D1 allowance (5 million rows read for the whole account, reset at 00:00 UTC) is used today. At 50% it opens a "Database use high on <date>" issue; at 60% it comments that merges wait for the reset. While it is at 50% or more, the live watch and the deploy check read only an evenly spread sample of 40 sitemap pages (`SITEMAP_SAMPLE`), and the audit checks only links to files, which never read the database.
@@ -162,6 +163,13 @@ SELECT * FROM waitlist ORDER BY created_at DESC;
 **Locally:** add `ADMIN_EMAILS=you@example.test` and `ADMIN_DEV_EMAIL=you@example.test` to `.dev.vars`, then `npm run db:migrate:local` and `npm run dev`, and open http://127.0.0.1:8788/admin/. `ADMIN_DEV_EMAIL` only works when the request is to localhost.
 
 **Suspicious-pattern checks** (Voting analytics): bursts of 5 or more votes for one launch within a minute, launches with 10 or more votes that got at least half of them in one hour, voter hashes that upvoted most of a week's launches, votes stored outside the voting window, and duplicate rows (which the primary key prevents). The voter hash is a week-salted HMAC and no IP is stored, so these checks point at things to review by hand. They prove nothing on their own, and nothing is removed automatically (see How voting works).
+
+**Launch Week board and Site switches** (`#week`, `#site`; `lib/site-settings.js`). Live without a deploy, within a minute:
+- **Hide / Unhide** a launch: it leaves its page, the week lists, the ranking, voting, the feeds and the sitemap; every vote is kept. A reason is required and logged.
+- **Announcement bar** on every page (tag, message, link to a page on this site or an https address), read by `public/assets/nav.js` from `GET /api/site`.
+- **Pause** voting, submissions, "Need help?" messages or "Did this work for you?" notes: that form's API answers 503 with a plain message.
+- **Draft entry** for a booked submission: a `data/launches.json` starting point (never the maker's email) with what is still missing. A launch still goes live only through a merged entry with facts checked against the docs.
+Needs the `site_settings` table: after merging, run Actions -> **Database upgrade** (apply). Until then everything stays on and nothing can be saved. During a D1 outage the pages fall back to `data/launches.json` and cannot see the hidden list.
 
 ## Launchpad Boost (off by default)
 

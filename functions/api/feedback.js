@@ -2,8 +2,9 @@
 // GET returns a tool's counts and approved notes. The logic is in lib/feedback.js.
 
 import { handleFeedbackPost, handleFeedbackGet } from '../../lib/feedback.js';
+import { whenOn } from '../../lib/site-settings.js';
 
-export const onRequestPost = ctx => handleFeedbackPost({ request: ctx.request, env: ctx.env });
+export const onRequestPost = whenOn('feedback', ctx => handleFeedbackPost({ request: ctx.request, env: ctx.env }));
 export const onRequestGet = ctx => handleFeedbackGet({ request: ctx.request, env: ctx.env });
 
 export const onRequest = () =>

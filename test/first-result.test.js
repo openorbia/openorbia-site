@@ -127,7 +127,7 @@ const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf
 // changed 2026-11-30: the homepage no longer has a "Get a first result" strip; each featured card that has a first result links to it
 test('a featured card links to the first result when its tool has one, and the link target exists on the tool page', () => {
   const cards = [...home.matchAll(/<article class="ft" data-tool-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length, 5);
+  assert.equal(cards.length, 4);
   assert.ok(!home.includes('id="frs-h"') && !home.includes('first-results:start'), 'no separate strip');
   for (const [, slug, html] of cards) {
     const t = toolBySlug(slug);

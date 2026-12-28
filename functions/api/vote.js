@@ -2,8 +2,10 @@
 // Needs the D1 binding DB and the secret VOTE_SECRET (see README.md). The logic lives in lib/vote.js.
 
 import { handleVote } from '../../lib/vote.js';
+import { whenOn } from '../../lib/site-settings.js';
 
-export const onRequestPost = ctx => handleVote(ctx);
+// paused from the admin dashboard (#site) when the voting switch is off
+export const onRequestPost = whenOn('voting', ctx => handleVote(ctx));
 
 export const onRequest = () =>
   new Response(JSON.stringify({ ok: false, code: 'method_not_allowed', error: 'Use POST.' }), {

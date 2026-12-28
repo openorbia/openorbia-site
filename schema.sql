@@ -202,3 +202,11 @@ CREATE TABLE IF NOT EXISTS help_messages (
   status      TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'answered')),
   created_at  TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Site switches from the admin dashboard (lib/site-settings.js): one JSON value per key (announcement, switches, hidden)
+CREATE TABLE IF NOT EXISTS site_settings (
+  key        TEXT PRIMARY KEY,
+  value      TEXT NOT NULL,
+  updated_by TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

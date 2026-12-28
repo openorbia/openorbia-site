@@ -18,12 +18,12 @@ test('the featured tools on the page are exactly what lib/featured.js picks (run
   assert.equal(block, featuredHtml());
 });
 
-test('five existing tools are featured: 2 security, 1 job seekers, 1 small business, 1 local AI, all different, none ruled out', () => {
+test('four existing tools are featured: 1 security, 1 job seekers, 1 small business, 1 local AI, all different, none ruled out (four since 2026-12-28)', () => {
   const picks = pickFeatured(TOOLS, confidenceByRepo);
-  assert.equal(picks.length, 5);
+  assert.equal(picks.length, 4);
   const roles = picks.map(p => p.role).sort();
-  assert.deepEqual(roles, ['biz', 'job', 'local', 'sec', 'sec']);
-  assert.equal(new Set(picks.map(p => p.tool.slug)).size, 5);
+  assert.deepEqual(roles, ['biz', 'job', 'local', 'sec']);
+  assert.equal(new Set(picks.map(p => p.tool.slug)).size, 4);
   for (const { tool, role } of picks) {
     assert.ok(canFeature(tool), tool.name);
     assert.ok(toolBySlug(tool.slug), 'an existing tool');
@@ -40,8 +40,8 @@ test('picks prefer confidence high with no paid dependency, then no paid depende
   const tools = [mk('a', 'sec', 'optional'), mk('b', 'sec', 'none'), mk('c', 'sec', 'optional'), mk('d', 'sec', 'none'), mk('e', 'job', 'optional'), mk('f', 'biz', 'none'), mk('g', 'biz', 'none', true)];
   const conf = { 'o/a': 'high', 'o/b': 'medium', 'o/c': 'medium', 'o/d': 'high', 'o/e': 'medium', 'o/f': 'medium', 'o/g': 'medium' };
   const picks = pickFeatured(tools, conf);
-  assert.deepEqual(picks.filter(p => p.role === 'sec').map(p => p.tool.slug).sort(), ['b', 'd'], 'none-paid beats high-but-optional; high+none comes first');
-  assert.equal(pickFeatured(tools, { ...conf, 'o/a': 'high', 'o/c': 'high', 'o/b': 'medium', 'o/d': 'medium' }).filter(p => p.role === 'sec').map(p => p.tool.slug).sort().join(), 'b,d');
+  assert.deepEqual(picks.filter(p => p.role === 'sec').map(p => p.tool.slug).sort(), ['d'], 'high+none comes first');
+  assert.equal(pickFeatured(tools, { ...conf, 'o/a': 'high', 'o/c': 'high', 'o/b': 'medium', 'o/d': 'medium' }).filter(p => p.role === 'sec').map(p => p.tool.slug).sort().join(), 'b', 'none-paid beats high-but-optional; ties go to list order');
   // a ruled-out tool is skipped even when it would win
   const ruled = tools.map(t => (t.slug === 'd' ? { ...t, facts: { ...t.facts, featureOnHomepage: false } } : t));
   assert.ok(!pickFeatured(ruled, conf).some(p => p.tool.slug === 'd'));
@@ -58,7 +58,7 @@ test('each featured card has the task line, the Free, Card and Catch rows, the d
     assert.ok(one.includes('<a class="mark mark-docs" href="/how-we-check/"><span aria-hidden="true">✓</span> Docs checked '), `${tool.name}: docs checked`);
     assert.equal((one.match(new RegExp(`href="/tool/${tool.slug}/"`, 'g')) || []).length, 2, 'name and "See the facts" both link to the tool page');
   }
-  assert.equal((home.match(/class="ft" data-tool-slug/g) || []).length, 5);
+  assert.equal((home.match(/class="ft" data-tool-slug/g) || []).length, 4);
 });
 
 
@@ -157,7 +157,7 @@ test('canFeature: the founder\'s own tools are never featured, nor a tool with f
   // (featureOnHomepage: false until they have been through a launch, 2026-12-01) fail canFeature; nothing else does
   const founders = TOOLS.filter(t => t.founder);
   assert.deepEqual(founders.map(t => t.name), ['SOC Range']);
-  assert.deepEqual(TOOLS.filter(t => !canFeature(t)).map(t => t.name).sort(), ['Adobe Podcast', 'Amazon Q Developer', 'Anarlog', 'ApplyPack', 'AskYourPDF', 'Augustus', 'Auphonic', 'Bardeen', 'Bolt.new', 'Botpress', 'Brave Leo', 'Careerflow', 'ChatPDF', 'Cisco MCP Scanner', 'Cleanup.pictures', 'Clipdrop', 'Devin Desktop', 'Dossier', 'ElevenLabs', 'Gemini Notebook', 'Google Colab', 'Grammarly', 'Grok', 'Grok Build', 'Groq', 'HexStrike AI', 'HuggingChat', 'Huru', 'Immersive Translate', 'Jobscan', 'Jules', 'Kimi', 'LM Studio', 'Le Chat', 'Local AI Interviewer', 'Local Deep Research', 'LoopCV', 'Metis', 'Moises', 'Msty Studio', 'Mubert', 'NVIDIA API Catalog', 'Napkin', 'Onyx', 'Orkas', 'Otter', 'Qwen Chat', 'Reactive Resume', 'Recraft', 'Replit', 'Resume Worded', 'ResumeForge', 'SOC Range', 'Simplify Copilot', 'Spikee', 'Stellenpilot', 'Suno', 'ThunderAI', 'Uizard', 'Vocal Remover', 'v0']);   // + the 13 Launch Week 3 additions (featureOnHomepage: false until launched, 2026-12-01) 22 batch 6, 19 batch 7 and 3 batch 8 website-only tools (card Not confirmed, 2026-12-13)
+  assert.deepEqual(TOOLS.filter(t => !canFeature(t)).map(t => t.name).sort(), ['Adobe Podcast', 'Amazon Q Developer', 'Anarlog', 'ApplyPack', 'AskYourPDF', 'Augustus', 'Auphonic', 'Bardeen', 'Bolt.new', 'Botpress', 'Brave Leo', 'Careerflow', 'ChatPDF', 'Cisco MCP Scanner', 'Cleanup.pictures', 'Clipdrop', 'Devin Desktop', 'Dossier', 'ElevenLabs', 'Fathom', 'FeedLog', 'Gemini Notebook', 'Google Colab', 'Grammarly', 'Grok', 'Grok Build', 'Groq', 'HexStrike AI', 'HuggingChat', 'Huru', 'Immersive Translate', 'Jobscan', 'Jules', 'Kimi', 'LM Studio', 'Le Chat', 'Local AI Interviewer', 'Local Deep Research', 'LoopCV', 'Metis', 'Moises', 'Msty Studio', 'Mubert', 'NVIDIA API Catalog', 'Napkin', 'Onyx', 'Orkas', 'Otter', 'Qwen Chat', 'Reactive Resume', 'Recraft', 'Replit', 'Resume Worded', 'ResumeForge', 'SOC Range', 'Simplify Copilot', 'Spikee', 'Stellenpilot', 'Suno', 'ThunderAI', 'Uizard', 'Vocal Remover', 'v0']);   // + the 13 Launch Week 3 additions (featureOnHomepage: false until launched, 2026-12-01) 22 batch 6, 19 batch 7 and 3 batch 8 website-only tools (card Not confirmed, 2026-12-13)
   // so none of them is on the homepage
   for (const t of [...founders, toolBySlug('hexstrike-ai'), toolBySlug('reactive-resume')]) assert.ok(!home.includes(`data-tool-slug="${t.slug}"`), t.name);
 });
@@ -165,14 +165,14 @@ test('canFeature: the founder\'s own tools are never featured, nor a tool with f
 test('garak is the first security pick; promptfoo takes its place only when garak cannot be featured; SOC Range is gone', () => {
   assert.deepEqual(PINNED_SEC, ['garak', 'promptfoo']);
   const picks = pickFeatured(TOOLS, confidenceByRepo);
-  assert.deepEqual(picks.filter(p => p.role === 'sec').map(p => p.tool.slug), ['garak', 'purplellama']);
+  assert.deepEqual(picks.filter(p => p.role === 'sec').map(p => p.tool.slug), ['garak']);
   assert.ok(home.includes('data-tool-slug="garak"') && !home.includes('data-tool-slug="soc-range"'));
   const without = slug => TOOLS.map(t => (t.slug === slug ? { ...t, facts: { ...t.facts, featureOnHomepage: false } } : t));
   assert.equal(pickFeatured(without('garak'), confidenceByRepo).filter(p => p.role === 'sec')[0].tool.slug, 'promptfoo');
   assert.ok(!pickFeatured(without('garak'), confidenceByRepo).some(p => p.tool.slug === 'garak'));
   const neither = TOOLS.map(t => (['garak', 'promptfoo'].includes(t.slug) ? { ...t, founder: true } : t));
   const secs = pickFeatured(neither, confidenceByRepo).filter(p => p.role === 'sec').map(p => p.tool.slug);
-  assert.equal(secs.length, 2);
+  assert.equal(secs.length, 1);
   assert.ok(!secs.includes('garak') && !secs.includes('promptfoo'));
 });
 

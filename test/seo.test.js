@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { reportMonths, monthPath } from '../lib/monthly-report.js';
 import { readFileSync } from 'node:fs';
 import { sitemapXml, sitemapResponse, STATIC_PATHS, TOOL_PATHS, CATEGORY_PATHS, COLLECTION_PATHS, COMPARE_PATHS, ALTERNATIVE_PATHS, BEST_PATHS } from '../lib/seo.js';
+import { FINDER_PATHS } from '../lib/finder.js';
 import { DIRECTORY_PATHS } from '../lib/directories.js';
 import { reportPaths } from '../lib/free-ai-index.js';
 import { launchResponse, leaderboardResponse, renderNotFound } from '../lib/pages.js';
@@ -43,13 +44,13 @@ test('the sitemap lists the fixed pages and every announced launch, and nothing 
   const xml = await res.text();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.ok(locs.includes('https://www.openorbia.com/makers/'));
-  assert.deepEqual(locs, [...STATIC_PATHS, ...CATEGORY_PATHS, ...COLLECTION_PATHS, ...COMPARE_PATHS, ...ALTERNATIVE_PATHS, ...BEST_PATHS, ...DIRECTORY_PATHS, ...reportPaths(), ...reportMonths().map(monthPath), ...TOOL_PATHS, '/launch/alpha-tool/', '/launch/zeta-tool/'].map(p => `https://www.openorbia.com${p}`));
+  assert.deepEqual(locs, [...STATIC_PATHS, ...CATEGORY_PATHS, ...COLLECTION_PATHS, ...COMPARE_PATHS, ...ALTERNATIVE_PATHS, ...BEST_PATHS, ...FINDER_PATHS, ...DIRECTORY_PATHS, ...reportPaths(), ...reportMonths().map(monthPath), ...TOOL_PATHS, '/launch/alpha-tool/', '/launch/zeta-tool/'].map(p => `https://www.openorbia.com${p}`));
   assert.ok(!xml.includes('404'));
 });
 
 test('the sitemap still lists the fixed pages when the database is unavailable', async () => {
   const xml = await (await sitemapResponse({ env: {} })).text();
-  assert.equal([...xml.matchAll(/<loc>/g)].length, STATIC_PATHS.length + CATEGORY_PATHS.length + COLLECTION_PATHS.length + COMPARE_PATHS.length + ALTERNATIVE_PATHS.length + BEST_PATHS.length + DIRECTORY_PATHS.length + reportPaths().length + reportMonths().length + TOOL_PATHS.length);
+  assert.equal([...xml.matchAll(/<loc>/g)].length, STATIC_PATHS.length + CATEGORY_PATHS.length + COLLECTION_PATHS.length + COMPARE_PATHS.length + ALTERNATIVE_PATHS.length + BEST_PATHS.length + FINDER_PATHS.length + DIRECTORY_PATHS.length + reportPaths().length + reportMonths().length + TOOL_PATHS.length);
   assert.equal(sitemapXml(['a&b']).includes('a%26b'), true);
 });
 

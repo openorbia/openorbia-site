@@ -214,6 +214,8 @@ async function launchView(slug) {
     h('dt', { text: 'Launch week' }), h('dd', { text: `Week ${l.launch_week} (${l.launch_date})` }),
     h('dt', { text: 'Voting' }), h('dd', {}, statusTag(l.status), ` ${when(l.opensAt)} to ${when(l.closesAt)}`),
     h('dt', { text: 'Public page' }), h('dd', {}, h('a', { href: `/launch/${l.slug}/`, text: `/launch/${l.slug}/` })),
+    h('dt', { text: 'On the site' }), h('dd', {}, l.hidden ? [h('span', { class: 'tag bad', text: 'Hidden' }), ` ${l.hidden.reason} `] : [h('span', { class: 'tag ok', text: 'Shown' }), ' '],
+      hideButton({ slug: l.slug, name: l.name, hidden: !!l.hidden }, () => route())),
   );
   const cards = h('div', { class: 'adm-cards' },
     stat('Visitor votes', fmt(l.votes), 'The public total'),
@@ -592,6 +594,151 @@ async function auditView() {
   setView(panel('Audit log (append-only)', activityTable(d.entries)));
 }
 
+
+// ---- Launch Week board (#week): this week's launches with their public rank, a one-tap Hide, and the next weeks' slots ----
+
+const left = ms => {
+  if (ms <= 0) return 'now';
+  const d = Math.floor(ms / 86400000), hr = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60;
+  return d ? `${d}d ${hr}h` : hr ? `${hr}h ${m}m` : `${m}m`;
+};
+const at = ms => new Date(ms).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+// Asks for a reason, then hides or shows a launch (POST /api/admin/site/hide|unhide)
+function hideButton(l, after) {
+  const hide = !l.hidden;
+  return h('button', { class: `adm-btn small ${hide ? 'danger' : 'ghost'}`, type: 'button', text: hide ? 'Hide' : 'Unhide', onclick: async e => {
+    const reason = prompt(hide
+      ? `Hide "${l.name}" from the whole site now? Its page, lists, ranking and voting go away within a minute. Votes are kept.\n\nWhy? (shown only in the audit log)`
+      : `Put "${l.name}" back on the site?\n\nWhy? (shown only in the audit log)`);
+    if (reason === null) return;
+    e.target.disabled = true;
+    try { await api(hide ? 'site/hide' : 'site/unhide', { method: 'POST', body: { slug: l.slug, reason } }); after(); }
+    catch (err) { alert(err.message); e.target.disabled = false; }
+  } });
+}
+
+async function weekView() {
+  const d = await api('week');
+  const c = d.current;
+  const parts = [];
+  if (c) {
+    const state = c.closed ? 'closed' : c.open ? 'open' : 'upcoming';
+    const clock = c.closed ? `Closed ${at(c.closes_at)}` : c.open ? `Closes in ${left(c.closes_at - d.now)} · ${at(c.closes_at)}` : `Opens in ${left(c.opens_at - d.now)} · ${at(c.opens_at)}`;
+    const shown = c.launches.filter(l => !l.hidden);
+    parts.push(h('div', { class: 'adm-cards' },
+      stat(`Launch Week ${c.week}`, state === 'open' ? 'Voting open' : state === 'closed' ? 'Closed' : 'Upcoming', clock),
+      stat('Launches', fmt(shown.length), c.launches.length > shown.length ? `${c.launches.length - shown.length} hidden` : 'none hidden'),
+      stat('Upvotes', fmt(shown.reduce((n, l) => n + l.votes, 0)), 'from visitors, this week')));
+    const rows = [...c.launches].sort((a, b) => a.category.localeCompare(b.category) || (a.rank || 99) - (b.rank || 99));
+    const t = h('div', { class: 'tbl-wrap' }, h('table', {},
+      h('thead', {}, h('tr', {}, ['Launch', 'Audience', 'Rank', 'Upvotes', ''].map(x => h('th', { text: x })))),
+      h('tbody', {}, rows.length ? rows.map(l => h('tr', { class: l.hidden ? 'is-hidden' : null },
+        h('td', { class: 'wrap' }, h('a', { href: `#launch/${encodeURIComponent(l.slug)}`, text: l.name }), l.hidden ? [' ', h('span', { class: 'tag bad', text: 'Hidden' })] : null),
+        h('td', { text: CATS[l.category] || l.category }),
+        h('td', { class: 'num', text: l.hidden ? '—' : l.rank ? `#${l.rank}${l.tied ? ' (tie)' : ''}` : '—' }),
+        h('td', { class: 'num', text: fmt(l.votes) }),
+        h('td', {}, h('a', { class: 'adm-btn small ghost', href: `/launch/${encodeURIComponent(l.slug)}/`, target: '_blank', rel: 'noopener', text: 'View' }), ' ', hideButton(l, () => route())),
+      )) : [h('tr', {}, h('td', { colspan: 5, text: 'No launches in this week.' }))])));
+    parts.push(panel(`Launch Week ${c.week} · ${c.launch_date}`, t));
+  }
+  const draftBox = h('div', { class: 'draft-box', hidden: true });
+  const showDraft = async r => {
+    draftBox.hidden = false; draftBox.replaceChildren(loading('Drafting…'));
+    try {
+      const dr = await api(`submissions/${r.id}/draft`);
+      const json = JSON.stringify(dr.entry, null, 2);
+      const copy = h('button', { class: 'adm-btn small', type: 'button', text: 'Copy entry', onclick: async () => { try { await navigator.clipboard.writeText(json); copy.textContent = 'Copied'; } catch { copy.textContent = 'Select and copy'; } } });
+      draftBox.replaceChildren(
+        h('h3', { text: `Draft launch entry: ${r.tool_name}` }),
+        h('p', { class: 'note', text: 'A starting point for data/launches.json, never a launch by itself: the launch goes live once this entry, with its facts checked against the official docs, is merged. The maker\'s email is never copied in.' }),
+        dr.todo.length ? h('ul', { class: 'todo' }, dr.todo.map(x => h('li', { text: x }))) : null,
+        h('pre', { class: 'draft-json', text: json }), copy,
+        ' ', h('button', { class: 'adm-btn small ghost', type: 'button', text: 'Close', onclick: () => { draftBox.hidden = true; } }));
+      draftBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } catch (err) { draftBox.replaceChildren(errorBox(err.message)); }
+  };
+  const weeks = d.weeks.map(w => h('section', { class: 'week-slot' },
+    h('header', {}, h('b', { text: `Week ${w.week}` }), h('span', { class: 'note', text: ` ${w.label}` }),
+      h('span', { class: `tag ${w.full ? 'bad' : w.left <= 5 ? 'warn' : 'ok'}`, text: w.full ? 'Full' : `${w.left} of ${w.taken + w.left} free` })),
+    h('p', { class: 'note', text: `${w.scheduled} scheduled in the repository · ${w.submissions.length} booked from submissions` }),
+    w.submissions.length ? h('ul', { class: 'slot-list' }, w.submissions.map(r => h('li', {},
+      h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer', text: r.tool_name }), ' ',
+      h('span', { class: `tag ${r.status === 'confirmed' ? 'ok' : r.status === 'needs_changes' ? 'warn' : ''}`, text: (d.statuses[r.status] || {}).label || r.status }),
+      r.badge_url ? h('span', { class: 'tag ok', text: 'Badge' }) : null, ' ',
+      h('button', { class: 'adm-btn small ghost', type: 'button', text: 'Draft entry', onclick: () => showDraft(r) })))) : null));
+  setView(
+    h('div', { class: 'callout', text: 'Hide takes a launch off the whole site within a minute (its page, the lists, the ranking, voting, feeds and sitemap) and keeps every vote; Unhide puts it back. Change a submission\'s status or week under Submissions. Results go final when voting closes on Sunday night, and on Monday morning the Close week workflow opens the pull request that adds the week to /tools/.' }),
+    ...parts,
+    panel('Next weeks', h('div', { class: 'week-grid' }, weeks), h('a', { class: 'adm-btn small ghost', href: '#submissions', text: 'Open submissions' })),
+    draftBox,
+  );
+}
+
+// ---- Site switches (#site): the announcement bar, form switches and hidden launches (lib/site-settings.js) ----
+
+async function siteView() {
+  const d = await api('site');
+  const s = d.settings;
+  const by = key => (d.meta[key] ? `Last changed ${when(d.meta[key].at)} by ${d.meta[key].by}` : 'Never changed');
+  // announcement
+  const a = s.announcement;
+  const on = h('input', { type: 'checkbox', checked: a.on, id: 'an-on' });
+  const label = h('input', { type: 'text', maxlength: d.limits.label, placeholder: 'Tag, like LIVE NOW', 'aria-label': 'Tag' });
+  const text = h('input', { type: 'text', maxlength: d.limits.text, placeholder: 'Week 6 is live: upvote the free tools you like', 'aria-label': 'Message' });
+  const link = h('input', { type: 'text', maxlength: 300, placeholder: '/launches/ or https://…', 'aria-label': 'Link' });
+  label.value = a.label; text.value = a.text; link.value = a.link;
+  const preview = h('div', { class: 'an-preview' });
+  const draw = () => preview.replaceChildren(
+    label.value.trim() ? h('span', { class: 'an-tag', text: label.value.trim() }) : null,
+    h('span', { text: text.value.trim() || 'Your message' }),
+    link.value.trim() ? h('span', { class: 'an-go', text: 'See more →' }) : null);
+  for (const el of [label, text, link]) el.addEventListener('input', draw);
+  draw();
+  const out = h('div', { class: 'out' });
+  const save = h('button', { class: 'adm-btn', type: 'button', text: 'Save announcement', onclick: async () => {
+    save.disabled = true;
+    try { await api('site/announcement', { method: 'POST', body: { on: on.checked, label: label.value, text: text.value, link: link.value } }); say(out, 'ok', on.checked ? 'Saved. The bar shows on every page within a few minutes.' : 'Saved. The bar is off.'); }
+    catch (err) { say(out, 'err', err.message); }
+    save.disabled = false;
+  } });
+  const announce = panel('Announcement bar', h('div', { class: 'form' },
+    h('label', { class: 'switch-row', for: 'an-on' }, on, h('span', { text: 'Show the bar at the top of every page' })),
+    h('div', { class: 'field' }, h('span', { text: 'Tag (optional)' }), label),
+    h('div', { class: 'field' }, h('span', { text: 'Message' }), text),
+    h('div', { class: 'field' }, h('span', { text: 'Link (optional)' }), link),
+    h('div', { class: 'field' }, h('span', { text: 'Preview' }), preview),
+    save, out, h('p', { class: 'note', text: by('announcement') })));
+  // switches
+  const sw = Object.entries(d.switches).map(([key, info]) => {
+    const live = s.switches[key];
+    const msg = h('span', { class: 'note' });
+    const btn = h('button', { class: `adm-btn small ${live ? 'danger' : ''}`, type: 'button', text: live ? 'Pause' : 'Turn back on', onclick: async () => {
+      if (live && !confirm(`Pause ${info.label.toLowerCase()} for every visitor now?\n\nThey will see: "${info.off}"`)) return;
+      btn.disabled = true;
+      try { await api('site/switch', { method: 'POST', body: { key, on: !live } }); route(); }
+      catch (err) { msg.textContent = ` ${err.message}`; btn.disabled = false; }
+    } });
+    return h('div', { class: 'switch-item' },
+      h('div', { class: 'switch-head' }, h('b', { text: info.label }), h('span', { class: `tag ${live ? 'ok' : 'bad'}`, text: live ? 'On' : 'Paused' }), btn, msg),
+      h('small', { class: 'note', text: `When paused, visitors see: "${info.off}"` }));
+  });
+  const switches = panel('Forms and voting', h('div', {}, h('div', { class: 'switch-list' }, sw), h('p', { class: 'note', text: `${by('switches')}. A change reaches every visitor within a minute.` })));
+  // hidden launches
+  const hiddenRows = s.hidden.map(x => h('tr', {},
+    h('td', {}, h('a', { href: `#launch/${encodeURIComponent(x.slug)}`, text: x.slug })),
+    h('td', { class: 'wrap', text: x.reason }), timeCell(x.at), h('td', { text: x.by }),
+    h('td', {}, hideButton({ slug: x.slug, name: x.slug, hidden: true }, () => route()))));
+  const hidden = panel('Hidden launches', s.hidden.length
+    ? h('div', { class: 'tbl-wrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Launch', 'Reason', 'Hidden', 'By', ''].map(x => h('th', { text: x })))), h('tbody', {}, hiddenRows)))
+    : h('p', { class: 'note', text: 'None. Hide a launch from the Launch Week board or its own page here.' }));
+  setView(
+    d.missing ? h('div', { class: 'adm-error', role: 'alert', text: 'The site_settings table is not in the database yet, so nothing here can be saved. Run Actions -> Database upgrade (apply). Until then everything stays on.' }) : null,
+    h('div', { class: 'callout', text: 'Changes here go live without a deploy: on the site within a minute, the announcement within a few minutes (browsers keep it briefly). Every change is in the audit log.' }),
+    announce, switches, hidden,
+  );
+}
+
 // ---- router ----
 
 async function claimsView() {
@@ -647,8 +794,8 @@ async function helpView() {
   );
 }
 
-const ROUTES = { adjust: adjustView, overview: overviewView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, shares: sharesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
-const TITLES = { overview: 'Overview', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', shares: 'Maker sharing', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+const ROUTES = { adjust: adjustView, overview: overviewView, week: weekView, site: siteView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, shares: sharesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
+const TITLES = { overview: 'Overview', week: 'Launch Week', site: 'Site switches', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', shares: 'Maker sharing', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {

@@ -12,6 +12,7 @@ export function compareRows(tool) {
     ['Plans', accessTypeLabel(f)],
     ['Free tier', shown.freeTier],
     ['Card required', shown.cardRequired],
+    ['Account needed', f.account === 'no' ? 'No account needed' : f.account === 'yes' ? 'Yes, an account' : null],
     ['Your data', shown.dataLocation],
     ['Setup', shown.setup],
     ['Paid service', paidSummary(f)],

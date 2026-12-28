@@ -32,10 +32,54 @@
   });
   // instant answers under the search boxes (public/assets/search-suggest.js): the module is fetched the first time a box is focused
   for (const input of document.querySelectorAll('.nsearch input[name="q"], .hs input[name="q"]')) {
-    input.addEventListener('focus', () => { import('./search-suggest.js?v=db2d5fa339').then(m => m.attach(input)).catch(() => { /* the plain search still works */ }); }, { once: true });
+    input.addEventListener('focus', () => { import('./search-suggest.js?v=19299ada4a').then(m => m.attach(input)).catch(() => { /* the plain search still works */ }); }, { once: true });
   }
   const kbd = document.querySelector('.nsearch kbd');
   if (kbd && /Mac|iPhone|iPad/.test(navigator.platform)) kbd.textContent = '⌘K';
+})();
+
+// The announcement bar set in the admin dashboard (#site, lib/site-settings.js): read from GET /api/site and kept for 5 minutes in this
+// tab, so moving between pages asks once. Built with textContent only, so the message can never become markup. A visitor who closes it
+// does not see that same message again; a new message shows again. Static pages and server pages get it the same way.
+(() => {
+  const header = document.querySelector('header.wrap');
+  if (!header || document.getElementById('promo-bar')) return;
+  const KEY = 'openorbia-site', TTL = 5 * 60_000;
+  const show = a => {
+    if (!a || !a.text) return;
+    const id = `openorbia-note-closed-${[...`${a.label}|${a.text}|${a.link}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)}`;
+    try { if (localStorage.getItem(id) === '1') return; } catch { /* storage blocked */ }
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+    const bar = el('div', 'promo-bar site-note');
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Announcement');
+    if (a.label) { const tag = el('span', 'promo-tag'); tag.append(el('i'), a.label); tag.firstChild.setAttribute('aria-hidden', 'true'); bar.append(tag); }
+    bar.append(el('span', 'promo-txt', a.text));
+    if (a.link && (/^\/(?!\/)/.test(a.link) || /^https:\/\//.test(a.link))) {
+      const go = el('a', 'promo-go', 'See more →');
+      go.href = a.link;
+      if (/^https:/.test(a.link)) go.rel = 'noopener';
+      bar.append(go);
+    }
+    const x = el('button', 'promo-x', '×');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Close the announcement');
+    x.addEventListener('click', () => { bar.remove(); try { localStorage.setItem(id, '1'); } catch { /* storage blocked */ } });
+    bar.append(x);
+    header.prepend(bar);
+  };
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (kept && Date.now() - kept.at >= 0 && Date.now() - kept.at < TTL) { show(kept.announcement); return; }
+  } catch { /* storage blocked or unreadable */ }
+  fetch('/api/site', { headers: { accept: 'application/json' } })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (!d || !d.ok) return;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), announcement: d.announcement })); } catch { /* storage blocked */ }
+      show(d.announcement);
+    })
+    .catch(() => { /* offline: no bar */ });
 })();
 
 // The launch sale bar (lib/promo.js): hidden after the sale ends (data-ends) or once this visitor closes it; the code copies on
