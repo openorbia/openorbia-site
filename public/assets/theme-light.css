@@ -742,7 +742,21 @@ html[data-theme="light"] .hb-fine{color:var(--muted)}
 html[data-theme="light"] .next-lineup-list a{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 html[data-theme="light"] .next-lineup-list a:hover{border-color:var(--blue-l)}
 html[data-theme="light"] .next-lineup-list span{color:var(--muted)}
+html[data-theme="light"] .why-table tbody th{color:var(--ink,hsla(0,0%,7%,1))}
+html[data-theme="light"] .why-table tbody th small{color:var(--muted)}
+@media (max-width:640px){
+html[data-theme="light"] .why-table tr{border-bottom:1px solid var(--line)}
+html[data-theme="light"] .why-table tbody th,html[data-theme="light"] .why-table td{border:0}
+}
+html[data-theme="light"] .why-ex li{border:1px solid var(--line);border-radius:16px;background:hsla(0,0%,7%,0.03)}
+html[data-theme="light"] .why-ex p span{color:var(--muted)}
+html[data-theme="light"] .why-ex .why-catch{border-radius:10px;background:hsla(36,0%,45%,0.016);border:1px solid rgba(15,20,35,0.26)}
+html[data-theme="light"] .why-ex .why-catch span{color:hsla(37,100%,25%,1)}
+html[data-theme="light"] .why-ex small{color:var(--muted)}
 html[data-theme="light"] body{background-image:none}
+html[data-theme="light"] .why-ex li{background:#fff}
+html[data-theme="light"] .why-ex .why-catch{background:#fff6e5;border-color:#f2c77a}
+html[data-theme="light"] .why-ex .why-catch span{color:#8a5300}
 html[data-theme="light"] .tp-vf a{color:#fff}
 html[data-theme="light"]{--bg:#f4f6fb}
 html[data-theme="light"] body{background-color:#f4f6fb}
