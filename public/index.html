@@ -659,8 +659,43 @@ main.wrap>.hero{padding-right:100px}
 }
 @media (prefers-reduced-motion:reduce){.vote-burst{display:none}}
 @keyframes vote-burst{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}65%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d,46px)) scale(.3)}}
+
+/* Start-here dashboard under the search (2026-12-28): doors, the AI Finder, compare and workflow cards */
+.dash{padding-block:6px 30px}
+.dash-ic{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,rgba(91,124,255,.28),rgba(160,123,255,.2));border:1px solid rgba(143,166,255,.28)}
+.dash-ic svg{width:21px;height:21px;fill:#cfd8ff}
+.dash-doors{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.dash-doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dash-door{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.dash-door b{display:block;font-family:var(--display);font-size:1rem}.dash-door small{display:block;margin-top:3px;color:var(--muted);font-size:.82rem;line-height:1.35}
+.dash-door:hover{border-color:rgba(143,166,255,.5)}
+@media (prefers-reduced-motion:no-preference){.dash-door:hover{transform:translateY(-2px)}}
+.dash-cards{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dash-cards .dc-find{grid-column:1/-1}
+@media (max-width:700px){.dash-cards{grid-template-columns:minmax(0,1fr)}}
+.dash-card{display:grid;gap:10px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none}
+.dash-card h3{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--display);font-size:1.12rem}.dash-card h3 .dash-ic{width:34px;height:34px}
+.dash-card p{margin:0;color:var(--muted)}
+.dc-find{background:linear-gradient(160deg,rgba(91,124,255,.14),rgba(255,255,255,.02))}
+.dc-flow{background:linear-gradient(160deg,rgba(80,220,170,.10),rgba(255,255,255,.02))}
+.dash-ask{display:flex;gap:8px;max-width:640px}.dash-ask input{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink)}
+.dash-ask input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.dash-ask .btn{min-width:48px;font-size:1.1rem}
+.dash-pop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}.dash-pop span{color:var(--muted)}
+.dash-pop a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none}.dash-pop a:hover{border-color:rgba(143,166,255,.5)}
+.dash-vs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dash-vs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.92rem}
+.dash-vs a:hover{border-color:rgba(143,166,255,.5)}.dash-vs i{font-style:normal;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.dash-more{justify-self:start}
+.dash-steps{list-style:none;margin:4px 0;padding:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dash-steps li{display:grid;justify-items:center;gap:6px;font-size:.82rem;color:var(--ink);min-width:64px;text-align:center}
+.dash-steps .dash-arr{display:block;min-width:0;color:var(--muted);font-size:1rem;align-self:start;margin-top:10px}
+.dash-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dash-link{color:var(--blue-l);font-size:.9rem}
+a.dash-card:hover{border-color:rgba(143,166,255,.5)}
+.dc-join{background:linear-gradient(160deg,rgba(255,190,90,.10),rgba(255,255,255,.02))}
+.dc-api{background:linear-gradient(160deg,rgba(160,123,255,.14),rgba(255,255,255,.02))}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=8d6252be9b">
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=2e0a5c3745">
 <script src="/assets/theme.js?v=75991c7b25"></script>
 </head>
 <body>
@@ -725,6 +760,43 @@ main.wrap>.hero{padding-right:100px}
       <li><a href="/tools/?for=biz&amp;q=documents">Chat with documents</a></li>
       <li><a href="/tools/?for=sec&amp;q=vulnerabilities">Test AI for vulnerabilities</a></li>
     </ul>
+  </section>
+
+
+  <section class="dash" aria-labelledby="dash-h">
+    <h2 class="sr" id="dash-h">Start here</h2>
+    <nav class="dash-doors" aria-label="Start here">
+      <a class="dash-door" href="/tools/"><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.4 4.4 1.4-1.4-4.4-4.4A6.5 6.5 0 0 0 10.5 4zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg></span><span><b>Discover</b><small>Find free AI tools, checked against their docs</small></span></a>
+      <a class="dash-door" href="/finder/"><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg></span><span><b>AI Finder</b><small>Say what you want to do, get a free workflow</small></span></a>
+      <a class="dash-door" href="/compare/"><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v3h6l-3 7a3.5 3.5 0 0 0 6 0l-2.6-6H13v12h4v2H7v-2h4V7H6.6L4 13a3.5 3.5 0 0 0 6 0L7 6h4z"/></svg></span><span><b>Compare</b><small>Free tier, card, account and license side by side</small></span></a>
+      <a class="dash-door" href="/hub/#agents"><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span><span><b>Automate</b><small>Free agents and automation tools</small></span></a>
+      <a class="dash-door" href="/workspace/"><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><span><b>My Workspace</b><small>Save tools and workflows, on this device</small></span></a>
+      <a class="dash-door" href="/makers/"><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3c3.5 0 6 2.5 7 7l-6 6-2-2-3 3-2-2 3-3-2-2 6-6c-.3-.3-.6-.7-1-1zM6 15l3 3-4 2z"/></svg></span><span><b>Launch</b><small>Launch your free AI tool, free</small></span></a>
+    </nav>
+    <div class="dash-cards">
+      <div class="dash-card dc-find">
+        <h3><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg></span>AI Finder</h3>
+        <p>Tell us what you want to do. We find a free tool for each step, with the catch.</p>
+        <form class="dash-ask" action="/finder/" method="get" role="search"><label class="sr" for="dash-q">What do you want to do?</label><input id="dash-q" name="q" type="search" maxlength="200" autocomplete="off" placeholder="I want to create YouTube videos for free" required><button class="btn pri" type="submit" aria-label="Find my tools">→</button></form>
+        <p class="dash-pop"><span>Popular:</span> <a href="/finder/youtube/">Video creation</a> <a href="/finder/social/">Marketing</a> <a href="/finder/code/">Coding</a> <a href="/finder/pdf/">PDFs</a> <a href="/finder/job/">Job search</a></p>
+      </div>
+      <div class="dash-card dc-cmp">
+        <h3><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v3h6l-3 7a3.5 3.5 0 0 0 6 0l-2.6-6H13v12h4v2H7v-2h4V7H6.6L4 13a3.5 3.5 0 0 0 6 0L7 6h4z"/></svg></span>Compare free tools</h3>
+        <p>Free tier, card, account, data and license, side by side.</p>
+        <ul class="dash-vs"><li><a href="/compare/open-webui-vs-librechat/"><b>Open WebUI</b><i>vs</i><b>LibreChat</b></a></li><li><a href="/compare/ollama-vs-jan/"><b>Ollama</b><i>vs</i><b>Jan</b></a></li><li><a href="/compare/comfyui-vs-invokeai/"><b>ComfyUI</b><i>vs</i><b>InvokeAI</b></a></li></ul>
+        <a class="btn ghost dash-more" href="/compare/">Compare any tools →</a>
+      </div>
+      <div class="dash-card dc-flow">
+        <h3><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></span>Ready-made free workflows</h3>
+        <p>Every step a checked free tool.</p>
+        <ol class="dash-steps"><li><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zm7 1.5V8h4.5"/></svg></span>PDF to text</li><li class="dash-arr" aria-hidden="true">→</li><li><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg></span>Summarize</li><li class="dash-arr" aria-hidden="true">→</li><li><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 9h-3a15 15 0 0 0-1.3-6 8 8 0 0 1 4.3 6zM12 4c.9 1.3 1.7 3.8 1.9 7h-3.8c.2-3.2 1-5.7 1.9-7zM4.1 13h3a15 15 0 0 0 1.3 6 8 8 0 0 1-4.3-6zm3-2h-3a8 8 0 0 1 4.3-6 15 15 0 0 0-1.3 6zm5 9c-.9-1.3-1.7-3.8-1.9-7h3.8c-.2 3.2-1 5.7-1.9 7zm2.5-1a15 15 0 0 0 1.3-6h3a8 8 0 0 1-4.3 6z"/></svg></span>Translate</li></ol>
+        <p class="dash-row"><a class="btn ghost" href="/finder/pdf/">See this workflow →</a> <a class="dash-link" href="/hub/">All workflows and the AI Hub</a></p>
+      </div>
+    </div>
+    <div class="dash-cards dash-two">
+      <a class="dash-card dc-join" href="/launches/"><h3><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 19c0-3 3-5 6-5s6 2 6 5zm12 0c0-1.5-.5-2.8-1.4-3.8 1-.7 2.1-1.2 3.4-1.2 3 0 6 2 6 5z"/></svg></span>Vote on this week's launches</h3><p>New free AI tools every Monday. Upvotes decide the order, and nobody can pay to rank.</p><span class="dash-link">See this week's launches →</span></a>
+      <a class="dash-card dc-api" href="/developers/"><h3><span class="dash-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 7L4 12l4.6 5 1.4-1.4L6.8 12 10 8.4zm6.8 0L14 8.4 17.2 12 14 15.6l1.4 1.4L20 12z"/></svg></span>OpenOrbia API</h3><p>Every listed tool's free tier, card, catch and sources as JSON. Free, no key, plus an MCP server.</p><span class="dash-link">Explore the API →</span></a>
+    </div>
   </section>
 
 
