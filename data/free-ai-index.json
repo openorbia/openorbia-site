@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "13f16caa",
+ "toolsHash": "5d9e4e2a",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2392,8 +2392,20 @@
     }
    ],
    "removed": [],
-   "changed": [],
-   "rechecked": 2,
+   "changed": [
+    {
+     "slug": "activepieces",
+     "name": "Activepieces",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "SSO is on the paid Team plan; audit logs, Git sync and custom roles are on the enterprise plan",
+       "to": "SSO is on the paid Team plan; audit logs, Git Sync and custom roles are on the Ultimate plan"
+      }
+     ]
+    }
+   ],
+   "rechecked": 4,
    "counts": {
     "tools": 383,
     "audiences": {

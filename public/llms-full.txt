@@ -39,7 +39,7 @@ Chat with your business documents in an AI app. Desktop or server; works with lo
 - The catch: Multi-user and embed widget need the Docker version; local AI needs decent hardware
 - Helps you: Chat with your own documents and run AI agents on a private, local AI app
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 28, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Mintplex-Labs/anything-llm#readme, https://anythingllm.com/cloud, https://docs.anythingllm.com/installation-desktop/system-requirements
 
@@ -93,10 +93,10 @@ No-code automation with AI steps and agents.
 - Your data: Your server
 - Setup: Install & self-host
 - Paid service: None
-- The catch: SSO is on the paid Team plan; audit logs, Git sync and custom roles are on the enterprise plan
+- The catch: SSO is on the paid Team plan; audit logs, Git Sync and custom roles are on the Ultimate plan
 - Helps you: Automate tasks between apps with a no-code workflow builder, like Zapier
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 28, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/activepieces/activepieces#readme, https://www.activepieces.com/pricing, https://github.com/activepieces/activepieces/blob/main/LICENSE
 

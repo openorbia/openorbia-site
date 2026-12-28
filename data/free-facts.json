@@ -21,11 +21,11 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14",
+    "lastChecked": "2026-12-28",
     "firstResult": {
       "canFinish": "Ask questions about one of your own documents and get answers from its text, using a model that runs on your computer.",
       "needs": [
-        "Windows 10 or 11 (Home or Pro), macOS or Linux",
+        "Windows 10 or 11 (Home or Pro), macOS 13.3 (Ventura) or later, or Linux",
         "16 GB RAM and an 8-core CPU recommended; a GPU speeds up local models on Windows",
         "Disk space for the model you pick",
         "No API key: the built-in engine downloads and runs the model locally",
@@ -128,7 +128,7 @@
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
-    "catch": "SSO is on the paid Team plan; audit logs, Git sync and custom roles are on the enterprise plan",
+    "catch": "SSO is on the paid Team plan; audit logs, Git Sync and custom roles are on the Ultimate plan",
     "paidDeps": {
       "level": "none",
       "what": "None (free self-hosted core; AI steps are optional)"
@@ -143,7 +143,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-28"
   },
   {
     "repo": "open-webui/open-webui",
