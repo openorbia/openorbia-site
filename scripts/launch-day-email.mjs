@@ -9,12 +9,27 @@
 // The key is never printed.
 
 import { readFileSync } from 'node:fs';
-import { launchDayEmail } from '../lib/launch-day.js';
+import { launchDayEmail, liveWeek } from '../lib/launch-day.js';
 import { BREVO_URL, SENDER } from '../lib/email.js';
 
 const TO = 'launch@openorbia.com';
 const data = JSON.parse(readFileSync(new URL('../data/launches.json', import.meta.url), 'utf8'));
-const mail = launchDayEmail(data.launches, Date.now());
+// The Monday report: read every new launch page once on the live site, and last week's winners (both read-only, GET only)
+const SITE = 'https://www.openorbia.com';
+const get = (path, accept = 'text/html') => fetch(`${SITE}${path}`, { headers: { accept, 'user-agent': 'OpenOrbiaLaunchReport/1.0 (+https://www.openorbia.com/)' }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
+const extra = {};
+const live = liveWeek(data.launches, Date.now());
+if (live && !process.argv.includes('--offline')) {
+  const failed = [];
+  for (const l of live.launches) {
+    let status = 0;
+    try { status = (await get(`/launch/${l.slug}/`)).status; } catch { /* no answer */ }
+    if (status !== 200) failed.push({ slug: l.slug, name: l.name, status });
+  }
+  extra.health = { checked: live.launches.length, failed };
+  try { const r = await get('/api/winners', 'application/json'); if (r.ok) extra.winners = await r.json(); } catch { /* left out */ }
+}
+const mail = launchDayEmail(data.launches, Date.now(), extra);
 if (!mail) { console.log('No Launch Week is open right now: nothing to send.'); process.exit(0); }
 console.log(`${mail.subject}\n\n${mail.text}`);
 

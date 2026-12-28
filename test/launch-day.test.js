@@ -36,3 +36,15 @@ test('the workflow runs Monday mornings, reads only, pins its actions and gives 
   for (const uses of yml.match(/uses: \S+/g)) assert.match(uses, /@[0-9a-f]{40}$/);
   assert.equal((yml.match(/secrets\.BREVO_API_KEY/g) || []).length, 1);
 });
+
+test('the Monday report adds the live page check and last week\'s winners', async () => {
+  const { reportParts } = await import('../lib/launch-day.js');
+  const ok = reportParts({ health: { checked: 3, failed: [] } });
+  assert.match(ok.text, /all 3 launch pages load/);
+  const bad = reportParts({ health: { checked: 3, failed: [{ slug: 'x', name: 'X Tool', status: 404 }] }, winners: { ok: true, week: 5, results_url: '/launches/week-5/results/', categories: [{ category_name: 'Developers', tied: false, launches: [{ name: 'Alpha', votes: 12 }] }] } });
+  assert.match(bad.text, /2 of 3 launch pages load\. Not loading: X Tool \(404\)/);
+  assert.match(bad.text, /Launch Week 5 winners:\n  Developers: Alpha \(12\)/);
+  assert.match(bad.html, /Final results/);
+  assert.ok(!bad.html.includes('<script'));
+  assert.deepEqual(reportParts({}), { text: '', html: '' });
+});

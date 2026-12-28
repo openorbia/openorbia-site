@@ -1,5 +1,6 @@
-# Launch day email: on Monday mornings, once the new Launch Week is open, email the launch inbox the list of tools that launched
-# (scripts/launch-day-email.mjs, lib/launch-day.js). It reads data/launches.json only: no database, no deploy, nothing posted anywhere.
+# Launch day email (the Monday report): once the new Launch Week is open, email the launch inbox a live check of every new launch page,
+# last week's winners and the list of tools that launched
+# (scripts/launch-day-email.mjs, lib/launch-day.js). It reads data/launches.json and makes GET requests to the live site only: no database, no deploy, nothing posted anywhere.
 # Needs the repository secret BREVO_API_KEY (the same Brevo key the site uses); without it the run prints the email and sends nothing.
 name: Launch day email
 
