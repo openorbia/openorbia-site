@@ -10,10 +10,10 @@ import { confidenceByRepo } from '../scripts/build-home.mjs';
 const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
 const cards = () => [...home.matchAll(/<article class="ft" data-tool-slug="([^"]+)">([\s\S]*?)<\/article>/g)].map(m => ({ slug: m[1], html: m[2] }));
 
-test('the homepage shows exactly the five picks, and none of them has a Not confirmed card, free tier or catch', () => {
+test('the homepage shows exactly the four picks, and none of them has a Not confirmed card, free tier or catch', () => {
   const picks = pickFeatured(TOOLS, confidenceByRepo).map(p => p.tool.slug);
   assert.deepEqual(cards().map(c => c.slug), picks, 'run npm run build:home');
-  assert.equal(picks.length, 5);
+  assert.equal(picks.length, 4);
   for (const c of cards()) assert.ok(!c.html.includes('Not confirmed'), `${c.slug} shows a gap`);
 });
 
