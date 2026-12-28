@@ -9,7 +9,7 @@
 //
 // In GitHub Actions it sets the step outputs `dead` (a number) and `summary`.
 
-import { writeFileSync, appendFileSync } from 'node:fs';
+import { writeFileSync, appendFileSync, readFileSync } from 'node:fs';
 import { sitemapUrls } from './check-live.mjs';
 import { USER_AGENT, externalLinks, linkPages, classify, retryWithGet, notChecked, buildReport, capReport, looksLikeNetworkTrouble } from '../lib/link-check.js';
 
@@ -31,7 +31,10 @@ async function pool(items, n, fn) {
 
 // 1. our pages
 const xml = await (await fetch(new URL('/sitemap.xml', base), { headers: { 'user-agent': USER_AGENT } })).text();
-const pageUrls = sitemapUrls(xml, base).slice(0, pageLimit);
+// launch pages too: once a launch names its /tool/ page as canonical it leaves the sitemap, but it is still a page people (and
+// crawlers such as Ahrefs) reach, so its links are checked as well
+const launchUrls = JSON.parse(readFileSync(new URL('../data/launches.json', import.meta.url), 'utf8')).launches.map(l => new URL(`/launch/${l.slug}/`, base).href);
+const pageUrls = [...new Set([...sitemapUrls(xml, base), ...launchUrls])].slice(0, pageLimit);
 console.log(`Reading ${pageUrls.length} pages from ${base}`);
 const pages = await pool(pageUrls, 4, async page => {
   try {
