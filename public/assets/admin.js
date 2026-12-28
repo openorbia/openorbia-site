@@ -595,6 +595,29 @@ async function auditView() {
 }
 
 
+// ---- Today (#today): one list of what needs you, the launch clock, the last deploy ----
+
+async function todayView() {
+  const d = await api('today');
+  const w = d.week;
+  const clock = !w ? '—' : w.closed ? 'Closed' : w.open ? `Closes in ${left(w.closes_at - d.now)}` : `Opens in ${left(w.opens_at - d.now)}`;
+  const dep = d.deploy;
+  const depText = !d.github ? 'GitHub unreachable' : !dep ? '—' : dep.status !== 'completed' ? 'Running' : dep.conclusion === 'success' ? 'Live ✓' : 'Failed';
+  const list = d.todo.length
+    ? h('ul', { class: 'today-list' }, d.todo.map(t => h('li', { class: `today-${t.level}` },
+        h('a', { href: t.href, ...(t.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }, t.n > 1 || !t.external ? h('b', { text: `${fmt(t.n)} ` }) : null, t.label))))
+    : h('p', { class: 'today-clear', text: d.github ? 'All clear. Nothing needs you right now. ✨' : 'Nothing on the site needs you right now (GitHub not checked).' });
+  setView(
+    h('div', { class: 'adm-cards' },
+      stat(w ? `Launch Week ${w.week}` : 'Launch Week', clock, w && w.open && !w.closed ? 'Voting open' : ''),
+      stat('Things for you', fmt(d.todo.length), d.todo.length ? 'below' : d.github ? 'all clear' : 'GitHub not checked'),
+      stat('Last deploy', depText, dep ? when(dep.at) : ''),
+      stat('Announcement bar', d.announcement ? 'On' : 'Off', d.announcement ? d.announcement.slice(0, 60) : 'Site switches')),
+    panel('Needs you', list),
+    d.github ? null : h('p', { class: 'note', text: 'GitHub could not be reached just now, so issues and the deploy are missing. Try again in a few minutes.' }),
+  );
+}
+
 // ---- Launch Week board (#week): this week's launches with their public rank, a one-tap Hide, and the next weeks' slots ----
 
 const left = ms => {
@@ -616,6 +639,26 @@ function hideButton(l, after) {
     try { await api(hide ? 'site/hide' : 'site/unhide', { method: 'POST', body: { slug: l.slug, reason } }); after(); }
     catch (err) { alert(err.message); e.target.disabled = false; }
   } });
+}
+
+// "You're live" and "final results" emails, only to makers who ticked the box (lib/maker-updates.js). Shows who first, then sends once.
+function updatesBox(c) {
+  const out = h('div', { class: 'out' });
+  const go = kind => async e => {
+    const btn = e.target; btn.disabled = true; out.replaceChildren();
+    try {
+      const p = await api(`updates?kind=${kind}`);
+      if (!p.tools.length) { say(out, 'ok', `Nobody is waiting for this email${p.unmatched.length ? ` (not matched to a launch: ${p.unmatched.join(', ')})` : ''}.`); btn.disabled = false; return; }
+      if (!confirm(`Send the "${kind === 'live' ? 'you are live' : 'final results'}" email to the makers of: ${p.tools.join(', ')}?\n\nEach maker gets it once. They asked for it, and it links where to stop.`)) { btn.disabled = false; return; }
+      const r = await api('updates/send', { method: 'POST', body: { kind } });
+      say(out, r.failed ? 'err' : 'ok', `Sent ${r.sent}${r.failed ? `, ${r.failed} failed (try again)` : ''}${r.left ? `, ${r.left} left: press again` : ''}.`);
+    } catch (err) { say(out, 'err', err.message); }
+    btn.disabled = false;
+  };
+  return h('div', {},
+    h('p', { class: 'note', text: 'Only makers who asked for launch emails get these, each one once, with a link to stop them. You see who before anything is sent.' }),
+    h('button', { class: 'adm-btn small', type: 'button', disabled: !c.open || c.closed, text: 'Send "you\'re live"', onclick: go('live') }), ' ',
+    h('button', { class: 'adm-btn small', type: 'button', text: 'Send "final results" (last closed week)', onclick: go('results') }), out);
 }
 
 async function weekView() {
@@ -641,6 +684,7 @@ async function weekView() {
         h('td', {}, h('a', { class: 'adm-btn small ghost', href: `/launch/${encodeURIComponent(l.slug)}/`, target: '_blank', rel: 'noopener', text: 'View' }), ' ', hideButton(l, () => route())),
       )) : [h('tr', {}, h('td', { colspan: 5, text: 'No launches in this week.' }))])));
     parts.push(panel(`Launch Week ${c.week} · ${c.launch_date}`, t));
+    parts.push(panel('Launch emails to makers who asked', updatesBox(c)));
   }
   const draftBox = h('div', { class: 'draft-box', hidden: true });
   const showDraft = async r => {
@@ -794,15 +838,15 @@ async function helpView() {
   );
 }
 
-const ROUTES = { adjust: adjustView, overview: overviewView, week: weekView, site: siteView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, shares: sharesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
-const TITLES = { overview: 'Overview', week: 'Launch Week', site: 'Site switches', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', shares: 'Maker sharing', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+const ROUTES = { today: todayView, adjust: adjustView, overview: overviewView, week: weekView, site: siteView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, shares: sharesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
+const TITLES = { today: 'Today', overview: 'Overview', week: 'Launch Week', site: 'Site switches', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', shares: 'Maker sharing', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {
-  const hash = location.hash.replace(/^#/, '') || 'adjust';
+  const hash = location.hash.replace(/^#/, '') || 'today';
   const [path] = hash.split('?');
   const [name, arg] = path.split('/');
-  const key = (ROUTES[name] || name === 'launch') ? name : 'adjust';
+  const key = (ROUTES[name] || name === 'launch') ? name : 'today';
   for (const a of document.querySelectorAll('[data-nav]')) {
     if (a.dataset.nav === (key === 'launch' ? 'launches' : key)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }

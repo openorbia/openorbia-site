@@ -196,3 +196,11 @@ tr.is-hidden td{opacity:.6}
 .switch-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .switch-head .adm-btn{margin-left:auto}
 .switch-row{justify-content:flex-start;text-align:left}
+/* Today (#today) */
+.today-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.today-list li a{display:block;padding:12px 14px;border:1px solid var(--line);border-left-width:4px;border-radius:10px;background:var(--panel-2);color:var(--ink);text-decoration:none}
+.today-list li a:hover{border-color:var(--blue)}
+.today-list .today-bad a{border-left-color:var(--red)}
+.today-list .today-warn a{border-left-color:var(--amber)}
+.today-list .today-info a{border-left-color:var(--cyan)}
+.today-clear{font-size:18px;margin:6px 0}
