@@ -29,3 +29,20 @@ test('it is a static page in the sitemap, and the homepage hero carries the tagl
   assert.ok(home.includes('Free AI tools, <span class="grad">verified</span>. The catch, spelled out. Rankings nobody can buy.'));
   assert.ok(home.includes('<a href="/why-openorbia/">How we’re different</a>'));
 });
+
+test('the examples are real listings, each with its free plan, its catch, its check date and its own pricing page as the source', async () => {
+  const { examples, EXAMPLE_SLUGS, changeCount } = await import('../lib/why-openorbia.js');
+  const ex = examples();
+  assert.equal(ex.length, EXAMPLE_SLUGS.length, 'every example tool is still listed with a catch, a date and a source');
+  for (const t of ex) {
+    assert.ok(html.includes(`href="/tool/${t.slug}/"`), t.slug);
+    assert.ok(html.includes(`href="${t.facts.sources[0]}"`), `${t.slug}: links its source`);
+  }
+  assert.ok(changeCount() > 0 && html.includes(`<b>${changeCount()}</b>`));
+});
+
+test('the page has its own share card', async () => {
+  const { existsSync } = await import('node:fs');
+  assert.ok(html.includes('<meta property="og:image" content="https://www.openorbia.com/og/why-openorbia.png">'));
+  assert.ok(existsSync(new URL('../public/og/why-openorbia.png', import.meta.url)));
+});

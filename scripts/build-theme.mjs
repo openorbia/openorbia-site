@@ -28,6 +28,9 @@ html footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
 // What a mechanical flip gets wrong, fixed by hand. Added after the generated rules, so these win.
 const POLISH = `${LIGHT} body{background-image:none}
+${LIGHT} .why-ex li{background:#fff}
+${LIGHT} .why-ex .why-catch{background:#fff6e5;border-color:#f2c77a}
+${LIGHT} .why-ex .why-catch span{color:#8a5300}
 ${LIGHT} .tp-vf a{color:#fff}
 ${LIGHT}{--bg:#f4f6fb}
 ${LIGHT} body{background-color:#f4f6fb}

@@ -1416,3 +1416,11 @@ html.cr .lrow{font-size:1.08rem}
 .why-table tbody th small{display:block;margin-top:6px;font-weight:400;font-size:13px;color:var(--muted)}
 .why-table td{padding:16px 14px;vertical-align:top;line-height:1.55}
 @media (max-width:640px){.why-table{display:block;min-width:0;width:100%}.why-table tbody{display:block}.why-table thead{display:none}.why-table tr{display:block;border-bottom:1px solid var(--line)}.why-table tbody th,.why-table td{display:block;width:auto;border:0;white-space:normal;overflow-wrap:anywhere}.why-table td{padding-top:0}}
+.why-ex{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.why-ex li{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+.why-ex li>a{font-size:17px;text-decoration:none}
+.why-ex p{margin:10px 0 0;font-size:14px;line-height:1.5}
+.why-ex p span{display:block;margin-bottom:2px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.why-ex .why-catch{padding:10px 12px;border-radius:10px;background:rgba(255,190,90,.08);border:1px solid rgba(255,190,90,.25)}
+.why-ex .why-catch span{color:#ffc76b}
+.why-ex small{display:block;margin-top:10px;font-size:12px;color:var(--muted)}
