@@ -48,9 +48,9 @@ test('the X post fits in 280 characters with the link, even for a very long name
     const x = xPost(l);
     assert.ok(x.length <= X_MAX, `${x.length}`);
     assert.ok(x.includes('Launching today on OpenOrbia. Check it out: https://www.openorbia.com/launch/'));
-    assert.ok(x.endsWith(`https://www.openorbia.com/launch/${l.slug}/`));
+    assert.ok(x.endsWith(`https://www.openorbia.com/launch/${l.slug}/?via=x`));
   }
-  assert.equal(xPost(SAMPLE), 'Sample Business Tool: Placeholder entry for previewing a Small Business launch.\n\nLaunching today on OpenOrbia. Check it out: https://www.openorbia.com/launch/sample-business-tool/');
+  assert.equal(xPost(SAMPLE), 'Sample Business Tool: Placeholder entry for previewing a Small Business launch.\n\nLaunching today on OpenOrbia. Check it out: https://www.openorbia.com/launch/sample-business-tool/?via=x');
 });
 
 test('the LinkedIn post is 3 to 5 short lines: what it does, what is free, launch day, the link', () => {
@@ -60,7 +60,7 @@ test('the LinkedIn post is 3 to 5 short lines: what it does, what is free, launc
     'Sample Business Tool: Placeholder entry for previewing a Small Business launch.',
     'Free: Everything, self-hosted.',
     'It’s launching today on OpenOrbia.',
-    'Try it and tell me what you think: https://www.openorbia.com/launch/sample-business-tool/',
+    'Try it and tell me what you think: https://www.openorbia.com/launch/sample-business-tool/?via=linkedin',
   ]);
   assert.equal(linkedInPost({ ...SAMPLE, facts: {} }).split('\n\n').length, 3, 'no free tier listed: that line is left out');
 });
@@ -82,7 +82,7 @@ test('every link in the kit is https or a path on this site, and the share links
   for (const [, href] of body.matchAll(/href="([^"]+)"/g)) assert.ok(href.startsWith('https://') || href.startsWith('/'), href);
   assert.ok(xShareUrl(SAMPLE).startsWith('https://twitter.com/intent/tweet?text='));
   assert.equal(decodeURIComponent(xShareUrl(SAMPLE).split('?text=')[1]), xPost(SAMPLE));
-  assert.equal(linkedInShareUrl(SAMPLE), 'https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.openorbia.com%2Flaunch%2Fsample-business-tool%2F');
+  assert.equal(linkedInShareUrl(SAMPLE), 'https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.openorbia.com%2Flaunch%2Fsample-business-tool%2F%3Fvia%3Dlinkedin');
   assert.ok(html.includes(`href="${esc(xShareUrl(SAMPLE))}" target="_blank" rel="noopener">Share on X ↗</a>`));
   assert.ok(html.includes(`href="${esc(linkedInShareUrl(SAMPLE))}" target="_blank" rel="noopener">Share on LinkedIn ↗</a>`));
 });
