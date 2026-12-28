@@ -595,6 +595,29 @@ async function auditView() {
 }
 
 
+// ---- Today (#today): one list of what needs you, the launch clock, the last deploy ----
+
+async function todayView() {
+  const d = await api('today');
+  const w = d.week;
+  const clock = !w ? '—' : w.closed ? 'Closed' : w.open ? `Closes in ${left(w.closes_at - d.now)}` : `Opens in ${left(w.opens_at - d.now)}`;
+  const dep = d.deploy;
+  const depText = !d.github ? 'GitHub unreachable' : !dep ? '—' : dep.status !== 'completed' ? 'Running' : dep.conclusion === 'success' ? 'Live ✓' : 'Failed';
+  const list = d.todo.length
+    ? h('ul', { class: 'today-list' }, d.todo.map(t => h('li', { class: `today-${t.level}` },
+        h('a', { href: t.href, ...(t.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }, t.n > 1 || !t.external ? h('b', { text: `${fmt(t.n)} ` }) : null, t.label))))
+    : h('p', { class: 'today-clear', text: d.github ? 'All clear. Nothing needs you right now. ✨' : 'Nothing on the site needs you right now (GitHub not checked).' });
+  setView(
+    h('div', { class: 'adm-cards' },
+      stat(w ? `Launch Week ${w.week}` : 'Launch Week', clock, w && w.open && !w.closed ? 'Voting open' : ''),
+      stat('Things for you', fmt(d.todo.length), d.todo.length ? 'below' : d.github ? 'all clear' : 'GitHub not checked'),
+      stat('Last deploy', depText, dep ? when(dep.at) : ''),
+      stat('Announcement bar', d.announcement ? 'On' : 'Off', d.announcement ? d.announcement.slice(0, 60) : 'Site switches')),
+    panel('Needs you', list),
+    d.github ? null : h('p', { class: 'note', text: 'GitHub could not be reached just now, so issues and the deploy are missing. Try again in a few minutes.' }),
+  );
+}
+
 // ---- Launch Week board (#week): this week's launches with their public rank, a one-tap Hide, and the next weeks' slots ----
 
 const left = ms => {
@@ -794,15 +817,15 @@ async function helpView() {
   );
 }
 
-const ROUTES = { adjust: adjustView, overview: overviewView, week: weekView, site: siteView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, shares: sharesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
-const TITLES = { overview: 'Overview', week: 'Launch Week', site: 'Site switches', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', shares: 'Maker sharing', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
+const ROUTES = { today: todayView, adjust: adjustView, overview: overviewView, week: weekView, site: siteView, launches: launchesView, votes: votesView, analytics: analyticsView, feedback: feedbackView, searches: searchesView, shares: sharesView, submissions: submissionsView, claims: claimsView, help: helpView, audit: auditView };
+const TITLES = { today: 'Today', overview: 'Overview', week: 'Launch Week', site: 'Site switches', launches: 'Launches', votes: 'Vote records', analytics: 'Voting analytics', feedback: 'Feedback notes', searches: 'Searches not found', shares: 'Maker sharing', submissions: 'Submissions', claims: 'Maker claims', help: 'Help messages', audit: 'Audit log', launch: 'Launch', adjust: 'Adjust votes' };
 
 let seq = 0;
 async function route(opts = {}) {
-  const hash = location.hash.replace(/^#/, '') || 'adjust';
+  const hash = location.hash.replace(/^#/, '') || 'today';
   const [path] = hash.split('?');
   const [name, arg] = path.split('/');
-  const key = (ROUTES[name] || name === 'launch') ? name : 'adjust';
+  const key = (ROUTES[name] || name === 'launch') ? name : 'today';
   for (const a of document.querySelectorAll('[data-nav]')) {
     if (a.dataset.nav === (key === 'launch' ? 'launches' : key)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
