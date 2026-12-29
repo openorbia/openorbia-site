@@ -47,10 +47,11 @@ test('there is no floating orbit clock', () => {
   assert.ok(!home.includes('id="orbit-clock"') && !file('public/assets/local-time.js').includes("getElementById('orbit-clock')"));
 });
 
-// Changed 2026-12-01 (website review): the makers' "Make your tool easier to find on" row left the visitors' hero; the makers section
-// below says the same ("Your launch page is made to be found on" with the same names), and its honest line stays
-test('the hero has no maker row; makers get the slim bar under the search and one line in the signup box', () => {
-  assert.ok(!hero.includes('class="find-on"') && !hero.includes('Make your tool easier to find on'));
+// Changed 2026-12-01 (website review): the makers' "Make your tool easier to find on" row left the hero.
+// Back 2026-12-29 (founder: "where is that all logos of chatgpt claude gemini... i want that"): the row of six logos, linking to /makers/.
+test('the hero has the maker row with its six logos; makers also get the slim bar under the search and one line in the signup box', () => {
+  assert.ok(hero.includes('<a class="find-on" href="/makers/">') && hero.includes('Make your tool easier to find on'));
+  for (const n of ['google', 'gemini', 'claude', 'chatgpt', 'perplexity', 'grok']) assert.ok(hero.includes(`/assets/find-on/${n}.svg`), n);
   assert.ok(home.includes('<section class="mkbar" aria-label="Launch your tool">'));
   assert.ok(home.includes('<p class="join-mk">'));
   assert.ok(!home.includes('id="mk-type"') && !file('public/assets/home.js').includes('mk-type'), 'the typing headline left with the makers section');
