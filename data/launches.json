@@ -9353,7 +9353,7 @@
       "slug": "dropslop",
       "name": "DropSlop",
       "tagline": "Marks the phrases that make your writing read as AI-written",
-      "description": "Paste a draft, such as an email, LinkedIn post, cover letter or press release, and DropSlop marks the sentences and stock phrases that read as machine-made. A rewrite tool suggests plainer wording without inventing names, numbers or quotes.\n\nIt also works in Chrome, Firefox and Google Docs. Treat a mark as a signal, not proof that a person used AI.",
+      "description": "Paste a draft, such as an email, LinkedIn post, cover letter or press release, and DropSlop marks the sentences and stock phrases that read as machine-made. Its Humanize tool rewrites AI-sounding text to read more naturally. Review names, numbers and quotes before publishing.\n\nIt also works in Chrome, Firefox and Google Docs. Treat a mark as a signal, not proof that a person used AI.",
       "category": "biz",
       "repo_url": null,
       "website_url": "https://dropslop.ai/",
