@@ -286,7 +286,7 @@ Offline desktop app for chatting with local AI models.
 - The catch: Needs 8 GB RAM minimum (16 GB recommended); cloud models need your own API key from that provider
 - Helps you: Chat with AI models that run privately on your own computer
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://docs.jan.ai/desktop, https://jan.ai/, https://docs.jan.ai/desktop/remote-models/openai
 
