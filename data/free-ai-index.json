@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "53ba3f34",
+ "toolsHash": "f7220135",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2435,6 +2435,28 @@
    "removed": [],
    "changed": [
     {
+     "slug": "dify",
+     "name": "Dify",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free self-hosted Community Edition; free cloud Sandbox (200 credits)",
+       "to": "Free self-hosted Community Edition; free cloud Sandbox (200 one-time AI credits)"
+      }
+     ]
+    },
+    {
+     "slug": "langflow",
+     "name": "Langflow",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Needs Python 3.10-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email",
+       "to": "Needs Python 3.11-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email"
+      }
+     ]
+    },
+    {
      "slug": "localagi",
      "name": "LocalAGI",
      "fields": [
@@ -2444,9 +2466,64 @@
        "to": "Its GitHub repo is archived (read-only since Dec 2026), so it gets no more fixes or updates; runs with Docker Compose"
       }
      ]
+    },
+    {
+     "slug": "jobsync",
+     "name": "JobSync",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Docker setup; AI uses Ollama by default, or your own cloud key",
+       "to": "Docker setup; AI runs on Ollama or any OpenAI-compatible server, or your own cloud key"
+      }
+     ]
+    },
+    {
+     "slug": "abhyas",
+     "name": "Abhyas",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Voice needs your own Gemini/OpenAI key; local models are text-only",
+       "to": "Voice needs your own Gemini, OpenAI or OpenAI-compatible key; local models are text-only and PC-only"
+      }
+     ]
+    },
+    {
+     "slug": "aisoc",
+     "name": "AiSOC",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Needs Docker Compose with 8 GB memory; the bundled local AI model is small, not a frontier model",
+       "to": "Needs Docker Compose with 8 GB memory and 20 GB free disk; the bundled local AI model is small, not a frontier model"
+      }
+     ]
+    },
+    {
+     "slug": "soc-range",
+     "name": "SOC Range",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free (MIT); runs locally with Node.js or Docker",
+       "to": "Free (MIT); run it locally (Node.js or Docker) or in a GitHub Codespace"
+      }
+     ]
+    },
+    {
+     "slug": "nebula",
+     "name": "Nebula",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Linux x86_64 preview installers only (DEB or AppImage); needs your own model (Ollama, vLLM, Claude, OpenRouter); voice incurs OpenAI charges",
+       "to": "Linux x86_64 only (APT repo, DEB or AppImage); needs your own model (Ollama, vLLM, Claude, OpenRouter and more); voice needs a paid OpenAI API key"
+      }
+     ]
     }
    ],
-   "rechecked": 0,
+   "rechecked": 41,
    "counts": {
     "tools": 383,
     "audiences": {
