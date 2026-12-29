@@ -241,9 +241,19 @@
     }
     if (!data.turnstile) { btn.disabled = false; btn.textContent = label; say('Please wait for the spam check to finish (it is under the form), then send again. If it never finishes (some privacy browsers and VPNs block it), email us at launch@openorbia.com instead.', false); return; }
     btn.textContent = 'Sending...';
+    // Only the request itself is in this try: a mistake while drawing the thank-you screen must never tell someone whose tool was
+    // saved that the server could not be reached (that made one maker give up on the form and email the same tool, 2026-12-28).
+    let res, out;
     try {
-      const res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
-      const out = await res.json().catch(() => ({}));
+      res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+      out = await res.json().catch(() => ({}));
+    } catch {
+      resetCheck();
+      say('Could not reach the server. Check your connection and try again.', false);
+      btn.disabled = false; btn.textContent = label;
+      return;
+    }
+    try {
       if (res.ok && out.ok) {
         form.reset(); resetCheck();
         const statusOk = typeof out.status_url === 'string' && out.status_url.startsWith('https://www.openorbia.com/submit/status/?t=');
@@ -270,9 +280,11 @@
         resetCheck(); // a token works once
         if (out.field) showError(out.field, out.error); else say(out.error || 'Something went wrong. Please try again.', false);
       }
-    } catch {
-      resetCheck();
-      say('Could not reach the server. Check your connection and try again.', false);
+    } catch (err) {
+      // the server answered; only the page's own drawing failed. Say what is true: it was sent.
+      console.error(err);
+      if (res.ok && out.ok) say(out.message || 'Thanks, we got it.', true);
+      else say('Something went wrong. Please try again.', false);
     }
     btn.disabled = false; btn.textContent = label;
   });
