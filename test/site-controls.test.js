@@ -175,3 +175,12 @@ test('Today lists what needs the founder: new submissions, help, feedback, GitHu
   for (const want of ['new tool submissions', 'Need help?', 'GitHub issue #471', 'Pull request #474', 'last deploy did not succeed', 'paused on the site: submissions']) assert.ok(labels.includes(want), want);
   assert.equal(d.week.week, 1);
 });
+
+test('Today warns when one of the next Launch Weeks has 5 or fewer spots left, and stays quiet when a week is full or roomy', async () => {
+  const { nearlyFullWeeks, SOON_WEEKS } = await import('../lib/admin-api.js');
+  const w = (week, left) => ({ week, label: `W${week}`, left, date: 'x', taken: 25 - left, full: left === 0 });
+  assert.deepEqual(nearlyFullWeeks([w(8, 0), w(9, 3), w(10, 10), w(11, 5), w(12, 1)]), [{ week: 9, label: 'W9', left: 3 }, { week: 11, label: 'W11', left: 5 }]);
+  assert.equal(SOON_WEEKS, 4);
+  assert.deepEqual(nearlyFullWeeks([w(8, 25), w(9, 6)]), []);
+  assert.deepEqual(nearlyFullWeeks([]), []);
+});
