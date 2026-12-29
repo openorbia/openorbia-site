@@ -210,7 +210,7 @@ AI reads, tags and files your scanned receipts and invoices.
 - The catch: Needs an existing paperless-ngx install plus an OpenAI key or Ollama
 - Helps you: Auto-title, tag and OCR scanned documents in paperless-ngx using AI
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/icereed/paperless-gpt#readme, https://github.com/icereed/paperless-gpt/blob/main/docs/openai_compatible_providers.md, https://github.com/icereed/paperless-gpt/blob/main/LICENSE
 
@@ -229,7 +229,7 @@ Self-hosted AI search with cited sources. Formerly Perplexica.
 - The catch: Needs your own AI API key or a local model via Ollama
 - Helps you: Search the web and get cited answers from AI models you run yourself
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/ItzCrazyKns/Vane#readme, https://github.com/ItzCrazyKns/Vane/blob/master/LICENSE
 
@@ -305,7 +305,7 @@ Private, self-hosted NotebookLM alternative: chat with your documents, PDFs and 
 - The catch: Needs Docker. No password by default: bind it to 127.0.0.1 or set one. Podcasts need a text-to-speech provider; Ollama has none
 - Helps you: Chat with your own documents, PDFs and web pages and turn them into notes
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 19, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/lfnovo/open-notebook#readme, https://github.com/lfnovo/open-notebook/blob/main/docs/0-START-HERE/quick-start-local.md, https://github.com/lfnovo/open-notebook/blob/main/docs/1-INSTALLATION/docker-compose.md
 
@@ -6159,7 +6159,7 @@ Voice AI mock interviewer built from your CV and the job description.
 - The catch: Live voice needs LiveKit plus speech and AI keys, or a fully local setup
 - Helps you: Practice job interviews out loud with an AI interviewer and get a scored report
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/ngoanpv/DeepInterview#readme, https://github.com/ngoanpv/DeepInterview/blob/main/docs/LOCAL_MODELS.md
 
@@ -6178,7 +6178,7 @@ Rewrites and enhances your resume with AI.
 - The catch: Needs an OpenAI or Gemini key, or a self-hosted model such as Ollama (any OpenAI-compatible endpoint)
 - Helps you: Rewrite and tailor your resume with AI and export it in nice templates
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/IvanIsCoding/ResuLLMe#readme, https://github.com/IvanIsCoding/ResuLLMe/blob/main/src/pages/03_FAQ.py
 
@@ -6216,7 +6216,7 @@ Self-hosted voice trainer for technical interviews with real-time scoring.
 - The catch: Bring your own model: Ollama/vLLM locally or a cloud API key
 - Helps you: Practice technical interviews with AI follow-ups and scoring
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Forkfield/grillkit#readme, https://github.com/Forkfield/grillkit/blob/main/LICENSE
 
@@ -6254,7 +6254,7 @@ Chrome extension that scores your LinkedIn profile and suggests AI improvements.
 - The catch: Not on the Chrome Web Store (load unpacked); AI needs your own key or Ollama
 - Helps you: Score your LinkedIn profile and get AI suggestions to improve it
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/prPMDev/elevateli#readme, https://github.com/prPMDev/elevateli/blob/main/LICENSE
 
@@ -6273,7 +6273,7 @@ Finds jobs straight from company hiring systems (Greenhouse, Lever, Ashby) for y
 - The catch: Needs an AI app that supports MCP (Claude Desktop, Claude Code, Cursor); that app's plan limits apply
 - Helps you: Find fresh job postings and save them to Airtable or a markdown file
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/mayank-glitch-cpu/JobSync-Service#readme, https://github.com/Mayank-glitch-cpu/JobSync-Service/blob/main/LICENSE
 
@@ -6712,7 +6712,7 @@ AI penetration testing assistant from published security research.
 - The catch: Main mode needs a Claude Code/Codex login; Ollama only in legacy mode
 - Helps you: Get AI help running penetration tests and capture-the-flag challenges
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/GreyDGL/PentestGPT#readme, https://github.com/GreyDGL/PentestGPT/blob/main/LICENSE.md
 
@@ -6807,7 +6807,7 @@ Meta's AI safety models, prompt-injection detection and security benchmarks.
 - The catch: Benchmarks test an LLM you supply, through a provider API key or a self-hosted model
 - Helps you: Check AI models and their code for safety and cybersecurity risks
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/meta-llama/PurpleLlama#readme, https://github.com/meta-llama/PurpleLlama/blob/main/CybersecurityBenchmarks/README.md
 
@@ -6823,10 +6823,10 @@ Self-hosted AI SOC: alert merging, AI triage and MITRE ATT&CK investigations.
 - Your data: Your server
 - Setup: Install & self-host
 - Paid service: None
-- The catch: Needs Docker Compose with 8 GB memory; the bundled local AI model is small, not a frontier model
+- The catch: Needs Docker Compose with 8 GB memory and 20 GB free disk; the bundled local AI model is small, not a frontier model
 - Helps you: Detect and investigate threats with AI agents whose actions a human approves
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/beenuar/AiSOC#readme, https://github.com/beenuar/AiSOC/blob/main/LICENSE
 
@@ -6845,7 +6845,7 @@ Connects AI agents to 150+ existing security tools through MCP.
 - The catch: Needs an MCP AI app and the security tools installed; some optional tools are paid; run in an isolated VM on systems you're authorized to test
 - Helps you: Let an AI assistant run 150+ security tools for penetration testing
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/0x4m4/hexstrike-ai#readme, https://github.com/0x4m4/hexstrike-ai/blob/master/LICENSE
 
@@ -6856,7 +6856,7 @@ SOC analyst training simulator with an optional local AI Triage Copilot: alert s
 - Page: https://www.openorbia.com/tool/soc-range/
 - Source code: https://github.com/Khaja-syed-786/soc-range
 - License: MIT
-- Free tier: Free (MIT); runs locally with Node.js or Docker
+- Free tier: Free (MIT); run it locally (Node.js or Docker) or in a GitHub Codespace
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Install & self-host
@@ -6864,7 +6864,7 @@ SOC analyst training simulator with an optional local AI Triage Copilot: alert s
 - The catch: Simulated data only; the optional AI Copilot needs local Ollama
 - Helps you: Practice triaging simulated security alerts like a SOC analyst
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Note: Built by Khaja Syed, OpenOrbia's founder; kept off the Launch Week leaderboard
 - Official sources: https://github.com/Khaja-syed-786/soc-range#readme, https://github.com/Khaja-syed-786/soc-range/blob/main/docs/ai-copilot.md
@@ -6881,10 +6881,10 @@ AI assistant for pentest operators. Works with local models.
 - Your data: Runs on your computer
 - Setup: Desktop app
 - Paid service: Optional: Ollama or vLLM (free), or Claude/OpenRouter/Codex; voice needs paid OpenAI key
-- The catch: Linux x86_64 preview installers only (DEB or AppImage); needs your own model (Ollama, vLLM, Claude, OpenRouter); voice incurs OpenAI charges
+- The catch: Linux x86_64 only (APT repo, DEB or AppImage); needs your own model (Ollama, vLLM, Claude, OpenRouter and more); voice needs a paid OpenAI API key
 - Helps you: Run and document security tests on authorized systems from one desktop app
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/berylliumsec/nebula#readme, https://github.com/berylliumsec/nebula/blob/main/docs/NEBULA3.md, https://github.com/berylliumsec/nebula/blob/main/LICENSE.md
 
@@ -6903,7 +6903,7 @@ Scan your AI app or LLM endpoint with jailbreak and prompt-injection test datase
 - The catch: Needs Python 3.15+. Scanning a paid API costs one call per prompt; test datasets download from Hugging Face
 - Helps you: Scan your own AI app or model endpoint for jailbreaks and prompt injection
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 19, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/msoedov/agentic_security#readme, https://github.com/msoedov/agentic_security/blob/main/docs/cli.md
 

@@ -27,7 +27,7 @@ test('Interview Coach: facts kept, confidence high, and a data location with a n
   assert.equal(e.freeTier, 'Free command-line tool with a local web dashboard');
   assert.equal(e.catch, 'Use Ollama for offline use, or a cloud AI provider');
   assert.deepEqual(e.sources, ['https://github.com/J3rry320/interview-coach#readme', 'https://www.codemedialabs.in/labs/interview-coach', 'https://github.com/J3rry320/interview-coach/blob/main/LICENSE']);
-  assert.equal(e.lastChecked, TODAY);
+  assert.ok(e.lastChecked >= TODAY, 'checked on or after this pass (re-checked 2026-12-29)');
   assert.equal(row('Interview Coach').dataLocation, e.dataLocation, 'and the card shows it');
 });
 
@@ -38,7 +38,7 @@ test('JobSync-Service: the new catch, an optional MCP AI app, no card, confidenc
   assert.equal(e.cardRequired, 'no');
   assert.equal(e.confidence, 'medium');
   assert.deepEqual(e.sources, ['https://github.com/mayank-glitch-cpu/JobSync-Service#readme', 'https://github.com/Mayank-glitch-cpu/JobSync-Service/blob/main/LICENSE']);
-  assert.equal(e.lastChecked, TODAY);
+  assert.ok(e.lastChecked >= TODAY, 'checked on or after this pass (re-checked 2026-12-29)');
   assert.equal(row('JobSync-Service').cardRequired, 'no');
   assert.equal(row('JobSync-Service').paidDeps.level, 'optional');
 });
@@ -50,7 +50,7 @@ test('HexStrike AI: the new catch and paid dependencies, confidence medium, and 
   assert.deepEqual(e.paidDeps, { level: 'optional', what: 'An MCP AI app; optional commercial tools such as Binary Ninja, Shodan, Censys' });
   assert.equal(e.confidence, 'medium');
   assert.deepEqual(e.sources, ['https://github.com/0x4m4/hexstrike-ai#readme', 'https://github.com/0x4m4/hexstrike-ai/blob/master/LICENSE']);
-  assert.equal(e.lastChecked, TODAY);
+  assert.ok(e.lastChecked >= TODAY, 'checked on or after this pass (re-checked 2026-12-29)');
   assert.equal(e.featureOnHomepage, false);
   assert.equal(row('HexStrike AI').featureOnHomepage, false);
 });

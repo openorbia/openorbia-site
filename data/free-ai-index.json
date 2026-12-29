@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "53ba3f34",
+ "toolsHash": "66137308",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2444,9 +2444,42 @@
        "to": "Its GitHub repo is archived (read-only since Dec 2026), so it gets no more fixes or updates; runs with Docker Compose"
       }
      ]
+    },
+    {
+     "slug": "aisoc",
+     "name": "AiSOC",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Needs Docker Compose with 8 GB memory; the bundled local AI model is small, not a frontier model",
+       "to": "Needs Docker Compose with 8 GB memory and 20 GB free disk; the bundled local AI model is small, not a frontier model"
+      }
+     ]
+    },
+    {
+     "slug": "soc-range",
+     "name": "SOC Range",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free (MIT); runs locally with Node.js or Docker",
+       "to": "Free (MIT); run it locally (Node.js or Docker) or in a GitHub Codespace"
+      }
+     ]
+    },
+    {
+     "slug": "nebula",
+     "name": "Nebula",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Linux x86_64 preview installers only (DEB or AppImage); needs your own model (Ollama, vLLM, Claude, OpenRouter); voice incurs OpenAI charges",
+       "to": "Linux x86_64 only (APT repo, DEB or AppImage); needs your own model (Ollama, vLLM, Claude, OpenRouter and more); voice needs a paid OpenAI API key"
+      }
+     ]
     }
    ],
-   "rechecked": 0,
+   "rechecked": 15,
    "counts": {
     "tools": 383,
     "audiences": {

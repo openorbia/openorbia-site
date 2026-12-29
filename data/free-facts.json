@@ -308,7 +308,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "ItzCrazyKns/Vane",
@@ -331,7 +331,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "LibreChat-AI/LibreChat",
@@ -595,7 +595,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "IvanIsCoding/ResuLLMe",
@@ -618,7 +618,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "AnalyticAce/myresumo",
@@ -665,7 +665,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "J3rry320/interview-coach",
@@ -712,7 +712,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "mayank-glitch-cpu/JobSync-Service",
@@ -735,7 +735,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "Samyak9109/Abhyas",
@@ -969,7 +969,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "vxcontrol/pentagi",
@@ -1088,7 +1088,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "beenuar/AiSOC",
@@ -1097,7 +1097,7 @@
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
-    "catch": "Needs Docker Compose with 8 GB memory; the bundled local AI model is small, not a frontier model",
+    "catch": "Needs Docker Compose with 8 GB memory and 20 GB free disk; the bundled local AI model is small, not a frontier model",
     "paidDeps": {
       "level": "none",
       "what": "None (ships with a free local model; hosted AI is optional)"
@@ -1111,7 +1111,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "0x4m4/hexstrike-ai",
@@ -1135,12 +1135,12 @@
     "featureOnHomepage": false,
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "Khaja-syed-786/soc-range",
     "name": "SOC Range",
-    "freeTier": "Free (MIT); runs locally with Node.js or Docker",
+    "freeTier": "Free (MIT); run it locally (Node.js or Docker) or in a GitHub Codespace",
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Install & self-host",
@@ -1158,7 +1158,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "berylliumsec/nebula",
@@ -1167,7 +1167,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Desktop app",
-    "catch": "Linux x86_64 preview installers only (DEB or AppImage); needs your own model (Ollama, vLLM, Claude, OpenRouter); voice incurs OpenAI charges",
+    "catch": "Linux x86_64 only (APT repo, DEB or AppImage); needs your own model (Ollama, vLLM, Claude, OpenRouter and more); voice needs a paid OpenAI API key",
     "paidDeps": {
       "level": "optional",
       "what": "Ollama or vLLM (free), or Claude/OpenRouter/Codex; voice needs paid OpenAI key"
@@ -1182,7 +1182,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "lfnovo/open-notebook",
@@ -1206,7 +1206,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-19"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "langflow-ai/langflow",
@@ -1253,7 +1253,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "sec",
-    "lastChecked": "2026-11-19"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "Comfy-Org/ComfyUI",
