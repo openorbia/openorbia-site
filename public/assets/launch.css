@@ -1,4 +1,7 @@
 /* OpenOrbia launch pages: /launches/ and /launch/<slug>/. Same tokens, fonts and components as the homepage and the Launch List. */
+/* hidden always wins: a component's own display (.btn, flex rows) used to beat the hidden attribute, so hidden buttons showed
+   ("Exit the control room" on /launches/, "Download and transcribe" on /try/; the founder's audit, 2026-12-29) */
+[hidden]{display:none!important}
 /* Fonts served from openorbia.com (lib/fonts.js; SIL Open Font License, licenses in /assets/fonts/), each with a metric-matched local fallback (scripts/font-fallback.mjs) */
 @font-face{font-family:"Sora";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/sora-v17-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url(/assets/fonts/ibm-plex-sans-v23-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1333,7 +1336,7 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 .cr-exit{position:fixed;top:14px;right:14px;z-index:60}
 /* .btn sets a display, which beat the hidden attribute: the exit button showed on every visit (the founder, 2026-12-29). It shows
    only inside the control room, and the hero starts below it so it never covers the Launch Week label. */
-.cr-exit,.cr-exit[hidden]{display:none!important}
+.cr-exit{display:none!important}
 html.cr .cr-exit:not([hidden]){display:inline-flex!important}
 /* the control room is for a big screen: phones don't get the button */
 @media (max-width:760px){#cr-btn{display:none!important}}
