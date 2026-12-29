@@ -191,3 +191,23 @@ test('Today warns when one of the next Launch Weeks has 5 or fewer spots left, a
   assert.deepEqual(nearlyFullWeeks([w(8, 25), w(9, 6)]), []);
   assert.deepEqual(nearlyFullWeeks([]), []);
 });
+
+test('Today flags a confirmed submission missing from the next lineups, and one counted twice', async () => {
+  const { lineupGaps, siteKey } = await import('../lib/admin-api.js');
+  assert.equal(siteKey('https://www.Example.com/tool?x=1'), 'example.com');
+  assert.equal(siteKey('https://github.com/Owner/Repo.git'), 'github.com/owner/repo');
+  assert.equal(siteKey('not a url'), '');
+  const now = Date.parse('2026-12-29T15:00:00Z');
+  const launches = [{ website_url: 'https://www.in-lineup.app/', repo_url: '' }, { website_url: 'https://github.com/a/b', repo_url: 'https://github.com/a/b' }];
+  const sub = (id, url, week_date, status = 'confirmed') => ({ id, tool_name: `T${id}`, url, week_date, status });
+  const g = lineupGaps([
+    sub(1, 'https://missing.dev', '2027-01-18'),          // confirmed, not in the file: missing
+    sub(2, 'https://in-lineup.app/pricing', '2027-01-11'), // in the file by hostname: twice
+    sub(3, 'https://github.com/A/B', '2027-01-04'),        // in the file by owner/repo: twice
+    sub(4, 'https://later.dev', '2027-02-15'),             // more than 3 weeks ahead: not yet
+    sub(5, 'https://past.dev', '2026-12-21'),              // past week
+    sub(6, 'https://new.dev', '2027-01-18', 'new'),        // not confirmed
+  ], launches, now);
+  assert.deepEqual(g.missing, [{ id: 1, tool: 'T1', week: 9 }]);
+  assert.deepEqual(g.twice.map(x => x.id), [2, 3]);
+});
