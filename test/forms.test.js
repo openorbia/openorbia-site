@@ -11,6 +11,8 @@ import { createDb } from './helpers/d1.js';
 import { readFileSync } from 'node:fs';
 
 const NOW = Date.parse('2026-11-01T18:00:00Z');
+// a maker must pick a Launch Week (lib/forms.js saveSubmission): the first week open at NOW
+const WEEK = weekSlots({ now: NOW, booked: {} }).find(s => !s.full).date;
 const ORIGIN = 'https://www.openorbia.com';
 
 // a stand-in for fetch: Turnstile accepts the token "good", Brevo accepts everything; every call is recorded
@@ -32,7 +34,7 @@ function stubFetch({ turnstile = 'ok' } = {}) {
 const submission = (over = {}) => ({
   tool_name: 'Orbit Notes', url: 'https://github.com/example/orbit-notes', maker_name: 'Sam Maker', email: 'Sam@Example.com', category: 'biz',
   license: 'MIT', free_tier: 'Everything is free when self-hosted', card_required: 'no', setup: 'selfhost', paid_level: 'none', paid_deps: '', assets_link: '',
-  free_kind: 'open_source', description: 'Private notes with a local AI', image_url: '', turnstile: 'good', ...over,
+  free_kind: 'open_source', description: 'Private notes with a local AI', image_url: '', week_date: WEEK, turnstile: 'good', ...over,
 });
 const question = (over = {}) => ({ task: 'Transcribe my team meetings', audience: 'biz', no_install: true, no_card: true, runs_locally: false, email: '', publish_ok: 'yes', turnstile: 'good', ...over });
 
@@ -190,7 +192,7 @@ test('submit: every required field is required, with a message that names it (th
 test('submit: the paste-a-link form needs only the link, the three taps, name and email; the rest may be left empty', async () => {
   const { env, rows } = setup();
   const { fetchImpl } = stubFetch();
-  const quick = { tool_name: 'Orbit Notes', url: 'https://orbit.example.com', maker_name: 'Sam Maker', email: 'sam@example.com', free_kind: 'free_plan', card_required: 'unknown', paid_level: 'none', turnstile: 'good' };
+  const quick = { tool_name: 'Orbit Notes', url: 'https://orbit.example.com', maker_name: 'Sam Maker', email: 'sam@example.com', free_kind: 'free_plan', card_required: 'unknown', paid_level: 'none', week_date: WEEK, turnstile: 'good' };
   const res = await handleSubmit({ request: post('/api/submit', quick), env, now: NOW, fetchImpl });
   assert.equal(res.status, 200);
   const [r] = rows('submissions');
@@ -479,9 +481,10 @@ test('submit: every saved submission is emailed to the launch inbox, with the La
   assert.match(notice.textContent, /waiting on the admin page: https:\/\/www\.openorbia\.com\/admin\/ \./, 'it points to the admin page');
   assert.ok(mails.some(m => m.to[0].email === 'sam@example.com'), 'the maker still gets the confirmation');
 
-  // no week picked: the subject says so
+  // no week picked: refused while weeks have room (the founder, 2026-12-29: makers pick their own week), and nothing is emailed
   const { fetchImpl: f2, calls: c2 } = stubFetch();
-  await handleSubmit({ request: post('/api/submit', submission({ week_date: '' }), { ip: '8.8.8.8' }), env, now: NOW, fetchImpl: f2 });
-  const n2 = c2.filter(c => c.url === BREVO_URL).map(c => JSON.parse(c.init.body)).find(m => m.to[0].email === 'launch@openorbia.com');
-  assert.match(n2.subject, /any week with room$/);
+  const r2 = await handleSubmit({ request: post('/api/submit', submission({ week_date: '' }), { ip: '8.8.8.8' }), env, now: NOW, fetchImpl: f2 });
+  assert.equal(r2.status, 400);
+  assert.equal((await r2.json()).field, 'week_date');
+  assert.equal(c2.filter(c => c.url === BREVO_URL).length, 0);
 });

@@ -232,6 +232,12 @@
       else if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; }
       else data[el.name] = el.value;
     }
+    // a Launch Week must be picked (the server says the same): ask before the spam check is spent on a post that would be refused
+    const wk = form.elements.week_date;
+    if (wk && !data.week_date && [...(wk.length !== undefined && !wk.tagName ? wk : [wk])].some(r => !r.disabled)) {
+      showError('week_date', 'Please pick a Launch Week.');
+      return;
+    }
     btn.disabled = true;
     data.turnstile = tokenNow();
     if (!data.turnstile) {
