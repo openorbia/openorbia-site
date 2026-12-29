@@ -180,6 +180,7 @@ test('Today lists what needs the founder: new submissions, help, feedback, GitHu
   for (const want of ['new tool submissions', 'Need help?', 'GitHub issue #471', 'Pull request #474', 'last deploy did not succeed', 'paused on the site: submissions']) assert.ok(labels.includes(want), want);
   assert.equal(d.week.week, 1);
   assert.deepEqual(d.backlinks, { linking: 3, checked: 74, url: 'https://github.com/x/373', at: '2026-12-24T22:10:00Z' });
+  assert.deepEqual(d.submissions, { d7: 1, d30: 1, picked7: 0, per_day_7: 0.1, per_day_30: 0 }, 'the one new submission (no week picked)');
   assert.equal(d.badge_sites, 1); // one launch's live badge on a website; the README (github) and the 40-day-old row don't count
 });
 
@@ -210,4 +211,14 @@ test('Today flags a confirmed submission missing from the next lineups, and one 
   ], launches, now);
   assert.deepEqual(g.missing, [{ id: 1, tool: 'T1', week: 9 }]);
   assert.deepEqual(g.twice.map(x => x.id), [2, 3]);
+});
+
+test('submission pace: daily averages over 7 and 30 days, and how many picked a Launch Week', async () => {
+  const { submissionPace } = await import('../lib/admin-api.js');
+  const fresh = createDb();
+  const at = d => new Date(NOW - d * 864e5).toISOString().slice(0, 19).replace('T', ' ');
+  for (const [d, w] of [[0.5, '2027-01-18'], [1, '2027-01-18'], [2, ''], [6.9, '2027-02-08'], [10, ''], [29, ''], [31, '']])
+    await fresh.prepare(`INSERT INTO submissions (tool_name, url, maker_name, email, category, license, free_tier, card_required, setup, paid_level, created_at, week_date) VALUES ('T', 'https://t.example', 'M', 'm@example.com', '', 'MIT', 'x', 'no', '', 'none', ?, ?)`).bind(at(d), w).run();
+  assert.deepEqual(await submissionPace(fresh, NOW), { d7: 4, d30: 6, picked7: 3, per_day_7: 0.6, per_day_30: 0.2 });
+  assert.equal(await submissionPace({ prepare: () => { throw new Error('no table'); } }, NOW), null);
 });
