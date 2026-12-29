@@ -1331,9 +1331,15 @@ html .res-votes,html .res-rank{font-variant-numeric:tabular-nums}
 /* the control room on /launches/ (public/assets/launch.js): the live week, full screen and large */
 .cr-open{margin-top:14px}
 .cr-exit{position:fixed;top:14px;right:14px;z-index:60}
+/* .btn sets a display, which beat the hidden attribute: the exit button showed on every visit (the founder, 2026-12-29). It shows
+   only inside the control room, and the hero starts below it so it never covers the Launch Week label. */
+.cr-exit,.cr-exit[hidden]{display:none!important}
+html.cr .cr-exit:not([hidden]){display:inline-flex!important}
+/* the control room is for a big screen: phones don't get the button */
+@media (max-width:760px){#cr-btn{display:none!important}}
 html.cr body>header,html.cr body>footer,html.cr .lboard-hero>p,html.cr .vote-how,html.cr .skip,html.cr .theme-btn,html.cr .crumbs{display:none!important}
 html.cr main.wrap{max-width:none}
-html.cr .lboard-hero{padding-block:22px 6px;text-align:center}
+html.cr .lboard-hero{padding-block:72px 6px;text-align:center}
 html.cr .lw-stage{grid-template-columns:minmax(0,1fr)}
 @media (min-width:1100px){html.cr .lw-stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}html.cr .lboard{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.cr .countdown{font-size:1.35em}
