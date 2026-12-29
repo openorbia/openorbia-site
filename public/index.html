@@ -548,7 +548,7 @@ main.wrap>.hero{padding-right:100px}
 .rail .countdown{display:grid;width:100%;margin:0 auto 10px}
 .rail .countdown div{text-align:center}
 /* ---- focus: the search is part of the hero, the free facts are the star, one trust strip, a slim makers box ---- */
-.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}   /* four tools: two even rows (phones swipe them, below) */
 .ft{padding:16px 18px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .ft:hover{border-color:rgba(143,166,255,.55);box-shadow:0 14px 36px rgba(91,124,255,.22)}
 @media (prefers-reduced-motion:no-preference){.ft:hover{transform:translateY(-3px)}}
@@ -670,14 +670,15 @@ main.wrap>.hero{padding-right:100px}
 .dash-doors{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:640px){.dash-doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dash-door{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
-.dash-door>span:last-child{min-width:0;overflow-wrap:anywhere}
+.dash-door>span:last-child{min-width:0;overflow-wrap:break-word;hyphens:manual}
+@media (max-width:480px){.dash-door{flex-direction:column;gap:8px}}
 @media (max-width:360px){.dash-door{padding:10px;gap:8px}.dash-door .dash-ic{width:32px;height:32px}}
 .dash-door b{display:block;font-family:var(--display);font-size:1rem}.dash-door small{display:block;margin-top:3px;color:var(--muted);font-size:.82rem;line-height:1.35}
 .dash-door:hover{border-color:rgba(143,166,255,.5)}
 @media (prefers-reduced-motion:no-preference){.dash-door:hover{transform:translateY(-2px)}}
 </style>
-<link rel="stylesheet" href="/assets/theme-light-home.css?v=7c16cfbbb0">
-<script src="/assets/theme.js?v=75991c7b25"></script>
+<link rel="stylesheet" href="/assets/theme-light-home.css?v=3175617da4">
+<script src="/assets/theme.js?v=56f4efa0e1"></script>
 </head>
 <body>
 <!--email_off-->
@@ -889,10 +890,10 @@ main.wrap>.hero{padding-right:100px}
 <div class="sf-top">
   <div class="sf-about"><a class="brand sf-word" href="/" aria-label="OpenOrbia home">Open<span class="grad">Orbia</span></a><p>Free AI tools: open source, or a real free plan with no trial and no card to sign up. Any paid service a tool needs is shown up front. Checked against their official docs. New launches every Monday, free to enter, no paid rankings.</p><p class="sf-contact">Questions? <a href="mailto:hello@openorbia.com">hello@openorbia.com</a></p></div>
   <nav class="sf-map" aria-label="Site map">
-    <div class="sf-col"><p class="sf-h">Tools</p><ul><li><a href="/tools/">All tools</a></li><li><a href="/category/productivity/">Productivity</a></li><li><a href="/category/automation-and-ai/">Automation &amp; AI</a></li><li><a href="/category/careers/">Careers</a></li><li><a href="/category/security/">Security</a></li></ul></div>
+    <div class="sf-col"><p class="sf-h">Tools</p><ul><li><a href="/tools/">All tools</a></li><li><a href="/category/productivity/">Productivity</a></li><li><a href="/category/automation-and-ai/">Automation &amp; AI</a></li><li><a href="/category/careers/">Careers</a></li><li><a href="/category/security/">Security</a></li><li><a href="/hub/">AI Hub</a></li><li><a href="/finder/">AI Finder</a></li><li><a href="/try/">Try AI in your browser</a></li><li><a href="/workspace/">My Workspace</a></li></ul></div>
     <div class="sf-col"><p class="sf-h">Launches</p><ul><li><a href="/launches/">This week’s launches</a></li><li><a href="/hall-of-fame/">Hall of Fame</a></li><li><a href="/how-voting-works/">How voting works</a></li></ul></div>
     <div class="sf-col"><p class="sf-h">Makers</p><ul><li><a href="/makers/">Launch your tool</a></li><li><a href="/submit/">Submit a tool</a></li><li><a href="/directories/">Launch everywhere</a></li><li><a href="/embed/">Embed on your blog</a></li><li><a href="/tools/utm-builder/">UTM link builder</a></li></ul></div>
-    <div class="sf-col"><p class="sf-h">Guides</p><ul><li><a href="/hub/">AI Hub</a></li><li><a href="/guides/">All guides</a></li><li><a href="/compare/">Compare tools</a></li><li><a href="/free-ai-apis/">Free AI APIs</a></li><li><a href="/will-it-run/">Will it run on my PC?</a></li><li><a href="/request/">Find my free setup</a></li><li><a href="/finder/">AI Finder</a></li><li><a href="/try/">Try AI in your browser</a></li><li><a href="/workspace/">My Workspace</a></li><li><a href="/wanted/">Free alternative wanted</a></li><li><a href="/developers/">For developers</a></li><li><a href="/developers/#mcp-h">MCP server and API</a></li></ul></div>
+    <div class="sf-col"><p class="sf-h">Guides</p><ul><li><a href="/guides/">All guides</a></li><li><a href="/compare/">Compare tools</a></li><li><a href="/free-ai-apis/">Free AI APIs</a></li><li><a href="/will-it-run/">Will it run on my PC?</a></li><li><a href="/request/">Find my free setup</a></li><li><a href="/wanted/">Free alternative wanted</a></li><li><a href="/developers/">For developers</a></li><li><a href="/developers/#mcp-h">MCP server and API</a></li></ul></div>
     <div class="sf-col"><p class="sf-h">Company</p><ul><li><a href="/about/">About OpenOrbia</a></li><li><a href="/how-we-check/">How we check tools</a></li><li><a href="/verified-free/">Verified Free standard</a></li><li><a href="/free-ai-index/">Free AI Index</a></li><li><a href="/stats/">Open stats</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/#join">Newsletter</a></li></ul></div>
   </nav>
 </div>

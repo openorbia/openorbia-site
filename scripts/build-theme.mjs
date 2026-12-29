@@ -18,6 +18,7 @@ const LIGHT = 'html[data-theme="light"]';
 // The switch itself, styled in both themes
 const BUTTON = `.theme-btn{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
 .theme-btn svg{width:20px;height:20px;fill:currentColor}
+.nav .theme-btn{position:static;flex:none;width:38px;height:38px;box-shadow:none}
 /* phones: a floating button covers the search box and cards, so it sits under the header and scrolls away with it */
 @media (max-width:820px){header{position:relative}header:has(.mm.open)>.theme-btn{visibility:hidden}header>.theme-btn{position:absolute;left:auto;right:14px;bottom:auto;top:100%;z-index:1;width:40px;height:40px;box-shadow:none}}
 .theme-btn .t-moon,${LIGHT} .theme-btn .t-sun{display:none}

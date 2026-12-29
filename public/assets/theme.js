@@ -25,6 +25,11 @@
       show();
     });
     show();
-    (document.querySelector('header') || document.body).append(btn);
+    // Desktop: at the end of the header row, so it never sits on top of the page. Phones keep it just under the header.
+    const header = document.querySelector('header') || document.body, row = header.querySelector('.nav');
+    const wide = matchMedia('(min-width:821px)');
+    const place = () => { const home = wide.matches && row ? row : header; if (btn.parentNode !== home) home.append(btn); };
+    place();
+    wide.addEventListener?.('change', place);
   });
 })();
