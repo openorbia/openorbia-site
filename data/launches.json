@@ -11983,7 +11983,7 @@
       "slug": "mikrotik-mcp",
       "name": "MikroTik MCP",
       "tagline": "Check a RouterOS firewall change before it locks you out",
-      "description": "MikroTik MCP connects Claude, Codex and other MCP clients to MikroTik routers over SSH, with no agent installed on the router. You can inspect the network, investigate a connection, preview a change and verify the result.\n\nIts simulator also works with no router at all: give it a RouterOS export and a packet, such as a new SSH login or an established session, and it tells you which firewall rule decides the answer. Save the checks as a suite and run them again after the next change. A local dashboard shows every tool call.",
+      "description": "MikroTik MCP connects Claude, Codex and other MCP clients to MikroTik routers, over SSH by default, with no agent installed on the router. You can inspect the network, investigate a connection, preview a change and verify the result.\n\nIts simulator also works with no router at all: give it a RouterOS export and a packet, such as a new SSH login or an established session, and it tells you which firewall rule decides the answer. Save the checks as a suite and run them again after the next change. A local dashboard shows every tool call.",
       "category": "sec",
       "repo_url": "https://github.com/mikrotik-mcp/mikrotik-mcp",
       "website_url": "https://mikrotik-mcp.usestrict.dev/docs",
@@ -12018,12 +12018,12 @@
       "cardRequired": "no",
       "dataLocation": "Runs on your computer (your AI client's model sees what you share)",
       "setup": "Install & self-host",
-      "catch": "Needs Bun and an MCP client. Live checks need SSH access to a RouterOS device. A hosted AI model may charge you; a local model works.",
+      "catch": "Needs Bun and an MCP client. Live checks reach a RouterOS device over SSH by default. A hosted AI model may charge you; a local model works.",
       "paidDeps": {
         "level": "optional",
         "what": "None with a local model; a hosted AI model in your MCP client may charge"
       },
-      "lastChecked": "2026-12-24"
+      "lastChecked": "2026-12-29"
     },
     {
       "video_url": null,
