@@ -1,5 +1,8 @@
 /* The admin dashboard at /admin/ (lib/admin-page.js, public/assets/admin.js). Dark by default like the site, light when the
    system asks for it, and a toggle that wins over both (data-theme on <html>). */
+/* hidden always wins: a component's own display (.btn, flex rows) used to beat the hidden attribute, so hidden buttons showed
+   ("Exit the control room" on /launches/, "Download and transcribe" on /try/; the founder's audit, 2026-12-29) */
+[hidden]{display:none!important}
 :root{
   --bg:#05070f;--panel:#0d1226;--panel-2:#121a36;--ink:#eef2ff;--muted:#9aa6c8;--line:rgba(143,166,255,.18);
   --blue:#5b7cff;--blue-l:#9fb2ff;--violet:#a07bff;--cyan:#7fe7ff;--yellow:#ffd84d;--green:#62e3a8;--red:#ff9b8f;--amber:#ffbf5e;

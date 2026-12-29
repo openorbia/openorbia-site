@@ -324,13 +324,13 @@ html[data-theme="light"] .pstep.place-3{--h:56px}
 html[data-theme="light"] .pstep.p-2{--c:219 227 247}
 html[data-theme="light"] .pstep.p-3{--c:224 165 111}
 html[data-theme="light"] .pwho{color:var(--ink)}
-html[data-theme="light"] .pwho .logo{border-radius:16px;box-shadow:0 0 0 2px rgba(15,20,35,NaN) / .7),0 10px 28px rgba(15,20,35,NaN) / .25)}
+html[data-theme="light"] .pwho .logo{border-radius:16px;box-shadow:0 0 0 2px rgb(var(--c) / .7),0 10px 28px rgb(var(--c) / .25)}
 html[data-theme="light"] .pwho:hover b{color:var(--blue-l)}
-html[data-theme="light"] .pvotes{color:hsla(0,0%,NaN%,undefined))}
-html[data-theme="light"] .pblock{border:1px solid hsla(0,0%,NaN%,undefined) / .45);border-top:0;border-radius:0 0 12px 12px;background:linear-gradient(180deg,hsla(0,0%,NaN%,undefined) / .30),hsla(0,0%,NaN%,undefined) / .06) 80%);box-shadow:inset 0 1px 0 rgba(15,20,35,NaN) / .6),0 18px 30px -18px rgba(15,20,35,NaN) / .5)}
-html[data-theme="light"] .pblock::before{background:linear-gradient(180deg,hsla(0,0%,NaN%,undefined) / .25),hsla(0,0%,NaN%,undefined) / .55));border:1px solid hsla(0,0%,NaN%,undefined) / .55);border-bottom:0;border-radius:8px 8px 0 0}
-html[data-theme="light"] .pnum{color:hsla(0,0%,NaN%,undefined));text-shadow:0 0 18px rgba(15,20,35,NaN) / .55)}
-html[data-theme="light"] .place-1 .pblock{box-shadow:inset 0 1px 0 rgba(15,20,35,NaN) / .7),0 0 40px rgba(15,20,35,NaN) / .25),0 18px 30px -18px rgba(15,20,35,NaN) / .6)}
+html[data-theme="light"] .pvotes{color:rgb(var(--c))}
+html[data-theme="light"] .pblock{border:1px solid rgb(var(--c) / .45);border-top:0;border-radius:0 0 12px 12px;background:linear-gradient(180deg,rgb(var(--c) / .30),rgb(var(--c) / .06) 80%);box-shadow:inset 0 1px 0 rgb(var(--c) / .6),0 18px 30px -18px rgb(var(--c) / .5)}
+html[data-theme="light"] .pblock::before{background:linear-gradient(180deg,rgb(var(--c) / .25),rgb(var(--c) / .55));border:1px solid rgb(var(--c) / .55);border-bottom:0;border-radius:8px 8px 0 0}
+html[data-theme="light"] .pnum{color:rgb(var(--c));text-shadow:0 0 18px rgb(var(--c) / .55)}
+html[data-theme="light"] .place-1 .pblock{box-shadow:inset 0 1px 0 rgb(var(--c) / .7),0 0 40px rgb(var(--c) / .25),0 18px 30px -18px rgb(var(--c) / .6)}
 @media (max-width:600px){
 html[data-theme="light"] .pstep.place-1{--h:78px}
 html[data-theme="light"] .pstep.place-2{--h:56px}
@@ -830,6 +830,7 @@ html[data-theme="light"] .mark linearGradient[id$="R"] stop+stop{stop-color:#1e3
 html[data-theme="light"] h1 em,html[data-theme="light"] .grad,html[data-theme="light"] .hwc h1 em,html[data-theme="light"] .lboard-hero h1 em,html[data-theme="light"] .lw-intro h1 em,html[data-theme="light"] .mk-hero h1 em,html[data-theme="light"] .dir-promo-code,html[data-theme="light"] .yay-card h2,html[data-theme="light"] .sf-findings b{background:linear-gradient(90deg,#7d94ff,#5b7cff 45%,#8f63ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 html[data-theme="light"] .dir-promo-code{text-shadow:none}
 html[data-theme="light"] .ab-stats b{background:linear-gradient(90deg,#2bb5d6,#7d94ff 50%,#8f63ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="light"] .pvotes{color:#3b4258}  /* the medal tints are pale on white; the count reads in ink (the founder's audit, 2026-12-29) */
 html[data-theme="light"] .medal-gold{background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84d 55%,#e0a91c);box-shadow:0 1px 3px rgba(160,110,0,.35),inset 0 0 0 1px rgba(160,110,0,.25)}
 html[data-theme="light"] .medal-silver{background:radial-gradient(circle at 35% 30%,#ffffff,#d5dbec 55%,#9aa4c0);box-shadow:0 1px 3px rgba(15,20,35,.2),inset 0 0 0 1px rgba(15,20,35,.12)}
 html[data-theme="light"] .medal-bronze{background:radial-gradient(circle at 35% 30%,#ffd9b8,#e0915a 55%,#a85f2e);box-shadow:0 1px 3px rgba(120,60,20,.3),inset 0 0 0 1px rgba(120,60,20,.2)}
