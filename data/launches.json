@@ -7156,7 +7156,7 @@
       "description": "Guardrails is a Python framework that runs input and output guards around LLM calls to catch risks and force structured output.\n\nIt helps you stop bad or malformed model answers before they reach your users.",
       "category": "sec",
       "repo_url": "https://github.com/guardrails-ai/guardrails",
-      "website_url": "https://www.guardrailsai.com/docs",
+      "website_url": "https://guardrailsai.com/guardrails/docs",
       "logo_url": "/launches/guardrails-ai/logo.png",
       "screenshots": [
         {
