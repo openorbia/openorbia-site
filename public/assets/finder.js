@@ -1,7 +1,7 @@
 // /finder/: type a goal, get a free step-by-step workflow (public/assets/finder-pick.js matches and picks, finder-view.js draws it).
 // It all runs here in the browser: what is typed is never sent anywhere, it only goes into this page's address so the result can be
 // shared as a link. Saving a tool or a workflow keeps it in My Workspace, on this device (workspace-store.js).
-import { TOOLS, TOPICS } from './tools.js?v=d2c429c005';
+import { TOOLS, TOPICS } from './tools.js?v=5e9ab342e3';
 import { GOALS, stepsFor, buildWorkflow, readOptions, optionsQuery } from './finder-pick.js?v=b962b797b5';
 import { workflowHtml, noMatchHtml } from './finder-view.js?v=9e64feb690';
 import { wireSaveButtons, addFlow } from './workspace-store.js?v=3724f0bf59';
