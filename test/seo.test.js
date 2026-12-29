@@ -104,3 +104,13 @@ test('every compare page carries FAQPage JSON-LD built from the tools\' own chec
     assert.match(html, /<meta property="og:image:alt" /, c.slug);
   }
 });
+
+// SEO audit 2026-12-28: a launch page is not indexed before its week's lineup is announced, the moment the sitemap lists it
+test('a launch page is noindex until its lineup is announced (the Wednesday before launch day), then indexable', async () => {
+  const { renderLaunch } = await import('../lib/pages.js');
+  const { lineupAnnouncedAt } = await import('../lib/time.js');
+  const launch = { slug: 'future-tool', name: 'Future Tool', tagline: 'Tag', description: 'Desc', category: 'job', launch_week: 9, launch_date: '2027-01-18', maker_name: 'M', maker_links: [], license: 'MIT', screenshots: [] };
+  const at = lineupAnnouncedAt(launch.launch_date);
+  assert.ok(renderLaunch({ launch, now: at - 60000 }).includes('<meta name="robots" content="noindex">'));
+  assert.ok(!renderLaunch({ launch, now: at + 60000 }).includes('<meta name="robots" content="noindex">'));
+});
