@@ -162,6 +162,9 @@ test('the announcement bar is built with textContent only, so a message can neve
 test('Today lists what needs the founder: new submissions, help, feedback, GitHub issues and pull requests, a failed deploy, paused forms', async () => {
   db.prepare(`INSERT INTO submissions (tool_name, url, maker_name, email, category, license, free_tier, card_required, setup, paid_level) VALUES ('T', 'https://t.example', 'M', 'm@example.com', 'biz', 'MIT', 'x', 'no', 'selfhost', 'none')`).run();
   db.prepare("INSERT INTO help_messages (page, email, message) VALUES ('/makers/', 'a@example.com', 'How do I add my badge?')").run();
+  const day = ms => new Date(ms).toISOString().slice(0, 10);
+  for (const [slug, d, src] of [['a', day(NOW), 'example.com'], ['a', day(NOW), 'docs.example.com'], ['b', day(NOW), 'github'], ['c', day(NOW - 40 * 864e5), 'old.example']])
+    db.prepare("INSERT INTO share_counts (slug, day, kind, source, count) VALUES (?, ?, 'badge', ?, 1)").bind(slug, d, src).run();
   await call('site/switch', { key: 'submissions', on: false });
   const gh = async url => new Response(JSON.stringify(url.includes('/search/issues')
     ? { items: [{ title: 'Who links to OpenOrbia: 3 of 74 launch sites link back', html_url: 'https://github.com/x/373', updated_at: '2026-12-24T22:10:00Z' }] }
@@ -177,6 +180,7 @@ test('Today lists what needs the founder: new submissions, help, feedback, GitHu
   for (const want of ['new tool submissions', 'Need help?', 'GitHub issue #471', 'Pull request #474', 'last deploy did not succeed', 'paused on the site: submissions']) assert.ok(labels.includes(want), want);
   assert.equal(d.week.week, 1);
   assert.deepEqual(d.backlinks, { linking: 3, checked: 74, url: 'https://github.com/x/373', at: '2026-12-24T22:10:00Z' });
+  assert.equal(d.badge_sites, 1); // one launch's live badge on a website; the README (github) and the 40-day-old row don't count
 });
 
 test('Today warns when one of the next Launch Weeks has 5 or fewer spots left, and stays quiet when a week is full or roomy', async () => {
