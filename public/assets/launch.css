@@ -1494,3 +1494,18 @@ a.fnd-chip.try{color:var(--cyan);text-decoration:none;border-color:currentColor}
 .hub-tool>a{display:grid;gap:4px;color:var(--ink);text-decoration:none}.hub-tool>a b{font-family:var(--display);font-size:1.08rem}.hub-tool>a span{color:var(--muted);font-size:.92rem}.hub-tool>a:hover b{color:var(--blue-l)}
 .hub-tool .fnd-save{justify-self:start}
 .hub-links{font-size:.9rem;margin-top:12px}.hub-links a{color:var(--blue-l)}
+/* ---- even rows (2026-12-29, founder: "organize every page"): no card left alone on the last row of a short grid ---- */
+@media (min-width:900px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hub-grid:has(>:nth-child(3n+1):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:821px){.alt-list:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){
+.facts:has(>:nth-child(7):last-child),.dir-cov:has(>:nth-child(7):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+.sf-findings:has(>:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* four across with one left over (9, 17, 57 ... cards): three across instead, unless that leaves one over too (13, 25 ...) */
+@media (min-width:1340px){.tp-grid:has(>:nth-child(4n+1):last-child):not(:has(>:nth-child(12n+1):last-child)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* /compare/: the list of every tool scrolls in its own box, one line per tool, so the filters and the side-by-side table stay near */
+#cmpx-list{max-height:min(70vh,640px);overflow:auto;overscroll-behavior:contain;padding-right:4px;border:1px solid var(--line);border-radius:14px;padding:8px;gap:4px 14px}
+#cmpx-list .alt-d{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#cmpx-list>.cmpx-row{display:flex;align-items:center;gap:10px;padding:8px 12px}
+#cmpx-list>.cmpx-row[hidden]{display:none}
+#cmpx-list .cmpx-row>.check{flex:1;min-width:0}
+#cmpx-list .cmpx-open{flex:none;font-size:13px;margin:0}
