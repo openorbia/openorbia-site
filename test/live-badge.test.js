@@ -69,4 +69,7 @@ test('the maker kit offers the live badge from the lineup announcement, and /mak
   const html = await kit(SOON);
   assert.ok(html.includes('Live badge') && html.includes('/live-badge/a.svg') && html.includes('/live-badge/a.svg?theme=light'));
   assert.ok(renderMakers().includes('Live badge'));
+  // it comes right after the launch link, before the ready-to-post text, and asks for it before launch day (2026-12-29)
+  assert.ok(html.indexOf('id="kit-live-h"') > html.indexOf('id="kit-link-h"') && html.indexOf('id="kit-live-h"') < html.indexOf('id="kit-posts-h"'));
+  assert.ok(html.includes('before launch day'));
 });
