@@ -1,6 +1,6 @@
 # Monday social kit: images of the closed Launch Week's winners and the new week's lineup, plus post texts for X and LinkedIn
 # (scripts/build-social.mjs, lib/social-kit.js). It reads https://www.openorbia.com/api/winners once, keeps the images on a
-# branch named social-kit/<date> (never merged), and opens an issue that shows them with the texts. It never posts anywhere and
+# branch named social-kits/<date> (never merged), and opens an issue that shows them with the texts. It never posts anywhere and
 # never deploys: the founder downloads the images and posts by hand.
 name: Monday social kit
 
@@ -43,7 +43,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           day=$(date -u +%F)
-          branch="social-kit/$day-run$GITHUB_RUN_NUMBER"
+          # "social-kits/", not "social-kit/": a branch named social-kit (the feature branch of #408) blocked every
+          # social-kit/... name with "directory file conflict" on 2026-12-28
+          branch="social-kits/$day-run$GITHUB_RUN_NUMBER"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan "$branch"

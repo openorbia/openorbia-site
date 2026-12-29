@@ -31,4 +31,6 @@ test('the workflow never posts or deploys: one GET to /api/winners, a branch and
   assert.ok(!/gh pr merge|wrangler|deploy|api\.x\.com|linkedin\.com\/v2/i.test(wf.replace(/never deploys/g, '')));
   assert.match(wf, /curl -fsS --max-time 20 https:\/\/www\.openorbia\.com\/api\/winners/);
   assert.match(wf, /gh issue create/);
+  // never under social-kit/: a branch of that name existed and blocked the push (2026-12-28)
+  assert.match(wf, /branch="social-kits\/\$day-run/);
 });
