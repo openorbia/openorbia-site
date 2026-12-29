@@ -15,7 +15,7 @@ const NOW = Date.parse('2026-12-25T12:00:00Z');
 const tool = (over = {}) => ({
   tool_name: 'Tool', url: 'https://example.com', maker_name: 'Maker', email: 'm@example.com', category: '', license: '', free_tier: '',
   card_required: 'no', setup: '', paid_level: 'none', paid_deps: '', assets_link: '', free_kind: 'open_source', description: '', image_url: '',
-  week_date: '', badge_url: '', ...over,
+  week_date: '2027-03-01', badge_url: '', ...over,
 });
 
 test('week numbers and labels follow Launch Week 1 (Nov 23, 2026)', () => {
@@ -75,8 +75,14 @@ test('a maker books a week with room, gets a private status link, and a full wee
   assert.ok((await saveSubmission(db, tool({ week_date: '2026-12-07' }), NOW)).error);
   assert.ok(checkSubmission({ ...tool(), week_date: 'soon' }).error);
   assert.ok(checkSubmission({ ...tool(), badge_url: 'http://plain.example' }).error);
-  // leaving it to us saves without a week
-  assert.equal((await saveSubmission(db, tool(), NOW)).week, '');
+  // no week picked is refused while any week has room (the founder, 2026-12-29: no "let OpenOrbia pick")
+  const none = await saveSubmission(db, tool({ week_date: '' }), NOW);
+  assert.deepEqual([none.field, none.code], ['week_date', 'week_required']);
+  // only when every listed week is full does a tool join the queue without one
+  const allFull = Object.fromEntries(weekSlots({ now: NOW, booked: {} }).map(w => [w.date, SLOTS_PER_WEEK]));
+  const queued = createDb();
+  for (const [date, n] of Object.entries(allFull)) for (let i = 0; i < n; i++) await saveSubmission(queued, tool({ week_date: date }), NOW);
+  assert.equal((await saveSubmission(queued, tool({ week_date: '' }), NOW)).week, '');
 });
 
 test('status tokens are random and url-safe; the email carries the link', () => {
@@ -115,7 +121,10 @@ test('the status page shows the tool, week, step and note, never the maker, and 
 test('/submit/ offers the weeks with room, full weeks greyed out, and the badge field for a faster review', () => {
   const slots = weekSlots({ now: NOW, lineup: { '2027-01-18': 25 }, booked: {} });
   const html = renderSubmit({ siteKey: 'k', slots });
-  assert.ok(html.includes('<input class="slot-in" type="radio" name="week_date" value="" checked><span class="slot-wk">Auto</span>'));
+  assert.ok(!html.includes('slot-wk">Auto<') && !html.includes('value="" checked'), 'no "let OpenOrbia pick" choice: a maker picks a week');
+  const first = slots.find(s => !s.full);
+  assert.ok(html.includes(`value="${first.date}" required aria-describedby="week_date-hint">`), 'the first open week carries required');
+  assert.equal(html.split(' required aria-describedby="week_date-hint"').length - 1, 1, 'only once');
   assert.ok(html.includes('<label class="slot full"><input class="slot-in" type="radio" name="week_date" value="2027-01-18" disabled><span class="slot-wk">Week 9</span><span class="slot-dt">Jan 18 – 24</span><span class="slot-bar f10"'));
   assert.ok(html.includes('value="2027-02-15"><span class="slot-wk">Week 13</span><span class="slot-dt">Feb 15 – 21</span><span class="slot-bar f0" aria-hidden="true"><i></i></span><span class="slot-left">25 of 25 left</span>'));
   const hot = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 22 }, booked: {} }) });
