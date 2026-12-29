@@ -73,7 +73,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14",
+    "lastChecked": "2026-12-29",
     "firstResult": {
       "canFinish": "Chat with an open AI model running on your own computer, from the terminal.",
       "needs": [
@@ -119,7 +119,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "activepieces/activepieces",
@@ -167,12 +167,12 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "langgenius/dify",
     "name": "Dify",
-    "freeTier": "Free self-hosted Community Edition; free cloud Sandbox (200 credits)",
+    "freeTier": "Free self-hosted Community Edition; free cloud Sandbox (200 one-time AI credits)",
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
@@ -191,7 +191,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "Zackriya-Solutions/meetily",
@@ -215,7 +215,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14",
+    "lastChecked": "2026-12-29",
     "firstResult": {
       "canFinish": "Record a meeting on your own computer and get a transcript and an AI summary, with transcription on your own computer (summaries stay local with Ollama).",
       "needs": [
@@ -260,7 +260,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "elie222/inbox-zero",
@@ -284,7 +284,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "icereed/paperless-gpt",
@@ -355,7 +355,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "infiniflow/ragflow",
@@ -379,7 +379,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "janhq/jan",
@@ -450,7 +450,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "srbhr/Resume-Matcher",
@@ -473,7 +473,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "job",
-    "lastChecked": "2026-11-14",
+    "lastChecked": "2026-12-29",
     "firstResult": {
       "canFinish": "Tailor your resume to one job description and export it as a PDF, using a local Ollama model so your resume stays on your computer.",
       "needs": [
@@ -525,7 +525,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "Gsync/jobsync",
@@ -534,10 +534,10 @@
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
-    "catch": "Docker setup; AI uses Ollama by default, or your own cloud key",
+    "catch": "Docker setup; AI runs on Ollama or any OpenAI-compatible server, or your own cloud key",
     "paidDeps": {
       "level": "optional",
-      "what": "Ollama (free, default) or your own cloud AI key"
+      "what": "Ollama or another local server (free), or your own cloud AI key"
     },
     "accessType": "free",
     "sources": [
@@ -548,7 +548,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "DaKheera47/job-ops",
@@ -572,7 +572,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "ngoanpv/DeepInterview",
@@ -642,7 +642,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "Forkfield/grillkit",
@@ -689,7 +689,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "prPMDev/elevateli",
@@ -744,10 +744,10 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Browser, ready to use",
-    "catch": "Voice needs your own Gemini/OpenAI key; local models are text-only",
+    "catch": "Voice needs your own Gemini, OpenAI or OpenAI-compatible key; local models are text-only and PC-only",
     "paidDeps": {
       "level": "optional",
-      "what": "Free local model (text only) or your own Gemini/OpenAI key for voice"
+      "what": "Free local model (text only, PC) or your own Gemini/OpenAI-compatible key for voice"
     },
     "accessType": "free",
     "sources": [
@@ -759,7 +759,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "job",
-    "lastChecked": "2026-11-23"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "ai-job-search-dev/ai-job-search",
@@ -782,7 +782,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "saeedkolivand/ai-job-hunter-app",
@@ -806,7 +806,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "job",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "NVIDIA/garak",
@@ -874,7 +874,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "microsoft/PyRIT",
@@ -898,7 +898,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "TracecatHQ/tracecat",
@@ -922,7 +922,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "usestrix/strix",
@@ -946,7 +946,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "GreyDGL/PentestGPT",
@@ -1017,7 +1017,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "Vigil-SOC/vigil",
@@ -1041,7 +1041,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "sec",
-    "lastChecked": "2026-11-14"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "KeygraphHQ/shannon",
@@ -1215,7 +1215,7 @@
     "cardRequired": "no",
     "dataLocation": "Runs on your computer",
     "setup": "Install & self-host",
-    "catch": "Needs Python 3.10-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email",
+    "catch": "Needs Python 3.11-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email",
     "paidDeps": {
       "level": "optional",
       "what": "Local models through Ollama need none; cloud models such as OpenAI need your own paid key"
@@ -1230,7 +1230,7 @@
     "level": "basic",
     "confidence": "high",
     "category": "biz",
-    "lastChecked": "2026-11-19"
+    "lastChecked": "2026-12-29"
   },
   {
     "repo": "msoedov/agentic_security",

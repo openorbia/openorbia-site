@@ -58,7 +58,7 @@ Run open AI models on your own computer or server.
 - The catch: Local models run on your own hardware; cloud models are billed per token on a pay-as-you-go basis
 - Helps you: Run open AI models on your own computer and chat with them or use them in apps
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/ollama/ollama#readme, https://ollama.com/pricing, https://docs.ollama.com/faq
 
@@ -77,7 +77,7 @@ Automate business tasks with AI agents across 400+ apps.
 - The catch: SSO, Git version control and Projects are not in the free Community Edition; they need a paid plan
 - Helps you: Build automated workflows and AI agents that connect your apps
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/n8n-io/n8n#readme, https://docs.n8n.io/deploy/host-n8n/community-edition-features, https://n8n.io/pricing
 
@@ -115,7 +115,7 @@ Self-hosted chat interface for local or cloud AI models. Works with Ollama.
 - The catch: Has no models of its own: connect Ollama or an API. Removing branding needs permission or a license once users pass 50.
 - Helps you: Chat with local or cloud AI models through a self-hosted web interface
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/open-webui/open-webui#readme, https://github.com/open-webui/open-webui/blob/main/LICENSE, https://docs.openwebui.com/enterprise
 
@@ -126,7 +126,7 @@ Build an AI support chatbot on your own docs and embed it on your site.
 - Page: https://www.openorbia.com/tool/dify/
 - Source code: https://github.com/langgenius/dify
 - License: Dify License
-- Free tier: Free self-hosted Community Edition; free cloud Sandbox (200 credits)
+- Free tier: Free self-hosted Community Edition; free cloud Sandbox (200 one-time AI credits)
 - Card required: No
 - Your data: Your server
 - Setup: Install & self-host
@@ -134,7 +134,7 @@ Build an AI support chatbot on your own docs and embed it on your site.
 - The catch: License: no multi-workspace service without written permission from Dify, and the logo and copyright must stay
 - Helps you: Build and run AI apps, chatbots and agent workflows without much code
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/langgenius/dify#readme, https://github.com/langgenius/dify/blob/main/LICENSE, https://dify.ai/pricing
 
@@ -153,7 +153,7 @@ Records, transcribes and summarizes meetings on your own laptop.
 - The catch: Speaker identification, integrations and advanced exports are in paid PRO; Ollama is the recommended local option for summaries
 - Helps you: Record, transcribe and summarize meetings privately on your own computer
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Zackriya-Solutions/meetily#readme, https://meetily.ai/pricing, https://github.com/Zackriya-Solutions/meetily/releases/tag/v0.5.0
 
@@ -172,7 +172,7 @@ Schedule social media posts and write them with AI.
 - The catch: Self-hosting means registering your own developer app on each social network; some, like Meta and TikTok, need app review
 - Helps you: Schedule and analyze posts across your social media accounts from one place
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/gitroomhq/postiz-app#readme, https://docs.postiz.com/self-host/providers/overview.md, https://postiz.com/pricing
 
@@ -191,7 +191,7 @@ AI email assistant that sorts your inbox and drafts replies.
 - The catch: Self-hosting needs your own Google OAuth app (Microsoft is optional); AI can run on Ollama (free) or your own key
 - Helps you: Sort your Gmail or Outlook inbox and pre-draft replies with AI
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/elie222/inbox-zero#readme, https://docs.getinboxzero.com/hosting/environment-variables, https://www.getinboxzero.com/pricing
 
@@ -248,7 +248,7 @@ Self-hosted chat app for many AI models, with user accounts.
 - The catch: Needs your own AI API keys, or a local model via Ollama
 - Helps you: Chat with many AI models in one self-hosted ChatGPT-style app
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/LibreChat-AI/LibreChat#readme, https://github.com/LibreChat-AI/LibreChat/blob/main/LICENSE, https://code.librechat.ai/pricing
 
@@ -267,7 +267,7 @@ Ask questions across large piles of PDFs, contracts and manuals.
 - The catch: Recommends 4 CPU cores, 16 GB RAM and 50 GB disk; models can run locally with Ollama or vLLM, or use your own key
 - Helps you: Build a searchable knowledge base from your documents and chat with it
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/infiniflow/ragflow#readme, https://github.com/infiniflow/ragflow/blob/main/docs/guides/models/deploy_local_llm.mdx, https://ragflow.io/
 
@@ -321,10 +321,10 @@ Build AI agents and automated workflows visually, then run them as an API or MCP
 - Your data: Runs on your computer
 - Setup: Install & self-host
 - Paid service: Optional: Local models through Ollama need none; cloud models such as OpenAI need your own paid key
-- The catch: Needs Python 3.10-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email
+- The catch: Needs Python 3.11-3.14 and uv, or Docker. Local models need Ollama and enough memory. The Desktop app download asks for your email
 - Helps you: Build AI agents and automated workflows visually and run them as an API
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 19, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/langflow-ai/langflow#readme, https://docs.langflow.org/bundles-ollama, https://www.langflow.org/desktop
 
@@ -6064,7 +6064,7 @@ AI agent that scans job boards, scores your fit, tailors your CV and letters, an
 - The catch: Free AI tiers (Gemini, OpenRouter) are rate limited; local Ollama needs suitable hardware and larger models for reliable results
 - Helps you: Score job listings against your CV and draft tailored applications
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/career-ops-hq/career-ops#readme, https://github.com/career-ops-hq/career-ops/blob/main/docs/RUNNING_ON_A_BUDGET.md, https://career-ops.org/
 
@@ -6083,7 +6083,7 @@ Scores your resume against a job post, then tailors it and drafts a cover letter
 - The catch: You pick the model: local Ollama, your coding agent, or your own cloud API key
 - Helps you: Tailor your resume to each job description using AI
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/srbhr/Resume-Matcher#readme, https://resumematcher.fyi/
 
@@ -6102,7 +6102,7 @@ Open-source resume builder with optional AI writing help.
 - The catch: AI writing help needs your own key or Ollama
 - Helps you: Build, edit and download resumes and cover letters, and track job applications
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/reactive-resume/reactive-resume#readme, https://docs.rxresu.me/getting-started, https://docs.rxresu.me/guides/using-the-assistant
 
@@ -6117,11 +6117,11 @@ Self-hosted job application tracker with AI resume review and fit scoring.
 - Card required: No
 - Your data: Your server
 - Setup: Install & self-host
-- Paid service: Optional: Ollama (free, default) or your own cloud AI key
-- The catch: Docker setup; AI uses Ollama by default, or your own cloud key
+- Paid service: Optional: Ollama or another local server (free), or your own cloud AI key
+- The catch: Docker setup; AI runs on Ollama or any OpenAI-compatible server, or your own cloud key
 - Helps you: Track job applications and get AI resume reviews and job matches
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Gsync/jobsync#readme, https://jobsync.ca
 
@@ -6140,7 +6140,7 @@ Self-hosted job search pipeline: find jobs, AI-score them 0–100, tailor your r
 - The catch: Includes anonymous usage analytics (opt out by blocking umami.dakheera47.com); Commons Clause: no selling or paid hosting
 - Helps you: Find jobs, tailor your CV to each one and track applications
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/DaKheera47/job-ops#readme, https://github.com/DaKheera47/job-ops/blob/main/LICENSE, https://jobops.app/
 
@@ -6197,7 +6197,7 @@ Tailors your resume and skills to a specific job description.
 - The catch: Needs an AI API key (DeepSeek by default, or OpenAI) and a MongoDB database
 - Helps you: Tailor your resume to a job posting using AI
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/AnalyticAce/myresumo#readme, https://api-docs.deepseek.com/quick_start/pricing/, https://developers.openai.com/api/docs/pricing
 
@@ -6235,7 +6235,7 @@ Voice interview simulator with command-line and web modes.
 - The catch: Use Ollama for offline use, or a cloud AI provider
 - Helps you: Practice mock interviews in your terminal or a local web dashboard
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/J3rry320/interview-coach#readme, https://www.codemedialabs.in/labs/interview-coach, https://github.com/J3rry320/interview-coach/blob/main/LICENSE
 
@@ -6288,11 +6288,11 @@ Voice mock interview based on your resume and the job description.
 - Card required: No
 - Your data: Runs on your computer
 - Setup: Browser, ready to use
-- Paid service: Optional: Free local model (text only) or your own Gemini/OpenAI key for voice
-- The catch: Voice needs your own Gemini/OpenAI key; local models are text-only
+- Paid service: Optional: Free local model (text only, PC) or your own Gemini/OpenAI-compatible key for voice
+- The catch: Voice needs your own Gemini, OpenAI or OpenAI-compatible key; local models are text-only and PC-only
 - Helps you: Run voice mock interviews and get scored feedback on your answers
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 23, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Samyak9109/Abhyas#readme, https://github.com/Samyak9109/Abhyas/blob/main/LICENSE, https://abhyas.runs-on.dev/
 
@@ -6311,7 +6311,7 @@ Turns Claude Code into a job search assistant: search, scoring, CV and interview
 - The catch: Needs a paid Claude plan or API credits
 - Helps you: Evaluate job postings, tailor your CV and write cover letters with Claude Code
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/ai-job-search-dev/ai-job-search#readme, https://claude.com/pricing
 
@@ -6330,7 +6330,7 @@ Desktop app that finds jobs, scores them against your resume and writes tailored
 - The catch: Large, fast-changing app; crash reports go to Sentry by default (you can turn them off)
 - Helps you: Find jobs and write tailored resumes and cover letters with AI
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/saeedkolivand/ai-job-hunter-app#readme, https://aijobhunter.app, https://github.com/saeedkolivand/ai-job-hunter-app/blob/main/docs/knowledge/decision-records/0020-crash-reporting.md
 
@@ -6636,7 +6636,7 @@ Tests and red-teams AI apps, agents and RAG for vulnerabilities.
 - The catch: Red-team generation uses promptfoo's servers unless you set your own key or model
 - Helps you: Test and red-team your AI prompts, models and apps for failures
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/promptfoo/promptfoo#readme, https://www.promptfoo.dev/docs/red-team/configuration/, https://www.promptfoo.dev/pricing/
 
@@ -6655,7 +6655,7 @@ Microsoft's open framework for red-teaming generative AI systems.
 - The catch: You configure your own AI endpoints and keys
 - Helps you: Test generative AI systems for safety and security risks with a Python toolkit
 - Local AI: Not listed
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/microsoft/PyRIT#readme, https://microsoft.github.io/PyRIT/1.1.0/, https://github.com/microsoft/PyRIT/blob/main/LICENSE
 
@@ -6674,7 +6674,7 @@ Security automation (SOAR) platform built around AI agents for SOC teams.
 - The catch: Free plan includes SSO and audit logs; REST API, Git sync, forms and metrics need the paid Team plan
 - Helps you: Automate security and IT workflows with AI agents and case management
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/TracecatHQ/tracecat#readme, https://www.tracecat.com/pricing, https://github.com/TracecatHQ/tracecat/blob/main/docs/agents/llm-providers.mdx
 
@@ -6693,7 +6693,7 @@ AI agents that find and confirm vulnerabilities in your apps.
 - The catch: Needs Docker plus an AI key or local model; authorized testing only
 - Helps you: Run AI agents that pentest your apps and code and report vulnerabilities
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/usestrix/strix#readme, https://github.com/usestrix/strix/blob/main/LICENSE, https://www.strix.ai/pricing
 
@@ -6750,7 +6750,7 @@ Add programmable safety rules to AI chatbots.
 - The catch: Collects anonymous usage telemetry (opt out with DO_NOT_TRACK=1); you choose and configure the LLM it guards
 - Helps you: Add safety rules and guardrails to chatbots built on AI language models
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/NVIDIA-NeMo/Guardrails#readme, https://github.com/NVIDIA-NeMo/Guardrails/blob/develop/docs/telemetry.mdx, https://docs.nvidia.com/nemo/guardrails/about-nemo-guardrails-library/supported-llms
 
@@ -6769,7 +6769,7 @@ AI SOC platform for alert triage and investigation with your own LLM.
 - The catch: Runs several Docker services (PostgreSQL, Redis, Bifrost); AI needs your own provider key or local Ollama
 - Helps you: Triage security alerts and cases with AI agents in your own SOC
 - Local AI: Works with local AI
-- Facts checked against the docs: Nov 14, 2026
+- Facts checked against the docs: Dec 29, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/Vigil-SOC/vigil#readme, https://vigilsoc.org/docs/bifrost/, https://github.com/Vigil-SOC/vigil/releases/tag/v1.0.0
 
