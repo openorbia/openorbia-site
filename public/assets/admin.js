@@ -612,6 +612,7 @@ async function todayView() {
       stat(w ? `Launch Week ${w.week}` : 'Launch Week', clock, w && w.open && !w.closed ? 'Voting open' : ''),
       stat('Things for you', fmt(d.todo.length), d.todo.length ? 'below' : d.github ? 'all clear' : 'GitHub not checked'),
       stat('Last deploy', depText, dep ? when(dep.at) : ''),
+      stat('Makers linking back', d.backlinks ? `${fmt(d.backlinks.linking)} of ${fmt(d.backlinks.checked)}` : '—', d.backlinks ? `weekly check, ${when(d.backlinks.at)}` : 'weekly check not found'),
       stat('Announcement bar', d.announcement ? 'On' : 'Off', d.announcement ? d.announcement.slice(0, 60) : 'Site switches')),
     panel('Needs you', list),
     d.github ? null : h('p', { class: 'note', text: 'GitHub could not be reached just now, so issues and the deploy are missing. Try again in a few minutes.' }),
