@@ -47,14 +47,14 @@ test('picks prefer confidence high with no paid dependency, then no paid depende
   assert.ok(!pickFeatured(ruled, conf).some(p => p.tool.slug === 'd'));
 });
 
-test('each featured card has the task line, the Free, Card and Catch rows, the docs-checked date and a link to the tool page, from the data file', () => {
+test('each featured card has the task line, the Free line, the card and setup chips, the Catch line, the docs-checked date and a link to the tool page, from the data file', () => {
   for (const { tool } of pickFeatured(TOOLS, confidenceByRepo)) {
     const e = data.find(x => x.repo === tool.repo);
     const card = home.slice(home.indexOf(`data-tool-slug="${tool.slug}"`));
     const one = card.slice(0, card.indexOf('</article>'));
     const amp = s => s.replace(/&/g, '&amp;').replace(/'/g, '&#39;');
-    const card3 = { yes: 'Yes', no: 'No', unknown: 'Not confirmed' }[e.cardRequired];
-    for (const text of [amp(e.task), `<dt>Free</dt><dd title="${amp(e.freeTier)}">${amp(e.freeTier)}</dd>`, `<dt>Card</dt><dd title="${card3}">${card3}</dd>`, `<dt>Catch</dt><dd title="${amp(e.catch)}">${amp(e.catch)}</dd>`]) assert.ok(one.includes(text), `${tool.name}: ${text}`);
+    const card3 = { yes: 'Card needed', no: 'No card', unknown: 'Card: not confirmed' }[e.cardRequired];
+    for (const text of [amp(e.task), `<p class="ft-free" title="${amp(e.freeTier)}"><b>Free:</b> ${amp(e.freeTier)}</p>`, `<li>${card3}</li>`, `<li>${amp(e.setup)}</li>`, `<p class="ft-catch" title="${amp(e.catch)}"><b>Catch:</b> ${amp(e.catch)}</p>`]) assert.ok(one.includes(text), `${tool.name}: ${text}`);
     assert.ok(one.includes('<a class="mark mark-docs" href="/how-we-check/"><span aria-hidden="true">✓</span> Docs checked '), `${tool.name}: docs checked`);
     assert.equal((one.match(new RegExp(`href="/tool/${tool.slug}/"`, 'g')) || []).length, 2, 'name and "See the facts" both link to the tool page');
   }

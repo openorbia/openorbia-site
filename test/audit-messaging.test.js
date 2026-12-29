@@ -59,9 +59,15 @@ test('How we check shows the five checks as a numbered flow and the three levels
   assert.ok(css.includes('.hwc-steps li::before{content:counter(hs)') && css.includes('.hwc-levels{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}'));
 });
 
+// The compact card since 2026-12-29: the Free line, three chips (card, paid service, setup) and the Catch line
 test('the featured cards on the homepage answer the same five questions: Free, Card, Paid, Setup and Catch', () => {
   const home = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const cards = [...home.matchAll(/<article class="ft" data-tool-slug="([^"]+)">([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, 4);
-  for (const [, slug, html] of cards) for (const k of ['free', 'card', 'paid', 'setup', 'catch']) assert.ok(html.includes(`<div class="cf-${k}">`), `${slug}: ${k}`);
+  for (const [, slug, html] of cards) {
+    assert.ok(html.includes('<p class="ft-free"') && html.includes('<p class="ft-catch"'), `${slug}: free and catch`);
+    const chips = [...html.matchAll(/<li>([^<]+)<\/li>/g)].map(m => m[1]);
+    assert.equal(chips.length, 3, `${slug}: card, paid and setup chips`);
+    assert.match(chips[0], /^(No card|Card needed|Card: not confirmed)$/); assert.match(chips[1], /paid/i);
+  }
 });
