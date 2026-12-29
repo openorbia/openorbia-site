@@ -13,7 +13,7 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 383, in the list version of 2026-12-28. 351 run free, no paid service required: 120 need no paid service at all, and 231 offer a paid service only as an option. 333 need no payment card, 231 can run on your own computer, 277 are open source
+- Tools listed: 383, in the list version of 2026-12-29. 351 run free, no paid service required: 120 need no paid service at all, and 231 offer a paid service only as an option. 333 need no payment card, 231 can run on your own computer, 277 are open source
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
@@ -1917,7 +1917,7 @@ Self-hosted, no-code platform for AI agents, assistants and automations that run
 - Your data: Your server
 - Setup: Install & self-host
 - Paid service: None
-- The catch: Runs with Docker Compose; GPU setups have their own compose files
+- The catch: Its GitHub repo is archived (read-only since Dec 2026), so it gets no more fixes or updates; runs with Docker Compose
 - Helps you: Build a local AI agent or chatbot without code
 - Local AI: Works with local AI
 - Facts checked against the docs: Dec 13, 2026

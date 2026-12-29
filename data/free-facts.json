@@ -3676,7 +3676,7 @@
     "cardRequired": "no",
     "dataLocation": "Your server",
     "setup": "Install & self-host",
-    "catch": "Runs with Docker Compose; GPU setups have their own compose files",
+    "catch": "Its GitHub repo is archived (read-only since Dec 2026), so it gets no more fixes or updates; runs with Docker Compose",
     "paidDeps": {
       "level": "none",
       "what": "None"

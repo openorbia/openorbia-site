@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "5d9e4e2a",
+ "toolsHash": "53ba3f34",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2406,6 +2406,47 @@
     }
    ],
    "rechecked": 4,
+   "counts": {
+    "tools": 383,
+    "audiences": {
+     "biz": 317,
+     "job": 29,
+     "sec": 37
+    },
+    "card": {
+     "no": 333,
+     "yes": 2,
+     "notConfirmed": 48
+    },
+    "paidService": {
+     "none": 120,
+     "optional": 231,
+     "required": 32,
+     "notStated": 0
+    },
+    "localAI": 231,
+    "openSource": 277,
+    "checkedWithin3Months": 383
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "localagi",
+     "name": "LocalAGI",
+     "fields": [
+      {
+       "field": "catch",
+       "from": "Runs with Docker Compose; GPU setups have their own compose files",
+       "to": "Its GitHub repo is archived (read-only since Dec 2026), so it gets no more fixes or updates; runs with Docker Compose"
+      }
+     ]
+    }
+   ],
+   "rechecked": 0,
    "counts": {
     "tools": 383,
     "audiences": {
