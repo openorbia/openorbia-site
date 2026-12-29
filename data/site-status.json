@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-28",
+  "checkedOn": "2026-12-29",
   "sites": {
     "5ire": "up",
     "abhyas": "up",
@@ -276,7 +276,7 @@
     "postiz": "up",
     "postmill": "up",
     "pr-agent": "up",
-    "praisonai": "unsure",
+    "praisonai": "up",
     "presenton": "up",
     "presidio": "up",
     "privategpt": "up",
