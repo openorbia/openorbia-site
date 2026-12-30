@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "44dfc642",
+ "toolsHash": "2783ce41",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2545,6 +2545,40 @@
     "localAI": 231,
     "openSource": 277,
     "checkedWithin3Months": 383
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "added": [],
+   "removed": [
+    {
+     "slug": "localagi",
+     "name": "LocalAGI"
+    }
+   ],
+   "changed": [],
+   "rechecked": 0,
+   "counts": {
+    "tools": 382,
+    "audiences": {
+     "biz": 316,
+     "job": 29,
+     "sec": 37
+    },
+    "card": {
+     "no": 332,
+     "yes": 2,
+     "notConfirmed": 48
+    },
+    "paidService": {
+     "none": 119,
+     "optional": 231,
+     "required": 32,
+     "notStated": 0
+    },
+    "localAI": 230,
+    "openSource": 276,
+    "checkedWithin3Months": 382
    }
   }
  ]
