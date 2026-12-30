@@ -1,6 +1,6 @@
 {
   "_readme": "OpenSSF Scorecard results for the listed open-source tools (scripts/fetch-scorecard.mjs, from api.scorecard.dev, CDLA Permissive 2.0). An independent maintenance score, not an audit and not OpenOrbia's check.",
-  "checkedOn": "2026-12-28",
+  "checkedOn": "2026-12-29",
   "scores": {
     "arc53/DocsGPT": {
       "score": 9.4,
@@ -16,7 +16,7 @@
     },
     "BerriAI/litellm": {
       "score": 5.7,
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     "camel-ai/camel": {
       "score": 6.8,
@@ -28,7 +28,7 @@
     },
     "deepset-ai/haystack": {
       "score": 9.4,
-      "date": "2026-12-21"
+      "date": "2026-12-28"
     },
     "deezer/spleeter": {
       "score": 3.1,
@@ -44,19 +44,19 @@
     },
     "Khaja-syed-786/soc-range": {
       "score": 6.1,
-      "date": "2026-12-21"
+      "date": "2026-12-28"
     },
     "langchain-ai/langchain": {
       "score": 5.9,
       "date": "2026-11-16"
     },
     "LearningCircuit/local-deep-research": {
-      "score": 8.6,
-      "date": "2026-12-27"
+      "score": 8.3,
+      "date": "2026-12-28"
     },
     "logicplanes/kaeso": {
       "score": 7.8,
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     "meta-llama/PurpleLlama": {
       "score": 5.4,
@@ -87,8 +87,8 @@
       "date": "2026-11-23"
     },
     "oraios/serena": {
-      "score": 6.5,
-      "date": "2026-12-27"
+      "score": 6.3,
+      "date": "2026-12-28"
     },
     "PaddlePaddle/PaddleOCR": {
       "score": 4,
@@ -96,7 +96,7 @@
     },
     "pipelab-org/pipelock": {
       "score": 8.3,
-      "date": "2026-12-28"
+      "date": "2026-12-29"
     },
     "QData/TextAttack": {
       "score": 4.3,
