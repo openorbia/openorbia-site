@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderReview, yearFacts, reviewResponse } from '../lib/year-review.js';
 import { priceEvents } from '../lib/price-watch.js';
-import { TOOLS } from '../public/assets/tools.js';
+import { TOOLS, toolBySlug } from '../public/assets/tools.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
 import { sitemapXml } from '../lib/seo.js';
 
@@ -31,4 +31,12 @@ test('without a database it still answers, and the address is canonical and in t
   assert.equal(res.status, 200);
   assert.equal(canonicalRedirect(new Request('https://www.openorbia.com/2026')).headers.get('location'), '/2026/');
   assert.ok(sitemapXml().includes('<loc>https://www.openorbia.com/2026/</loc>'));
+});
+
+test('a tool that left the list is named without a link, so the page never links to a missing tool page', () => {
+  const html = renderReview({ weeks: [], closed: [], final: false, champions: [], launches: 0 });
+  for (const e of yearFacts().money) {
+    const listed = Boolean(toolBySlug(e.slug));
+    assert.equal(html.includes(`href="/tool/${e.slug}/"`), listed, e.slug);
+  }
 });
