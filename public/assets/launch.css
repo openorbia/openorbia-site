@@ -1526,3 +1526,8 @@ a.fnd-chip.try{color:var(--cyan);text-decoration:none;border-color:currentColor}
 .mp-res{font:500 13px var(--mono);color:var(--ink)}
 .mp-award{font-size:13px}
 .mp-code{white-space:pre-wrap;word-break:break-all;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px}
+/* shared stacks (lib/my-stack.js, 2026-12-30) */
+.ms-list{margin:18px 0}
+.ms-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ms-note{color:var(--muted);font-size:13px}
+.ws-share{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
