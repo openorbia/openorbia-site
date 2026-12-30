@@ -197,3 +197,12 @@ test('hardening: makers\' text is cleaned and labeled; the rate limit ignores th
   assert.deepEqual(rows.map(x => ({ ...x })), [{ tool: 'get_tool', day: '2026-11-29', count: 2 }], 'unknown tools are not counted; nothing about the caller');
   await countCall({ prepare() { throw new Error('no such table: mcp_calls'); } }, 'get_tool', at); // never throws
 });
+
+test('a browser visit to /mcp goes to the developers page; AI clients still get 405', async () => {
+  const get = accept => mcpResponse({ request: new Request('https://www.openorbia.com/mcp', { method: 'GET', headers: { accept } }), env: {} });
+  const page = await get('text/html,application/xhtml+xml,*/*;q=0.8');
+  assert.equal(page.status, 303);
+  assert.equal(page.headers.get('location'), 'https://www.openorbia.com/developers/#mcp');
+  assert.equal((await get('application/json, text/event-stream')).status, 405);
+  assert.equal((await get('text/event-stream')).status, 405);
+});
