@@ -614,6 +614,7 @@ async function todayView() {
       stat('Last deploy', depText, dep ? when(dep.at) : ''),
       d.submissions ? stat('Submissions a day', fmt(d.submissions.per_day_7), `last 7 days: ${fmt(d.submissions.d7)} (${fmt(d.submissions.picked7)} picked a week) · 30-day average ${fmt(d.submissions.per_day_30)} a day`) : null,
       stat('Makers linking back', d.backlinks ? `${fmt(d.backlinks.linking)} of ${fmt(d.backlinks.checked)}` : '—', [d.backlinks ? `weekly check, ${when(d.backlinks.at)}` : 'weekly check not found', d.badge_sites == null ? '' : `live badge seen on ${fmt(d.badge_sites)} ${d.badge_sites === 1 ? 'site' : 'sites'} (30 days)`].filter(Boolean).join(' · ')),
+      stat('Price-change alerts', d.alerts ? fmt(d.alerts.active) : '—', d.alerts ? `confirmed sign-ups · ${fmt(d.alerts.pending)} waiting to confirm` : 'run Database upgrade (apply) to switch on'),
       stat('Announcement bar', d.announcement ? 'On' : 'Off', d.announcement ? d.announcement.slice(0, 60) : 'Site switches')),
     panel('Needs you', list),
     d.github ? null : h('p', { class: 'note', text: 'GitHub could not be reached just now, so issues and the deploy are missing. Try again in a few minutes.' }),
