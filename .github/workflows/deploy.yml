@@ -65,6 +65,8 @@ jobs:
       # Pages that are the same for every visitor become files (lib/static-pages.js): free and unlimited on Cloudflare's free plan
       - name: Build the static pages
         run: npm run build:static
+      - name: Stamp the deployed commit (lib/build-id.js, read by lib/final-cache.js)
+        run: printf "export const BUILD_ID = '%s';\n" "$GITHUB_SHA" > lib/build-id.js
       - name: Deploy the preview
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -106,6 +108,8 @@ jobs:
       - run: npm test
       - name: Build the static pages
         run: npm run build:static
+      - name: Stamp the deployed commit (lib/build-id.js, read by lib/final-cache.js)
+        run: printf "export const BUILD_ID = '%s';\n" "$GITHUB_SHA" > lib/build-id.js
       - name: Deploy production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

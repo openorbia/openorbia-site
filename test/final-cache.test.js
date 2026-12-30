@@ -30,7 +30,7 @@ test('a final page is built once, then served from the cache; a failed build ser
   assert.equal(builds, 1);
   assert.equal(cache.store.size, 2, 'a fresh copy and a last good copy');
   const keys = [...cache.store.keys()];
-  assert.ok(keys.some(k => /\/__final\/x\/\?closed=\d+&host=[^&]+$/.test(k)) && keys.some(k => /\/__final-keep\/x\/\?closed=\d+&host=[^&]+$/.test(k)));
+  assert.ok(keys.some(k => /\/__final\/x\/\?closed=\d+&host=[^&]+&build=dev$/.test(k)) && keys.some(k => /\/__final-keep\/x\/\?closed=\d+&host=[^&]+$/.test(k)));
   assert.match(cache.store.get(keys.find(k => k.includes('__final/'))).headers.get('cache-control'), new RegExp(`max-age=${FRESH_SECONDS}$`));
   assert.match(cache.store.get(keys.find(k => k.includes('__final-keep/'))).headers.get('cache-control'), new RegExp(`max-age=${KEEP_SECONDS}$`));
   const r2 = await finalPage('/x/', ok, { cache });
@@ -78,4 +78,16 @@ test('each host keeps its own cached copy, so a preview never fills the live sit
   assert.equal(await (await page('www.openorbia.com', 'live')).text(), 'live');
   assert.equal(await (await page('www.openorbia.com', 'other')).text(), 'live', 'the live copy is reused');
   assert.equal(await (await page('pr-1.openorbia.pages.dev', 'x')).text(), 'preview');
+});
+
+test('both deploys stamp the commit into lib/build-id.js before uploading, so a new deploy never serves the last deploy\'s cached pages', async () => {
+  const { readFileSync } = await import('node:fs');
+  const wf = readFileSync(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  const deploys = [...wf.matchAll(/pages deploy/g)].map(m => m.index);
+  assert.equal(deploys.length, 2);
+  for (const at of deploys) {
+    const before = wf.slice(0, at), stamp = before.lastIndexOf('> lib/build-id.js'), prevDeploy = before.lastIndexOf('pages deploy');
+    assert.ok(stamp > prevDeploy, 'the stamp step runs in the same job, before the upload');
+  }
+  assert.match(readFileSync(new URL('../lib/build-id.js', import.meta.url), 'utf8'), /export const BUILD_ID = 'dev';/);
 });
