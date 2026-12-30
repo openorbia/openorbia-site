@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderReview, yearFacts, reviewResponse } from '../lib/year-review.js';
+import HISTORY from '../data/free-ai-index.json' with { type: 'json' };
 import { priceEvents } from '../lib/price-watch.js';
 import { TOOLS, toolBySlug } from '../public/assets/tools.js';
 import { canonicalRedirect } from '../lib/security-headers.js';
@@ -39,4 +40,19 @@ test('a tool that left the list is named without a link, so the page never links
     const listed = Boolean(toolBySlug(e.slug));
     assert.equal(html.includes(`href="/tool/${e.slug}/"`), listed, e.slug);
   }
+});
+
+test('once the year is over, the facts stay as they were at its end and ignore the next year', () => {
+  const real = yearFacts();
+  const later = { date: '2027-01-15', added: [], removed: [], rechecked: 0,
+    changed: [{ slug: 'x', name: 'X', fields: [{ field: 'freeTier', from: 'a', to: 'b' }] }],
+    counts: { tools: 999, card: { no: 1, yes: 2, notConfirmed: 0 }, paidService: { none: 1, optional: 1, required: 1, notStated: 0 } } };
+  const f = yearFacts(2026, [...HISTORY.entries, later]);
+  assert.equal(f.tools, real.tools);
+  assert.equal(f.noCard, real.noCard);
+  assert.equal(f.factChanges, real.factChanges);
+  assert.equal(f.closed, true);
+  assert.equal(real.closed, false);
+  const html = renderReview({ weeks: [], closed: [], final: true, champions: [], launches: 0 }, f);
+  assert.ok(html.includes('on the list at the end of 2026') && html.includes('Today, <b>'));
 });
