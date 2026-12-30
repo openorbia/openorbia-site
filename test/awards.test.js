@@ -51,7 +51,9 @@ test('the award badge exists only once final, and only for a weekly champion', a
   const res = await badge('c', FINAL);
   assert.equal(res.status, 200);
   const svg = await res.text();
-  assert.ok(svg.includes('Weekly champion · Job seekers') && svg.includes('Best of 2026 · Launch Week 2 · OpenOrbia'));
+  assert.ok(svg.includes('Best of 2026 · OpenOrbia') && svg.includes('Job seekers champion · Week 2'));
+  const light = await (await awardBadgeResponse({ env, params: { file: 'c.svg' }, request: new Request('https://x/award-badge/c.svg?theme=light'), now: FINAL })).text();
+  assert.ok(light.includes('fill="#ffffff"') && !svg.includes('fill="#ffffff"'), 'a light version for white sites');
   assert.equal((await badge('h', FINAL)).status, 200, 'a tied #1 is a champion');
   for (const s of ['b', 'd', 'z', 'g']) assert.equal((await badge(s, FINAL)).status, 404, s);
   assert.equal((await badge('../x', FINAL)).status, 404);
@@ -64,7 +66,7 @@ test('the maker kit offers the award badge to champions once final, and to nobod
   const kit = async (slug, now) => (await kitResponse({ env, params: { slug }, now })).text();
   assert.ok(!(await kit('a', MID)).includes('Best of 2026 badge'));
   const won = await kit('f', FINAL);
-  assert.ok(won.includes('Best of 2026 badge') && won.includes('/award-badge/f.svg') && won.includes('optional') && won.includes('#1 in Security teams in Launch Week 2'));
+  assert.ok(won.includes('Best of 2026 badge') && won.includes('/award-badge/f.svg') && won.includes('optional') && won.includes('#1 in Security teams in Launch Week 2') && won.includes('/award-badge/f.svg?theme=light'));
   assert.ok(!(await kit('b', FINAL)).includes('Best of 2026 badge'));
 });
 
