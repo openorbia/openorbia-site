@@ -1,3 +1,4 @@
+import { makerList } from '../lib/maker-handle.js';
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { reportMonths, monthPath } from '../lib/monthly-report.js';
@@ -49,8 +50,9 @@ test('the sitemap lists the fixed pages and every announced launch, and nothing 
 });
 
 test('the sitemap still lists the fixed pages when the database is unavailable', async () => {
-  const xml = await (await sitemapResponse({ env: {} })).text();
-  assert.equal([...xml.matchAll(/<loc>/g)].length, STATIC_PATHS.length + CATEGORY_PATHS.length + COLLECTION_PATHS.length + COMPARE_PATHS.length + ALTERNATIVE_PATHS.length + BEST_PATHS.length + FINDER_PATHS.length + DIRECTORY_PATHS.length + reportPaths().length + reportMonths().length + TOOL_PATHS.length);
+  const now = Date.now();   // maker profiles with 2+ launches join the sitemap as lineups are announced
+  const xml = await (await sitemapResponse({ env: {}, now })).text();
+  assert.equal([...xml.matchAll(/<loc>/g)].length, STATIC_PATHS.length + CATEGORY_PATHS.length + COLLECTION_PATHS.length + COMPARE_PATHS.length + ALTERNATIVE_PATHS.length + BEST_PATHS.length + FINDER_PATHS.length + DIRECTORY_PATHS.length + reportPaths().length + reportMonths().length + TOOL_PATHS.length + makerList(now).filter(m => m.count >= 2).length);
   assert.equal(sitemapXml(['a&b']).includes('a%26b'), true);
 });
 
