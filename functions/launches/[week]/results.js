@@ -3,6 +3,6 @@
 
 import { resultsResponse } from '../../../lib/results.js';
 
-const handle = ctx => resultsResponse({ env: ctx.env, params: ctx.params, waitUntil: p => ctx.waitUntil(p) });
+const handle = ctx => resultsResponse({ env: ctx.env, params: ctx.params, host: new URL(ctx.request.url).host, waitUntil: p => ctx.waitUntil(p) });
 export const onRequestGet = handle;
 export const onRequestHead = handle;

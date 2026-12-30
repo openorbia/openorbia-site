@@ -30,7 +30,7 @@ test('a final page is built once, then served from the cache; a failed build ser
   assert.equal(builds, 1);
   assert.equal(cache.store.size, 2, 'a fresh copy and a last good copy');
   const keys = [...cache.store.keys()];
-  assert.ok(keys.some(k => /\/__final\/x\/\?closed=\d+$/.test(k)) && keys.some(k => /\/__final-keep\/x\/\?closed=\d+$/.test(k)));
+  assert.ok(keys.some(k => /\/__final\/x\/\?closed=\d+&host=[^&]+$/.test(k)) && keys.some(k => /\/__final-keep\/x\/\?closed=\d+&host=[^&]+$/.test(k)));
   assert.match(cache.store.get(keys.find(k => k.includes('__final/'))).headers.get('cache-control'), new RegExp(`max-age=${FRESH_SECONDS}$`));
   assert.match(cache.store.get(keys.find(k => k.includes('__final-keep/'))).headers.get('cache-control'), new RegExp(`max-age=${KEEP_SECONDS}$`));
   const r2 = await finalPage('/x/', ok, { cache });
@@ -67,4 +67,15 @@ test('the hall of fame and a closed week go through the cache; an open week neve
   assert.equal(await res.text(), '<h1>HoF</h1>');
   const open = await resultsResponse({ env: down, params: { week: 'week-999' }, now, cache });
   assert.notEqual(open.status, 200, 'a week that is not closed is never served from the cache');
+});
+
+test('each host keeps its own cached copy, so a preview never fills the live site\'s cache', async () => {
+  const store = new Map();
+  const cache = { match: async k => store.get(k.url)?.clone(), put: async (k, r) => { store.set(k.url, r); } };
+  const now = Date.now() + 365 * 86400e3;
+  const page = (host, text) => finalPage('/hall-of-fame/', async () => new Response(text, { status: 200 }), { now, cache, host });
+  await page('pr-1.openorbia.pages.dev', 'preview');
+  assert.equal(await (await page('www.openorbia.com', 'live')).text(), 'live');
+  assert.equal(await (await page('www.openorbia.com', 'other')).text(), 'live', 'the live copy is reused');
+  assert.equal(await (await page('pr-1.openorbia.pages.dev', 'x')).text(), 'preview');
 });
