@@ -86,3 +86,10 @@ test('the address keeps its slash, the sitemap lists profiles it is given, and t
   const kit = await (await kitResponse({ env, params: { slug: 'a' }, now: NOW })).text();
   assert.ok(kit.includes('Your maker profile') && kit.includes('/maker-badge/ada-labs.svg'));
 });
+
+test('two links with the same label are told apart by their address', async () => {
+  seed();
+  db.sql("UPDATE launches SET maker_links = '[{\"label\":\"GitHub\",\"url\":\"https://github.com/ada-two\"}]' WHERE slug = 'b'");
+  const html = await (await profile('ada-labs')).text();
+  assert.ok(html.includes('>GitHub: ada ↗<') && html.includes('>GitHub: ada-two ↗<'), 'both GitHub links named');
+});
