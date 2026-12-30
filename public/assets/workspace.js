@@ -1,6 +1,6 @@
 // /workspace/: draws My Workspace from this device's storage (workspace-store.js). Tool names and facts come from the Launch List
 // (tools.js); a saved slug that is no longer listed is shown as such and can be removed. All text is set as text, never as markup.
-import { TOOLS } from './tools.js?v=6a5448a8f2';
+import { TOOLS } from './tools.js?v=763272932b';
 import { load, store, clean, toggleSaved, addList, removeList, toggleInList, removeFlow, clearRecent, STARTER_LISTS, KEY } from './workspace-store.js?v=3724f0bf59';
 import { optionsQuery } from './finder-pick.js?v=b962b797b5';
 

@@ -6501,7 +6501,7 @@ Job tracker and resume builder with keyword matching.
 - The catch: Advanced resume analysis and unlimited keyword matching need Teal+
 - Helps you: Track job applications and tailor your resume
 - Local AI: Not listed
-- Facts checked against the docs: Dec 13, 2026
+- Facts checked against the docs: Dec 30, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://www.tealhq.com/pricing
 
