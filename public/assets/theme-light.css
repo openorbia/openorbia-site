@@ -817,6 +817,7 @@ html[data-theme="light"] .mp-tag{color:var(--muted)}
 html[data-theme="light"] .mp-res{color:var(--ink)}
 html[data-theme="light"] .mp-code{border:1px solid var(--line);border-radius:10px}
 html[data-theme="light"] .ms-note{color:var(--muted)}
+html[data-theme="light"] .yr-changes time{color:var(--muted)}
 html[data-theme="light"] body{background-image:none}
 html[data-theme="light"] .why-ex li{background:#fff}
 html[data-theme="light"] .why-ex .why-catch{background:#fff6e5;border-color:#f2c77a}
