@@ -2,6 +2,6 @@
 
 import { awardsResponse } from '../../lib/awards.js';
 
-const handle = ctx => awardsResponse({ env: ctx.env, waitUntil: p => ctx.waitUntil(p) });
+const handle = ctx => awardsResponse({ env: ctx.env, host: new URL(ctx.request.url).host, waitUntil: p => ctx.waitUntil(p) });
 export const onRequestGet = handle;
 export const onRequestHead = handle;
