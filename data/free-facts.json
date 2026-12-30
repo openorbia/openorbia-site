@@ -3670,29 +3670,6 @@
     "lastChecked": "2026-12-13"
   },
   {
-    "repo": "mudler/LocalAGI",
-    "name": "LocalAGI",
-    "freeTier": "Free (MIT)",
-    "cardRequired": "no",
-    "dataLocation": "Your server",
-    "setup": "Install & self-host",
-    "catch": "Its GitHub repo is archived (read-only since Dec 2026), so it gets no more fixes or updates; runs with Docker Compose",
-    "paidDeps": {
-      "level": "none",
-      "what": "None"
-    },
-    "accessType": "free",
-    "sources": [
-      "https://github.com/mudler/LocalAGI#readme",
-      "https://github.com/mudler/LocalAGI/blob/HEAD/LICENSE"
-    ],
-    "task": "Build a local AI agent or chatbot without code",
-    "level": "basic",
-    "confidence": "medium",
-    "category": "biz",
-    "lastChecked": "2026-12-13"
-  },
-  {
     "repo": "openinterpreter/openinterpreter",
     "name": "Open Interpreter",
     "freeTier": "Free (Apache-2.0)",

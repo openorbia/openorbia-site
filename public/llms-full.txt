@@ -13,7 +13,7 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 383, in the list version of 2026-12-29. 351 run free, no paid service required: 120 need no paid service at all, and 231 offer a paid service only as an option. 333 need no payment card, 231 can run on your own computer, 277 are open source
+- Tools listed: 382, in the list version of 2026-12-30. 350 run free, no paid service required: 119 need no paid service at all, and 231 offer a paid service only as an option. 332 need no payment card, 230 can run on your own computer, 276 are open source
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
@@ -1904,25 +1904,6 @@ AI agent with its own Linux workspace that researches, writes code and works wit
 - Facts checked against the docs: Dec 13, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://github.com/agent0ai/agent-zero#readme, https://github.com/agent0ai/agent-zero/blob/HEAD/LICENSE
-
-### LocalAGI
-
-Self-hosted, no-code platform for AI agents, assistants and automations that run on your hardware.
-
-- Page: https://www.openorbia.com/tool/localagi/
-- Source code: https://github.com/mudler/LocalAGI
-- License: MIT
-- Free tier: Free (MIT)
-- Card required: No
-- Your data: Your server
-- Setup: Install & self-host
-- Paid service: None
-- The catch: Its GitHub repo is archived (read-only since Dec 2026), so it gets no more fixes or updates; runs with Docker Compose
-- Helps you: Build a local AI agent or chatbot without code
-- Local AI: Works with local AI
-- Facts checked against the docs: Dec 13, 2026
-- Hands-on tested by OpenOrbia: No
-- Official sources: https://github.com/mudler/LocalAGI#readme, https://github.com/mudler/LocalAGI/blob/HEAD/LICENSE
 
 ### Open Interpreter
 
