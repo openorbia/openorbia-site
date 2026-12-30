@@ -806,6 +806,7 @@ html[data-theme="light"] .hub-tool>a{color:var(--ink)}
 html[data-theme="light"] .hub-tool>a span{color:var(--muted)}
 html[data-theme="light"] .hub-tool>a:hover b{color:var(--blue-l)}
 html[data-theme="light"] .hub-links a{color:var(--blue-l)}
+html[data-theme="light"] #cmpx-list{border:1px solid var(--line);border-radius:14px}
 html[data-theme="light"] body{background-image:none}
 html[data-theme="light"] .why-ex li{background:#fff}
 html[data-theme="light"] .why-ex .why-catch{background:#fff6e5;border-color:#f2c77a}
