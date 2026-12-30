@@ -65,7 +65,7 @@ test('a maker books a week with room, gets a private status link, and a full wee
   assert.match(submitMessage(NOW, saved), /Launch Week 13/);
 
   // fill week 13 to 25 and try again
-  for (let i = 1; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-15' }), NOW);
+  for (let i = 1; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-15', assets_link: 'https://drive.example/f' }), NOW);   // ready launches can take the last 5 too
   const full = await saveSubmission(db, tool({ week_date: '2027-02-15' }), NOW);
   assert.equal(full.field, 'week_date');
   assert.match(full.error, /full/);
@@ -81,7 +81,7 @@ test('a maker books a week with room, gets a private status link, and a full wee
   // only when every listed week is full does a tool join the queue without one
   const allFull = Object.fromEntries(weekSlots({ now: NOW, booked: {} }).map(w => [w.date, SLOTS_PER_WEEK]));
   const queued = createDb();
-  for (const [date, n] of Object.entries(allFull)) for (let i = 0; i < n; i++) await saveSubmission(queued, tool({ week_date: date }), NOW);
+  for (const [date, n] of Object.entries(allFull)) for (let i = 0; i < n; i++) await saveSubmission(queued, tool({ week_date: date, assets_link: 'https://drive.example/f' }), NOW);
   assert.equal((await saveSubmission(queued, tool({ week_date: '' }), NOW)).week, '');
 });
 
@@ -127,8 +127,10 @@ test('/submit/ offers the weeks with room, full weeks greyed out, and the badge 
   assert.equal(html.split(' required aria-describedby="week_date-hint"').length - 1, 1, 'only once');
   assert.ok(html.includes('<label class="slot full"><input class="slot-in" type="radio" name="week_date" value="2027-01-18" disabled><span class="slot-wk">Week 9</span><span class="slot-dt">Jan 18 – 24</span><span class="slot-bar f10"'));
   assert.ok(html.includes('value="2027-02-15"><span class="slot-wk">Week 13</span><span class="slot-dt">Feb 15 – 21</span><span class="slot-bar f0" aria-hidden="true"><i></i></span><span class="slot-left">25 of 25 left</span>'));
-  const hot = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 22 }, booked: {} }) });
-  assert.ok(hot.includes('<label class="slot hot">') && hot.includes('<span class="slot-tag">Almost full</span>'), 'five or fewer left is marked');
+  const hot = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 17 }, booked: {} }) });
+  assert.ok(hot.includes('<label class="slot hot">') && hot.includes('<span class="slot-tag">Almost full</span>'), 'five or fewer open slots left is marked');
+  const ready = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 22 }, booked: {} }) });
+  assert.ok(ready.includes('<label class="slot ready">') && ready.includes('<span class="slot-tag">Ready launches only</span>'), 'only reserved slots left is marked');
   assert.ok(!/style="/.test(html.slice(html.indexOf('class="slots"'), html.indexOf('</fieldset>', html.indexOf('class="slots"')))), 'no inline styles');
   assert.ok(html.includes('id="badge_url"'));
   assert.ok(!renderSubmit({ siteKey: 'k' }).includes('name="week_date"'), 'no picker without slots');
@@ -153,7 +155,7 @@ test('admin: the queue puts badge makers first, a move into a full week is refus
   assert.deepEqual({ ...(await db.prepare('SELECT status, week_date, review_note FROM submissions WHERE id = ?').bind(id).first()) }, { status: 'confirmed', week_date: '2027-02-15', review_note: 'All facts check out.' });
   assert.equal((await db.prepare("SELECT COUNT(*) AS n FROM admin_audit_log WHERE action = 'submission.update'").first()).n, 1);
 
-  for (let i = 1; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-22' }), NOW);
+  for (let i = 1; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-22', assets_link: 'https://drive.example/f' }), NOW);
   assert.equal((await call('submissions/update', { id, week_date: '2027-02-22' })).status, 200, 'one slot left');
   const other = list.submissions.find(s => s.tool_name === 'Badged').id;
   assert.equal((await call('submissions/update', { id: other, week_date: '2027-02-22' })).status, 409);

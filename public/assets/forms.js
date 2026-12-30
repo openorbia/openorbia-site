@@ -207,13 +207,26 @@
     }
     next.append(ol);
 
+    // the share kit at booking: a ready post for X and LinkedIn (built by the server, lib/forms.js bookingPost); optional
+    let share = null;
+    if (typeof r.share === 'string' && r.share) {
+      share = el('div', 'ok-share'); share.append(el('h3', '', 'Tell your followers'), el('p', '', 'Optional: let people know your launch date. Edit it as you like.'));
+      const pre = el('p', 'ok-post', r.share); share.append(pre);
+      const row = el('p', 'kit-share');
+      const x = el('a', 'btn ghost', 'Share on X ↗'); x.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(r.share)}`; x.target = '_blank'; x.rel = 'noopener';
+      const li = el('a', 'btn ghost', 'Share on LinkedIn ↗'); li.href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://www.openorbia.com/launches/')}`; li.target = '_blank'; li.rel = 'noopener';
+      const copy = el('button', 'btn ghost', 'Copy text'); copy.type = 'button';
+      copy.addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(r.share).then(() => { copy.textContent = 'Copied'; }, () => {}); });
+      row.append(x, li, copy); share.append(row);
+    }
+
     const acts = el('div', 'acts');
     if (statusOk) { const a = el('a', 'btn pri', 'Open your status page →'); a.href = out.status_url; acts.append(a); }
     if (!r.badge) { const a = el('a', `btn ${statusOk ? 'ghost' : 'pri'}`, 'Add the badge for faster review'); a.href = '/makers/#badge-h'; acts.append(a); }
     const again = el('button', 'btn ghost', 'Submit another tool'); again.type = 'button';
     again.addEventListener('click', () => { box.remove(); form.hidden = false; say(''); const f = form.elements[0]; if (f) f.focus(); });
     acts.append(again);
-    box.append(hero, tool, wk, next, acts, el('p', 'fine', statusOk ? 'Bookmark your status page. The link is also in your email.' : 'We’ll reply to the email you gave.'));
+    box.append(hero, tool, wk, next, ...(share ? [share] : []), acts, el('p', 'fine', statusOk ? 'Bookmark your status page. The link is also in your email.' : 'We’ll reply to the email you gave.'));
 
     form.hidden = true;
     form.after(box);
