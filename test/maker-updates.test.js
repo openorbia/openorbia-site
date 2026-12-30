@@ -102,7 +102,7 @@ test('both launch emails offer the badge as optional, link the maker kit, and ne
   for (const kind of ['live', 'results']) {
     const m = updateEmail(kind, { row: { maker_name: 'M', status_token: TOK }, launch });
     assert.match(m.text, /Optional: .*badge/, `${kind}: badge offered as optional`);
-    assert.ok(m.text.includes('https://www.openorbia.com/launch/s/kit/'), `${kind}: links the kit`);
+    assert.ok(m.text.split(/\s+/).includes('https://www.openorbia.com/launch/s/kit/'), `${kind}: links the kit`);   // whole words, not a substring
     assert.ok(!/upvote (us|me|it)|please (vote|upvote)|ask .* to (vote|upvote)/i.test(m.text), `${kind}: no vote asks`);
   }
 });
