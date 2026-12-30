@@ -23,6 +23,13 @@ function toolRow(slug, actions) {
 }
 const button = (text, onClick, label) => { const b = el('button', { class: 'ws-btn', type: 'button', text, 'aria-label': label }); b.addEventListener('click', onClick); return b; };
 const empty = (html) => el('p', { class: 'ws-empty', text: html });
+// "Share" (lib/my-stack.js): the list goes into a /my-stack/ link, the only time anything leaves this device, and only when pressed
+const shareLink = (name, slugs) => `${location.origin}/my-stack/?${new URLSearchParams({ ...(name ? { n: name } : {}), t: slugs.filter(s => bySlug.has(s)).slice(0, 24).join(',') })}`;
+const share = (name, slugs) => button('Share link', async () => {
+  const url = shareLink(name, slugs);
+  try { await navigator.clipboard.writeText(url); msg('Link copied. Anyone with it sees these tools; nothing is stored on OpenOrbia.'); }
+  catch { prompt('Copy this link:', url); }
+}, `Copy a share link for ${name || 'your saved tools'}`);
 
 function draw() {
   const w = load();
@@ -32,6 +39,7 @@ function draw() {
   if (!w.saved.length) saved.append(el('p', { class: 'ws-empty' }, 'Nothing saved yet. Press ☆ Save on any ', el('a', { href: '/tools/', text: 'tool page' }), ' or in the ', el('a', { href: '/finder/', text: 'AI Finder' }), '.'));
   else {
     saved.append(el('ul', { class: 'ws-list' }, ...w.saved.map(s => toolRow(s, [button('Remove', () => { toggleSaved(s); draw(); }, `Remove ${bySlug.get(s)?.name || s} from saved`)]))));
+    saved.append(el('p', { class: 'ws-share' }, share('My free AI stack', w.saved), el('span', { text: ' See it: ' }), el('a', { href: shareLink('My free AI stack', w.saved), text: 'my stack page' })));
     if (w.saved.length >= 2 && w.saved.length <= 4) saved.append(el('p', {}, el('a', { href: `/compare/?tools=${w.saved.join(',')}`, text: 'Compare your saved tools side by side' })));
   }
   // lists
@@ -46,7 +54,7 @@ function draw() {
       ...w.saved.filter(s => !list.includes(s) && bySlug.has(s)).map(s => el('option', { value: s, text: bySlug.get(s).name })));
     add.addEventListener('change', () => { if (add.value) { toggleInList(name, add.value); draw(); } });
     lists.append(el('div', { class: 'ws-group' },
-      el('h3', {}, el('span', { text: name }), button('Delete list', () => { if (confirm(`Delete the list "${name}"? The tools stay saved.`)) { removeList(name); draw(); } }, `Delete the list ${name}`)),
+      el('h3', {}, el('span', { text: name }), list.some(s => bySlug.has(s)) ? share(name, list) : null, button('Delete list', () => { if (confirm(`Delete the list "${name}"? The tools stay saved.`)) { removeList(name); draw(); } }, `Delete the list ${name}`)),
       list.length ? el('ul', { class: 'ws-list' }, ...list.map(s => toolRow(s, [button('Remove', () => { toggleInList(name, s); draw(); }, `Remove from ${name}`)]))) : empty('No tools in this list yet.'),
       w.saved.length ? add : empty('Save tools first, then add them here.')));
   }
