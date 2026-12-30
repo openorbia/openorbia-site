@@ -1512,3 +1512,17 @@ a.fnd-chip.try{color:var(--cyan);text-decoration:none;border-color:currentColor}
 #cmpx-list>.cmpx-row[hidden]{display:none}
 #cmpx-list .cmpx-row>.check{flex:1;min-width:0}
 #cmpx-list .cmpx-open{flex:none;font-size:13px;margin:0}
+/* maker profiles (lib/maker-profiles.js, 2026-12-30) */
+.mp-head{display:flex;align-items:center;gap:14px}
+.mp-head>h1{margin:0}
+.mp-avatar{--s:56px;width:56px;height:56px;font-size:24px}
+.mp-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 0}
+.mp-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.mp-item{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px}
+.mp-first{border-color:#c9a23a}
+.mp-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mp-name b{font-size:16px}
+.mp-tag{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.mp-res{font:500 13px var(--mono);color:var(--ink)}
+.mp-award{font-size:13px}
+.mp-code{white-space:pre-wrap;word-break:break-all;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px}
