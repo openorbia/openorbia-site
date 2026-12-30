@@ -12147,6 +12147,56 @@
         "level": "optional",
         "what": "Plans from $10 a month to publish and host; $4.99 to unlock a project's source"
       }
+    },
+    {
+      "slug": "thumbgate",
+      "name": "ThumbGate",
+      "tagline": "Stop your AI coding agent before it runs a risky command",
+      "description": "ThumbGate checks each command and file edit your AI coding agent proposes before it runs, and answers allow, warn or deny. Out of the box it denies known destructive actions, such as a force push, dropping a database table, terraform destroy or sending a secret to an outside server.\n\nIt also learns from you: give a thumbs-down after a bad command, and ThumbGate turns it into a local check that flags the same command next time, in later sessions too. New checks warn by default and can be set to block. Shell gates are tested with Claude Code, Grok Build, Gemini CLI and Codex CLI.",
+      "category": "dev",
+      "repo_url": "https://github.com/IgorGanapolsky/ThumbGate",
+      "website_url": "https://thumbgate.ai",
+      "logo_url": "/launches/thumbgate/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/thumbgate/shot-1.png",
+          "alt": "ThumbGate denies git push --force origin main: force push blocked, with the reason and a safer alternative"
+        },
+        {
+          "src": "/launches/thumbgate/shot-2.png",
+          "alt": "ThumbGate denies a curl command that would send a secret environment variable to a paste site"
+        },
+        {
+          "src": "/launches/thumbgate/shot-3.png",
+          "alt": "Installing the ThumbGate plugin in Claude Code on a clean machine, then its hook denying a force push"
+        },
+        {
+          "src": "/launches/thumbgate/shot-4.jpg",
+          "alt": "After a thumbs-down in Claude Code, ThumbGate turns the migration command into a rule that flags it next time"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Igor Ganapolsky",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/IgorGanapolsky"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free & open source (MIT), no account; default deny checks + 3 learned checks",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Free keeps three learned checks active; Pro ($19 a month) keeps every one. Needs Node.js 18.18+. MCP-only clients get warnings, not blocks.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "Pro, $19 a month or $149 a year, keeps every learned rule active"
+      },
+      "lastChecked": "2026-12-30"
     }
   ]
 }
