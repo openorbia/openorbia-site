@@ -9386,9 +9386,9 @@
       "launch_date": "2026-12-28",
       "freeTier": "3 checks a day with no account; free account: 50,000 words a month, no card",
       "cardRequired": "no",
-      "dataLocation": "Vendor cloud (rewrites also go to a rented GPU and an outside AI model)",
+      "dataLocation": "Vendor cloud (rewrites: a rented GPU and sometimes an outside AI model)",
       "setup": "Browser, ready to use",
-      "catch": "A mark is a signal, not proof; rewrites go to a rented GPU and an outside AI model; the Docs add-on isn't offered in the EEA, UK or Switzerland.",
+      "catch": "A mark is a signal, not proof; rewrites go to a rented GPU and sometimes an outside AI model; the Docs add-on isn't offered in the EEA, UK or Switzerland.",
       "paidDeps": {
         "level": "none",
         "what": "None"
