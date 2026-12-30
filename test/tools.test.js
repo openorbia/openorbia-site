@@ -187,6 +187,8 @@ test('launch page titles fit search results (about 60 characters, cut at a word)
   assert.equal(t, 'Agentic Security: Scan AI apps for jailbreaks | OpenOrbia');
   assert.equal(launchTitle({ name: 'PyRIT', tagline: "Microsoft's open framework for red-teaming generative AI" }), "PyRIT: Microsoft's open framework | OpenOrbia");
   assert.equal(launchTitle({ name: 'Jan', tagline: 'Offline AI chat' }), 'Jan: Offline AI chat | OpenOrbia', 'short ones keep the brand');
+  assert.equal(launchTitle({ name: 'ThumbGate', tagline: 'Stop your AI coding agent before it runs a risky command' }), 'ThumbGate: Stop your AI coding agent | OpenOrbia', 'a shortened tagline never ends on a dangling word like "before it" or "that"');
+  assert.equal(launchTitle({ name: 'Linkwarden', tagline: 'Self-hosted bookmark manager that saves a copy of every page' }), 'Linkwarden: Self-hosted bookmark manager | OpenOrbia');
   const d = launchDescription(l);
   assert.ok(d.length >= 50 && d.length <= 160, d);
   assert.ok(!d.includes('launching'), 'true before and after the week: no tense');
