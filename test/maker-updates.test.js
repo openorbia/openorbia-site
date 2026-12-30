@@ -96,3 +96,13 @@ test('emails escape what makers typed, and submissions match their launch by nam
   assert.ok(!m.html.includes('<b>x</b>'));
   assert.equal(matchLaunch({ tool_name: 'Other name', url: 'https://github.com/a/b/' }, [{ slug: 'q', repo_url: 'https://github.com/a/b' }]).slug, 'q');
 });
+
+test('both launch emails offer the badge as optional, link the maker kit, and never ask for upvotes', () => {
+  const launch = { slug: 's', name: 'S', launch_week: 3, launch_date: '2026-12-07', rank: 2, votes: 5, category: 'biz' };
+  for (const kind of ['live', 'results']) {
+    const m = updateEmail(kind, { row: { maker_name: 'M', status_token: TOK }, launch });
+    assert.match(m.text, /Optional: .*badge/, `${kind}: badge offered as optional`);
+    assert.ok(m.text.includes('https://www.openorbia.com/launch/s/kit/'), `${kind}: links the kit`);
+    assert.ok(!/upvote (us|me|it)|please (vote|upvote)|ask .* to (vote|upvote)/i.test(m.text), `${kind}: no vote asks`);
+  }
+});
