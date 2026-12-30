@@ -212,3 +212,16 @@ CREATE TABLE IF NOT EXISTS site_settings (
   updated_by TEXT NOT NULL DEFAULT '',
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Price-change alerts (lib/tool-alerts.js): one row per address and tool. 'pending' until the address confirms (double opt-in);
+-- last_event is the date of the newest change already emailed. Stopping an alert deletes its row.
+CREATE TABLE IF NOT EXISTS tool_alerts (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  email        TEXT NOT NULL,
+  slug         TEXT NOT NULL,
+  status       TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'active')),
+  last_event   TEXT NOT NULL DEFAULT '',
+  created_at   TEXT NOT NULL DEFAULT (datetime('now')),
+  confirmed_at TEXT,
+  UNIQUE (email, slug)
+);
