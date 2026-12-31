@@ -22,6 +22,8 @@
       const options = { sitekey: el.dataset.sitekey };
       if (el.dataset.theme) options.theme = el.dataset.theme;
       if (el.dataset.appearance) options.appearance = el.dataset.appearance;
+      // when the token was made: a token is good for 300 seconds, and forms.js asks for a new one before sending an old one
+      options.callback = () => { el.dataset.tokenAt = String(Date.now()); };
       try { window.turnstile.render(el, options); } catch { /* the form still posts; the server decides what a missing token means */ }
     }
   };

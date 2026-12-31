@@ -36,7 +36,12 @@
   // The check starts when someone first uses the form (public/assets/turnstile.js). If the form is sent before its token exists, start it
   // if needed and wait for the token (up to about 15 seconds, polled every 200 ms) instead of asking the visitor to send again.
   const tokenNow = () => { const t = form.querySelector('[name="cf-turnstile-response"]'); return t ? t.value : ''; };
-  const waitForToken = () => new Promise(done => { let tries = 0; const poll = () => { const v = tokenNow(); if (v || ++tries >= 75) return done(v); setTimeout(poll, 200); }; poll(); });
+  const waitForToken = (old = '') => new Promise(done => { let tries = 0; const poll = () => { const v = tokenNow(); if ((v && v !== old) || ++tries >= 75) return done(v === old ? '' : v); setTimeout(poll, 200); }; poll(); });
+  // A token is good for 300 seconds and works once (Cloudflare's server-side validation docs). The /submit/ form takes longer than that to
+  // fill in, so a token older than 270 seconds is swapped for a new one before sending, and a send the server refused as turnstile_failed
+  // gets one fresh token and is sent again by itself (makers emailed that the check "failed", 2026-12-30 and 31).
+  const tokenAge = () => { const box = form.querySelector('.cf-turnstile'); const at = Number(box && box.dataset.tokenAt); return at ? Date.now() - at : 0; };
+  const freshToken = async () => { const old = tokenNow(); resetCheck(); return waitForToken(old); };
 
   // The celebration when a form is sent: a neon power grid lights up, lightning cracks out from the planet as it lifts off with a
   // shockwave, stars burst and a checkmark draws itself, then the message and a Done button. A dialog: focus moves to Done, Escape or Done closes it and focus goes back to the form. With motion turned down,
@@ -253,6 +258,7 @@
     }
     btn.disabled = true;
     data.turnstile = tokenNow();
+    if (data.turnstile && tokenAge() > 270000) { btn.textContent = 'Checking...'; data.turnstile = await freshToken(); }
     if (!data.turnstile) {
       if (window.openorbiaCheck) window.openorbiaCheck();
       btn.textContent = 'Checking...';
@@ -266,6 +272,16 @@
     try {
       res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
       out = await res.json().catch(() => ({}));
+      if (!res.ok && out && out.code === 'turnstile_failed') {
+        btn.textContent = 'Checking...';
+        const again = await freshToken();
+        if (again) {
+          data.turnstile = again;
+          btn.textContent = 'Sending...';
+          res = await fetch(form.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+          out = await res.json().catch(() => ({}));
+        }
+      }
     } catch {
       resetCheck();
       say('Could not reach the server. Check your connection and try again.', false);
