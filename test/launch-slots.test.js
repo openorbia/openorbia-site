@@ -1,5 +1,5 @@
 // Launch slots (lib/slots.js): a maker picks a Launch Week with room, follows it on a private status page (lib/submit-status.js), and
-// the founder moves it in the admin Submissions view (lib/admin-api.js). 25 slots a week, badge makers first (the founder, 2026-12-25).
+// the founder moves it in the admin Submissions view (lib/admin-api.js). 12 slots a week (25 until 2026-12-31), badge makers first (the founder, 2026-12-25).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,15 +28,15 @@ test('week numbers and labels follow Launch Week 1 (Nov 23, 2026)', () => {
   assert.equal(weekRange('2027-03-29'), 'Mar 29 – Apr 4');
 });
 
-test('each week has 25 slots, minus the lineup in data/launches.json and the bookings still in play', () => {
-  assert.equal(SLOTS_PER_WEEK, 25);
+test('each week has 12 slots, minus the lineup in data/launches.json and the bookings still in play', () => {
+  assert.equal(SLOTS_PER_WEEK, 12);
   const slots = weekSlots({ now: NOW, lineup: { '2027-01-18': 18, '2027-01-11': 30 }, booked: { '2027-01-18': 7, '2027-01-25': 3 } });
   assert.equal(slots.length, 12);
   assert.ok(slots.every((s, i) => i === 0 || Date.parse(s.date) - Date.parse(slots[i - 1].date) === 7 * 86400000), 'Mondays in a row');
   const by = Object.fromEntries(slots.map(s => [s.date, s]));
   assert.equal(by['2027-01-11'].left, 0); assert.ok(by['2027-01-11'].full);
   assert.equal(by['2027-01-18'].left, 0); assert.ok(by['2027-01-18'].full);
-  assert.equal(by['2027-01-25'].left, 22);
+  assert.equal(by['2027-01-25'].left, 9);
   assert.equal(openSlot(slots, '2027-01-18'), null);
   assert.equal(openSlot(slots, '2027-01-25').week, 10);
   // the first week offered is the next one whose asset deadline has not passed
@@ -64,7 +64,7 @@ test('a maker books a week with room, gets a private status link, and a full wee
   assert.deepEqual(row, { week_date: '2027-02-15', status_token: saved.token, badge_url: 'https://github.com/me/tool', status: 'new' });
   assert.match(submitMessage(NOW, saved), /Launch Week 13/);
 
-  // fill week 13 to 25 and try again
+  // fill week 13 to 12 and try again
   for (let i = 1; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-15', assets_link: 'https://drive.example/f' }), NOW);   // ready launches can take the last 5 too
   const full = await saveSubmission(db, tool({ week_date: '2027-02-15' }), NOW);
   assert.equal(full.field, 'week_date');
@@ -126,10 +126,10 @@ test('/submit/ offers the weeks with room, full weeks greyed out, and the badge 
   assert.ok(html.includes(`value="${first.date}" required aria-describedby="week_date-hint">`), 'the first open week carries required');
   assert.equal(html.split(' required aria-describedby="week_date-hint"').length - 1, 1, 'only once');
   assert.ok(html.includes('<label class="slot full"><input class="slot-in" type="radio" name="week_date" value="2027-01-18" disabled><span class="slot-wk">Week 9</span><span class="slot-dt">Jan 18 – 24</span><span class="slot-bar f10"'));
-  assert.ok(html.includes('value="2027-02-15"><span class="slot-wk">Week 13</span><span class="slot-dt">Feb 15 – 21</span><span class="slot-bar f0" aria-hidden="true"><i></i></span><span class="slot-left">25 of 25 left</span>'));
-  const hot = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 17 }, booked: {} }) });
-  assert.ok(hot.includes('<label class="slot hot">') && hot.includes('<span class="slot-tag">Almost full</span>'), 'five or fewer open slots left is marked');
-  const ready = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 22 }, booked: {} }) });
+  assert.ok(html.includes('value="2027-02-15"><span class="slot-wk">Week 13</span><span class="slot-dt">Feb 15 – 21</span><span class="slot-bar f0" aria-hidden="true"><i></i></span><span class="slot-left">12 of 12 left</span>'));
+  const hot = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 6 }, booked: {} }) });
+  assert.ok(hot.includes('<label class="slot hot">') && hot.includes('<span class="slot-tag">Almost full</span>'), 'three or fewer open slots left is marked');
+  const ready = renderSubmit({ siteKey: 'k', slots: weekSlots({ now: NOW, lineup: { '2027-01-25': 10 }, booked: {} }) });
   assert.ok(ready.includes('<label class="slot ready">') && ready.includes('<span class="slot-tag">Ready launches only</span>'), 'only reserved slots left is marked');
   assert.ok(!/style="/.test(html.slice(html.indexOf('class="slots"'), html.indexOf('</fieldset>', html.indexOf('class="slots"')))), 'no inline styles');
   assert.ok(html.includes('id="badge_url"'));
@@ -192,4 +192,18 @@ test('the status checklist: what is done and what is next, from the status, the 
   assert.match(page.href, /^\/(launch|tool)\//);
   assert.match(renderStatus({ ...base, url: l.repo_url, status: 'launched', week_date: '' }), /See your launch page/);
   assert.doesNotMatch(renderStatus({ ...base, status: 'declined' }), /class="checklist"/);
+});
+
+test('smaller weeks: from Jan 18, 2027 no week has more than 12 launches or more than 8 editor\'s picks, and picks leave maker slots free', async () => {
+  const { MAX_PICKS } = await import('../lib/slots.js');
+  const data = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/launches.json', import.meta.url), 'utf8'));
+  const by = {};
+  for (const l of data.launches) if (l.launch_date >= '2027-01-18') (by[l.launch_date] ??= []).push(l);
+  for (const [date, list] of Object.entries(by)) {
+    assert.ok(list.length <= SLOTS_PER_WEEK, `${date}: ${list.length} launches`);
+    assert.ok(list.filter(l => l.pick).length <= MAX_PICKS, `${date}: too many picks`);
+  }
+  assert.ok(data.launches.every(l => l.pick === undefined || l.pick === true), 'pick is true or absent');
+  const counts = lineupCounts([{ launch_date: '2027-02-15', pick: true }, { launch_date: '2027-02-15' }]);
+  assert.equal(counts['2027-02-15'], 1, 'a pick does not take a maker slot');
 });

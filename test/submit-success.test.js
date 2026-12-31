@@ -15,7 +15,7 @@ test('a picked week: its number, range, slots left after this one, launch day an
   const wk = slots.find(s => !s.full);
   const r = submitReceipt({ v, saved: { week: wk.date, token: 't' }, now, slots });
   assert.equal(r.tool, 'Quipx'); assert.equal(r.line, 'Turn meeting notes into tasks'); assert.equal(r.email, 'maker@example.com');
-  assert.equal(r.week.n, wk.week); assert.equal(r.week.range, wk.label); assert.equal(r.week.left, wk.left); assert.equal(r.week.total, 25);
+  assert.equal(r.week.n, wk.week); assert.equal(r.week.range, wk.label); assert.equal(r.week.left, wk.left); assert.equal(r.week.total, 12);
   assert.match(r.week.opens, /^Monday, [A-Z][a-z]{2} \d{1,2}$/);
   assert.match(r.week.assets, /^[A-Z][a-z]+day, [A-Z][a-z]{2} \d{1,2}$/);
   assert.equal(r.next, null); assert.equal(r.status, true); assert.equal(r.badge, false);
