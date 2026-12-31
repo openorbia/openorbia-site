@@ -12197,6 +12197,52 @@
         "what": "Pro, $19 a month or $149 a year, keeps every learned rule active"
       },
       "lastChecked": "2026-12-30"
+    },
+    {
+      "slug": "steerplane",
+      "name": "SteerPlane",
+      "tagline": "Hard spend, step and loop limits for your AI agents",
+      "description": "SteerPlane stops an AI agent run that goes wrong. Wrap your agent and every OpenAI, Anthropic, Google Gen AI, LiteLLM or MCP call is checked before it goes out: once the run hits its cost, step or time limit, the next call is refused, and a streamed reply is cut at the cost limit.\n\nIt also stops runs that repeat the same actions, blocks tool calls your rules deny (such as delete_*), and has a kill switch for a live run. The checks are fixed rules in code, with no AI model deciding. It works with LangChain, the OpenAI Agents SDK, CrewAI and AutoGen, and comes with a self-hosted dashboard, gateway and CLI.",
+      "category": "dev",
+      "repo_url": "https://github.com/vijaym2k6/SteerPlane",
+      "website_url": "https://www.steerplane.com",
+      "logo_url": "/launches/steerplane/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/steerplane/shot-1.jpg",
+          "alt": "SteerPlane's read-only demo console with sample data: eight agent runs with their steps, tokens, cost and status"
+        },
+        {
+          "src": "/launches/steerplane/shot-2.jpg",
+          "alt": "A sample run stopped at step 41 because it passed its $5.00 cost limit"
+        },
+        {
+          "src": "/launches/steerplane/shot-3.jpg",
+          "alt": "A sample run stopped at step 24 after search_web and parse_results repeated three times in a row"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Vijay M",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/vijaym2k6"
+        }
+      ],
+      "maker_story": "",
+      "license": "MIT",
+      "launch_week": 11,
+      "launch_date": "2027-02-01",
+      "freeTier": "Free & open source (MIT), self-hosted: limits, loop checks, tool rules",
+      "cardRequired": "no",
+      "dataLocation": "Your server",
+      "setup": "Install & self-host",
+      "catch": "You pay your own model provider. Smarter loop checks, shared team budgets and human approval are in the paid Cloud.",
+      "paidDeps": {
+        "level": "optional",
+        "what": "SteerPlane Cloud (paid, hosted) adds more protections"
+      },
+      "lastChecked": "2026-12-31"
     }
   ]
 }
