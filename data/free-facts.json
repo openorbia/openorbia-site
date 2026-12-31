@@ -6344,14 +6344,14 @@
   {
     "repo": "web:harpa.ai",
     "name": "HARPA",
-    "freeTier": "25 power messages a month, 3 commands, 3 automations",
+    "freeTier": "Unlimited chat on your own AI login or key; 5 page, file or command runs a day",
     "cardRequired": "no",
     "dataLocation": "Vendor cloud (or your own AI login or keys)",
     "setup": "Browser, ready to use",
-    "catch": "Uses your own ChatGPT, Claude or Gemini login on the free plan; desktop Chrome-family browsers only",
+    "catch": "Uses your own ChatGPT, Claude, Gemini or Grok login or API key on the free plan; desktop Chrome-family browsers only",
     "paidDeps": {
       "level": "optional",
-      "what": "Paid plans for more messages, commands and automations"
+      "what": "Paid plans for unlimited page and file runs, scheduled automations or HARPA’s AI cloud"
     },
     "accessType": "freemium",
     "sources": [
@@ -6361,7 +6361,7 @@
     "level": "basic",
     "confidence": "medium",
     "category": "biz",
-    "lastChecked": "2026-12-13"
+    "lastChecked": "2026-12-31"
   },
   {
     "repo": "web:glasp.co",
