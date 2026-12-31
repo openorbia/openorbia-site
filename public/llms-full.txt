@@ -13,7 +13,7 @@ About OpenOrbia:
 
 - Website: https://www.openorbia.com/ (the About page is https://www.openorbia.com/about/)
 - What it is: a free AI tools discovery platform. It lists free AI tools, checks what is genuinely free against each tool's official docs, and runs Launch Week, a free weekly launch for new AI tools.
-- Tools listed: 382, in the list version of 2026-12-30. 350 run free, no paid service required: 119 need no paid service at all, and 231 offer a paid service only as an option. 332 need no payment card, 230 can run on your own computer, 276 are open source
+- Tools listed: 382, in the list version of 2026-12-31. 350 run free, no paid service required: 119 need no paid service at all, and 231 offer a paid service only as an option. 332 need no payment card, 230 can run on your own computer, 276 are open source
 - Categories: Productivity, Automation & AI, Careers, Security
 - Audiences: small businesses, job seekers, security teams, developers, researchers & writers and creators & marketers
 - Founder: Khaja Syed
@@ -4116,15 +4116,15 @@ Browser extension that chats about the page you are on and automates web tasks.
 - Page: https://www.openorbia.com/tool/harpa/
 - Source code: Not published (closed source)
 - License: Proprietary (free plan)
-- Free tier: 25 power messages a month, 3 commands, 3 automations
+- Free tier: Unlimited chat on your own AI login or key; 5 page, file or command runs a day
 - Card required: No
 - Your data: Vendor cloud (or your own AI login or keys)
 - Setup: Browser, ready to use
-- Paid service: Optional: Paid plans for more messages, commands and automations
-- The catch: Uses your own ChatGPT, Claude or Gemini login on the free plan; desktop Chrome-family browsers only
+- Paid service: Optional: Paid plans for unlimited page and file runs, scheduled automations or HARPA’s AI cloud
+- The catch: Uses your own ChatGPT, Claude, Gemini or Grok login or API key on the free plan; desktop Chrome-family browsers only
 - Helps you: Summarize a web page or automate a browser task
 - Local AI: Not listed
-- Facts checked against the docs: Dec 13, 2026
+- Facts checked against the docs: Dec 31, 2026
 - Hands-on tested by OpenOrbia: No
 - Official sources: https://harpa.ai/pricing
 
