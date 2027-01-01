@@ -83,7 +83,7 @@ test('the address keeps its slash, the sitemap lists profiles it is given, and t
   assert.ok(sitemapXml([], [], ['ada-labs']).includes('<loc>https://www.openorbia.com/maker/ada-labs/</loc>'));
   assert.ok(makerList(NOW, DATA).find(m => m.handle === 'ada-labs').count === 2);
   seed();
-  const kit = await (await kitResponse({ env, params: { slug: 'a' }, now: NOW })).text();
+  const kit = await (await kitResponse({ env, params: { slug: 'a' }, now: NOW, launches: DATA })).text();
   assert.ok(kit.includes('Your maker profile') && kit.includes('/maker-badge/ada-labs.svg'));
 });
 
@@ -92,4 +92,19 @@ test('two links with the same label are told apart by their address', async () =
   db.sql("UPDATE launches SET maker_links = '[{\"label\":\"GitHub\",\"url\":\"https://github.com/ada-two\"}]' WHERE slug = 'b'");
   const html = await (await profile('ada-labs')).text();
   assert.ok(html.includes('>GitHub: ada ↗<') && html.includes('>GitHub: ada-two ↗<'), 'both GitHub links named');
+});
+
+// Monthly SEO check, 2027-01-01: upcoming launch pages linked to /maker/<handle>/ before the profile existed (80 links were 404s)
+import { hasProfile as _hasProfile } from '../lib/maker-handle.js';
+test('hasProfile is false until one of the maker\'s lineups is announced', () => {
+  const ls = [{ slug: 'x', name: 'X', maker_name: 'Future Maker', launch_date: '2030-06-03' }];
+  assert.equal(_hasProfile('Future Maker', Date.parse('2027-01-01T00:00:00Z'), ls), false);
+  assert.equal(_hasProfile('Future Maker', Date.parse('2030-06-10T00:00:00Z'), ls), true);
+  assert.equal(_hasProfile('', Date.now(), ls), false);
+});
+
+test('an upcoming launch whose lineup is not announced yet links no maker profile (it would be a 404)', async () => {
+  seed();
+  const kit = await (await kitResponse({ env, params: { slug: 'a' }, now: NOW, launches: [] })).text();
+  assert.ok(!kit.includes('Your maker profile'));
 });
