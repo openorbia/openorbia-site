@@ -1,6 +1,6 @@
 {
  "about": "Version history of the OpenOrbia Free AI Index, built by scripts/build-index.mjs from the history of public/assets/tools.js. A change means our listing changed (a correction, a re-check or a change by the maker), not necessarily the tool.",
- "toolsHash": "e1e97d0c",
+ "toolsHash": "634b97e0",
  "entries": [
   {
    "date": "2026-10-30",
@@ -2599,6 +2599,47 @@
        "field": "catch",
        "from": "Uses your own ChatGPT, Claude or Gemini login on the free plan; desktop Chrome-family browsers only",
        "to": "Uses your own ChatGPT, Claude, Gemini or Grok login or API key on the free plan; desktop Chrome-family browsers only"
+      }
+     ]
+    }
+   ],
+   "rechecked": 1,
+   "counts": {
+    "tools": 382,
+    "audiences": {
+     "biz": 316,
+     "job": 29,
+     "sec": 37
+    },
+    "card": {
+     "no": 332,
+     "yes": 2,
+     "notConfirmed": 48
+    },
+    "paidService": {
+     "none": 119,
+     "optional": 231,
+     "required": 32,
+     "notStated": 0
+    },
+    "localAI": 230,
+    "openSource": 276,
+    "checkedWithin3Months": 382
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "added": [],
+   "removed": [],
+   "changed": [
+    {
+     "slug": "chime-scheduler",
+     "name": "Chime Scheduler",
+     "fields": [
+      {
+       "field": "freeTier",
+       "from": "Free on 19 of 20 networks, no post cap; X posts cost a few cents",
+       "to": "Free on 19 of 20 networks, up to 25 posts a day per account; X costs extra"
       }
      ]
     }

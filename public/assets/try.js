@@ -1,7 +1,7 @@
 // /try/ (lib/try.js): two demos that run open models on the visitor's device with Transformers.js, served from /vendor/.
 // Nothing is downloaded until a button is pressed, and no text, audio or result is sent anywhere.
 
-import { TOOLS } from './tools.js?v=37503c316e';
+import { TOOLS } from './tools.js?v=37f3efe8f4';
 
 const VENDOR = '/vendor/transformers-4.3.2/';
 // The tool finder's model is served from this site (public/models/, files from the pinned commit below); Whisper is too big for

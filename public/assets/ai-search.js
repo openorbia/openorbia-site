@@ -28,7 +28,7 @@ function small() {
 // The model, then every tool's vector: ready-made where the tool's text still matches, read on the device where it changed
 async function ready() {
   if (index) return;
-  const [{ TOOLS }, { VECTORS }] = await Promise.all([import('./tools.js?v=37503c316e'), import('./tool-vectors.js?v=06743d94fd')]);
+  const [{ TOOLS }, { VECTORS }] = await Promise.all([import('./tools.js?v=37f3efe8f4'), import('./tool-vectors.js?v=06743d94fd')]);
   pool = TOOLS.filter(t => !t.founder);
   const files = new Map();
   embedder = await loadEmbedder(e => {
