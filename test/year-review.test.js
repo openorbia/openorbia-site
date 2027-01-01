@@ -43,11 +43,13 @@ test('a tool that left the list is named without a link, so the page never links
 });
 
 test('once the year is over, the facts stay as they were at its end and ignore the next year', () => {
-  const real = yearFacts();
+  // real = the history as it stood at the end of 2026 (the live log gains 2027 entries from 2027-01-01 on)
+  const in2026 = HISTORY.entries.filter(e => e.date <= '2026-12-31');
+  const real = yearFacts(2026, in2026);
   const later = { date: '2027-01-15', added: [], removed: [], rechecked: 0,
     changed: [{ slug: 'x', name: 'X', fields: [{ field: 'freeTier', from: 'a', to: 'b' }] }],
     counts: { tools: 999, card: { no: 1, yes: 2, notConfirmed: 0 }, paidService: { none: 1, optional: 1, required: 1, notStated: 0 } } };
-  const f = yearFacts(2026, [...HISTORY.entries, later]);
+  const f = yearFacts(2026, [...in2026, later]);
   assert.equal(f.tools, real.tools);
   assert.equal(f.noCard, real.noCard);
   assert.equal(f.factChanges, real.factChanges);

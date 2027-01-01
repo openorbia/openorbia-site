@@ -4,7 +4,7 @@
    (the matcher of /request/, public/assets/free-setup.js) and never picks a "best" tool. Enter still searches /tools/ as before.
    nav.js loads this file the first time a search box is focused, so a page that never uses search never fetches the tool list.
    Text goes in only as text (textContent), never as markup. */
-import { suggest } from './free-setup.js?v=9c7a0d41dd';
+import { suggest } from './free-setup.js?v=2a0b0e9d48';
 import { accessLabel } from './facts.js?v=893d940c6e';
 
 const MIN = 3;
