@@ -7014,52 +7014,6 @@
       "lastChecked": "2026-12-11"
     },
     {
-      "slug": "betterwispr",
-      "name": "BetterWispr",
-      "tagline": "Free open-source voice dictation for Mac",
-      "description": "BetterWispr types what you say into any Mac app. Hold a shortcut, speak and release. It uses on-device Whisper, Parakeet and Apple speech models.\n\nIt helps you dictate privately, with optional text formatting through Ollama or your own API key.",
-      "category": "biz",
-      "repo_url": "https://github.com/opennookorg/betterwispr",
-      "website_url": "https://betterwispr.com",
-      "logo_url": "/launches/betterwispr/logo.png",
-      "screenshots": [
-        {
-          "src": "/launches/betterwispr/shot-1.png",
-          "alt": "BetterWispr GitHub repository page"
-        },
-        {
-          "src": "/launches/betterwispr/shot-2.png",
-          "alt": "BetterWispr website home page"
-        },
-        {
-          "src": "/launches/betterwispr/shot-3.png",
-          "alt": "BetterWispr issues page on GitHub"
-        }
-      ],
-      "video_url": null,
-      "maker_name": "OpenNook",
-      "maker_links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/opennookorg"
-        }
-      ],
-      "maker_story": "",
-      "license": "Apache-2.0",
-      "launch_week": 7,
-      "launch_date": "2027-01-04",
-      "freeTier": "Free and open source with on-device models",
-      "cardRequired": "no",
-      "dataLocation": "Runs on your computer",
-      "setup": "Desktop app",
-      "catch": "Mac only (macOS 14 or later, Apple Silicon recommended). Formatting with Claude Code, Codex or an API needs those paid services.",
-      "paidDeps": {
-        "level": "optional",
-        "what": "Dictate-and-format can use paid APIs or subscriptions. Local models and Ollama work for free."
-      },
-      "lastChecked": "2026-12-11"
-    },
-    {
       "slug": "decepticon",
       "name": "Decepticon",
       "tagline": "Autonomous AI red team agent (authorized targets only)",
