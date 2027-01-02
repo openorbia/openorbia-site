@@ -65,11 +65,12 @@ test('a maker books a week with room, gets a private status link, and a full wee
   assert.match(submitMessage(NOW, saved), /Launch Week 13/);
 
   // fill week 13 to 12 and try again
-  for (let i = 1; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-15', assets_link: 'https://drive.example/f' }), NOW);   // ready launches can take the last 5 too
+  const inLineup = lineupCounts()['2027-02-15'] || 0;   // maker launches already in data/launches.json hold slots too
+  for (let i = 1 + inLineup; i < SLOTS_PER_WEEK; i++) await saveSubmission(db, tool({ week_date: '2027-02-15', assets_link: 'https://drive.example/f' }), NOW);   // ready launches can take the last 5 too
   const full = await saveSubmission(db, tool({ week_date: '2027-02-15' }), NOW);
   assert.equal(full.field, 'week_date');
   assert.match(full.error, /full/);
-  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM submissions').first()).n, SLOTS_PER_WEEK);
+  assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM submissions').first()).n, SLOTS_PER_WEEK - inLineup);
 
   // a week in the past, or not a Monday on the list, is refused too
   assert.ok((await saveSubmission(db, tool({ week_date: '2026-12-07' }), NOW)).error);

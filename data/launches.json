@@ -12296,6 +12296,98 @@
         "what": "SteerPlane Cloud (paid, hosted) adds more protections"
       },
       "lastChecked": "2026-12-31"
+    },
+    {
+      "slug": "dory2-metal",
+      "name": "dory2-metal",
+      "tagline": "Run NVIDIA's Dory2.0-4B locally on Apple silicon",
+      "description": "dory2-metal is a Swift and Metal runtime for one reasoning model, NVIDIA's Dory2.0-4B, on an Apple silicon Mac. Chat with it in the terminal, start a local API server, or build the model into a Swift app with DoryKit.\n\nEach request can choose how many passes, from one to four, it makes through the model's middle layers: one for a quick answer, four for a hard question, from the same 4 GB in memory. It can also start coding agents such as Codex, Qwen Code and aider with the local model.",
+      "category": "dev",
+      "repo_url": "https://github.com/maralski/dory2-metal",
+      "website_url": "https://github.com/maralski/dory2-metal",
+      "logo_url": "/launches/dory2-metal/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/dory2-metal/shot-1.png",
+          "alt": "dory chat in the terminal writing a Codable Swift struct, with tokens per second and 4 loops shown"
+        },
+        {
+          "src": "/launches/dory2-metal/shot-2.png",
+          "alt": "dory chat with one loop extracting a city, date and speaker from a sentence as JSON"
+        },
+        {
+          "src": "/launches/dory2-metal/shot-3.png",
+          "alt": "dory chat with two loops sorting four names by votes into a Markdown table"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Peter Marelas",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/maralski"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0 (code); NVIDIA weights under OpenMDW 1.1",
+      "launch_week": 12,
+      "launch_date": "2027-02-08",
+      "freeTier": "Free & open source (Apache-2.0), no account; runs offline on your Mac",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Apple silicon Mac, macOS 14+ only. Needs 13 GB free disk to install (4 GB stay) and an 8.2 GB model download. NVIDIA lists English only.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None (the model runs on your Mac)"
+      },
+      "lastChecked": "2027-01-01"
+    },
+    {
+      "slug": "drama-studio",
+      "name": "Drama Studio",
+      "tagline": "Turn scripts into multi-speaker audio on your Mac",
+      "description": "Drama Studio is a native macOS app that turns scripts into speech on your own Mac. Write a scene, give each character a voice, add cues such as [sighs] or a whisper, and generate the audio. It can also narrate a document section by section, design a voice from a description, or clone a voice from a short clip, with its owner's consent.\n\nIt runs one of two text-to-speech engines. Ming (3.0 GB, MIT weights) is the one most Macs can use. Drama 3 is optional and more expressive, but needs a 43 GB download and 64 GB of memory is recommended. Every generated sentence is checked with on-device speech recognition.",
+      "category": "biz",
+      "repo_url": "https://github.com/maralski/drama-studio",
+      "website_url": "https://github.com/maralski/drama-studio",
+      "logo_url": "/launches/drama-studio/logo.png",
+      "screenshots": [
+        {
+          "src": "/launches/drama-studio/shot-1.png",
+          "alt": "Drama Studio script editor in screenplay mode, with a narrator and two characters cast and an audio take playing"
+        },
+        {
+          "src": "/launches/drama-studio/shot-2.png",
+          "alt": "Drama Studio narrating a document in three sections, each ready with its length and voice"
+        },
+        {
+          "src": "/launches/drama-studio/shot-3.png",
+          "alt": "Drama Studio designing a voice from a description: a Detective character, a scene and a sample line to try"
+        }
+      ],
+      "video_url": null,
+      "maker_name": "Peter Marelas",
+      "maker_links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/maralski"
+        }
+      ],
+      "maker_story": "",
+      "license": "Apache-2.0 app; Ming weights MIT; Drama 3 weights Fish Audio",
+      "launch_week": 13,
+      "launch_date": "2027-02-15",
+      "freeTier": "Free & open source (Apache-2.0), no account; speech made on your Mac",
+      "cardRequired": "no",
+      "dataLocation": "Runs on your computer",
+      "setup": "Install & self-host",
+      "catch": "Apple silicon Mac with macOS 26+ only. The optional Drama 3 engine is a 43 GB download, wants 64 GB of memory, and its license limits commercial use.",
+      "paidDeps": {
+        "level": "none",
+        "what": "None (both engines run on your Mac)"
+      },
+      "lastChecked": "2027-01-01"
     }
   ]
 }
