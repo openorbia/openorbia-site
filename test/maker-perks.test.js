@@ -36,7 +36,7 @@ test('booking a reserved slot needs the assets link, with a clear message', asyn
   const db = {
     prepare: sql => ({
       bind: () => ({
-        all: async () => ({ results: /GROUP BY week_date/.test(sql) ? [{ week_date: late, n: SLOTS_PER_WEEK - 1 }] : [] }),
+        all: async () => ({ results: /FROM submissions WHERE week_date/.test(sql) ? Array.from({ length: SLOTS_PER_WEEK - 1 }, (_, i) => ({ week_date: late, url: `https://t${i}.dev`, tool_name: `T${i}` })) : [] }),
         run: async () => ({}),
       }),
     }),
