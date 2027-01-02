@@ -208,3 +208,17 @@ test('smaller weeks: from Jan 18, 2027 no week has more than 12 launches or more
   const counts = lineupCounts([{ launch_date: '2027-02-15', pick: true }, { launch_date: '2027-02-15' }]);
   assert.equal(counts['2027-02-15'], 1, 'a pick does not take a maker slot');
 });
+
+// 2027-01-02: a booking whose tool is already in that week's lineup held a second slot until the founder marked it "Live" by hand
+test('a booking already in the lineup (same week, same link or name) is counted once, not twice', async () => {
+  const { inLineup: inL } = await import('../lib/slots.js');
+  const ls = [{ slug: 'a', name: 'Alpha Tool', repo_url: 'https://github.com/me/alpha', website_url: 'https://alpha.dev/', launch_date: '2030-06-03' },
+              { slug: 'p', name: 'Pick', repo_url: 'https://github.com/x/pick', launch_date: '2030-06-03', pick: true }];
+  assert.equal(inL({ week_date: '2030-06-03', url: 'http://www.GitHub.com/me/alpha/', tool_name: 'x' }, ls), true);
+  assert.equal(inL({ week_date: '2030-06-03', url: 'https://other.dev', tool_name: 'alpha tool' }, ls), true);
+  assert.equal(inL({ week_date: '2030-06-10', url: 'https://github.com/me/alpha', tool_name: 'Alpha Tool' }, ls), false);
+  assert.equal(inL({ week_date: '2030-06-03', url: 'https://github.com/x/pick', tool_name: 'Pick' }, ls), false);
+  const db = createDb();
+  await db.prepare("INSERT INTO submissions (tool_name, url, maker_name, email, category, license, free_tier, card_required, setup, paid_level, week_date, status) VALUES ('Alpha Tool','https://github.com/me/alpha','m','m@example.com','','MIT','all','no','','none','2030-06-03','confirmed'), ('Beta','https://beta.dev','m','m@example.com','','MIT','all','no','','none','2030-06-03','new')").run();
+  assert.deepEqual(await bookedCounts(db, ls), { '2030-06-03': 1 });
+});
